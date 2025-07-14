@@ -1,0 +1,117 @@
+{"result" :[
+    {
+        "id":"1",
+        "result": "won", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"2",
+        "result": "lost", 
+        "winMultiplier": 1.43
+    },
+    {
+        "id":"3",
+        "result": "lost", 
+        "winMultiplier": 10.5
+    },
+    {
+        "id":"11",
+        "result": "won", 
+        "winMultiplier": 5.75
+    },
+    {
+        "id":"4",
+        "result": "lost", 
+        "winMultiplier": 1.11
+    },
+    {
+        "id":"5",
+        "result": "won", 
+        "winMultiplier": 4.45
+    },
+    {
+        "id":"6",
+        "result": "lost", 
+        "winMultiplier": 3.78
+    },
+    {
+        "id":"7",
+        "result": "won", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"8",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"9",
+        "result": "won", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.45
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.41
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.47
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.48
+    },
+    {
+        "id":"10",
+        "result": "lost", 
+        "winMultiplier": 2.49
+    }
+]}

@@ -1,0 +1,127 @@
+{
+    "usdt": {
+     "currencyId":"4",  
+     "code":"USDT",
+     "collapseId":"collapseOne",
+     "coinImg": "/img/tether-ico.png",
+     "depositPoints":[
+       "Only send USDT (ERC20) to this address",
+       "We currently support deposits only from USDT (ERC20) wallets",
+       "We currently do not support USDT (ERC20) smart contracts",
+       "Please do NOT deposit via cross-chain transfer"
+     ],
+     "withdrawPoints": [
+       "We currently support withdraw only to USDT (ERC20) wallets",
+       "We cuurently do not support USDT (ERC20) smart contracts",
+       "Please ensure that you do NOT input BEP2, BEP20 (BSC) address as a USDT (ERC20) withdraw address wallets",
+       "Please do NOT withdraw as cross-chain transfer"
+     ]
+    },
+    "eth": {
+     "currencyId":"2",  
+     "code":"ETH",
+     "unityId": 1,
+     "collapseId":"collapseTwo",
+     "coinImg": "/img/ethereum-ico.png",
+     "depositPoints":[
+       "Only send ETH to this address",
+       "This address is permanently assigned to your account",
+       "Please do NOT deposit via cross-chain transfer"
+     ],
+     "withdrawPoints": [
+       "We currently support withdraw only to ETH wallets",
+       "Please do NOT withdraw as cross-chain transfer"
+     ]
+    },   
+    "doge": {
+      "currencyId":"5",  
+      "code":"DODGE",
+      "collapseId":"collapseThree",
+      "coinImg": "/img/doge.svg",
+      "depositPoints":[
+        "Only send DOGE to this address",
+        "This address is permanently assigned to your account",
+        "Please do NOT deposit via cross-chain transfer"
+     ],
+     "withdrawPoints": [
+      "Please ensure that you do NOT input BEP2, BEP20 (BSC) address as a DOGE withdraw address wallets",
+      "Please do NOT withdraw as cross-chain transfer"
+    ]
+    },   
+    "ltc": {
+     "currencyId": "3",   
+     "code":"LTC",
+     "unityId": 3,
+     "collapseId":"collapseFour",
+     "coinImg": "/img/litecoin-ico.png",
+     "depositPoints": [
+       "Only send LTC to this address",
+       "This address is permanently assigned to your account",
+       "Please do NOT deposit via cross-chain transfer"
+     ],
+     "withdrawPoints": [
+      "We currently support withdraw only to LTC wallets",
+      "Please do NOT withdraw as cross-chain transfer"
+    ]
+    },
+    "btc": {
+      "currencyId":"1",  
+      "collapseId":"collapseFive",
+      "unityId": 0,
+      "coinImg": "/assets/images/casino/bitcoin-ico.png",
+      "code": "BTC",
+      "depositPoints":[
+        "Only send BTC to this address",
+        "This address is permanently assigned to your account",
+        "Please do NOT deposit via cross-chain transfer"
+      ],
+      "withdrawPoints": [
+        "We currently support withdraw only to BTC wallets",
+        "Please do NOT withdraw as cross-chain transfer"
+      ]
+     },
+     "ltct": {
+      "currencyId":"8",  
+      "unityId": 3,
+      "code":"LTCT",
+      "collapseId":"collapseSix",
+      "coinImg": "/img/litecoin-ico.png",
+      "depositPoints": [
+        "Only send LTCT to this address",
+        "This address is permanently assigned to your account",
+        "Please do NOT deposit via cross-chain transfer"
+      ],
+      "withdrawPoints": [
+        "We currently support withdraw only to LTCT wallets",
+        "Please do NOT withdraw as cross-chain transfer"
+      ]
+     },
+     "usd": {
+      "currencyId":"6", 
+      "code":"USD",
+      "coinImg": "/img/usdIcon.svg",
+      "unityId": 4
+     },
+     "eur": {
+      "currencyId":"7", 
+      "code":"EUR",
+      "unityId": 2,
+      "coinImg": "/img/euro-ico.png"
+     },
+     "brl": {
+      "currencyId":"1",  
+      "collapseId":"collapseFive",
+      "unityId": 0,
+      "coinImg": "/assets/images/stock-images/currency-brl.png",
+      "code": "BRL",
+      "depositPoints":[
+        "Only send BTC to this address",
+        "This address is permanently assigned to your account",
+        "Please do NOT deposit via cross-chain transfer"
+      ],
+      "withdrawPoints": [
+        "We currently support withdraw only to BTC wallets",
+        "Please do NOT withdraw as cross-chain transfer"
+      ]
+     }
+  }

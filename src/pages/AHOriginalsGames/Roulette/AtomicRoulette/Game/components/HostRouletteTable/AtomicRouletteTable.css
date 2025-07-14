@@ -1,0 +1,314 @@
+.roulette-table {
+  display: grid;
+}
+.roulette-board {
+  display: grid;
+  gap: 4px;
+  grid-area: board;
+  width: 100%;
+  margin: auto;
+  max-width: 800px;
+  grid-template-rows: repeat(5, 1fr);
+  grid-column: auto/span 2;
+  grid-row: auto/span 2;
+  /* TODO: Uncomment when line and street bets present */
+  /* grid-template-areas:
+      '. line1 line1 line2 line2 line3 line3 line4 line4 line5 line5 line6 line6 .'
+      'straight_0 straight_3 straight_6 straight_9 straight_12 straight_15 straight_18 straight_21 straight_24 straight_27 straight_30 straight_33 straight_36 column_1'
+      'straight_0 straight_2 straight_5 straight_8 straight_11 straight_14 straight_17 straight_20 straight_23 straight_26 straight_29 straight_32 straight_35 column_2'
+      'straight_0 straight_1 straight_4 straight_7 straight_10 straight_13 straight_16 straight_19 straight_22 straight_25 straight_28 straight_31 straight_34 column_3'
+      '. street1 street2 street3 street4 street5 street6 street7 street8 street9 street10 street11 street12 .'
+      '. range0112 range0112 range0112 range0112 range1324 range1324 range1324 range1324 range2536 range2536 range2536 range2536 .'
+      '. range0118 range0118 parityEven parityEven colorRed colorRed colorBlack colorBlack parityOdd parityOdd range1936 range1936 .' */
+
+  grid-template-areas:
+    "straight_0 straight_3 straight_6 straight_9 straight_12 straight_15 straight_18 straight_21 straight_24 straight_27 straight_30 straight_33 straight_36 column_1"
+    "straight_0 straight_2 straight_5 straight_8 straight_11 straight_14 straight_17 straight_20 straight_23 straight_26 straight_29 straight_32 straight_35 column_2"
+    "straight_0 straight_1 straight_4 straight_7 straight_10 straight_13 straight_16 straight_19 straight_22 straight_25 straight_28 straight_31 straight_34 column_3"
+    ". dozen_1 dozen_1 dozen_1 dozen_1 dozen_2 dozen_2 dozen_2 dozen_2 dozen_3 dozen_3 dozen_3 dozen_3 ."
+    ". low-high_1 low-high_1 odd-even_2 odd-even_2 color_1 color_1 color_2 color_2 odd-even_1 odd-even_1 low-high_2 low-high_2 .";
+}
+@media screen and (max-width: 767px) {
+  .lowHighBet > .content,
+  .colorBet.colorRed > .content,
+  .colorBet.colorBlack > .content,
+  .dozenBet > .content,
+  .oddEvenBet > .content {
+    writing-mode: vertical-lr;
+  }
+  .roulette-board {
+    max-width: 320px;
+    grid-template-areas:
+      ". . straight_0 straight_0 straight_0"
+      "low-high_1 dozen_1 straight_1 straight_2 straight_3"
+      "low-high_1 dozen_1 straight_4 straight_5 straight_6"
+      "odd-even_2 dozen_1 straight_7 straight_8 straight_9"
+      "odd-even_2 dozen_1 straight_10 straight_11 straight_12"
+      "color_1 dozen_2 straight_13 straight_14 straight_15"
+      "color_1 dozen_2 straight_16 straight_17 straight_18"
+      "color_2 dozen_2 straight_19 straight_20 straight_21"
+      "color_2 dozen_2 straight_22 straight_23 straight_24"
+      "odd-even_1 dozen_3 straight_25 straight_26 straight_27"
+      "odd-even_1 dozen_3 straight_28 straight_29 straight_30"
+      "low-high_2 dozen_3 straight_31 straight_32 straight_33"
+      "low-high_2 dozen_3 straight_34 straight_35 straight_36"
+      ". . column_3 column_2 column_1";
+  }
+}
+@media screen and (min-width: 767px) {
+  .straightBet,
+  .columnBet {
+    aspect-ratio: 1/1;
+  }
+}
+/* Temporary */
+.grid-item > button {
+  padding: 0.5rem;
+}
+.btn-pocket {
+  padding: 0.2rem;
+  border: 0;
+  color: white;
+  min-width: 3.5ch;
+  min-height: 3.5ch;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.25rem;
+  position: relative;
+}
+.colorBlack {
+  background-color: rgb(68, 0, 115);
+}
+.colorBlack:hover {
+  background-color: rgb(102 0 173);
+}
+.colorRed {
+  background-color: rgb(255, 7, 76);
+}
+.colorRed:hover {
+  background-color: rgb(255 63 117);
+}
+
+.winNumber {
+  border: 0.3rem solid rgb(65, 158, 63);
+}
+.zeroBet {
+  background-color: rgb(65, 158, 63);
+}
+.zeroBet:hover {
+  background-color: rgb(112 199 110);
+}
+.columnBet,
+.dozenBet,
+.oddEvenBet,
+.lowHighBet {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 0.05em #68757e;
+}
+.columnBet:hover,
+.dozenBet:hover,
+.oddEvenBet:hover,
+.lowHighBet:hover {
+  background-color: rgb(102 0 173);
+  box-shadow: inset 0 0 0 0.05em rgb(102 0 173);
+}
+.btn-pocket .chips {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.9);
+  padding: 4px;
+}
+.chips-coin {
+  background-color: burlywood;
+  border-radius: 50em;
+  color: #230e2f;
+  font-size: 10px;
+  letter-spacing: -0.03rem;
+  font-weight: 600;
+  background-color: #0a174b;
+  background-repeat: no-repeat;
+  background-size: contain;
+  /* box-shadow: rgb(101 61 2) 0px 0.2em 0px 0px; */
+  min-width: 2rem;
+  max-width: 2rem;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  overflow: hidden;
+  background-image: url("/public/assets/images/x-roulette-game/casino-chip-1k.svg");
+}
+.chips-coin.chips-10k {
+  background-image: url("/public/assets/images/x-roulette-game/casino-chip-10k.svg");
+}
+.chips-coin.chips-100k {
+  background-image: url("/public/assets/images/x-roulette-game/casino-chip-100k.svg");
+}
+@media screen and (min-width: 767px) {
+  .roulette-game-bg {
+    background: radial-gradient(#00175a 20%, #000320 70%, #000320 100%);
+  }
+  .roulette-game-bg .row {
+    background-image: none;
+    background-size: 98% 98%;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+  }
+}
+.game-control-slide-coin {
+  min-width: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  float: left;
+}
+.game-control-slide-coin.active {
+  box-shadow: #2a3c83 0px 0 0px 0.25rem;
+}
+@media screen and (max-width: 767px) {
+  .game-control-slide-coin.active {
+    box-shadow: #ffffff 0px 0 0px 0.125rem;
+  }
+}
+.scroll-content {
+  width: 100%;
+  overflow: auto;
+  padding: 10px;
+}
+.scroll-wrapper .scroll-content {
+  padding-left: 0;
+  padding-right: 0;
+}
+.coins-slider .slick-list {
+  padding-top: 5px !important;
+  padding-bottom: 5px !important ;
+}
+/* .coins-slider .slick-track {
+  display: flex;
+} */
+.coins-slider .slick-prev,
+.coins-slider .slick-next {
+  background: #05317a;
+  height: 100%;
+  width: 30px;
+}
+.coins-slider .slick-prev::before,
+.coins-slider .slick-next::before {
+  display: none;
+}
+.slick-prev:hover,
+.slick-prev:focus,
+.slick-next:hover,
+.slick-next:focus {
+  background: #05317a !important  ;
+}
+.coins-slider .slick-next {
+  right: -30px;
+  border-radius: 0 0.3rem 0.3rem 0;
+}
+.coins-slider .slick-prev {
+  left: -30px;
+  border-radius: 0.3rem 0 0 0.3rem;
+}
+.coins-slider .slick-slide > div {
+  margin: 5px;
+  display: flow-root;
+}
+body .container.wrapper {
+  max-width: 1300px;
+}
+.dozen-bet,
+.odd-even-bet,
+.low-high-bet,
+.color-bet,
+.selected-row-1,
+.selected-row-2,
+.selected-row-3 {
+  box-shadow: 0 0 0.063rem 0.022rem var(--optionalColor);
+}
+
+@media screen and (max-width: 767px) {
+  .dozen-bet,
+  .odd-even-bet,
+  .low-high-bet,
+  .color-bet,
+  .selected-row-1,
+  .selected-row-2,
+  .selected-row-3 {
+    box-shadow: 0 0 0.1rem 0.021rem var(--optionalColor2);
+  }
+}
+
+/* INFO: Hover styles for dozen bets */
+.roulette-board:hover .dozenBet.dozenBet-1:hover,
+.dozenBet.dozenBet-1:hover ~ .straightBet.dozenBet-1 {
+  border: 2px solid white;
+}
+
+.roulette-board:hover .dozenBet.dozenBet-2:hover,
+.dozenBet.dozenBet-2:hover ~ .straightBet.dozenBet-2 {
+  border: 2px solid white;
+}
+
+.roulette-board:hover .dozenBet.dozenBet-3:hover,
+.dozenBet.dozenBet-3:hover ~ .straightBet.dozenBet-3 {
+  border: 2px solid white;
+}
+
+/* INFO: Hover styles for low-high bets */
+.roulette-board:hover .lowHighBet.lowHighBet-1:hover,
+.lowHighBet.lowHighBet-1:hover ~ .straightBet.lowHighBet-1 {
+  border: 2px solid white;
+}
+
+.roulette-board:hover .lowHighBet.lowHighBet-2:hover,
+.lowHighBet.lowHighBet-2:hover ~ .straightBet.lowHighBet-2 {
+  border: 2px solid white;
+}
+
+.roulette-board:hover .lowHighBet.lowHighBet-3:hover,
+.lowHighBet.lowHighBet-3:hover ~ .straightBet.lowHighBet-3 {
+  border: 2px solid white;
+}
+
+/* INFO: Hover styles for column bets */
+.roulette-board:hover .columnBet.columnBet-1:hover,
+.columnBet.columnBet-1:hover ~ .straightBet.columnBet-1 {
+  border: 2px solid white;
+}
+
+.roulette-board:hover .columnBet.columnBet-2:hover,
+.columnBet.columnBet-2:hover ~ .straightBet.columnBet-2 {
+  border: 2px solid white;
+}
+
+.roulette-board:hover .columnBet.columnBet-3:hover,
+.columnBet.columnBet-3:hover ~ .straightBet.columnBet-3 {
+  border: 2px solid white;
+}
+
+/* INFO: Hover styles for color bets */
+.roulette-board:hover .colorBet.colorRed:hover,
+.colorBet.colorRed:hover ~ .straightBet.colorRed {
+  border: 2px solid white;
+}
+
+.roulette-board:hover .colorBet.colorBlack:hover,
+.colorBet.colorBlack:hover ~ .straightBet.colorBlack {
+  border: 2px solid white;
+}
+
+/* INFO: Hover styles for odd-even bets */
+.roulette-board:hover .oddEvenBet.oddEvenBet-Odd:hover,
+.oddEvenBet.oddEvenBet-Odd:hover ~ .straightBet.oddEvenBet-Odd {
+  border: 2px solid white;
+}
+
+.roulette-board:hover .oddEvenBet.oddEvenBet-Even:hover,
+.oddEvenBet.oddEvenBet-Even:hover ~ .straightBet.oddEvenBet-Even {
+  border: 2px solid white;
+}

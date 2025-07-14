@@ -1,0 +1,47 @@
+{
+  "gameName": "ruleta",
+  "labels": {
+    "chip": "Valor de la ficha:",
+    "amount": "Cantidad total",
+    "profitOnWin": "Ganancia neta al ganar",
+    "onWin": "Al ganar",
+    "onLoss": "En pérdida",
+    "stopOnProfit": "Detener las ganancias",
+    "stopOnLoss": "Detener la pérdida",
+    "fairness": "Justicia",
+    "maxBet": "Apuesta máxima",
+    "play": "Jugar",
+    "startAutoBet": "Iniciar apuesta automática",
+    "stopAutoBet": "Detener la apuesta automática",
+    "reset": "Reiniciar",
+    "increaseBy": "Aumentado por:",
+    "undo": "Deshacer",
+    "clear": "Claro"
+  },
+  "tabs": {
+    "manual": "Manual",
+    "auto": "Auto"
+  },
+  "inputs": {
+    "noOfBets": "Número de apuestas",
+    "auto": "Auto",
+    "half": "1/2",
+    "double": "2×",
+    "start": "Comenzar",
+    "cancel": "Cancelar"
+  },
+  "gameFooter": {
+    "titles": {
+      "setting": "Configuraciones de juego",
+      "theater": "Modo teatro",
+      "liveStats": "Estadísticas en vivo",
+      "favs": "Favoritos"
+    },
+    "settingMenuList": {
+      "instantBet": "Apuesta instantánea",
+      "animation": "animaciones",
+      "gameInfo": "Información del juego"
+    },
+    "fairness": "Justicia"
+  }
+}

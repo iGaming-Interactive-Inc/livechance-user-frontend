@@ -1,0 +1,53 @@
+{
+  "promotions": {
+    "title": "Promociones",
+    "noLosingData": "Lo sentimos, las promociones de bonificación No Losing están disponibles para ",
+    "noDepositData": "Lo sentimos, promociones de bonificación sin depósito disponibles para ",
+    "currency": " divisa.",
+    "viewBtn": "Vista",
+    "claimSuccess": "Has reclamado con éxito",
+    "availability": "Disponibilidad: ",
+    "tab": {
+      "losing": "Bonificación por perder",
+      "deposit": "bono de depósito"
+    },
+    "depositBonusTable": {
+      "code": "Código",
+      "minDeposit": "mín. ",
+      "percentage": "Porcentaje",
+      "maxBonus": "Bono máximo",
+      "rolloverMultipler": "multiplicador de rollover",
+      "maxRolloverPerBet": "Rollover máximo por apuesta",
+      "timeToAchieveRolloverTarget": "Tiempo para lograr el objetivo de rollover"
+    },
+    "bonusCode": "CÓDIGO EXTRA: ",
+    "lossesClaim": "Se pueden reclamar pérdidas por (dentro del período de la campaña): ",
+    "losingBonusTable": {
+      "percentage": "Porcentaje",
+      "minLosingAmount": "mín. "
+    },
+    "bonusStatus": "Estado de bonificación: ",
+    "bonusAmount": "Monto de la bonificación: ",
+    "rolloverTarget": "Objetivo de rollover: ",
+    "rolloverAchieved": "Rollover logrado: ",
+    "activatebtn": "ACTIVAR",
+    "claimBtn": "AFIRMAR",
+    "cancelBtn": "CANCELAR",
+    "backBtn": "ATRÁS",
+    "bonus": "Prima",
+    "term&conditions": " Términos",
+    "claimDepositBonus": {
+      "title": "Pasos para reclamar el bono de depósito",
+      "1st": "Activar código de bonificación",
+      "2nd": "Importe del depósito en la billetera",
+      "3rd": "Lograr el objetivo de rollover para reclamar el bono"
+    },
+    "claimLosingBonus": {
+      "title": "Pasos para reclamar el bono perdedor",
+      "1st": "Activar código de bonificación",
+      "2nd": "Juega tus juegos favoritos",
+      "3rd": "Haga clic en 'Reclamar pérdidas' para reclamar pérdidas dentro del período de la campaña"
+    },
+    "wentWrong": "¡Algo salió mal!"
+  }
+}

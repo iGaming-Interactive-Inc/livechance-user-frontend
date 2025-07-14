@@ -1,0 +1,38 @@
+.img-box {
+  .fade-in {
+    animation: fadeIn 1s ease-in-out;
+  }
+  .fade-out {
+    animation: fadeOut 1s ease-in-out;
+    opacity: 0;
+  }
+
+  .logo-gif {
+    max-width: inherit;
+    mix-blend-mode: screen;
+  } 
+
+
+  .logo-video {
+    max-width: inherit;
+    mix-blend-mode: screen;
+  } 
+
+  @keyframes fadeIn {
+    0%, 100% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeOut {
+    0%, 100% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}

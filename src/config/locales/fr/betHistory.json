@@ -1,0 +1,84 @@
+{
+  "navBar": {
+    "title": "Histoire",
+    "myBets": "Mes paris",
+    "allBets": "Tous les paris",
+    "highRollers": "Gros joueurs",
+    "roundHistory": "Historique des rondes",
+    "total": "Paris totaux"
+  },
+  "topHeader": {
+    "betId": "ID de pari",
+    "user": "Utilisateur",
+    "payout": "Paiement",
+    "amount": "Montant",
+    "time": "Temps",
+    "profit": "Profit"
+  },
+  "topHeaderRound": {
+    "crashed": "Écrasé",
+    "escape": "@",
+    "roundHash": "Hacher",
+    "bet": "Pari",
+    "profit": "Profit",
+    "signature": "Signature"
+  },
+  "messages": {
+    "noBetHistory": "Votre historique de paris est vide",
+    "copyNotSupported": "Votre navigateur ne prend pas en charge la copie automatique dans le presse-papiers.\n",
+    "copied": "Adresse copiée."
+  },
+  "roundHistory": {
+    "title": "INFORMATIONS SUR LE JEU",
+    "desc": {
+      "game": "Jeu",
+      "crashAt": "Crash à :",
+      "date": "Date :",
+      "betHeader": "Pari"
+    },
+    "tableTitle": {
+      "player": "JOUEUR",
+      "bet": "PARI",
+      "cashedOut": "ENCAISSÉ",
+      "profit": "PROFIT",
+      "betId": "ID DE PARI"
+    },
+    "messages": {
+      "noBetHistory": "Votre historique de paris est vide"
+    }
+  },
+  "placedBets": {
+    "tab": {
+      "placed": "Pari placé",
+      "prev": "Pari précédent"
+    },
+    "title": {
+      "user": "Utilisateur",
+      "escape": "Multi.x",
+      "bet": "Pari",
+      "profit": "Profit",
+      "cashout": "Encaissement"
+    },
+    "noPlacedBet": "Aucun pari placé."
+  },
+  "provablyFairContent": {
+    "checkBtn": "Chèque Prouvable Juste",
+    "title": "Prouvablement juste",
+    "desc": "Le résultat d'une avance à quatre peut être prouvé comme juste. ",
+    "inputFields": {
+      "crashRate": {
+        "title": "Taux d'accident",
+        "placeHolder": "Taux de crash sans x"
+      },
+      "roundHash": {
+        "title": "Hachage rond",
+        "placeHolder": "par exemple. "
+      },
+      "submitBtn": "Générer une signature"
+    },
+    "signature": "Signature ronde",
+    "errors": {
+      "crashRate": "veuillez entrer le nombre dans le champ du taux d'accident"
+    }
+  }
+}

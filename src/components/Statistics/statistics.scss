@@ -1,0 +1,25 @@
+.reward-statistic-page {
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+
+  .reward-data {
+    width: 100%;
+    font-size: 1.25rem;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    .reward-top-row {
+      display: flex;
+      justify-content: space-between;
+      width: 80%;
+    }
+  }
+}

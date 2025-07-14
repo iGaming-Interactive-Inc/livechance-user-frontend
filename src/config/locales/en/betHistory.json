@@ -1,0 +1,87 @@
+{   
+  "navBar":{
+    "title": "History",
+    "myBets":"My Bets",
+    "allBets":"All Bets",
+    "highRollers":"High Rollers",
+    "roundHistory": "Round History",
+    "total":"Total Bets"
+  }, 
+  "topHeader":{
+    "betId":"Bet ID",
+    "user":"User",
+    "payout":"Payout",
+    "amount":"Amount",
+    "time":"Time",
+    "profit":"Profit"
+  },
+  "topHeaderRound":{
+    "crashed": "Crashed",
+    "escape": "@",
+    "roundHash": "Hash",
+    "bet": "Bet",
+    "profit": "Profit",
+    "signature": "Signature"
+    
+  },
+  "messages":{
+    "noBetHistory":"Your bets history is empty",
+    "copyNotSupported": "Your browser does not support automatic Copy to Clipboard.\nPlease try to copy the code manually.",
+    "copied": "Address copied."
+  },
+  "roundHistory": {
+    "title": "GAME INFORMATION",
+    "desc": {
+      "game": "Game #",
+      "crashAt": "Crashed At:",
+      "date": "Date :",
+      "betHeader": "Bet#"
+    },
+    "tableTitle": {
+      "player": "PLAYER",
+      "bet": "BET",
+      "cashedOut": "CASHED OUT",
+      "profit": "PROFIT",
+      "betId":"BET ID"
+    },
+    "messages":{
+      "noBetHistory":"Your bets history is empty"
+    }
+  },
+  "placedBets": {
+    "tab": {
+      "placed": "Placed Bet",
+      "prev": "Previous Bet"
+    },
+    "title": {
+      "user": "User",
+      "escape":"Multi.x",
+      "bet":"Bet",
+      "profit": "Profit",
+      "cashout": "Cashout"
+
+    },
+    "noPlacedBet": "No placed Bets."
+  },
+  "provablyFairContent": {
+    "checkBtn": "Check Provable Fair",
+    "title": "Provably Fair",
+    "desc": "Four side lead's outcome can be proven as fair. Here you can verify the game hashes and calculate the results.",
+    "inputFields": {
+      "crashRate": {
+        "title": "Crash Rate",
+        "placeHolder": "Crash rate without x"
+      },
+      "roundHash": {
+        "title": "Round Hash",
+        "placeHolder": "e.g. 0xaaaaaa"
+      },
+      "submitBtn": "Generate Signature"
+    },
+    "signature": "Round Signature",
+    "errors":{
+      "crashRate":"please input  number in the crash rate field"
+     }
+    
+    }
+}

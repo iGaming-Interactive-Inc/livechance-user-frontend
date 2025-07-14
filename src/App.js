@@ -1,0 +1,139 @@
+import React, { Suspense, useEffect, useState } from 'react'
+import { Provider } from 'react-redux'
+import store from './redux-store/store'
+import Routes from './routes'
+import Loader from './components/Loader'
+import { ToastProvider } from 'react-toast-notifications'
+import ErrorBoundary from './components/ErrorBoundary'
+import 'react-responsive-carousel/lib/styles/carousel.min.css'
+import ToastWrapper from './components/ToastWrapper/ToastWrapper'
+
+/**
+ * The top-level component for the application.
+ *
+ * This component wraps the router and a few other global components.
+ *
+ * @return {ReactElement} The rendered component.
+ */
+const App = () => {
+  const [showModal, setShowModal] = useState(false)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+
+  // Check sessionStorage on first render
+  useEffect(() => {
+    const authStatus = sessionStorage.getItem('isAuthenticated')
+    if (authStatus !== 'true') {
+      setShowModal(true)
+    } else {
+      setIsAuthenticated(true)
+      setShowModal(false)
+    }
+  }, [])
+
+  const handleLogin = () => {
+    let credentialsArray
+    try {
+      credentialsArray = JSON.parse(process.env.REACT_APP_CREDENTIALS || '[]')
+    } catch (err) {
+      console.error('Failed to parse credentials from .env', err)
+      setError('Configuration error.')
+      return
+    }
+
+    const isValid = credentialsArray.some(
+      (user) => user.username === username && user.password === password
+    )
+
+    if (isValid) {
+      sessionStorage.setItem('isAuthenticated', 'true')
+      setIsAuthenticated(true)
+      setShowModal(false)
+      setError('')
+    } else {
+      setError('Invalid username or password')
+    }
+  }
+  if (!isAuthenticated && showModal) {
+    return (
+      <div style={styles.overlay}>
+        <div style={styles.modal}>
+          <h3>Login</h3>
+          <input
+            type='text'
+            placeholder='Username'
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            style={styles.input}
+          />
+          <input
+            type='password'
+            placeholder='Password'
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            style={styles.input}
+          />
+          {error && <p style={{ color: 'red' }}>{error}</p>}
+          <div style={styles.buttons}>
+            <button onClick={handleLogin}>Login</button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <ToastProvider autoDismiss>
+      <ToastWrapper />
+      <Suspense fallback={<Loader />}>
+        <Provider store={store}>
+          <ErrorBoundary>
+            <Routes />
+          </ErrorBoundary>
+        </Provider>
+      </Suspense>
+    </ToastProvider>
+  )
+}
+
+// Inline styles
+const styles = {
+  overlay: {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)', // semi-transparent white
+    backdropFilter: 'blur(8px)', // <-- This is the key
+    WebkitBackdropFilter: 'blur(8px)', // for Safari
+    display: 'flex',
+    justifyContent: 'center',
+    zIndex: 9999,
+    paddingTop: '40px'
+  },
+  modal: {
+    background: '#fff',
+    padding: '20px',
+    borderRadius: '10px',
+    minWidth: '300px',
+    boxShadow: '0 4px 10px rgba(0,0,0,0.2)',
+    height: 'fit-content'
+  },
+  input: {
+    display: 'block',
+    width: '100%',
+    margin: '10px 0',
+    padding: '8px',
+    fontSize: '16px'
+  },
+  buttons: {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    marginTop: '10px'
+  }
+}
+
+export default App

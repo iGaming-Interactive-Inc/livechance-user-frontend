@@ -1,0 +1,100 @@
+{
+  "gameFooter": {
+    "settingMenuList": {
+      "instantBet": "Scommessa istantanea",
+      "animation": "Animazioni",
+      "maxBet": "Scommessa massima",
+      "gameInfo": "Informazioni del gioco"
+    },
+    "titles": {
+      "setting": "Impostazioni di gioco",
+      "theater": "Modalità teatro",
+      "liveStats": "Statistiche in tempo reale",
+      "favs": "Preferiti"
+    },
+    "buttons": {
+      "fairness": "Equità"
+    }
+  },
+  "aboutCurrentGame": {
+    "originals": "Originali fuori orario",
+    "bigWinsTable": {
+      "rank": "Rango",
+      "user": "Utente",
+      "date": "Data",
+      "bet": "Scommessa",
+      "multi": "Moltiplicatore",
+      "payout": "Pagamento",
+      "noData": "Nessun dato trovato"
+    }
+  },
+  "gameInfoSection": {
+    "title": "Regole",
+    "dice": {
+      "rule1": "Solo i risultati dei tiri che colpiscono l'area verde sono vincenti.",
+      "rule2": "Ai giocatori è vietato utilizzare i propri dadi.",
+      "rule3": "Assolutamente non sono ammessi i Tassorosso.",
+      "rule4": "L'importo massimo della scommessa per il gioco dei dadi è {{gameMaxBet}}"
+    },
+    "crash": {
+      "rule1": "Il punto di crash minimo è al moltiplicatore x1,00.",
+      "rule2": "Il punto di crash massimo è al moltiplicatore x1.000.000,00.",
+      "rule3": "Il prelievo minimo è pari al moltiplicatore x1,01.",
+      "rule4": "L'importo massimo della puntata del Crash Game è {{gameMaxBet}}"
+    },
+    "roulette": {
+      "rule1": "Le scommesse possono essere piazzate direttamente su qualsiasi tessera, ma non possono essere piazzate sulle linee per suddividerle tra i risultati.",
+      "rule2": "C'è solo un possibile risultato verde, riducendo quindi il margine del banco rispetto alla roulette tradizionale."
+    },
+    "blackjack": {
+      "rule1": "Mazzi illimitati in gioco",
+      "rule2": "L'assicurazione è una scommessa secondaria opzionale disponibile solo quando il dealer rivela una carta con figura Asso.",
+      "rule3": "Se sia il giocatore che il banco hanno un blackjack naturale, il risultato è un pareggio.",
+      "rule4": "Se il banco ha un blackjack naturale, il gioco si conclude e l'assicurazione, se stipulata, viene pagata.",
+      "rule5": "Puoi dividere solo una volta.",
+      "rule6": "Non puoi chiedere carta con gli assi divisi.",
+      "rule7": "Puoi raddoppiare su qualsiasi delle prime due carte.",
+      "rule8": "Puoi raddoppiare in una divisione.",
+      "rule9": "Il dealer sta sul soft 17."
+    }
+  },
+  "fairnessContent": {
+    "messages": {
+      "copyNotSupported": "Copia non supportata.",
+      "copied": "Testo copiato."
+    },
+    "tabs": {
+      "seeds": "Semi",
+      "verify": "Verificare"
+    },
+    "labels": {
+      "lastSeed": "Seme cliente ultima scommessa",
+      "lastCrash": "Tasso di crash dell'ultima scommessa",
+      "lastHash": "Hash dell'ultimo giro di puntata",
+      "lastServerSeed": "Seme del server dell'ultima scommessa",
+      "rotateSeed": "Ruota la coppia di semi",
+      "newSeed": "Nuovo seme del cliente",
+      "change": "Modifica",
+      "roundSign": "Firma rotonda attuale",
+      "newServerSeed": "Seme del server successivo (hash)",
+      "dealer": "Rivenditore",
+      "player": "Giocatore",
+      "roundSignature": "Firma rotonda -",
+      "game": "Gioco",
+      "clientSeed": "Seme del cliente",
+      "roundHash": "Hash rotondo",
+      "serverSeed": "Seme del server"
+    }
+  },
+  "maxPopup": {
+    "content": "Sei sicuro di voler abilitare il pulsante di scommessa massima?",
+    "btn": "Abilitare"
+  },
+  "liveStatsContent": {
+    "bets": "Scommesse",
+    "profit": "Profitto",
+    "wagered": "Scommesso",
+    "win": "Vince",
+    "losses": "Perdite"
+  }
+}

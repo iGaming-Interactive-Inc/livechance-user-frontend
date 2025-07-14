@@ -1,0 +1,84 @@
+{
+  "navBar": {
+    "title": "Historia",
+    "myBets": "mis apuestas",
+    "allBets": "Todas las apuestas",
+    "highRollers": "Apostadores altos",
+    "roundHistory": "Historial de rondas",
+    "total": "Apuestas Totales"
+  },
+  "topHeader": {
+    "betId": "ID de apuesta",
+    "user": "Usuario",
+    "payout": "Pagar",
+    "amount": "Cantidad",
+    "time": "Tiempo",
+    "profit": "Ganancia"
+  },
+  "topHeaderRound": {
+    "crashed": "se estrelló",
+    "escape": "@",
+    "roundHash": "Picadillo",
+    "bet": "Apuesta",
+    "profit": "Ganancia",
+    "signature": "Firma"
+  },
+  "messages": {
+    "noBetHistory": "Tu historial de apuestas está vacío",
+    "copyNotSupported": "Su navegador no admite la copia automática al portapapeles.\n",
+    "copied": "Dirección copiada."
+  },
+  "roundHistory": {
+    "title": "INFORMACIÓN DEL JUEGO",
+    "desc": {
+      "game": "Juego",
+      "crashAt": "Se estrelló en:",
+      "date": "Fecha :",
+      "betHeader": "Apuesta"
+    },
+    "tableTitle": {
+      "player": "JUGADOR",
+      "bet": "APUESTA",
+      "cashedOut": "SIN EFECTIVO",
+      "profit": "GANANCIA",
+      "betId": "ID DE APUESTA"
+    },
+    "messages": {
+      "noBetHistory": "Tu historial de apuestas está vacío"
+    }
+  },
+  "placedBets": {
+    "tab": {
+      "placed": "Apuesta realizada",
+      "prev": "Apuesta anterior"
+    },
+    "title": {
+      "user": "Usuario",
+      "escape": "Multi.x",
+      "bet": "Apuesta",
+      "profit": "Ganancia",
+      "cashout": "retiro"
+    },
+    "noPlacedBet": "Sin apuestas realizadas."
+  },
+  "provablyFairContent": {
+    "checkBtn": "Cheque Justo Demostrable",
+    "title": "demostrablemente justo",
+    "desc": "El resultado de la ventaja de cuatro lados puede probarse como justo. ",
+    "inputFields": {
+      "crashRate": {
+        "title": "Tasa de accidentes",
+        "placeHolder": "Tasa de accidentes sin x"
+      },
+      "roundHash": {
+        "title": "Hachís Redondo",
+        "placeHolder": "p.ej. "
+      },
+      "submitBtn": "Generar Firma"
+    },
+    "signature": "Firma redonda",
+    "errors": {
+      "crashRate": "por favor ingrese el número en el campo de tasa de fallas"
+    }
+  }
+}

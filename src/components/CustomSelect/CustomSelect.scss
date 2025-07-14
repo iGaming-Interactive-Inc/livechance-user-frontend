@@ -1,0 +1,72 @@
+.custom-select {
+    position: relative;
+    // margin-bottom: 18px;
+}
+
+.select-btn {
+    width: 100%;
+    color: var(--white);
+    font-size: 15px;
+    background-color: #1F3477;
+    border-radius: 8px;
+    border: none;
+    padding: 7px 12px;
+    text-align: left;
+    height: 40px;
+
+    @media screen and (max-width: 574.98px) {
+        font-size: 12px;
+    }
+}
+
+.select-options {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+    border-radius: 4px;
+    background-color: #1F3477 !important;
+    color: var(--white);
+    font-size: 0.875rem;
+    font-weight: 400;
+    z-index: 1000;
+    transition: transform 0.2s ease;
+    list-style: none;
+    padding: 0 !important;
+    font-size: 18px;
+}
+
+.arrow {
+    font-size: 12px;
+    margin-left: 10px;
+    transition: transform 0.2s;
+}
+
+.select-options.below {
+    top: 100%;
+    transform-origin: top;
+}
+
+.select-options.above {
+    bottom: 100%;
+    transform-origin: bottom;
+}
+
+.select-option {
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.select-option:hover {
+    background-color: var(--secondaryButtonColor);
+    color: var(--blackColor);
+}
+
+.select-option.selected {
+    background-color: var(--secondaryButtonColor);
+    color: var(--blackColor);
+}

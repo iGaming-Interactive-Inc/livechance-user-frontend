@@ -1,0 +1,183 @@
+{
+  "404": "404",
+  "login": "Iniciar sesión",
+  "register": "Registro",
+  "submit": "Entregar",
+  "footer": {
+    "copyright": "©2023 | "
+  },
+  "signin": {
+    "title": "Iniciar sesión",
+    "username": "Correo electrónico o nombre de usuario",
+    "password": "Contraseña",
+    "loginBtn": "Iniciar sesión",
+    "signUp": "¡Inscribirse!",
+    "forgetPassword": "¿Has olvidado tu contraseña?",
+    "doNotHaveAccount": "¿No tienes una cuenta? ",
+    "createAccount": "Registrar una cuenta",
+    "loginDescription": "AfterHours está protegido por hCaptcha.",
+    "privacyPolicyBtn": "política de privacidad",
+    "and": "y",
+    "termsBtn": "Términos de servicio",
+    "apply": "aplicar",
+    "errors": {
+      "userName": {
+        "required": "*Por favor ingrese el nombre de usuario.",
+        "minLength": "Se permiten un mínimo de 4 caracteres.",
+        "maxLength": "Se permiten máximo 20 caracteres.",
+        "pattern": "Por favor ingrese un nombre de usuario válido, solo se permiten letras y números."
+      },
+      "password": {
+        "required": "*Se requiere contraseña.",
+        "minLength": "Se permiten un mínimo de 8 caracteres.",
+        "maxLength": "Máximo 16 caracteres permitidos.",
+        "pattern": "*La contraseña debe tener de 8 a 16 caracteres alfanuméricos y especiales. "
+      }
+    },
+    "successfullyLoggedIn": "Inicie sesión exitosamente.",
+    "resetMailSent": "Se envió el correo electrónico para restablecer la contraseña.",
+    "tryAgain": "Algo salió mal. Por favor, vuelva a intentarlo.",
+    "resetPasswordUsernameErr": "Ingrese el nombre de usuario/correo electrónico para restablecer la contraseña.",
+    "resetMailSentSuccessContent": "Le enviamos un enlace para restablecer la contraseña a su correo electrónico. "
+  },
+  "signUp": {
+    "title": "Registro",
+    "username": "Nombre de usuario",
+    "email": "Correo electrónico",
+    "dateOfBirth": "Fecha de nacimiento",
+    "promoCode": "Código de promoción (Opcional)",
+    "TermsConditions": "Términos",
+    "WalletConnect": "Iniciar sesión con billetera ",
+    "password": "Contraseña",
+    "registerBtn": "Inscribirse",
+    "createNewAccount": "Crear una nueva cuenta",
+    "confirmPassword": "confirmar Contraseña",
+    "haveAccount": "¿Ya tienes una cuenta? ",
+    "loginBtn": "Iniciar sesión",
+    "loginDescription": "AfterHours está protegido por hCaptcha.",
+    "privacyPolicyBtn": "política de privacidad",
+    "and": "y",
+    "termsBtn": "Términos de servicio",
+    "apply": "aplicar",
+    "errors": {
+      "userName": {
+        "required": "*Por favor ingrese el nombre de usuario.",
+        "minLength": "Se permiten un mínimo de 4 caracteres.",
+        "maxLength": "Se permiten máximo 20 caracteres.",
+        "pattern": "Por favor ingrese un nombre de usuario válido, solo se permiten letras y números."
+      },
+      "fullName": {
+        "required": "*Por favor ingrese el nombre completo.",
+        "pattern": "Por favor ingrese un nombre completo válido, solo se permiten letras y números."
+      },
+      "email": {
+        "required": "*Por favor ingrese el correo electrónico.",
+        "minLength": "Se permiten un mínimo de 4 caracteres.",
+        "maxLength": "Se permiten máximo 20 caracteres.",
+        "pattern": "Por favor introduzca un correo electrónico válido."
+      },
+      "password": {
+        "required": "*Se requiere contraseña.",
+        "minLength": "Se permiten un mínimo de 8 caracteres.",
+        "maxLength": "Máximo 16 caracteres permitidos.",
+        "pattern": "*La contraseña debe tener de 8 a 16 caracteres alfanuméricos (mayúsculas y minúsculas) y especiales. "
+      },
+      "dateOfBirth": {
+        "required": "*La fecha de nacimiento es obligatoria."
+      },
+      "confirmPassword": {
+        "match": "Contraseña debe coincidir con."
+      }
+    },
+    "placeholder": {
+      "userName": "Su nombre de usuario debe tener entre 3 y 14 caracteres.",
+      "email": "p.ej. ",
+      "password": "Mín. "
+    },
+    "somethingWentWrong": "¡Algo salió mal!",
+    "registered": "Registrado exitosamente.",
+    "confirmAge": "Por favor confirma que tienes 18 años.",
+    "signUpFacebook": "Regístrese exitosamente en Facebook.",
+    "cookiesConsent": "Permita que las cookies de terceros desde la configuración de su navegador utilicen el inicio de sesión social.",
+    "registerEmailPopupContent": "Le enviamos un correo electrónico de verificación. "
+  },
+  "forgetPass": {
+    "email": "Correo electrónico",
+    "recoverBtn": "Recuperar contraseña"
+  },
+  "accountMenu": {},
+  "pageNotFound": "¡No podemos encontrar la página que estás buscando!",
+  "error": "Error",
+  "somethingWentWrong": "¡Algo salió mal!",
+  "verifyEmail": {
+    "thankYou": "¡Gracias!",
+    "emailIsVerified": "Su correo electrónico está verificado.",
+    "goToLogin": "Ir a la página de inicio de sesión",
+    "wentWrong": "¡Algo salió mal!",
+    "goToHome": "Ir a la página de inicio",
+    "successMsg": "Correo electrónico verificado exitosamente."
+  },
+  "gameCard": {
+    "title": "Sitio de apuestas criptográficas demostrablemente justo fuera de horario"
+  },
+  "gameFilter": {
+    "lobby": "Vestíbulo",
+    "liveCasino": "Casino en vivo",
+    "slots": "Tragamonedas destacadas",
+    "shows": "Programas de juegos",
+    "original": "Originales fuera de horario"
+  },
+  "betsTable": {
+    "tableTabs": {
+      "myBets": "Mis apuestas",
+      "allBets": "Todas las apuestas",
+      "highRoller": "Apostadores altos"
+    },
+    "tableHeading": {
+      "game": "Juego",
+      "user": "Usuario",
+      "betAmount": "Monto de la apuesta",
+      "multiplier": "Multiplicador",
+      "payout": "Pagar"
+    },
+    "sideBetTableHeading": {
+      "game": "Juego",
+      "player": "Jugador",
+      "bet": "Apuesta",
+      "multiplier": "Multiplicador",
+      "win": "Ganar"
+    },
+    "noData": "Datos no encontrados"
+  },
+  "sideNavBar": {
+    "tabs": {
+      "casino": "Casino",
+      "sports": "Deportes"
+    },
+    "casinoTabsList": {
+      "favorites": "Favoritos",
+      "recent": "Reciente",
+      "challenges": "Desafíos",
+      "original": "AH Originales",
+      "exclusives": "Exclusivas AH",
+      "slots": "Tragamonedas",
+      "live": "Casino en vivo",
+      "shows": "Programas de juegos",
+      "newReleases": "Nuevos lanzamientos",
+      "buyIn": "Compra de funciones",
+      "rtp": "RTP mejorado",
+      "tables": "Juegos de mesa",
+      "blackjack": "Veintiuna",
+      "baccarat": "Bacará",
+      "roulette": "Ruleta",
+      "sports": "Deportes",
+      "promotions": "Promociones",
+      "sponsorships": "Patrocinios",
+      "blog": "Blog",
+      "liveSupport": "Soporte vital"
+    },
+    "comingSoon": "Muy pronto",
+    "menu": "Menú"
+  },
+  "liveStats": "Estadísticas en vivo"
+}

@@ -1,0 +1,93 @@
+{
+  "transaction": {
+    "title": "Actas",
+    "betId": "ID de apuesta",
+    "user": "Usuario",
+    "payout": "Pagar",
+    "amount": "Cantidad",
+    "time": "Fecha",
+    "profit": "Ganancia",
+    "cashout": "retiro",
+    "bet": "Apuesta",
+    "multix": "Multi.x",
+    "win": "Ganar",
+    "fairness": "Justicia",
+    "referFriend": "Recomendar un amigo",
+    "total": "Apuestas Totales",
+    "wins": "victorias",
+    "refresh": "Actualizar",
+    "filter": {
+      "topMultipliers": "Principales multiplicadores",
+      "HugeWins": "Grandes victorias",
+      "BiggestWins": "Mayores victorias",
+      "Multipliers": "multiplicadores"
+    },
+    "realBalance": "Saldo Real"
+  },
+  "tabs": {
+    "myBets": "mis apuestas",
+    "deposit": "Depósito",
+    "cashout": "Retiros",
+    "allbets": "Todas las apuestas",
+    "topbets": "Apuestas principales",
+    "bonus": "Prima",
+    "jackpot": "Bote",
+    "betHistory": "Historial de apuestas"
+  },
+  "depositWithdrawTX": {
+    "date": "Fecha",
+    "amount": "Cantidad",
+    "txId": "Tx ID",
+    "txType": "Tipo de transacción",
+    "status": "Estado",
+    "noData": "Datos no disponibles."
+  },
+  "deposit": {
+    "title": "Depósito",
+    "history": "Historia",
+    "sub-title": "El usuario no puede depositar ni retirar moneda fiduciaria. ",
+    "copyNotSupported": "Su navegador no admite la copia automática al portapapeles.\n",
+    "copied": "Dirección copiada.",
+    "addressCreated": "Dirección creada con éxito.",
+    "generateAddress": "Generar dirección",
+    "warningText": "NO deposite a través de una transferencia entre cadenas"
+  },
+  "withdraw": {
+    "title": "Retirar",
+    "sub-title": "El usuario no puede depositar ni retirar moneda fiduciaria. ",
+    "noteDesc": "Asegúrese de NO ingresar la dirección BEP2, BEP20 (BSC) como billeteras de dirección de retiro de LTC",
+    "note-Sublist": " Por favor NO retire como transferencia de cadena cruzada",
+    "history": "Historia",
+    "withdrawBtn": "Petición de retiro",
+    "fees": "Cargo por retiro {{fees}} {{token}}",
+    "withdrawPending": "Su solicitud de retiro está pendiente. ",
+    "enterFields": "Ingrese el monto del retiro y la dirección de su billetera.",
+    "selectWallet": "Seleccione la billetera para retirar.",
+    "amountField": {
+      "title": "Importe (mín. 0,03 {{wallet.currency.code}})",
+      "placeholder": "0"
+    },
+    "addressField": {
+      "title": "Su {{wallet.currency.code}} DIRECCIÓN",
+      "placeholder": "Escriba su dirección"
+    },
+    "noBalance": "No hay suficiente equilibrio.",
+    "minAmount": "Por favor ingrese una cantidad mayor o igual a {{min}} ."
+  },
+  "fiatCurrencyInfo": "El usuario no puede depositar ni retirar moneda fiduciaria. ",
+  "pagination": {
+    "nextBtn": "Próximo",
+    "prevBtn": "Anterior"
+  },
+  "wentWrong": "Algo salió mal.",
+  "referral": {
+    "title": "Remisión",
+    "sub-title": "Recomiende a sus amigos",
+    "earn": " Gana ₹ 150 cada uno",
+    "referAndEarn": "Recomiende y gane bonos por cada referencia",
+    "referPara": " Si refiere este código a cualquier usuario",
+    "ReferLink": "Enlace de referencia",
+    "CopyReferralCode": "Copiar código de referencia",
+    "TotalRewards": "Recompensa total"
+  }
+}

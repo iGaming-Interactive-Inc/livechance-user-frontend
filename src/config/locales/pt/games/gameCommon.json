@@ -1,0 +1,100 @@
+{
+  "gameFooter": {
+    "settingMenuList": {
+      "instantBet": "Aposta Instantânea",
+      "animation": "Animações",
+      "maxBet": "Aposta máxima",
+      "gameInfo": "Informação do Jogo"
+    },
+    "titles": {
+      "setting": "Configurações do jogo",
+      "theater": "Modo Teatro",
+      "liveStats": "Estatísticas ao vivo",
+      "favs": "Favoritos"
+    },
+    "buttons": {
+      "fairness": "Justiça"
+    }
+  },
+  "aboutCurrentGame": {
+    "originals": "Originais fora do expediente",
+    "bigWinsTable": {
+      "rank": "Classificação",
+      "user": "Do utilizador",
+      "date": "Data",
+      "bet": "Aposta",
+      "multi": "Multiplicador",
+      "payout": "Pagamento",
+      "noData": "Nenhum dado encontrado"
+    }
+  },
+  "gameInfoSection": {
+    "title": "Regras",
+    "dice": {
+      "rule1": "Somente os resultados dos lançamentos que atingem a área verde são vencedores.",
+      "rule2": "Os jogadores estão proibidos de usar seus próprios dados.",
+      "rule3": "Absolutamente não são permitidos lufa-lufas.",
+      "rule4": "O valor máximo da aposta no jogo de dados é {{gameMaxBet}}"
+    },
+    "crash": {
+      "rule1": "O ponto mínimo de colisão está no multiplicador x1,00.",
+      "rule2": "O ponto máximo de colisão está no multiplicador x1.000.000,00.",
+      "rule3": "O saque mínimo é no multiplicador x1,01.",
+      "rule4": "O valor máximo da aposta no jogo Crash é {{gameMaxBet}}"
+    },
+    "roulette": {
+      "rule1": "As apostas podem ser feitas diretamente em qualquer peça, mas não podem ser feitas nas linhas para dividir entre os resultados.",
+      "rule2": "Existe apenas um resultado verde possível, reduzindo assim a vantagem da casa na roleta tradicional."
+    },
+    "blackjack": {
+      "rule1": "Decks ilimitados em jogo",
+      "rule2": "O seguro é uma aposta paralela opcional disponível apenas quando o dealer revela uma carta com a figura do Ás.",
+      "rule3": "Se tanto o jogador quanto o dealer tiverem blackjack natural, o resultado será um empate.",
+      "rule4": "Se o dealer tiver blackjack natural, o jogo termina e o seguro é pago se for adquirido.",
+      "rule5": "Você só pode dividir uma vez.",
+      "rule6": "Você não pode acertar ases divididos.",
+      "rule7": "Você pode dobrar em quaisquer duas primeiras cartas.",
+      "rule8": "Você pode dobrar em uma divisão.",
+      "rule9": "O dealer está no soft 17."
+    }
+  },
+  "fairnessContent": {
+    "messages": {
+      "copyNotSupported": "Cópia não suportada.",
+      "copied": "Texto copiado."
+    },
+    "tabs": {
+      "seeds": "Sementes",
+      "verify": "Verificar"
+    },
+    "labels": {
+      "lastSeed": "Semente do cliente da última aposta",
+      "lastCrash": "Taxa de falha da última aposta",
+      "lastHash": "Hash da última rodada de apostas",
+      "lastServerSeed": "Semente do servidor da última aposta",
+      "rotateSeed": "Girar par de sementes",
+      "newSeed": "Nova semente de cliente",
+      "change": "Mudar",
+      "roundSign": "Assinatura da Rodada Atual",
+      "newServerSeed": "Próximo seed do servidor (hashed)",
+      "dealer": "Distribuidor",
+      "player": "Jogador",
+      "roundSignature": "Assinatura Redonda -",
+      "game": "Jogo",
+      "clientSeed": "Semente do cliente",
+      "roundHash": "Hash redondo",
+      "serverSeed": "Semente do Servidor"
+    }
+  },
+  "maxPopup": {
+    "content": "Tem certeza de que deseja ativar o botão de aposta máxima?",
+    "btn": "Habilitar"
+  },
+  "liveStatsContent": {
+    "bets": "Apostas",
+    "profit": "Lucro",
+    "wagered": "Apostado",
+    "win": "Vitórias",
+    "losses": "Perdas"
+  }
+}

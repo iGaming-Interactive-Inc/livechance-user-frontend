@@ -1,0 +1,5 @@
+export const CRASH_GAME = '/crash-game'
+export const WALLET = '/wallet'
+export const SYSTEM = '/system'
+export const ATOMIC_ROULETTE = '/atomic-roulette'
+export const LIVE_CHAT = '/live-chat'

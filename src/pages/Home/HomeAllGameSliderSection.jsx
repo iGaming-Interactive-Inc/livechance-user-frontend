@@ -1,0 +1,213 @@
+import React, { useEffect, useState } from 'react'
+import Slider from 'react-slick'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faArrowLeft,
+  faArrowRight
+} from '@fortawesome/free-solid-svg-icons'
+import { NavLink } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import ImageLazyLoad from '../../components/ImageLazyLoad'
+import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casinoGame'
+
+import { capitalize } from 'lodash'
+import { SlotsIcon } from '../../icons'
+
+const gameSlider = {
+  dots: false,
+  infinite: false,
+  speed: 500,
+  slidesToShow: 7,
+  slidesToScroll: 7,
+  initialSlide: 0,
+  prevArrow: <button type='button'><FontAwesomeIcon icon={faArrowLeft} /></button>,
+  nextArrow: <button type='button'><FontAwesomeIcon icon={faArrowRight} /></button>,
+  responsive: [
+    {
+      breakpoint: 1299,
+      settings: {
+        slidesToShow: 5,
+        slidesToScroll: 5
+      }
+    },
+    {
+      breakpoint: 1024,
+      settings: {
+        slidesToShow: 5,
+        slidesToScroll: 5
+      }
+    },
+    {
+      breakpoint: 991,
+      settings: {
+        slidesToShow: 3,
+        slidesToScroll: 3
+      }
+    },
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 4,
+        slidesToScroll: 4
+      }
+    },
+    {
+      breakpoint: 575,
+      settings: {
+        slidesToShow: 3,
+        slidesToScroll: 3
+      }
+    }
+  ]
+}
+
+const HomeAllGameSliderSection = ({ pathname }) => {
+  const dispatch = useDispatch()
+  const [games, setGames] = useState([])
+  const { casinoPageGamesList, casinoCategories } = useSelector(state => state.casinoGame)
+  useEffect(() => {
+    dispatch(getAllCasinoPageGames({ offset: 0 }))
+  }, [])
+
+  useEffect(() => {
+    if (games?.length === 0) {
+      // const enabledGame = [...casinoPageGamesList]?.sort((a, b) => +b.id - +a.id)
+      setGames(casinoPageGamesList?.rows)
+    }
+  }, [casinoPageGamesList])
+
+  return (
+    <section className='game-slider-section all-game-slider-section'>
+      <div className='container'>
+        {/* <h1 className='section-title'>
+          <span className='icon'>
+            <FireIcon />
+          </span>
+          <span className='text'>AfterHours Originals</span>
+        </h1> */}
+        {(pathname === 'Video Slots' || pathname === 'Game Show' || pathname === 'Live Baccarat') &&
+          casinoCategories?.filter(item => item.gameCategory === pathname)?.map((item) => {
+            // Filter games for the current category
+            const filteredGames = games?.filter(
+              (game) => game.gameCategory.gameCategory === pathname
+            )
+            // Return the slider for each category
+            return (
+              <div key={item.gameCategory} className='casino-game'>
+                {/* <h3 style={{ color: '#ffffff' }}>{item.gameCategory}</h3> */}
+                <h1 className='section-title section-icon-title'>
+                  <span className='icon'>
+                    <SlotsIcon />
+                  </span>
+                  <span className='text'>{item.gameCategory}</span>
+                </h1>
+                <div className='casino-container'>
+                  {filteredGames?.map(game => (
+                    <div key={game?.id} className='theme-card-wrap'>
+                      <div className='theme-card'>
+                        <div className='casino-img-wrap'>
+                          <NavLink
+                            key={game?.id}
+                            to={`/casino/play-game/${game?.id}/${game?.gameCode}`}
+                            className='img-box'
+                          >
+                            <ImageLazyLoad
+                              src={game?.image}
+                              placeholderImg='/assets/images/casino/AHO_slider_bg.png'
+                              className='img-fluid'
+                              alt='Img'
+                            />
+                            <div className='card-overlay'>
+                              <h4>{capitalize('play now')}</h4>
+                            </div>
+                          </NavLink>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+        {pathname !== 'Video Slots' && pathname !== 'Game Show' && pathname !== 'Live Baccarat' && games?.length > 0 &&
+          casinoCategories?.slice(0, 6)?.map((item) => {
+            // Filter games for the current category
+            const filteredGames = games?.filter(
+              (game) => game.gameCategory.gameCategory === item.gameCategory
+            )
+
+            // Return the slider for each category
+            return (
+              <div key={item.gameCategory} className='casino-game'>
+                {/* <h3 style={{ color: '#ffffff' }}>{item.gameCategory}</h3> */}
+                <h1 className='section-title section-icon-title'>
+                  <span className='icon'>
+                    <SlotsIcon />
+                  </span>
+                  <span className='text fw-medium'>{item.gameCategory}</span>
+                </h1>
+                {
+                  filteredGames?.length > 4
+                    ? (
+                      <Slider {...gameSlider}>
+                        {filteredGames?.length > 0
+                          ? (
+                              filteredGames.map((gameDetail) => {
+                                const { image, id, gameCode } = gameDetail || {}
+
+                                return (
+                                  <div key={id} className='theme-card-wrap'>
+                                    <div className='theme-card'>
+                                      <div className='casino-img-wrap'>
+                                        <NavLink
+                                          key={id}
+                                          to={`/casino/play-game/${id}/${gameCode}`}
+                                          className='img-box'
+                                        >
+                                          <ImageLazyLoad
+                                            src={image}
+                                            placeholderImg='/assets/images/casino/AHO_slider_bg.png'
+                                            className='img-fluid'
+                                            alt='Img'
+                                          />
+                                          <div className='card-overlay'>
+                                            <h4>{capitalize('play now')}</h4>
+                                          </div>
+                                        </NavLink>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )
+                              })
+                            )
+                          : (
+                            <p>No games available for this category</p>
+                            )}
+
+                      </Slider>)
+                    : (
+                      <div className='casino-container'>
+                        {filteredGames?.map(game => (
+                          <div className='casino-game' type='button' key={game.id}>
+                            <ImageLazyLoad
+                              src={game?.image}
+                              placeholderImg='/assets/images/casino/AHO_slider_bg.png'
+                            />
+                            <div className='live-player'>
+                              {/* <span /> */}
+                              {/* <div className='mx-1 text-white fw-bold'> 10 </div> */}
+                              {/* <div className='text-white'>{game.gameName}</div> */}
+                            </div>
+                          </div>
+                        ))}
+                      </div>)
+                }
+              </div>
+            )
+          })}
+      </div>
+    </section>
+  )
+}
+
+export default HomeAllGameSliderSection

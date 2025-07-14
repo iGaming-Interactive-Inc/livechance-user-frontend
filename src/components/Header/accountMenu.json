@@ -1,0 +1,41 @@
+{
+    "menuList": [
+      {
+        "label":"accountMenu.deposit",  
+        "image": "/img/deposit-icoW.svg",
+        "hoverImage": "/img/deposit-ico.svg",
+        "value": "deposit",
+        "path": "/deposit"
+      },
+      {
+        "label":"accountMenu.withdraw",  
+        "image": "/img/cashout-ico.svg",
+        "hoverImage": "/img/cashout-icoW.svg",
+        "value": "cashout",
+        "path": "/cashout"
+      },
+      {
+        "label":"accountMenu.transactions",  
+        "image": "/img/transactions-ico.svg",
+        "hoverImage": "/img/transactions-icoW.svg",
+        "value": "transactions",
+        "path": "/transactions"
+      },
+
+      {
+        "label":"accountMenu.profile",  
+        "image": "/img/profile-ico.svg",
+        "hoverImage": "/img/profile-icoW.svg",
+        "value": "profile",
+        "path": "/profile"
+      },
+      {
+        "label":"accountMenu.logout",  
+        "image": "/img/logout-ico.svg",
+        "hoverImage": "/img/logout-icoW.svg",
+        "value": "logout",
+        "path": "/logout"
+      }
+    ]
+  }
+  

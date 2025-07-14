@@ -1,0 +1,104 @@
+{
+  "profile": {
+		"title": "Personal Details",
+		"fName": "First Name",
+		"lname": "Last Name",
+		"userName": "User Name",
+		"dob": "Date of birth",
+		"email": "Email Address",
+		"phone": "Phone Number",
+		"change": "Change",
+    "save": "Save Change",
+    "password": "Password",
+    "submit":"Submit",
+    "UploadProfile":"Upload Profile",
+		"currentPassword": "Current Password",
+    "newPassword":"New Password",
+    "confirmPassword":"Confirm Password",
+    "ScanQRCode":"Scan QR Code",
+    "EnterSecretCode":"Enter Secret Code",
+    "errors": {
+      "firstName":{
+        "required": "First name is required.",
+        "pattern": "Please enter valid name.",
+        "minLength": "Minimum 3 characters allowed.",
+        "maxLength": "Maximum 20 characters allowed."
+      },
+      "lastName":{
+        "required": "Last name is required.",
+        "pattern": "Please enter valid name.",
+        "minLength": "Minimum 3 characters allowed.",
+        "maxLength": "Maximum 20 characters allowed."
+      }, 
+      "changePasswordOld":{
+        "required": "Old password is required.",
+        "pattern": "Please enter valid password.",
+        "minLength": "Minimum 8 characters allowed.",
+        "maxLength": "Maximum 16 characters allowed."
+      },
+      "changePasswordNew":{
+        "required": "New password is required.",
+        "pattern": "Please enter valid password.",
+        "minLength": "Minimum 8 characters allowed.",
+        "maxLength": "Maximum 16 characters allowed.",
+        "passwordNotMatched": "Passwords do not match.",
+        "passwordMatched": "New password can not be the same as current password.",
+        "requiredConfirmPass": "Confirm password is required."
+      },
+     "userName":{
+        "required": "User name is required.",
+        "pattern": "Please enter valid name.",
+        "minLength": "Minimum 3 characters allowed.",
+        "maxLength": "Maximum 20 characters allowed."
+      },
+      "dob": {
+        "required": "Date of birth is required."
+      },
+      "email":{
+        "required": "Email is required.",
+        "pattern": "Please enter valid email.",
+        "minLength": "Minimum 3 characters allowed.",
+        "maxLength": "Maximum 20 characters allowed."
+      }
+    },
+    "messages":{
+        "profileUpdate":"Profile updated successfully.",
+        "changePassword": "Password updated successfully."
+    },
+    "profilePic":{
+         "profilePicUpload": "Upload profile image"
+    },
+    "noNewChanges": "Couldn't update profile! No new changes.",
+    "loggedInWithSocial": "You have logged in with social login."
+	},
+  "profileSideNavigator":{
+   "Sound":"Sound",
+   "music":"Music",
+   "profile":"My Profile",
+   "betHistory":"Bet History",
+   "transactions":"Transactions",
+   "Deposit":"Deposit",
+   "Withdraw":"Withdraw",
+   "GameLimits":"Game Limits",
+   "Referral":"Referral",
+   "ChangePassword":"Change Password",
+   "TermsConditions":"Terms & Conditions",
+   "LogOut":"Log Out",
+   "ProvablyFair":"Provably Fair"
+  },
+  "WalletInfoSection":{
+    "notAvailable":"Not Available",
+    "realBalance":"Real Balance"
+  },
+  "GameLimits":{
+    "minimumBet":"Minimum bet",
+    "maximumBet":"Maximum bet",
+    "maxWinFor1Bet":"Maximum win fir one bet"
+  },
+  "ProvablyFair":{
+    "subTitle":"This game uses Provably Fair technology to determine game result. This tool gives you ability to change your seed and check fairness of the game.",
+    "maximumBet":"Maximum bet:",
+    "maxWinFor1Bet":"Maximum win fir one bet"
+  }
+
+}

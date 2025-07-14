@@ -1,0 +1,183 @@
+{
+  "404": "404",
+  "login": "Entrar",
+  "register": "Registro",
+  "submit": "Enviar",
+  "footer": {
+    "copyright": "©2023 | "
+  },
+  "signin": {
+    "title": "Entrar",
+    "username": "Email ou nome de usuário",
+    "password": "Senha",
+    "loginBtn": "Entrar",
+    "signUp": "Inscrever-se!",
+    "forgetPassword": "Esqueceu sua senha?",
+    "doNotHaveAccount": "Não tem uma conta? ",
+    "createAccount": "Registre uma conta",
+    "loginDescription": "AfterHours é protegido por hCaptcha.",
+    "privacyPolicyBtn": "política de Privacidade",
+    "and": "e",
+    "termsBtn": "Termos de serviço",
+    "apply": "aplicar",
+    "errors": {
+      "userName": {
+        "required": "*Por favor, insira o nome de usuário.",
+        "minLength": "Mínimo 4 caracteres permitidos.",
+        "maxLength": "Máximo de 20 caracteres permitidos.",
+        "pattern": "Por favor, insira um nome de usuário válido, apenas letras e números são permitidos."
+      },
+      "password": {
+        "required": "*Senha necessária.",
+        "minLength": "Mínimo 8 caracteres permitidos.",
+        "maxLength": "Máximo de 16 caracteres permitidos.",
+        "pattern": "*A senha deve ter de 8 a 16 caracteres alfanuméricos e especiais. "
+      }
+    },
+    "successfullyLoggedIn": "Login realizado com sucesso.",
+    "resetMailSent": "E-mail de redefinição de senha enviado.",
+    "tryAgain": "Alguma coisa deu errado. Por favor tente outra vez.",
+    "resetPasswordUsernameErr": "Por favor, digite o nome de usuário/e-mail para redefinir a senha.",
+    "resetMailSentSuccessContent": "Enviamos a você um link de redefinição de senha em seu e-mail. "
+  },
+  "signUp": {
+    "title": "Registro",
+    "username": "Nome de usuário",
+    "email": "E-mail",
+    "dateOfBirth": "Data de nascimento",
+    "promoCode": "Código promocional (opcional)",
+    "TermsConditions": "Termos",
+    "WalletConnect": "Faça login com carteira ",
+    "password": "Senha",
+    "registerBtn": "Inscrever-se",
+    "createNewAccount": "Criar nova conta",
+    "confirmPassword": "Confirme sua senha",
+    "haveAccount": "já tem uma conta? ",
+    "loginBtn": "Entrar",
+    "loginDescription": "AfterHours é protegido por hCaptcha.",
+    "privacyPolicyBtn": "política de Privacidade",
+    "and": "e",
+    "termsBtn": "Termos de serviço",
+    "apply": "aplicar",
+    "errors": {
+      "userName": {
+        "required": "*Por favor, insira o nome de usuário.",
+        "minLength": "Mínimo 4 caracteres permitidos.",
+        "maxLength": "Máximo de 20 caracteres permitidos.",
+        "pattern": "Por favor, insira um nome de usuário válido, apenas letras e números são permitidos."
+      },
+      "fullName": {
+        "required": "*Insira o nome completo.",
+        "pattern": "Por favor insira um nome completo válido, apenas letras e números são permitidos."
+      },
+      "email": {
+        "required": "*Por favor, insira o e-mail.",
+        "minLength": "Mínimo 4 caracteres permitidos.",
+        "maxLength": "Máximo de 20 caracteres permitidos.",
+        "pattern": "Por favor insira um e-mail válido."
+      },
+      "password": {
+        "required": "*Senha requerida.",
+        "minLength": "Mínimo 8 caracteres permitidos.",
+        "maxLength": "Máximo de 16 caracteres permitidos.",
+        "pattern": "*A senha deve ter de 8 a 16 caracteres alfanuméricos (maiúsculas e minúsculas) e caracteres especiais. "
+      },
+      "dateOfBirth": {
+        "required": "*Data de nascimento é obrigatória."
+      },
+      "confirmPassword": {
+        "match": "A senha deve corresponder."
+      }
+    },
+    "placeholder": {
+      "userName": "Seu nome de usuário deve ter de 3 a 14 caracteres.",
+      "email": "por exemplo. ",
+      "password": "Min. "
+    },
+    "somethingWentWrong": "Algo deu errado!",
+    "registered": "Registrado com sucesso.",
+    "confirmAge": "Por favor, confirme que você tem 18 anos.",
+    "signUpFacebook": "Cadastre-se com sucesso no Facebook.",
+    "cookiesConsent": "Permita que cookies de terceiros nas configurações do seu navegador usem o login social.",
+    "registerEmailPopupContent": "Enviamos a você um e-mail de verificação. "
+  },
+  "forgetPass": {
+    "email": "E-mail",
+    "recoverBtn": "Recuperar senha"
+  },
+  "accountMenu": {},
+  "pageNotFound": "Não encontramos a página que você procura!",
+  "error": "Erro",
+  "somethingWentWrong": "Algo deu errado!",
+  "verifyEmail": {
+    "thankYou": "Obrigado!",
+    "emailIsVerified": "Seu e-mail foi verificado.",
+    "goToLogin": "Vá para a página de login",
+    "wentWrong": "Algo deu errado!",
+    "goToHome": "Vá para a página inicial",
+    "successMsg": "E-mail verificado com sucesso."
+  },
+  "gameCard": {
+    "title": "Site de jogos criptográficos comprovadamente justos após o expediente"
+  },
+  "gameFilter": {
+    "lobby": "Salão",
+    "liveCasino": "Cassino ao vivo",
+    "slots": "Caça-níqueis em destaque",
+    "shows": "Programas de jogos",
+    "original": "Originais fora do expediente"
+  },
+  "betsTable": {
+    "tableTabs": {
+      "myBets": "Minhas apostas",
+      "allBets": "Todas as apostas",
+      "highRoller": "Grandes apostadores"
+    },
+    "tableHeading": {
+      "game": "Jogo",
+      "user": "Do utilizador",
+      "betAmount": "Valor da aposta",
+      "multiplier": "Multiplicador",
+      "payout": "Pagamento"
+    },
+    "sideBetTableHeading": {
+      "game": "Jogo",
+      "player": "Jogador",
+      "bet": "Aposta",
+      "multiplier": "Multiplicador",
+      "win": "Ganhar"
+    },
+    "noData": "Nenhum dado encontrado"
+  },
+  "sideNavBar": {
+    "tabs": {
+      "casino": "Cassino",
+      "sports": "Esportes"
+    },
+    "casinoTabsList": {
+      "favorites": "Favoritos",
+      "recent": "Recente",
+      "challenges": "Desafios",
+      "original": "Originais AH",
+      "exclusives": "Exclusivos AH",
+      "slots": "Caça-níqueis",
+      "live": "Cassino ao vivo",
+      "shows": "Programas de jogos",
+      "newReleases": "Novos lançamentos",
+      "buyIn": "Adesão de recursos",
+      "rtp": "RTP aprimorado",
+      "tables": "Jogos de mesa",
+      "blackjack": "Blackjack",
+      "baccarat": "Bacará",
+      "roulette": "Roleta",
+      "sports": "Esportes",
+      "promotions": "Promoções",
+      "sponsorships": "Patrocínios",
+      "blog": "Blogue",
+      "liveSupport": "Suporte ao vivo"
+    },
+    "comingSoon": "Em breve",
+    "menu": "Cardápio"
+  },
+  "liveStats": "Estatísticas ao vivo"
+}

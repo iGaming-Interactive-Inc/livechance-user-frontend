@@ -1,0 +1,105 @@
+.game-setting-footer {
+    background-color: var(--gameBg);
+    margin-top: 0.5rem;
+    border-radius: 10px;
+    padding: 0 8px;
+    .doce-footer-logo {
+      height: 63px;
+      width: auto;
+      min-width: 30px;
+      opacity: 0.2;
+    }
+    .dice-setting-list{
+      .list-inline-item {
+        cursor: pointer;
+        &:hover .dice-footer-setting-icons, &:active .dice-footer-setting-icons {
+          opacity: 0.8;
+          transform: scale(0.95);
+        }
+        img {
+          width: 20px;
+        }
+      }
+    }
+    .setting-dropdown-group {
+      .dropdown-item.active, .dropdown-item:active {
+        color: #fff;
+        text-decoration: none;
+        background-color: transparent;
+        img {
+          filter: brightness(0) saturate(100%) invert(29%) sepia(100%) saturate(696%) hue-rotate(159deg) brightness(100%) contrast(102%);
+        }
+      }
+    }
+    .setting-btn-toggle {
+      position: relative;
+      &[aria-expanded="true"] {
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 41px;
+          left: 60%;
+          margin-left: -10px;
+          display: block;
+          border-left: 10px solid transparent;
+          border-right: 10px solid transparent;
+          border-top: 10px solid var(--white);
+        }
+      }
+    }
+    .stats-dropdown-group {
+      .dropdown-menu {
+        width: 0;
+        background-color: transparent;
+        .card {
+          width: 280px;
+          background-color: var(--darkSlate);
+          border-radius: 10px;
+          overflow: hidden;
+          .card-header {
+            cursor: move;
+            img {
+              &:hover {
+                opacity: 0.8;
+              }
+            }
+          }
+        }
+        .card-header {
+          background-color: var(--primaryDark);
+        }
+      }
+    }
+    .dropdown-menu {
+      img {
+        width: 20px;
+      }
+    }
+    .volume-bar {
+      // -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--aquaBlue);
+      border-radius: 50em;
+      outline: none;
+      -webkit-transition: .2s;
+      transition: opacity .2s;    
+      &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50em;
+        background: var(--darkBlue);
+        cursor: pointer;
+      }
+      
+      &::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 50em;
+        background: var(--darkBlue);
+        cursor: pointer;
+      }
+    }
+  }

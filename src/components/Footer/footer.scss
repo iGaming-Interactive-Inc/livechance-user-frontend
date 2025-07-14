@@ -1,0 +1,120 @@
+.footer-top {
+  padding: 30px 16px;
+  background: var(--primaryDark);
+
+  p {
+    font-size: 14px;
+    color: var(--lightkGray);
+    font-weight: 300;
+  }
+
+  .footer-contact-top {
+    border-bottom: 1px solid var(--borderLight);
+    padding-bottom: 20px;
+    margin-bottom: 10px;
+    color: var(--lightkGray);
+
+    h6 {
+      font-weight: 300;
+      font-size: 13px;
+    }
+  }
+
+  .footer-linking a {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    color: var(--white);
+  }
+}
+
+.copyright-section {
+  background: var(--darkSlate);
+  padding: 20px 16px;
+
+  p {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 400;
+  }
+}
+
+footer {
+  overflow: hidden;
+  padding: 2rem 0;
+  margin-top: 2.5rem;
+
+  @media screen and (max-width: 767.98px) {
+    & {
+      margin-top: 0;
+      margin-bottom: 60px;
+    }
+  }
+
+  .content-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-width: 34.25rem;
+    margin-inline: auto;
+
+    .footer-logo-box {
+      display: inline-block;
+      margin-bottom: 1rem;
+
+      img {
+        width: 10rem;
+      }
+    }
+
+    .pera-text {
+      color: var(--whiteColor);
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.313rem;
+      margin-bottom: 1rem;
+
+      @media screen and (max-width:'767.98px') {
+        text-align: left;
+        font-size: 0.75rem;
+      }
+    }
+
+    .site-info-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5rem;
+      color: var(--white);
+      text-decoration: none;
+      margin: 0 0 1.5rem;
+
+      @media screen and (max-width:'767.98px') {
+        font-size: 0.75rem;
+        line-height: 1.5rem;
+      }
+    }
+
+    .site-info-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+
+      @media screen and (max-width:'767.98px') {
+        row-gap: 0.25rem;
+
+        span.footer-quick-links {
+          width: calc(50% - 8px);
+          white-space: nowrap;
+
+          &:nth-child(2) {
+            text-align: right;
+          }
+        }
+      }
+
+
+    }
+  }
+}

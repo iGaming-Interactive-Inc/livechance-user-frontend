@@ -1,0 +1,33 @@
+{
+  "input": {
+    "amount": "Montant",
+    "half": "1/2",
+    "double": "2×",
+    "max": "Max."
+  },
+  "buttons": {
+    "hit": "Frapper",
+    "stand": "Rester",
+    "split": "Diviser",
+    "double": "Double",
+    "insurance": "Assurance?",
+    "acceptInsurance": "Accepter l'assurance",
+    "noInsurance": "Pas d'assurance",
+    "play": "Jouer"
+  },
+  "gameFooter": {
+    "titles": {
+      "setting": "Paramètres de jeu",
+      "theater": "Mode Théâtre",
+      "liveStats": "Statistiques en direct",
+      "favs": "Favoris"
+    },
+    "settingMenuList": {
+      "instantBet": "Pari instantané",
+      "animation": "Animations",
+      "maxBet": "Pari maximum",
+      "gameInfo": "Informations sur le jeu"
+    },
+    "fairness": "Justice"
+  }
+}

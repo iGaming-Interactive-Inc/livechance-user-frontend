@@ -1,0 +1,73 @@
+.rewards-detail-popup-dialog {
+  .modal-dialog {
+    @media (min-width: 576px) {
+      max-width: 680px;
+      margin: 1.75rem auto;
+    }
+  }
+}
+
+.rewards-popup-wrap {
+
+
+  h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .rewards-img {
+    background-color: var(--darkGray);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+
+    @media screen and (max-width: 767.98px) {
+      padding: 1rem;
+    }
+
+    .img-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--gray-20);
+    }
+
+    .rewarded-value {
+      color: var(--live-green);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+
+  .rewards-item {
+    gap: 12px;
+    margin-left: .5rem;
+
+    .reward-card {
+      gap: 15px;
+
+      .reward-title {
+        min-width: 80px;
+        color: var(--gray-20);
+        font-weight: 500;
+      }
+
+      .amount {
+        font-weight: 500;
+      }
+
+      .percentage {
+        color: var(--gray-20);
+      }
+
+      .progress {
+        width: 120px;
+        height: 6px;
+        background-color: var(--darkGray);
+
+        &-bar {
+          background-color: var(--blue-300);
+        }
+      }
+    }
+  }
+}

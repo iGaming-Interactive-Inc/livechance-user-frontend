@@ -1,0 +1,33 @@
+{
+  "input": {
+    "amount": "Quantia",
+    "half": "1/2",
+    "double": "2×",
+    "max": "Máx."
+  },
+  "buttons": {
+    "hit": "Bater",
+    "stand": "Ficar",
+    "split": "Dividir",
+    "double": "Dobro",
+    "insurance": "Seguro?",
+    "acceptInsurance": "Aceitar seguro",
+    "noInsurance": "Nenhum seguro",
+    "play": "Jogar"
+  },
+  "gameFooter": {
+    "titles": {
+      "setting": "Configurações do jogo",
+      "theater": "Modo Teatro",
+      "liveStats": "Estatísticas ao vivo",
+      "favs": "Favoritos"
+    },
+    "settingMenuList": {
+      "instantBet": "Aposta Instantânea",
+      "animation": "Animações",
+      "maxBet": "Aposta máxima",
+      "gameInfo": "Informação do Jogo"
+    },
+    "fairness": "Justiça"
+  }
+}

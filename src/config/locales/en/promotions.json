@@ -1,0 +1,53 @@
+{
+  "promotions": {
+    "title": "Promotions",
+    "noLosingData": "Sorry, No Losing bonus promotions available for ",
+    "noDepositData": "Sorry, No Deposit bonus promotions available for ",
+    "currency": " currency.",
+    "viewBtn": "View",
+    "claimSuccess": "You have successfully claimed",
+    "availability": "Availability: ",
+    "tab": {
+      "losing": "Losing bonus",
+      "deposit": "Deposit bonus"
+    },
+    "depositBonusTable": {
+      "code": "Code",
+      "minDeposit": "Min. Deposit",
+      "percentage": "Percentage",
+      "maxBonus": "Max Bonus",
+      "rolloverMultipler": "Rollover multiplier",
+      "maxRolloverPerBet": "Max rollover per bet",
+      "timeToAchieveRolloverTarget": "Time to achieve rollover target"
+    },
+    "bonusCode": "BONUS CODE: ",
+    "lossesClaim": "Losses can be claimed for(within campaign period): ",
+    "losingBonusTable": {
+      "percentage": "Percentage",
+      "minLosingAmount": "Min. losing amount"
+    },
+    "bonusStatus": "Bonus Status: ",
+    "bonusAmount": "Bonus Amount: ",
+    "rolloverTarget": "Rollover target: ",
+    "rolloverAchieved": "Rollover achieved: ",
+    "activatebtn": "ACTIVATE",
+    "claimBtn": "CLAIM",
+    "cancelBtn": "CANCEL",
+    "backBtn": "BACK",
+    "bonus": "Bonus",
+    "term&conditions": " Terms & Conditions",
+    "claimDepositBonus": {
+      "title": "Steps for claiming deposit bonus",
+      "1st": "Activate Bonus code",
+      "2nd": "Deposit amount to wallet",
+      "3rd": "Achieve rollover target for claiming bonus"
+    },
+    "claimLosingBonus": {
+      "title": "Steps for claiming losing bonus",
+      "1st": "Activate Bonus code",
+      "2nd": "Play your favorite games",
+      "3rd": "Click 'Claim losses' to claim losses within campaign period"
+    },
+    "wentWrong": "Something went wrong!"
+  }
+}

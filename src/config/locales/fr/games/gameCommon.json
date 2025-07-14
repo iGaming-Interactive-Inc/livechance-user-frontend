@@ -1,0 +1,100 @@
+{
+  "gameFooter": {
+    "settingMenuList": {
+      "instantBet": "Pari instantané",
+      "animation": "Animations",
+      "maxBet": "Pari maximum",
+      "gameInfo": "Informations sur le jeu"
+    },
+    "titles": {
+      "setting": "Paramètres de jeu",
+      "theater": "Mode Théâtre",
+      "liveStats": "Statistiques en direct",
+      "favs": "Favoris"
+    },
+    "buttons": {
+      "fairness": "Justice"
+    }
+  },
+  "aboutCurrentGame": {
+    "originals": "Originaux après les heures normales",
+    "bigWinsTable": {
+      "rank": "Rang",
+      "user": "Utilisateur",
+      "date": "Date",
+      "bet": "Pari",
+      "multi": "Multiplicateur",
+      "payout": "Paiement",
+      "noData": "Aucune donnée disponible"
+    }
+  },
+  "gameInfoSection": {
+    "title": "Règles",
+    "dice": {
+      "rule1": "Seuls les résultats des lancers qui atteignent la zone verte sont gagnants.",
+      "rule2": "Il est interdit aux joueurs d'utiliser leurs propres dés.",
+      "rule3": "Absolument aucun Poufsouffle n'est autorisé.",
+      "rule4": "Le montant maximum de la mise maximale du jeu de dés est de {{gameMaxBet}}"
+    },
+    "crash": {
+      "rule1": "Le point de crash minimum est au multiplicateur x1,00.",
+      "rule2": "Le point de crash maximum est au multiplicateur x1 000 000,00.",
+      "rule3": "Le retrait minimum est égal au multiplicateur x1,01.",
+      "rule4": "Le montant maximum de la mise maximale du jeu Crash est de {{gameMaxBet}}"
+    },
+    "roulette": {
+      "rule1": "Les paris peuvent être placés directement sur n’importe quelle tuile, mais ne peuvent pas être placés sur les lignes pour être répartis entre les résultats.",
+      "rule2": "Il n’y a qu’un seul résultat vert possible, ce qui réduit l’avantage de la maison par rapport à la roulette traditionnelle."
+    },
+    "blackjack": {
+      "rule1": "Decks illimités en jeu",
+      "rule2": "L'assurance est un pari optionnel disponible uniquement lorsque le croupier révèle une carte As.",
+      "rule3": "Si le joueur et le croupier ont tous deux un blackjack naturel, alors le résultat est un push.",
+      "rule4": "Si le croupier a un blackjack naturel, le jeu se termine et l'assurance est payée si elle est souscrite.",
+      "rule5": "Vous ne pouvez diviser qu'une seule fois.",
+      "rule6": "Vous ne pouvez pas tirer sur des as partagés.",
+      "rule7": "Vous pouvez doubler sur n’importe quelles deux premières cartes.",
+      "rule8": "Vous pouvez doubler sur un partage.",
+      "rule9": "Le croupier se positionne sur le soft 17."
+    }
+  },
+  "fairnessContent": {
+    "messages": {
+      "copyNotSupported": "Copie non prise en charge.",
+      "copied": "Texte copié."
+    },
+    "tabs": {
+      "seeds": "Graines",
+      "verify": "Vérifier"
+    },
+    "labels": {
+      "lastSeed": "Graine de client du dernier pari",
+      "lastCrash": "Taux de crash du dernier pari",
+      "lastHash": "Hachage du dernier tour de pari",
+      "lastServerSeed": "Graine du serveur Last Bet",
+      "rotateSeed": "Rotation de la paire de graines",
+      "newSeed": "Nouvelle graine de client",
+      "change": "Changement",
+      "roundSign": "Signature du cycle actuel",
+      "newServerSeed": "Graine de serveur suivante (hachée)",
+      "dealer": "Marchand",
+      "player": "Joueur",
+      "roundSignature": "Signature ronde -",
+      "game": "Jeu",
+      "clientSeed": "Graine de client",
+      "roundHash": "Hachage rond",
+      "serverSeed": "Graine de serveur"
+    }
+  },
+  "maxPopup": {
+    "content": "Êtes-vous sûr de vouloir activer le bouton de mise maximale ?",
+    "btn": "Activer"
+  },
+  "liveStatsContent": {
+    "bets": "Paris",
+    "profit": "Profit",
+    "wagered": "Parié",
+    "win": "Victoires",
+    "losses": "Pertes"
+  }
+}

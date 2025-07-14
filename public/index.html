@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>AfterHours</title>
+	<style>
+		@font-face {
+			font-family: "Monsterrat-Light";
+			src: url("pixiAssets/fonts/Montserrat-Regular.ttf");
+		}
+
+		#useMonstLight {
+			font-family: "Monsterrat-Light";
+			font-size: 0;
+		}
+
+		@font-face {
+			font-family: "Monsterrat-Regular";
+			src: url("pixiAssets/fonts/Montserrat-Regular.ttf");
+		}
+
+		#useMonstRegular {
+			font-family: "Monsterrat-Regular";
+			font-size: 0;
+		}
+
+		@font-face {
+			font-family: "Monsterrat-SemiBold";
+			src: url("pixiAssets/fonts/Montserrat-SemiBold.ttf");
+		}
+
+		#useMonstSemiBold {
+			font-family: "Monsterrat-SemiBold";
+			font-size: 0;
+		}
+
+		@font-face {
+			font-family: "Proxima-Nova";
+			src: url("pixiAssets/fonts/proxima-nova.otf");
+		}
+
+		#useProxima {
+			font-family: "Proxima-Nova";
+			font-size: 0;
+		}
+	</style>
+
+
+	<style type="text/css">
+		* {
+			font-family: "Montserrat", sans-serif;
+		}
+
+		h1,
+		h4 {
+			text-align: center;
+		}
+
+		#local-video,
+		#remote-video {
+			width: 400px;
+			height: 300px;
+			border: 1px solid #dfdfdf;
+		}
+
+		#local-video {
+			position: relative;
+			margin: 0 auto;
+			display: block;
+		}
+
+		#remote-video {
+			display: flex;
+			margin: auto;
+			position: relative !important;
+		}
+	</style>
+
+	<meta name="description" content="Web site created using create-react-app" />
+	<meta name="google-signin-client_id"
+		content="993165676412-jucg0a0k8823h0o2qoc24aj90c56glqs.apps.googleusercontent.com" />
+	<meta charset="utf-8" />
+	<!-- <link rel="icon" href="%PUBLIC_URL%/favicon.png" /> -->
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<!-- BOOTSTRAP CSS LINK -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+
+	<!-- FAVICON IMAGE LINK -->
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo/logo-blue.png" />
+
+
+	<!--Montserrat Font-family -->
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+		rel="stylesheet">
+
+	<!-- <meta name="theme-color" content="#000000" /> -->
+	<link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+	<link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+		crossorigin="anonymous"></script>
+
+	<!-- <script src="./pixi/pixi-7-2-4-legacy.min.js"></script> -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js"></script>
+	<script src="/pixi/pixi-sound.js"></script>
+
+	<!-- <script src="https://pixijs.download/v7.0.5/pixi-legacy.min.js"></script> -->
+	<style>
+		@font-face {
+			font-family: "MyriadPro";
+			src: url("pixiGameAssets/Blackjack/fonts/MyriadPro-Regular.otf");
+		}
+
+		#useMyriadPro {
+			font-family: "MyriadPro";
+			font-size: 0;
+		}
+	</style>
+</head>
+
+<body>
+	<noscript>You need to enable JavaScript to run this app.</noscript>
+
+	<!-- <script type="module" src="scripts/gameManager.js"></script>
+	<script type="module" src="scripts/gameLogic.js"></script> -->
+
+	<div id="useMonstLight">Empty div to use font for pixijs</div>
+	<div id="useMonstRegular">Empty div to use font for pixijs</div>
+	<div id="useMonstSemiBold">Empty div to use font for pixijs</div>
+	<div id="useProxima">Empty div to use font for pixijs</div>
+
+	<div id="root"></div>
+
+	<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"
+		integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ=="
+		crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+
+	<!-- jQUERY JS SCRIPT -->
+	<script src="/assets/js/jquery.min.js"></script>
+
+	<!-- POPPER JS SCRIPT -->
+	<script src="/assets/js/popper.min.js"></script>
+
+	<!-- BOOTSTRAP JS SCRIPT -->
+
+	<!-- MAIN JS SCRIPT -->
+	<script src="/assets/js/main.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
+		integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
+		crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+		crossorigin="anonymous"></script>
+	<script src="/assets/js/slick.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/rangeslider.js/2.3.3/rangeslider.min.js"></script>
+
+	<script src="https://kit.fontawesome.com/267085591f.js" crossorigin="anonymous" defer></script>
+	<!-- Facebook login sdk -->
+	<!-- <script type="application/javascript" src="https:////connect.facebook.net/en_US/sdk.js"></script> -->
+	<!-- Google login sdk -->
+	<!-- <script src="https://apis.google.com/js/platform.js" async defer></script> -->
+	<!-- <script defer src="https://cdn.whatismybrowser.com/prod-website/static/main/js/site.min.js?cb=210521"></script> -->
+	<!-- <script>
+		var third_party_domain = 'webbrowsertests.com' // which server do third-party checks use?
+		</script> -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/rangeslider.js/2.3.3/rangeslider.min.css" />
+
+	<!-- Start of LiveChat (www.livechat.com) code -->
+	<script>
+		window.__lc = window.__lc || {};
+		window.__lc.license = 18707370;
+		window.__lc.integration_name = "manual_onboarding";
+		window.__lc.product_name = "livechat";
+		; (function (n, t, c) { function i(n) { return e._h ? e._h.apply(null, n) : e._q.push(n) } var e = { _q: [], _h: null, _v: "2.0", on: function () { i(["on", c.call(arguments)]) }, once: function () { i(["once", c.call(arguments)]) }, off: function () { i(["off", c.call(arguments)]) }, get: function () { if (!e._h) throw new Error("[LiveChatWidget] You can't use getters before load."); return i(["get", c.call(arguments)]) }, call: function () { i(["call", c.call(arguments)]) }, init: function () { var n = t.createElement("script"); n.async = !0, n.type = "text/javascript", n.src = "https://cdn.livechatinc.com/tracking.js", t.head.appendChild(n) } }; !n.__lc.asyncInit && e.init(), n.LiveChatWidget = n.LiveChatWidget || e }(window, document, [].slice))
+	</script>
+	<noscript><a href="https://www.livechat.com/chat-with/18707370/" rel="nofollow">Chat with us</a>, powered by <a
+			href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
+	<!-- End of LiveChat code -->
+
+</body>
+
+</html>

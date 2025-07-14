@@ -1,0 +1,2632 @@
+// .dice-game-wrap .bet-section {
+//   width: 100%;
+//   height: calc(100vh - 105px);
+//   background-color: var(--darkSlate);
+//   border-radius: 10px;
+//   overflow: hidden;
+// }
+// .dice-game-wrap .form-control {
+//   color: var(--white);
+//   padding: 9px 18px;
+// }
+
+// .dice-game-wrap .form-control:disabled {
+//   background-color: #585858;
+// }
+
+// .dice-game-wrap .form-label {
+//   white-space: nowrap;
+//   margin-left: 0;
+// }
+// .dice-game-wrap .btn {
+//   font-size: 16px;
+//   padding: 14px 30px;
+// }
+// .dice-game-wrap .bet-amount-btn {
+//   background-color: var(--darkGray);
+//   border-radius: 10px;
+//   color: var(--white);
+//   padding: 9px 18px;
+// }
+// .dice-game-wrap .input-holder .input-btn {
+//   background-color: transparent;
+//   border: 0;
+//   border-radius: 10px;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   padding: 0 10px;
+//   position: absolute;
+//   top: 0;
+//   right: 0;
+//   bottom: 0;
+// }
+
+// .dice-game-wrap .bet-section .logo-box {
+//   background-color: var(--primaryDark);
+//   border: 2px solid var(--aquaBlue);
+//   border-bottom: 0;
+//   border-radius: 10px 10px 0 0;
+//   padding: 18px;
+// }
+// .dice-game-wrap .bet-section .form-box {
+//   height: 100%;
+//   overflow-y: auto;
+// }
+
+// .dice-game-wrap .slider-section {
+//   width: 100%;
+//   height: calc(100vh - 105px);
+//   background-color: #091117;
+//   border-radius: 10px;
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   flex-direction: column;
+//   overflow: hidden;
+//   padding: 16px;
+// }
+// .dice-game-wrap .slider-section .form-box {
+//   width: 100%;
+//   background-color: var(--darkSlate);
+//   border-radius: 10px;
+// }
+// .dice-game-wrap .slider-section .bet-chips-box {
+//   width: 100%;
+//   display: flex;
+//   justify-content: flex-start;
+//   flex-wrap: wrap;
+//   min-height: 35px;
+// }
+// .dice-game-wrap .slider-section .bet-chips-box .btn {
+//   font-size: 14px;
+//   padding: 6px 12px;
+//   margin: 2px;
+//   min-width: 50px;
+//   border-radius: 12px;
+// }
+// .dice-game-wrap .slider-section .bet-chips-box .btn.status-win {
+//   background-color: #57AF20;
+//   color: #ffffff;
+// }
+// .dice-game-wrap .slider-section .bet-chips-box .btn.status-lose {
+//   background-color: #1a2c38;
+//   color: #fff;
+// }
+
+
+// .dice-game-wrap .slider-section .slider-box {
+//   width: 100%;
+//   background-color: var(--darkSlate);
+//   border-radius: 30px;
+//   padding: 15px;
+// }
+
+// .slider-box .slider-scale > span {
+//   text-align: center;
+//   width: 25px;
+// }
+
+// .dice-game-wrap .slider-section .slider-box .inner-box {
+//   width: 100%;
+//   background-color: var(--darkGray);
+//   border-radius: 15px;
+//   padding: 10px;
+//   position: relative;
+// }
+// .dice-game-wrap .slider-section .slider-box .inner-box .dice-img-box {
+//   width: 50px;
+//   height: auto;
+//   position: absolute;
+//   top: -115px;
+//   left: 50%;
+//   display: none;
+//   transition: left 0.2s ease-in-out;
+//   .img-flame {
+//     position: absolute;
+//     left: 4px;
+//     height: 145%;
+//     bottom: 50px;
+//   }
+// }
+
+// .dice-game-wrap .slider-section .slider-box .inner-box .dice-img-box .dice-status {
+//   font-size: 20px;
+//   font-weight: 700;
+//   text-align: center;
+//   position: absolute;
+//   top: 45%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   -webkit-transform: translate(-50%, -50%);
+//   -moz-transform: translate(-50%, -50%);
+//   -ms-transform: translate(-50%, -50%);
+//   -o-transform: translate(-50%, -50%);
+// }
+
+// .dice-game-wrap .slider-section .slider-box .inner-box .dice-img-box .status-win {
+//   color: #57AF20;
+// }
+// .dice-game-wrap .slider-section .slider-box .inner-box .dice-img-box .status-lose {
+//   color: #e73232;
+// }
+
+// .inner-box .rangeslider {
+//   background: #e73232;
+// }
+// .inner-box .rangeslider--horizontal {
+//   height: 8px;
+// }
+// .inner-box .rangeslider__handle, .inner-box .rangeslider--active .rangeslider__handle, .rangeslider__handle:active {
+//   width: 30px;
+//   height: 30px;
+//   background: url("../../public/assets/images/dice/slider-thumb.png") #ffffff;
+//   background-repeat: no-repeat;
+//   background-position: center;
+//   background-size: 50%;
+//   border-radius: 4px;
+// }
+// .inner-box .rangeslider--horizontal .rangeslider__handle {
+//   top: -11px;
+// }
+// .inner-box .rangeslider__handle:after {
+//   display: none;
+// }
+// .rangeslider, input[type=range] {
+//   max-width: 100%;
+// }
+// .rangeslider__ruler {
+//   color: var(--white);
+//   font-size: 14px;
+//   text-align: justify;
+//   cursor: pointer;
+//   margin: 0 3px 0;
+//   position: relative;
+//   top: -55px;
+// }
+// .rangeslider__ruler:after {
+//   content: "";
+//   display: inline-block;
+//   width: 100%;
+// }
+
+
+// .switch-box {
+//   display: flex;
+//   gap: 16px;
+//   width: 100%;
+//   justify-content: flex-end;
+// }
+// .switch-box > p {
+//   font-size: 0.875rem;
+// }
+// .switch-box .switch {
+//   width: 2.5rem;
+//   min-width: 2.5rem;
+//   height: 1.25rem;
+//   min-height: 1.25rem;
+//   display: inline-block;
+//   margin-left: 0.75rem;
+//   position: relative;
+// }
+// .switch-box .switch input {
+//   width: 0;
+//   height: 0;
+//   opacity: 0;
+// }
+// .switch-box .switch .slider {
+//   background-color: var(--inputBG);
+//   border: 1.5px solid var(--inputBG);
+//   cursor: pointer;
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   bottom: 0;
+//   -webkit-transition: 0.4s all ease-in-out !important;
+//   -moz-transition: 0.4s all ease-in-out !important;
+//   -ms-transition: 0.4s all ease-in-out !important;
+//   -o-transition: 0.4s all ease-in-out !important;
+//   transition: 0.4s all ease-in-out !important;
+// }
+// .switch-box .switch .slider::before {
+//   content: "";
+//   width: 0.835rem;
+//   height: 0.835rem;
+//   background-color: var(--gray);
+//   position: absolute;
+//   left: 0.15rem;
+//   bottom: 0.18rem;
+//   -webkit-transition: 0.4s all ease-in-out !important;
+//   -moz-transition: 0.4s all ease-in-out !important;
+//   -ms-transition: 0.4s all ease-in-out !important;
+//   -o-transition: 0.4s all ease-in-out !important;
+//   transition: 0.4s all ease-in-out !important;
+// }
+// .switch-box .switch input:checked + .slider {
+//   background-color: var(--aquaBlue);
+//   border: 1.5px solid var(--aquaBlue);
+// }
+// .switch-box .switch input:checked + .slider::before {
+//   background-color: var(--white);
+//   transform: translateX(1.25rem);
+//   -webkit-transform: translateX(1.25rem);
+//   -moz-transform: translateX(1.25rem);
+//   -ms-transform: translateX(1.25rem);
+//   -o-transform: translateX(1.25rem);
+// }
+
+
+// // @media screen and (max-width: 575.98px) {
+// //   html {
+// //     font-size: 80%;
+// //   }
+// // }
+
+// // @media (min-width: 576px) and (max-width: 991.98px) {
+// //   html {
+// //     font-size: 75%;
+// //   }
+// // }
+
+// // @media (min-width: 992px) and (max-width: 1439.98px) {
+// //   html {
+// //     font-size: 100%;
+// //   }
+// // }
+
+// // @media screen and (min-width: 1440px) {
+// //   html {
+// //     font-size: 100%;
+// //   }
+// // }
+
+// // @media screen and (min-width: 1680px) {
+// //   html {
+// //     font-size: 95%;
+// //   }
+// // }
+
+// // @media screen and (min-width: 1920px) {
+// //   html {
+// //     font-size: 95%;
+// //   }
+// // }
+
+// // ::-webkit-scrollbar-track {
+// //   background-color: #353b40;
+// // }
+
+// // ::-webkit-scrollbar {
+// //   width: 10px;
+// //   height: 10px;
+// // }
+
+// // ::-webkit-scrollbar-thumb {
+// //   background-color: #016c92;
+// // }
+
+// // .dice-body {
+// //   background: #000000;
+// // }
+
+// // /* Dice Game CSS Start */
+
+// // .dice-game {
+// //   background-attachment: fixed;
+// //   background-size: cover;
+// //   /* min-height: 100vh; */
+// //   height: calc(100vh - 100px);
+// //   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+// //     'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+// //     'Segoe UI Symbol';
+// // }
+
+// // .dice-game-wrap {
+// //   padding: 20px 0 0px 0;
+// // }
+
+// // .dice-score-section {
+// //   background: url('../../public/assets/images/stock-images/score-img.png');
+// //   background-size: 100% 100%;
+// //   min-height: auto;
+// //   padding: 20px;
+// // }
+
+// // .dice-score-card {
+// //   background: url('../../public/assets/images/stock-images/score-card.png');
+// //   background-size: 100% 100%;
+// //   min-height: 130px;
+// //   border-radius: 10px;
+// //   position: relative;
+// //   overflow: hidden;
+// //   display: flex;
+// //   align-items: center;
+// //   justify-content: space-between;
+// //   padding: 10px 20px;
+// // }
+
+// // .dice-win-status,
+// // .dice-lost-status {
+// //   position: relative;
+// // }
+
+// // .dice-win-status:before {
+// //   content: '';
+// //   width: 40%;
+// //   position: absolute;
+// //   top: 0;
+// //   right: 0z;
+// //   right: 0;
+// //   z-index: 100;
+// //   height: 100%;
+// //   background: linear-gradient(
+// //     to right,
+// //     rgba(30, 87, 153, 0) 0%,
+// //     rgba(72, 132, 71, 1) 100%
+// //   );
+// // }
+
+// // .dice-lost-status:before {
+// //   content: '';
+// //   width: 40%;
+// //   position: absolute;
+// //   top: 0;
+// //   right: 0z;
+// //   right: 0;
+// //   z-index: 100;
+// //   height: 100%;
+// //   background: linear-gradient(
+// //     to right,
+// //     rgba(30, 87, 153, 0) 0%,
+// //     rgba(32, 86, 151, 0) 1%,
+// //     rgba(249, 29, 0, 1) 100%
+// //   );
+// // }
+
+// // .dice-score-count {
+// //   text-align: center;
+// //   color: #fff;
+// //   z-index: 100;
+// // }
+
+// // .dice-score-count h3 {
+// //   font-weight: bold;
+// //   font-size: 50px;
+// //   margin: 0;
+// //   line-height: 60px;
+// // }
+
+// // .dice-score-count p {
+// //   font-size: 16px;
+// //   font-weight: 700;
+// // }
+
+// // .dice-img img {
+// //   width: 90px;
+// // }
+
+// // .roll-left,
+// // .roll-right {
+// //   background: linear-gradient(
+// //     90.33deg,
+// //     #016c92 0.29%,
+// //     rgba(53, 59, 64, 0) 99.77%
+// //   );
+// //   border-radius: 4.2399px;
+// //   display: flex;
+// //   align-items: center;
+// //   justify-content: space-between;
+// //   color: #fff;
+// //   padding: 5px 10px;
+// //   width: 50%;
+// //   position: relative;
+// // }
+
+// // .roll-left span,
+// // .roll-right span {
+// //   color: #858585;
+// //   font-size: 14px;
+// // }
+
+// // .roll-left::after {
+// //   position: absolute;
+// //   content: '';
+// //   height: 100%;
+// //   width: 1px;
+// //   right: -5px;
+// //   top: 0;
+// //   background: #353b40;
+// // }
+
+// // .roll-right {
+// //   background: linear-gradient(
+// //     90.33deg,
+// //     rgba(255, 74, 74, 0) 0.29%,
+// //     #016c92 99.77%
+// //   );
+// //   border-radius: 4.2399px;
+// // }
+
+// // .roll-section-wrap {
+// //   display: flex;
+// //   align-items: center;
+// //   justify-content: space-between;
+// //   margin-top: 20px;
+// // }
+
+// // .roll-details {
+// //   text-align: center;
+// // }
+
+// // .roll-section-wrap h4 {
+// //   margin: 0;
+// //   font-weight: bold;
+// //   font-size: 20px;
+// // }
+
+// // .range-slider-wrap {
+// //   margin: 40px 0 10px;
+// // }
+
+// // .range-slider-wrap .slider {
+// //   -webkit-appearance: none;
+// //   width: 100%;
+// //   height: 20px;
+// //   border-radius: 10px;
+// //   background: linear-gradient(270deg, #016c92 0%, #aea127 100%);
+// //   outline: none;
+// //   border: none;
+// // }
+
+// // .range-slider-wrap .slider:hover {
+// //   opacity: 1;
+// // }
+
+// // .range-slider-wrap .slider::-webkit-slider-thumb {
+// //   -webkit-appearance: none;
+// //   appearance: none;
+// //   width: 40px;
+// //   height: 30px;
+// //   background: #ffffff;
+// //   box-shadow: 0px 3.33247px 3.33247px rgba(0, 0, 0, 0.25);
+// //   border-radius: 4.16559px;
+// //   cursor: pointer;
+// // }
+
+// // .range-slider-wrap .slider::-moz-range-thumb {
+// //   width: 25px;
+// //   height: 25px;
+// //   background: #04aa6d;
+// //   cursor: pointer;
+// // }
+
+// // .bet-input-wrap {
+// //   background: #151515;
+// //   padding: 10px 20px;
+// //   display: flex;
+// //   align-items: center;
+// //   justify-content: space-between;
+// //   border-radius: 10px;
+// //   border: 1px solid #fff;
+// //   height: 100%;
+// // }
+
+// // .input-wrap-section {
+// //   padding: 20px 0;
+// // }
+
+// // .bet-input-wrap .input-btn {
+// //   background: #212223;
+// //   border-radius: 5px;
+// //   color: #fff;
+// //   display: block;
+// //   min-width: 60px;
+// //   margin: 5px 0;
+// //   cursor: pointer;
+// //   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+// //     'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+// //     'Segoe UI Symbol';
+// //   font-weight: 400;
+// //   text-align: center;
+// //   white-space: nowrap;
+// //   vertical-align: middle;
+// //   -webkit-user-select: none;
+// //   -moz-user-select: none;
+// //   -ms-user-select: none;
+// //   user-select: none;
+// //   border: 1px solid transparent;
+// //   padding: 0.375rem 0.75rem;
+// //   font-size: 1rem;
+// //   line-height: 1.5;
+// //   border-radius: 0.25rem;
+// //   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+// //     border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+// //   text-transform: capitalize;
+// // }
+
+// // .bet-input-wrap h4 {
+// //   color: #fff;
+// //   font-weight: bold;
+// //   margin: 0;
+// // }
+
+// // .bet-input-wrap span {
+// //   color: #858585;
+// //   font-weight: 400;
+// //   font-size: 15px;
+// //   line-height: 22px;
+// // }
+
+// // .start-btn {
+// //   background: linear-gradient(270deg, #016c92 0%, #aea127 100%);
+// //   border-radius: 10px;
+// //   color: #fff;
+// //   font-weight: bold;
+// //   font-size: 50px;
+// //   line-height: 53px;
+// //   width: 100%;
+// //   text-transform: uppercase;
+// //   padding: 20px 30px;
+// //   height: 130px;
+// //   border: none;
+// // }
+
+// // .start-btn:hover {
+// //   background: linear-gradient(270deg, #016c92 0%, #aea127 100%);
+// // }
+
+// // .start-btn:disabled {
+// //   filter: brightness(0.5);
+// //   cursor: not-allowed;
+// // }
+
+// // .start-btn p {
+// //   margin: 0;
+// //   font-weight: 700;
+// //   font-size: 15px;
+// //   line-height: 22px;
+// //   text-transform: capitalize;
+// // }
+
+// // .roll-details-mob {
+// //   display: none;
+// // }
+
+// // .roll-btn {
+// //   border: none;
+// //   padding: 10px;
+// //   background: transparent;
+// //   color: #fff;
+// //   /* width: 100%; */
+// //   /* text-align: left; */
+// // }
+
+// // .gradiant {
+// //   height: 100%;
+// //   color: #fff;
+// //   background: #151515;;
+// // }
+
+// // .container-wrap {
+// //   max-width: 1200px;
+// //   margin: 0 auto;
+// //   padding: 0 15px;
+// //   height: 100%;
+// //   display: flex;
+// //   flex-flow: column;
+// //   justify-content: center;
+// // }
+
+// // @media screen and (max-width: 1024px) {
+// //   .container-wrap {
+// //     justify-content: flex-start;
+// //   }
+// // }
+
+// // .roll-btn-left {
+// //   text-align: left;
+// // }
+
+// // .roll-btn-right {
+// //   text-align: right;
+// // }
+
+// // .dice-input {
+// //   /* width: 80px; */
+// //   background-color: #353b40;
+// //   border: 1.5px solid #353b40;
+// //   color: #fff;
+// //   text-align: center;
+// // }
+
+// // .game-score .form-control:focus {
+// //   border-color: transparent;
+// //   background-color: #353b40;
+// // }
+
+// // .game-score {
+// //   padding: 0 10px;
+// // }
+
+// // .button-section {
+// //   display: flex;
+// //   gap: 16px;
+// //   width: 100%;
+// //   justify-content: flex-end;
+// // }
+
+// // .bets-input-wrapper p {
+// //   color: #858585;
+// //   margin: 0;
+// //   font-size: 12px;
+// //   margin-bottom: 2px;
+// // }
+
+// // .bets-input-wrapper input,
+// // .bets-input-wrapper input:focus {
+// //   border: none;
+// //   outline: none;
+// //   border-radius: 5px;
+// //   background-color: #212223;
+// //   padding: 7px;
+// //   height: 35px;
+// //   min-width: 100%;
+// //   font-size: 15px;
+// //   color: #fff;
+// // }
+
+// // .bets-input-wrapper input:disabled {
+// //   cursor: not-allowed;
+// // }
+
+// // .switch-wrap {
+// //   height: 100%;
+// //   /* width: calc(100% - 42px); */
+// //   border-radius: 10px;
+// //   border: 1px solid #fff;
+// //   padding: 11px 20px;
+// //   margin: 1px;
+// // }
+
+// // @media screen and (max-width: 1600px) {
+// //   .dice-game {
+// //     height: calc(100vh - 110px);
+// //   }
+// // }
+
+// // @media screen and (max-width: 1500px) {
+// //   .dice-body {
+// //     overflow-y: hidden;
+// //   }
+// // }
+
+// // @media screen and (min-width: 1025px) and (max-width: 1399px) {
+// //   .dice-score-count p {
+// //     margin: 0;
+// //     font-size: 14px;
+// //   }
+
+// //   .dice-score-count h3 {
+// //     font-size: 45px;
+// //     line-height: 50px;
+// //   }
+
+// //   .dice-score-card {
+// //     min-height: 100px;
+// //   }
+
+// //   .roll-btn {
+// //     padding: 0;
+// //   }
+
+// //   .range-slider-wrap {
+// //     margin: 30px 0 10px;
+// //   }
+
+// //   .btn .icon-left {
+// //     width: 1rem;
+// //     min-width: 1rem;
+// //     height: 1rem;
+// //     min-height: 1em;
+// //   }
+
+// //   .start-btn {
+// //     font-size: 40px;
+// //     line-height: 40px;
+// //   }
+
+// //   .container-wrap {
+// //     transform: scale(0.8);
+// //   }
+// // }
+
+// // @media (max-width: 991px) {
+// //   .game-score {
+// //     padding: 0 5px;
+// //   }
+
+// //   .bet-input-wrap {
+// //     background: #151515;
+// //     height: 100%;
+// //     padding: 5px;
+// //     min-height: 100px;
+// //   }
+
+// //   .button-section {
+// //     margin-left: 0;
+// //     align-items: center;
+// //     margin-bottom: 10px;
+// //   }
+
+// //   .bets-input-wrapper input {
+// //     min-width: 100%;
+// //     width: 100%;
+// //   }
+
+// //   .switch-wrap {
+// //     height: 100%;
+// //     width: 100%;
+// //     padding: 10px;
+// //   }
+// // }
+
+// // @media (max-width: 767px) {
+// //   .roll-details-mob {
+// //     display: block;
+// //   }
+
+// //   .dice-img img {
+// //     width: 50px;
+// //   }
+
+// //   .dice-score-count h3 {
+// //     font-size: 50px;
+// //   }
+
+// //   .dice-score-count p {
+// //     font-size: 10px;
+// //   }
+
+// //   .dice-score-card {
+// //     min-height: 100px;
+// //   }
+
+// //   .roll-left .roll-details,
+// //   .roll-right .roll-details {
+// //     display: none;
+// //   }
+
+// //   .roll-left,
+// //   .roll-right {
+// //     padding: 20px 10px;
+// //     justify-content: center;
+// //   }
+
+// //   .roll-section-wrap h4 {
+// //     font-size: 14px;
+// //   }
+
+// //   .roll-btn {
+// //     padding: 10px;
+// //   }
+
+// //   .roll-section-wrap h4 {
+// //     font-size: 14px;
+// //   }
+
+// //   .roll-left::after {
+// //     display: none;
+// //   }
+
+// //   .roll-details-content {
+// //     display: flex;
+// //     align-items: center;
+// //     justify-content: space-between;
+// //   }
+
+// //   .roll-section-wrap {
+// //     margin-top: 0px;
+// //     position: relative;
+// //     top: 20px;
+// //   }
+
+// //   .roll-details-mob {
+// //     margin: 15px 0 5px;
+// //     top: 20px;
+// //     position: relative;
+// //   }
+
+// //   .roll-details-mob span {
+// //     font-weight: 400;
+// //     font-size: 15px;
+// //     line-height: 22px;
+// //     color: #858585;
+// //   }
+
+// //   .roll-details-mob h4 {
+// //     font-weight: 700;
+// //     font-size: 25px;
+// //     line-height: 38px;
+// //     color: #fff;
+// //     margin: 0;
+// //   }
+
+// //   .dice-score-section {
+// //     background-size: 100% 50%;
+// //     min-height: 175px;
+// //     background-repeat: no-repeat;
+// //     padding: 20px 10px;
+// //   }
+
+// //   .dice-game-wrap {
+// //     padding: 20px 0 0px 0;
+// //   }
+
+// //   .range-slider-wrap {
+// //     margin: 30px 0 10px;
+// //   }
+
+// //   .bet-input-wrap {
+// //     margin-bottom: 20px;
+// //   }
+
+// //   .start-btn {
+// //     height: auto;
+// //     line-height: 24px;
+// //     font-size: 20px;
+// //     border-radius: 10px;
+// //   }
+
+// //   .input-wrap-section {
+// //     padding: 5px 0px;
+// //   }
+
+// //   .button-section p {
+// //     margin-bottom: 0;
+// //     font-size: 10px;
+// //     margin-right: 5px;
+// //   }
+
+// //   .bet-btn {
+// //     margin-top: 20px;
+// //   }
+
+// //   .bets-input-wrapper input {
+// //     width: 100%;
+// //     min-width: 100% !important;
+// //   }
+
+// //   .dice-game {
+// //     height: 100vh;
+// //   }
+// // }
+
+// // /* MODAL CSS STRAT FROM HERE */
+// // .dice-modal .modal-body {
+// //   background: url('../../public/assets/images/stock-images/modal-bg.png'),
+// //     no-repeat;
+// //   background-size: 100% 100%;
+// //   position: relative;
+// //   padding: 30px 40px !important;
+// //   text-align: center;
+// // }
+
+// // .dice-modal .form-check {
+// //   text-align: right;
+// // }
+
+// // .modal-content.dice-modal {
+// //   background: transparent;
+// //   border: none;
+// // }
+
+// // .dice-modal .close {
+// //   position: absolute;
+// //   right: 10px;
+// //   top: -3px;
+// //   color: #fff;
+// //   width: auto;
+// //   opacity: 1;
+// //   cursor: pointer;
+// //   font-size: 25px;
+// //   margin: 0;
+// // }
+
+// // .back-btn {
+// //   position: absolute;
+// //   align-items: center;
+// //   display: flex;
+// //   left: 20px;
+// //   top: 5px;
+// //   font-size: 14px;
+// //   cursor: pointer;
+// // }
+
+// // .back-btn img {
+// //   margin-right: 5px;
+// // }
+
+// // .dice-modal-heading {
+// //   background: linear-gradient(270deg, #016c92 0%, #aea127 100%);
+// //   -webkit-background-clip: text;
+// //   -webkit-text-fill-color: transparent;
+// //   background-clip: text;
+// //   font-weight: 800;
+// //   font-size: 20px;
+// //   line-height: 30px;
+// //   text-align: center;
+// //   margin-top: 20px;
+// //   text-transform: uppercase;
+// //   padding: 0 20px;
+// // }
+
+// // .dice-header {
+// //   position: relative;
+// // }
+
+// // .dice-modal-heading p.close {
+// //   color: #fff !important;
+// //   font-size: 14px;
+// //   cursor: pointer;
+// //   font-weight: normal;
+// //   margin: 0;
+// // }
+
+// // .slide-dots {
+// //   display: flex;
+// //   justify-content: center;
+// //   padding: 10px;
+// // }
+
+// // .slide-dots span {
+// //   background: #353b40;
+// //   height: 10px;
+// //   width: 10px;
+// //   border-radius: 100%;
+// //   display: block;
+// //   margin: 0 2px;
+// //   cursor: pointer;
+// // }
+
+// // .slide-dots span.active {
+// //   background: #8dc63f;
+// // }
+
+// // .dice-modal-content img {
+// //   width: 100%;
+// // }
+
+// // .modal-content-wrap {
+// //   padding: 0 15px;
+// //   color: #fff;
+// // }
+
+// // .modal-content-wrap p {
+// //   font-size: 14px;
+// //   padding: 10px 0;
+// // }
+
+// // .dice-modal button {
+// //   width: 100%;
+// // }
+
+// // .dice-modal .form-check-label {
+// //   text-align: right;
+// //   color: #7ecdd1;
+// //   font-size: 14px;
+// //   margin-left: 10px;
+// // }
+
+// // .dice-modal .form-check {
+// //   justify-content: flex-end;
+// //   display: flex;
+// //   align-items: center;
+// // }
+
+// // .dice-modal .btn-primary {
+// //   background: #d83838;
+// //   border-radius: 6px;
+// //   font-weight: 600;
+// //   border-color: #d83838;
+// //   margin-bottom: 30px;
+// //   font-size: 25px;
+// // }
+
+// // .dice-modal .btn-primary:hover {
+// //   background: #ba2e2e;
+// // }
+
+// // .dice-modal .btn-primary:not(:disabled):not(.disabled).active,
+// // .dice-modal .btn-primary:not(:disabled):not(.disabled):active,
+// // .show > .btn-primary.dropdown-toggle {
+// //   background: #ba2e2e;
+// //   box-shadow: none;
+// //   border-color: #ba2e2e;
+// // }
+
+// // /* MODAL CSS END HERE */
+
+// // @media (max-width: 991px) {
+// //   .dice-modal .modal-body {
+// //     padding: 15px !important;
+// //     background-image: none;
+// //     background: #151515;
+// //     border: 1px solid #fff;
+// //     border-radius: 10px;
+// //   }
+
+// //   .dice-modal .close {
+// //     right: 0px;
+// //     top: -30px;
+// //   }
+
+// //   .dice-modal .btn-primary {
+// //     margin-bottom: 20px;
+// //   }
+// // }
+
+// // @media only screen and (max-width: 1199px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 1) {
+// //   .dice-modal-content img {
+// //     width: 60%;
+// //   }
+// // }
+
+// // @media only screen and (max-width: 1024px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 1) {
+// //   .container-wrap {
+// //     flex-flow: row;
+// //     justify-content: space-between;
+// //   }
+
+// //   .input-wrap-section .col-md-4 {
+// //     width: 50%;
+// //     flex: 50%;
+// //     max-width: 50%;
+// //   }
+
+// //   .start-btn-wrap {
+// //     width: 100% !important;
+// //     flex: 100% !important;
+// //     max-width: 100% !important;
+// //   }
+
+// //   .dice-modal .form-check-label {
+// //     font-size: 6px;
+// //     margin-top: 5px;
+// //   }
+
+// //   .slide-dots {
+// //     padding: 5px;
+// //   }
+
+// //   .slide-dots span {
+// //     height: 6px;
+// //     width: 6px;
+// //   }
+
+// //   .dice-modal .form-check-input[type='checkbox'] {
+// //     width: 10px;
+// //     height: 10px;
+// //     margin-top: 5px;
+// //   }
+
+// //   .dice-game-wrap {
+// //     width: 50%;
+// //     padding: 20px 10px 0px 10px;
+// //   }
+
+// //   .input-wrap-section {
+// //     width: 50%;
+// //     padding: 20px 0 0 0;
+// //   }
+
+// //   .dice-score-count p {
+// //     font-size: 6px;
+// //     margin: 0;
+// //   }
+
+// //   .dice-score-count h3 {
+// //     font-size: 20px;
+// //     line-height: 25px;
+// //   }
+
+// //   .dice-score-card {
+// //     min-height: 65px;
+// //     border-radius: 5px;
+// //     padding: 5px 10px;
+// //   }
+
+// //   .roll-details-mob {
+// //     top: 0;
+// //     margin: 5px 0 0;
+// //   }
+
+// //   .roll-left,
+// //   .roll-right {
+// //     padding: 0 10px;
+// //   }
+
+// //   .roll-details-mob h4 {
+// //     font-size: 10px;
+// //     line-height: 10px;
+// //     margin: 0;
+// //   }
+
+// //   .roll-details-mob span {
+// //     font-size: 6px;
+// //     line-height: 10px;
+// //   }
+
+// //   .dice-score-section {
+// //     background-image: none;
+// //     min-height: auto;
+// //     background-color: #000;
+// //     border: 1px solid #fff;
+// //     border-radius: 10px;
+// //     padding: 10px 10px 20px;
+// //   }
+
+// //   .roll-section-wrap {
+// //     top: 0px;
+// //     margin-top: 10px;
+// //   }
+
+// //   .roll-section-wrap h4 {
+// //     font-size: 8px;
+// //   }
+
+// //   .range-slider-wrap {
+// //     margin: 20px 0 10px;
+// //   }
+
+// //   .range-slider-wrap .slider {
+// //     height: 10px;
+// //   }
+
+// //   .bet-input-wrap .input-btn {
+// //     font-size: 8px;
+// //     min-width: 30px;
+// //     text-transform: capitalize;
+// //   }
+
+// //   .dice-input,
+// //   .bets-input-wrapper input {
+// //     font-size: 8px;
+// //   }
+
+// //   .bets-input-wrapper p {
+// //     font-size: 10px;
+// //   }
+
+// //   .dice-modal-content img {
+// //     width: 40%;
+// //   }
+
+// //   .dice-modal-heading {
+// //     font-size: 10px;
+// //     margin-top: 0;
+// //     margin-bottom: 0;
+// //   }
+
+// //   .dice-modal .close {
+// //     top: 0;
+// //     right: 5px;
+// //     font-size: 16px;
+// //   }
+
+// //   .modal-content-wrap p {
+// //     font-size: 8px;
+// //     margin-bottom: 0;
+// //   }
+
+// //   .dice-modal .btn-primary {
+// //     font-size: 12px;
+// //     padding: 6px 20px;
+// //     margin-bottom: 10px;
+// //   }
+
+// //   .back-btn {
+// //     font-size: 8px;
+// //   }
+
+// //   .back-btn img {
+// //     margin-right: 2px;
+// //     width: 5px;
+// //   }
+
+// //   .bet-btn {
+// //     margin-top: 10px;
+// //   }
+
+// //   .dice-img img {
+// //     width: 25px;
+// //   }
+
+// //   .range-slider-wrap .slider {
+// //     height: 10px;
+// //   }
+
+// //   .range-slider-wrap .slider::-webkit-slider-thumb {
+// //     width: 15px;
+// //     height: 20px;
+// //   }
+
+// //   .roll-left span,
+// //   .roll-right span {
+// //     font-size: 10px;
+// //   }
+
+// //   .roll-details-mob {
+// //     display: block;
+// //   }
+
+// //   .roll-details-mob .roll-details-content {
+// //     display: flex;
+// //     justify-content: space-between;
+// //   }
+
+// //   .roll-section-wrap .roll-details {
+// //     display: none;
+// //   }
+
+// //   .roll-btn-left,
+// //   .roll-btn-right {
+// //     width: 100%;
+// //     text-align: center;
+// //   }
+
+// //   .start-btn {
+// //     font-size: 26px;
+// //     line-height: 30px;
+// //     padding: 10px 30px;
+// //     height: auto;
+// //     border-radius: 10px;
+// //   }
+
+// //   .dice-modal .modal-body {
+// //     padding: 5px !important;
+// //   }
+// // }
+
+// // /* Dice Game CSS End */
+
+// // /*range slider css start here*/
+// // .slider-wrapper {
+// //   display: inline-block;
+// //   width: 100%;
+// // }
+
+// // .slider-wrapper .range-slider {
+// //   -webkit-appearance: none;
+// //   width: 100%;
+// //   height: 6px;
+// //   background: #353b40;
+// //   border-radius: 11px;
+// //   outline: none;
+// //   -webkit-transition: 0.2s;
+// //   transition: opacity 0.2s;
+// // }
+
+// // .slider-wrapper .range-slider::-webkit-slider-thumb {
+// //   -webkit-appearance: none;
+// //   appearance: none;
+// //   width: 14px;
+// //   height: 14px;
+// //   border-radius: 50%;
+// //   cursor: pointer;
+
+// //   background: #ffffff;
+// //   box-shadow: 4px 0px 9px rgba(0, 0, 0, 0.45);
+// // }
+
+// // .slider-wrapper .range-slider::-moz-range-thumb {
+// //   width: 14px;
+// //   height: 14px;
+// //   border-radius: 50%;
+// //   background: #fff;
+// //   cursor: pointer;
+// // }
+
+// // /*range slider css end here*/
+
+// // .switch {
+// //   width: 3.25rem;
+// //   height: 1.75rem;
+// //   display: inline-block;
+// //   position: relative;
+// // }
+
+// // .switch input {
+// //   width: 0;
+// //   height: 0;
+// //   opacity: 0;
+// // }
+
+// // .switch .slider {
+// //   background-color: transparent;
+// //   border: 1.5px solid rgba(255, 255, 255, 0.5);
+// //   cursor: pointer;
+// //   position: absolute;
+// //   top: 0;
+// //   left: 0;
+// //   right: 0;
+// //   bottom: 0;
+// //   -webkit-transition: 0.4s all ease-in-out !important;
+// //   -moz-transition: 0.4s all ease-in-out !important;
+// //   -ms-transition: 0.4s all ease-in-out !important;
+// //   -o-transition: 0.4s all ease-in-out !important;
+// //   transition: 0.4s all ease-in-out !important;
+// // }
+
+// // .switch .slider::before {
+// //   content: '';
+// //   width: 1.25rem;
+// //   height: 1.25rem;
+// //   background-color: rgba(255, 255, 255, 0.5);
+// //   position: absolute;
+// //   left: 0.15rem;
+// //   bottom: 0.125rem;
+// //   -webkit-transition: 0.4s all ease-in-out !important;
+// //   -moz-transition: 0.4s all ease-in-out !important;
+// //   -ms-transition: 0.4s all ease-in-out !important;
+// //   -o-transition: 0.4s all ease-in-out !important;
+// //   transition: 0.4s all ease-in-out !important;
+// // }
+
+// // .switch input:checked + .slider {
+// //   background-color: #8dc63f;
+// //   border: 1.5px solid #8dc63f;
+// // }
+
+// // .switch input:checked + .slider::before {
+// //   background-color: #353b40;
+// //   transform: translateX(1.5rem);
+// //   -webkit-transform: translateX(1.5rem);
+// //   -moz-transform: translateX(1.5rem);
+// //   -ms-transform: translateX(1.5rem);
+// //   -o-transform: translateX(1.5rem);
+// // }
+
+// // .btn-container .game-btn-box {
+// //   width: 100%;
+// //   display: flex;
+// //   justify-content: flex-start;
+// //   align-items: center;
+// //   overflow-x: hidden;
+// //   margin-right: 0.5rem;
+// //   margin-bottom: 10px;
+// //   -webkit-transition: 0s all ease-in-out !important;
+// //   -moz-transition: 0s all ease-in-out !important;
+// //   -ms-transition: 0s all ease-in-out !important;
+// //   -o-transition: 0s all ease-in-out !important;
+// //   transition: 0s all ease-in-out !important;
+// // }
+
+// // .btn-container .game-btn-box .gameBtn {
+// //   width: 3.5rem;
+// //   height: fit-content;
+// //   background-color: #353b40;
+// //   border-radius: 0;
+// //   -webkit-border-radius: 0;
+// //   -moz-border-radius: 0;
+// //   -ms-border-radius: 0;
+// //   -o-border-radius: 0;
+// //   font-family: 'Poppins', sans-serif;
+// //   font-size: 0.8rem;
+// //   font-weight: 300;
+// //   text-align: center;
+// //   white-space: nowrap;
+// //   padding: 0.25rem 0.5rem;
+// //   margin: 0.125rem;
+// // }
+
+// // .btn-container .game-btn-box .gameBtn.redText {
+// //   color: #ff0000;
+// // }
+// // .btn-container .game-btn-box .gameBtn.greenText {
+// //   color: #00ff77;
+// // }
+
+// // .dice-game .active {
+// //   opacity: 1;
+// // }
+// // .dice-game .inactive {
+// //   opacity: 0.3;
+// // }
+// // .left-count {
+// //   background: linear-gradient(180deg, #fac998 18.64%, #f57c02 57.92%);
+// //   -webkit-background-clip: text;
+// //   -webkit-text-fill-color: transparent;
+// //   background-clip: text;
+// //   text-fill-color: transparent;
+// // }
+
+// // .dice-win-status , .dice-lost-status{
+// //   position: relative;
+// // }
+
+// // .dice-win-status:before {
+// //   content: "";
+// //   width: 40%;
+// //   position: absolute;
+// //   top: 0;
+// //   right: 0z;
+// //   right: 0;
+// //   z-index: 100;
+// //   height: 100%;
+// //   background: linear-gradient(to right, rgba(30,87,153,0) 0%,rgba(72,132,71,1) 100%);}
+
+// // .dice-lost-status:before {
+// //   content: "";
+// //   width: 40%;
+// //   position: absolute;
+// //   top: 0;
+// //   right: 0z;
+// //   right: 0;
+// //   z-index: 100;
+// //   height: 100%;
+// //   background: linear-gradient(to right, rgba(30,87,153,0) 0%,rgba(32,86,151,0) 1%,rgba(249,29,0,1) 100%);
+// // }
+
+// @media screen and (max-width: 575.98px) {
+//   html {
+//     font-size: 80%;
+//   }
+// }
+
+// @media (min-width: 576px) and (max-width: 991.98px) {
+//   html {
+//     font-size: 75%;
+//   }
+// }
+
+// @media (min-width: 992px) and (max-width: 1439.98px) {
+//   html {
+//     font-size: 100%;
+//   }
+// }
+
+// @media screen and (min-width: 1440px) {
+//   html {
+//     font-size: 100%;
+//   }
+// }
+
+// @media screen and (min-width: 1680px) {
+//   html {
+//     font-size: 95%;
+//   }
+// }
+
+// @media screen and (min-width: 1920px) {
+//   html {
+//     font-size: 95%;
+//   }
+// }
+
+// ::-webkit-scrollbar-track {
+//   background-color: #353b40;
+// }
+
+// ::-webkit-scrollbar {
+//   width: 10px;
+//   height: 10px;
+// }
+
+// ::-webkit-scrollbar-thumb {
+//   background-color: #016C92;
+// }
+
+// body {
+//   background: #000000;
+// }
+
+// /* Dice Game CSS Start */
+
+// .dice-game {
+//   background: url('../../public/assets/images/dice/dice-bg.png') #000000;
+//   background-attachment: fixed;
+//   background-size: cover;
+//   /* min-height: 100vh; */
+//   height: calc(100vh - 100px);
+//   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+// }
+
+// .dice-game-wrap {
+//   padding: 20px 0;
+// }
+
+// .dice-score-section {
+//   background: url('../../public/assets/images/stock-images/score-img.png');
+//   background-size: 100% 100%;
+//   min-height: auto;
+//   padding: 20px;
+// }
+
+// .dice-score-card {
+//   background: url('../../public/assets/images/stock-images/score-card.png');
+//   background-size: 100% 100%;
+//   min-height: 130px;
+//   border-radius: 10px;
+//   position: relative;
+//   overflow: hidden;
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   padding: 10px 20px;
+// }
+
+// .dice-win-status, .dice-lost-status {
+//   position: relative;
+// }
+
+// .dice-win-status:before {
+//   content: "";
+//   width: 40%;
+//   position: absolute;
+//   top: 0;
+//   right: 0z;
+//   right: 0;
+//   z-index: 9999;
+//   height: 100%;
+//   background: linear-gradient(to right, rgba(30, 87, 153, 0) 0%, rgba(72, 132, 71, 1) 100%);
+// }
+
+// .dice-lost-status:before {
+//   content: "";
+//   width: 40%;
+//   position: absolute;
+//   top: 0;
+//   right: 0z;
+//   right: 0;
+//   z-index: 9999;
+//   height: 100%;
+//   background: linear-gradient(to right, rgba(30, 87, 153, 0) 0%, rgba(32, 86, 151, 0) 1%, rgba(249, 29, 0, 1) 100%);
+// }
+
+// .dice-score-count {
+//   text-align: center;
+//   color: #fff;
+//   z-index: 9999;
+
+// }
+
+// .dice-score-count h3 {
+//   font-weight: bold;
+//   font-size: 50px;
+//   margin: 0;
+//   line-height: 60px;
+// }
+
+// .dice-score-count p {
+//   font-size: 16px;
+//   font-weight: 700;
+
+// }
+
+// .dice-img img {
+//   width: 90px;
+// }
+
+// .roll-left,
+// .roll-right {
+//   background: linear-gradient(90.33deg, #016C92 0.29%, rgba(53, 59, 64, 0) 99.77%);
+//   border-radius: 4.2399px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   color: #fff;
+//   padding: 5px 10px;
+//   width: 50%;
+//   position: relative;
+// }
+
+// .roll-left span,
+// .roll-right span {
+//   color: #858585;
+//   font-size: 14px;
+// }
+
+// .roll-left::after {
+//   position: absolute;
+//   content: "";
+//   height: 100%;
+//   width: 1px;
+//   right: -5px;
+//   top: 0;
+//   background: #353B40;
+// }
+
+// .roll-right {
+//   background: linear-gradient(90.33deg, rgba(255, 74, 74, 0) 0.29%, #016C92 99.77%);
+//   border-radius: 4.2399px;
+// }
+
+// .roll-section-wrap {
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   margin-top: 20px;
+// }
+
+// .roll-details {
+//   text-align: center;
+// }
+
+// .roll-section-wrap h4 {
+//   margin: 0;
+//   font-weight: bold;
+//   font-size: 20px;
+// }
+
+// .range-slider-wrap {
+//   margin: 40px 0 10px;
+// }
+
+// .range-slider-wrap .slider {
+//   -webkit-appearance: none;
+//   width: 100%;
+//   height: 20px;
+//   border-radius: 10px;
+//   background: linear-gradient(270deg, #016C92 0%, #AEA127 100%);
+//   outline: none;
+//   border: none;
+// }
+
+// .range-slider-wrap .slider:hover {
+//   opacity: 1;
+// }
+
+// .range-slider-wrap .slider::-webkit-slider-thumb {
+//   -webkit-appearance: none;
+//   appearance: none;
+//   width: 40px;
+//   height: 30px;
+//   background: #FFFFFF;
+//   box-shadow: 0px 3.33247px 3.33247px rgba(0, 0, 0, 0.25);
+//   border-radius: 4.16559px;
+//   cursor: pointer;
+// }
+
+// .range-slider-wrap .slider::-moz-range-thumb {
+//   width: 25px;
+//   height: 25px;
+//   background: #04AA6D;
+//   cursor: pointer;
+// }
+
+// .bet-input-wrap {
+//   background: #151515;
+//   padding: 10px 20px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   border-radius: 10px;
+//   border: 1px solid #fff;
+//   height: 100%;
+// }
+
+// .input-wrap-section {
+//   padding: 20px 0;
+// }
+
+// .bet-input-wrap .input-btn {
+//   background: #212223;
+//   border-radius: 5px;
+//   color: #fff;
+//   display: block;
+//   min-width: 60px;
+//   margin: 5px 0;
+//   cursor: pointer;
+//   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+//   font-weight: 400;
+//   text-align: center;
+//   white-space: nowrap;
+//   vertical-align: middle;
+//   -webkit-user-select: none;
+//   -moz-user-select: none;
+//   -ms-user-select: none;
+//   user-select: none;
+//   border: 1px solid transparent;
+//   padding: 0.375rem 0.75rem;
+//   font-size: 1rem;
+//   line-height: 1.5;
+//   border-radius: 0.25rem;
+//   transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+// }
+
+// .bet-input-wrap h4 {
+//   color: #fff;
+//   font-weight: bold;
+//   margin: 0;
+// }
+
+// .bet-input-wrap span {
+//   color: #858585;
+//   font-weight: 400;
+//   font-size: 15px;
+//   line-height: 22px;
+// }
+
+// .start-btn {
+//   background: linear-gradient(270deg, #016C92 0%, #AEA127 100%);
+//   border-radius: 10px;
+//   color: #fff;
+//   font-weight: bold;
+//   font-size: 50px;
+//   line-height: 53px;
+//   width: 100%;
+//   text-transform: uppercase;
+//   padding: 20px 30px;
+//   height: 130px;
+//   border: none;
+// }
+
+// .start-btn:hover {
+//   background: linear-gradient(270deg, #016C92 0%, #AEA127 100%);
+// }
+
+// .start-btn p {
+//   margin: 0;
+//   font-weight: 700;
+//   font-size: 15px;
+//   line-height: 22px;
+//   text-transform: capitalize;
+// }
+
+// .roll-details-mob {
+//   display: none;
+// }
+
+// .roll-btn {
+//   border: none;
+//   ;
+//   padding: 10px;
+//   background: transparent;
+//   color: #fff;
+//   /* width: 100%; */
+//   /* text-align: left; */
+// }
+
+// .gradiant {
+//   height: 100%;
+// }
+
+// .container-wrap {
+//   max-width: 1200px;
+//   margin: 0 auto;
+//   padding: 0 15px;
+//   height: 100%;
+//   display: flex;
+//   flex-flow: column;
+//   justify-content: center;
+// }
+
+// @media screen and (max-width: 1024px) {
+//   .container-wrap {
+//     justify-content: flex-start;
+//   }
+// }
+
+
+// .roll-btn-left {
+//   text-align: left;
+// }
+
+// .roll-btn-right {
+//   text-align: right;
+// }
+
+// .dice-input {
+//   /* width: 80px; */
+//   background-color: #353b40;
+//   border: 1.5px solid #353b40;
+//   color: #fff;
+//   text-align: center;
+// }
+
+// .game-score .form-control:focus {
+//   border-color: transparent;
+//   background-color: #353b40;
+// }
+
+// .game-score {
+//   padding: 0 10px;
+// }
+
+
+
+
+// .button-section {
+//   display: flex;
+//   gap: 16px;
+//   width: 100%;
+//   justify-content: flex-end;
+// }
+
+// .bets-input-wrapper p {
+//   color: #858585;
+//   margin: 0;
+//   font-size: 12px;
+//   margin-bottom: 2px;
+// }
+
+// .bets-input-wrapper input,
+// .bets-input-wrapper input:focus {
+//   border: none;
+//   outline: none;
+//   border-radius: 5px;
+//   background-color: #212223;
+//   padding: 7px;
+//   height: 35px;
+//   min-width: 100%;
+//   font-size: 15px;
+//   color: #fff;
+// }
+
+// .bets-input-wrapper input:disabled {
+//   cursor: not-allowed;
+// }
+
+// .switch-wrap {
+//   height: 100%;
+//   background-color: #000;
+//   /* width: calc(100% - 42px); */
+//   border-radius: 10px;
+//   border: 1px solid #fff;
+//   padding: 11px 20px;
+//   margin: 1px;
+// }
+
+
+
+// @media screen and (max-width: 1600px) {
+//   .dice-game {
+//     height: calc(100vh - 110px);
+//   }
+// }
+
+// @media screen and (min-width: 1025px) and (max-width: 1399px) {
+//   .dice-score-count p {
+//     margin: 0;
+//     font-size: 14px;
+//   }
+
+//   .dice-score-count h3 {
+//     font-size: 45px;
+//     line-height: 50px;
+//   }
+
+//   .dice-score-card {
+//     min-height: 100px;
+//   }
+
+//   .roll-btn {
+//     padding: 0;
+//   }
+
+//   .range-slider-wrap {
+//     margin: 30px 0 10px;
+//   }
+
+//   .btn .icon-left {
+//     width: 1rem;
+//     min-width: 1rem;
+//     height: 1rem;
+//     min-height: 1em;
+//   }
+
+//   .start-btn {
+//     font-size: 40px;
+//     line-height: 40px;
+//   }
+
+//   .container-wrap {
+//     transform: scale(0.8);
+//   }
+// }
+
+// @media(max-width:991px) {
+//   .game-score {
+//     padding: 0 5px;
+//   }
+
+//   .bet-input-wrap {
+//     background: #151515;
+//     height: 100%;
+//     padding: 5px;
+//     min-height: 100px;
+//   }
+
+//   .button-section {
+//     margin-left: 0;
+//     align-items: center;
+//     margin-bottom: 10px;
+//   }
+
+//   .bets-input-wrapper input {
+//     min-width: 100%;
+//     width: 100%;
+//   }
+
+//   .switch-wrap {
+//     height: 100%;
+//     width: 100%;
+//     padding: 10px;
+//   }
+
+// }
+
+// @media(max-width:767px) {
+//   .roll-details-mob {
+//     display: block;
+//   }
+
+//   .dice-img img {
+//     width: 50px;
+//   }
+
+//   .dice-score-count h3 {
+//     font-size: 50px;
+
+//   }
+
+//   .dice-score-count p {
+//     font-size: 10px;
+//   }
+
+//   .dice-score-card {
+//     min-height: 100px;
+//   }
+
+//   .left-count {
+//     background: linear-gradient(180deg, #FAC998 18.64%, #F57C02 57.92%);
+//     -webkit-background-clip: text;
+//     -webkit-text-fill-color: transparent;
+//     background-clip: text;
+//     text-fill-color: transparent;
+//   }
+
+//   .right-count {
+//     background: linear-gradient(180deg, #FFCFCF 18.64%, #F84848 57.92%);
+//     -webkit-background-clip: text;
+//     -webkit-text-fill-color: transparent;
+//     background-clip: text;
+//     text-fill-color: transparent;
+//   }
+
+//   .roll-left .roll-details,
+//   .roll-right .roll-details {
+//     display: none;
+//   }
+
+//   .roll-left,
+//   .roll-right {
+//     padding: 20px 10px;
+//     justify-content: center;
+//   }
+
+//   .roll-section-wrap h4 {
+//     font-size: 14px;
+//   }
+
+//   .roll-btn {
+//     padding: 10px;
+//   }
+
+//   .roll-section-wrap h4 {
+//     font-size: 14px;
+//   }
+
+//   .roll-left::after {
+//     display: none;
+//   }
+
+//   .roll-details-content {
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+//   }
+
+//   .roll-section-wrap {
+//     margin-top: 0px;
+//     position: relative;
+//     top: 20px;
+//   }
+
+//   .roll-details-mob {
+//     margin: 15px 0 5px;
+//     top: 20px;
+//     position: relative;
+//   }
+
+//   .roll-details-mob span {
+//     font-weight: 400;
+//     font-size: 15px;
+//     line-height: 22px;
+//     color: #858585;
+//   }
+
+//   .roll-details-mob h4 {
+//     font-weight: 700;
+//     font-size: 25px;
+//     line-height: 38px;
+//     color: #fff;
+//     margin: 0;
+//   }
+
+//   .dice-score-section {
+//     background-size: 100% 50%;
+//     min-height: 175px;
+//     background-repeat: no-repeat;
+//     padding: 20px 10px;
+//   }
+
+//   .dice-game-wrap {
+//     padding: 20px 0 0px 0;
+//   }
+
+//   .range-slider-wrap {
+//     margin: 30px 0 10px;
+//   }
+
+//   .bet-input-wrap {
+//     margin-bottom: 20px;
+//   }
+
+//   .start-btn {
+//     height: auto;
+//     line-height: 24px;
+//     font-size: 20px;
+//     border-radius: 10px;
+//   }
+
+//   .input-wrap-section {
+//     padding: 5px 0px;
+//   }
+
+//   .button-section p {
+//     margin-bottom: 0;
+//     font-size: 10px;
+//     margin-right: 5px;
+//   }
+
+//   .bet-btn {
+//     margin-top: 20px;
+//   }
+
+//   .bets-input-wrapper input {
+//     width: 100%;
+//     min-width: 100% !important;
+//   }
+
+//   .dice-game {
+//     height: 100vh;
+//   }
+
+// }
+
+// /* MODAL CSS STRAT FROM HERE */
+// .dice-modal .modal-body {
+//   background: url('../../public/assets/images/stock-images/modal-bg.png'),
+//     no-repeat;
+//   background-size: 100% 100%;
+//   position: relative;
+//   padding: 30px 40px !important;
+//   text-align: center;
+// }
+
+// .dice-modal .form-check {
+//   text-align: right;
+
+// }
+
+// .modal-content.dice-modal {
+//   background: transparent;
+//   border: none;
+// }
+
+// .dice-modal .close {
+//   position: absolute;
+//   right: 10px;
+//   top: -3px;
+//   color: #fff;
+//   width: auto;
+//   opacity: 1;
+//   cursor: pointer;
+//   font-size: 25px;
+//   margin: 0;
+// }
+
+// .back-btn {
+//   position: absolute;
+//   align-items: center;
+//   display: flex;
+//   left: 20px;
+//   top: 5px;
+//   font-size: 14px;
+//   cursor: pointer;
+// }
+
+// .back-btn img {
+//   margin-right: 5px;
+// }
+
+// .dice-modal-heading {
+//   background: linear-gradient(270deg, #016C92 0%, #AEA127 100%);
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+//   background-clip: text;
+//   font-weight: 800;
+//   font-size: 20px;
+//   line-height: 30px;
+//   text-align: center;
+//   margin-top: 20px;
+//   text-transform: uppercase;
+//   padding: 0 20px;
+// }
+
+// .dice-header {
+//   position: relative;
+
+// }
+
+// .dice-modal-heading p.close {
+//   color: #FFF !important;
+//   font-size: 14px;
+//   cursor: pointer;
+//   font-weight: normal;
+//   margin: 0;
+// }
+
+// .slide-dots {
+//   display: flex;
+//   justify-content: center;
+//   padding: 10px;
+// }
+
+// .slide-dots span {
+//   background: #353B40;
+//   height: 10px;
+//   width: 10px;
+//   border-radius: 100%;
+//   display: block;
+//   margin: 0 2px;
+//   cursor: pointer;
+// }
+
+// .slide-dots span.active {
+//   background: #8DC63F;
+// }
+
+// .dice-modal-content img {
+//   width: 100%;
+
+// }
+
+// .modal-content-wrap {
+//   padding: 0 15px;
+//   color: #fff;
+// }
+
+// .modal-content-wrap p {
+//   font-size: 14px;
+//   padding: 10px 0;
+// }
+
+// .dice-modal button {
+//   width: 100%;
+// }
+
+// .dice-modal .form-check-label {
+//   text-align: right;
+//   color: #7ecdd1;
+//   font-size: 14px;
+//   margin-left: 10px;
+// }
+
+// .dice-modal .form-check {
+//   justify-content: flex-end;
+//   display: flex;
+//   align-items: center;
+// }
+
+// .dice-modal .btn-primary {
+//   background: #D83838;
+//   border-radius: 6px;
+//   font-weight: 600;
+//   border-color: #D83838;
+//   margin-bottom: 30px;
+//   font-size: 25px;
+// }
+
+// .dice-modal .btn-primary:hover {
+//   background: #ba2e2e;
+// }
+
+// .dice-modal .btn-primary:not(:disabled):not(.disabled).active, .dice-modal .btn-primary:not(:disabled):not(.disabled):active, .show>.btn-primary.dropdown-toggle {
+//   background: #ba2e2e;
+//   box-shadow: none;
+//   border-color: #ba2e2e;
+// }
+
+// /* MODAL CSS END HERE */
+
+// @media(max-width:991px) {
+//   .dice-modal .modal-body {
+//     padding: 15px !important;
+//     background-image: none;
+//     background: #151515;
+//     border: 1px solid #fff;
+//     border-radius: 10px;
+//   }
+
+//   .dice-modal .close {
+//     right: 0px;
+//     top: -30px;
+//   }
+
+//   .dice-modal .btn-primary {
+//     margin-bottom: 20px;
+//   }
+// }
+
+// @media only screen and (max-width: 1199px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 1) {
+//   .dice-modal-content img {
+//     width: 60%;
+//   }
+// }
+
+// @media only screen and (max-width: 1024px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 1) {
+//   .container-wrap {
+//     flex-flow: row;
+//     justify-content: space-between;
+//   }
+
+//   .input-wrap-section .col-md-4 {
+//     width: 50%;
+//     flex: 50%;
+//     max-width: 50%;
+//   }
+
+//   .start-btn-wrap {
+//     width: 100% !important;
+//     flex: 100% !important;
+//     max-width: 100% !important;
+//   }
+
+//   .dice-modal .form-check-label {
+//     font-size: 6px;
+//     margin-top: 5px;
+//   }
+
+//   .slide-dots {
+//     padding: 5px;
+//   }
+
+//   .slide-dots span {
+//     height: 6px;
+//     width: 6px;
+//   }
+
+//   .dice-modal .form-check-input[type="checkbox"] {
+//     width: 10px;
+//     height: 10px;
+//     margin-top: 5px;
+//   }
+
+//   // .dice-game-wrap {
+//   //   width: 50%;
+//   //   padding: 20px 10px 0px 10px;
+//   // }
+
+//   .input-wrap-section {
+//     width: 50%;
+//     padding: 20px 0 0 0;
+//   }
+
+//   .dice-score-count p {
+//     font-size: 6px;
+//     margin: 0;
+//   }
+
+//   .dice-score-count h3 {
+//     font-size: 20px;
+//     line-height: 25px;
+//   }
+
+//   .dice-score-card {
+//     min-height: 65px;
+//     border-radius: 5px;
+//     padding: 5px 10px;
+//   }
+
+//   .roll-details-mob {
+//     top: 0;
+//     margin: 5px 0 0;
+
+//   }
+
+//   .roll-left, .roll-right {
+//     padding: 0 10px;
+//   }
+
+//   .roll-details-mob h4 {
+//     font-size: 10px;
+//     line-height: 10px;
+//     margin: 0;
+//   }
+
+//   .roll-details-mob span {
+//     font-size: 6px;
+//     line-height: 10px;
+//   }
+
+//   .dice-score-section {
+//     background-image: none;
+//     min-height: auto;
+//     background-color: #000;
+//     border: 1px solid #fff;
+//     border-radius: 10px;
+//     padding: 10px 10px 20px;
+//   }
+
+//   .roll-section-wrap {
+//     top: 0px;
+//     margin-top: 10px;
+//   }
+
+//   .roll-section-wrap h4 {
+//     font-size: 8px;
+//   }
+
+//   .range-slider-wrap {
+//     margin: 20px 0 10px;
+
+//   }
+
+//   .range-slider-wrap .slider {
+//     height: 10px;
+//   }
+
+//   .bet-input-wrap .input-btn {
+//     font-size: 8px;
+//     min-width: 30px;
+//   }
+
+//   .dice-input, .bets-input-wrapper input {
+//     font-size: 8px;
+//   }
+
+//   .bets-input-wrapper p {
+//     font-size: 10px;
+//   }
+
+//   .dice-modal-content img {
+//     width: 40%;
+//   }
+
+//   .dice-modal-heading {
+//     font-size: 10px;
+//     margin-top: 0;
+//     margin-bottom: 0;
+//   }
+
+//   .dice-modal .close {
+//     top: 0;
+//     right: 5px;
+//     font-size: 16px;
+//   }
+
+//   .modal-content-wrap p {
+//     font-size: 8px;
+//     margin-bottom: 0;
+//   }
+
+//   .dice-modal .btn-primary {
+//     font-size: 12px;
+//     padding: 6px 20px;
+//     margin-bottom: 10px;
+//   }
+
+//   .back-btn {
+//     font-size: 8px;
+//   }
+
+//   .back-btn img {
+//     margin-right: 2px;
+//     width: 5px;
+//   }
+
+//   .bet-btn {
+//     margin-top: 10px;
+//   }
+
+//   .dice-img img {
+//     width: 25px;
+//   }
+
+//   .range-slider-wrap .slider {
+//     height: 10px;
+//   }
+
+//   .range-slider-wrap .slider::-webkit-slider-thumb {
+//     width: 15px;
+//     height: 20px;
+//   }
+
+//   .roll-left span, .roll-right span {
+//     font-size: 10px;
+//   }
+
+//   .roll-details-mob {
+//     display: block;
+//   }
+
+//   .roll-details-mob .roll-details-content {
+//     display: flex;
+//     justify-content: space-between;
+
+//   }
+
+//   .roll-section-wrap .roll-details {
+//     display: none;
+
+//   }
+
+//   .roll-btn-left, .roll-btn-right {
+//     width: 100%;
+//     text-align: center;
+//   }
+
+//   .start-btn {
+//     font-size: 26px;
+//     line-height: 30px;
+//     padding: 10px 30px;
+//     height: auto;
+//     border-radius: 10px;
+//   }
+
+//   .dice-modal .modal-body {
+//     padding: 5px !important;
+//   }
+// }
+
+// /* Dice Game CSS End */
+
+// /*range slider css start here*/
+// .slider-wrapper {
+//   display: inline-block;
+//   width: 100%;
+// }
+
+// .slider-wrapper .range-slider {
+//   -webkit-appearance: none;
+//   width: 100%;
+//   height: 6px;
+//   background: #353B40;
+//   border-radius: 11px;
+//   outline: none;
+//   -webkit-transition: .2s;
+//   transition: opacity .2s;
+// }
+
+// .slider-wrapper .range-slider::-webkit-slider-thumb {
+//   -webkit-appearance: none;
+//   appearance: none;
+//   width: 14px;
+//   height: 14px;
+//   border-radius: 50%;
+//   cursor: pointer;
+
+//   background: #FFFFFF;
+//   box-shadow: 4px 0px 9px rgba(0, 0, 0, 0.45);
+// }
+
+// .slider-wrapper .range-slider::-moz-range-thumb {
+//   width: 14px;
+//   height: 14px;
+//   border-radius: 50%;
+//   background: #fff;
+//   cursor: pointer;
+// }
+
+// /*range slider css end here*/
+
+
+
+// .switch {
+//   width: 3.25rem;
+//   height: 1.75rem;
+//   display: inline-block;
+//   position: relative;
+// }
+
+// .switch input {
+//   width: 0;
+//   height: 0;
+//   opacity: 0;
+// }
+
+// .switch .slider {
+//   background-color: transparent;
+//   border: 1.5px solid rgba(255, 255, 255, 0.5);
+//   cursor: pointer;
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   bottom: 0;
+//   -webkit-transition: 0.4s all ease-in-out !important;
+//   -moz-transition: 0.4s all ease-in-out !important;
+//   -ms-transition: 0.4s all ease-in-out !important;
+//   -o-transition: 0.4s all ease-in-out !important;
+//   transition: 0.4s all ease-in-out !important;
+// }
+
+// .switch .slider::before {
+//   content: "";
+//   width: 1.25rem;
+//   height: 1.25rem;
+//   background-color: rgba(255, 255, 255, 0.5);
+//   position: absolute;
+//   left: .15rem;
+//   bottom: .125rem;
+//   -webkit-transition: 0.4s all ease-in-out !important;
+//   -moz-transition: 0.4s all ease-in-out !important;
+//   -ms-transition: 0.4s all ease-in-out !important;
+//   -o-transition: 0.4s all ease-in-out !important;
+//   transition: 0.4s all ease-in-out !important;
+// }
+
+// .switch input:checked+.slider {
+//   background-color: #8DC63F;
+//   border: 1.5px solid #8DC63F;
+// }
+
+// .switch input:checked+.slider::before {
+//   background-color: #353b40;
+//   transform: translateX(1.5rem);
+//   -webkit-transform: translateX(1.5rem);
+//   -moz-transform: translateX(1.5rem);
+//   -ms-transform: translateX(1.5rem);
+//   -o-transform: translateX(1.5rem);
+// }
+
+
+// .btn-container .game-btn-box {
+//   width: 100%;
+//   display: flex;
+//   justify-content: flex-start;
+//   align-items: center;
+//   overflow-x: hidden;
+//   margin-right: 0.5rem;
+//   margin-bottom: 10px;
+//   -webkit-transition: 0s all ease-in-out !important;
+//   -moz-transition: 0s all ease-in-out !important;
+//   -ms-transition: 0s all ease-in-out !important;
+//   -o-transition: 0s all ease-in-out !important;
+//   transition: 0s all ease-in-out !important;
+// }
+
+// .btn-container .game-btn-box .gameBtn {
+//   width: 3.5rem;
+//   height: fit-content;
+//   background-color: #353b40;
+//   border-radius: 0;
+//   -webkit-border-radius: 0;
+//   -moz-border-radius: 0;
+//   -ms-border-radius: 0;
+//   -o-border-radius: 0;
+//   font-family: 'Poppins', sans-serif;
+//   font-size: .8rem;
+//   font-weight: 300;
+//   text-align: center;
+//   white-space: nowrap;
+//   padding: 0.25rem 0.5rem;
+//   margin: 0.125rem;
+// }
+
+// .btn-container .game-btn-box .gameBtn.redText {
+//   color: #ff0000;
+// }

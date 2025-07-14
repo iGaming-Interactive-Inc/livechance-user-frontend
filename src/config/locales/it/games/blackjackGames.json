@@ -1,0 +1,33 @@
+{
+  "input": {
+    "amount": "Quantità",
+    "half": "1/2",
+    "double": "2×",
+    "max": "Massimo"
+  },
+  "buttons": {
+    "hit": "Colpo",
+    "stand": "In piedi",
+    "split": "Diviso",
+    "double": "Doppio",
+    "insurance": "Assicurazione?",
+    "acceptInsurance": "Accetta l'assicurazione",
+    "noInsurance": "Nessuna assicurazione",
+    "play": "Giocare"
+  },
+  "gameFooter": {
+    "titles": {
+      "setting": "Impostazioni di gioco",
+      "theater": "Modalità teatro",
+      "liveStats": "Statistiche in tempo reale",
+      "favs": "Preferiti"
+    },
+    "settingMenuList": {
+      "instantBet": "Scommessa istantanea",
+      "animation": "Animazioni",
+      "maxBet": "Scommessa massima",
+      "gameInfo": "Informazioni del gioco"
+    },
+    "fairness": "Equità"
+  }
+}

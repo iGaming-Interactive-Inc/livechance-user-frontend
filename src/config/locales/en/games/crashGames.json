@@ -1,0 +1,146 @@
+{
+  "mobileLeftNav":{
+    "register": "Register",
+    "login": "Login",
+    "grand": "Grand",
+		"major": "Major",
+		"minor": "Minor",
+		"mini": "Mini"
+  },
+  "title": "Crash",
+  "gameName": "crash",
+  "fairness": "Fairness",
+  "maxBet": "Max Bet",
+  "gameInfo": "Game Info",
+  "gameTab": {
+    "manual": "Manual",
+    "auto": "Auto",
+    "controls": "Controls",
+    "leaderboard": "Leader board"
+  },
+  "inputField": {
+    "betAmount": "Amount",
+    "cashoutAt": "Cashout At",
+    "profit": "Profit",
+    "payout": "Target Payout",
+    "chance": "Win Chance",
+    "betBtn": "Bet",
+    "autoCashout": "Auto Cashout",
+    "netGain": "Net gain on Win",
+    "numbersOfBets": "Number of Bets",
+    "onWin": "On Win",
+    "onLoss": "On Loss",
+    "stopOnProfit": "Stop on Profit",
+    "stopOnLoss": "Stop on Loss",
+    "btn": {
+      "half": "½",
+      "double": "2×",
+      "max": "Max"
+    }
+  },
+  "fields": {
+    "profit": "Profit",
+    "wagered": "Wagered",
+    "lost": "Lost",
+    "won": "Won",
+    "streak": "Streak",
+    "highestWin": "Highest Win",
+    "highestLost": "Highest Lost",
+    "highestBet": "Highest Bet",
+    "maxStreak": "Max Streak",
+    "maxProfit": "Max Profit: ",
+    "bal": "Bal: ",
+    "hidden": "Hidden"
+  },
+  "messages": {
+    "placeBetSuccess":"Bet Placed Successfully",
+    "cancelBetSuccess":"Bet Cancelled Successfully",
+    "escapeBetSuccess":"Bet Escaped Successfully",
+    "maxProfitWarning":"Exceeds max profit for this game",
+    "minAmountWarning":"Amount must be atleast 0.00000001",
+    "noAmountWarning":"Please, check your bet amount",
+    "inSufficientBalanceWarning":"Not enough balance.",
+    "noTargetPayoutWarning":"Please, check your target payout",
+    "minTargetPayoutWarning":"Target payout must be atleast 1.01",
+    "minWinChanceWarning":"Win chance must be atleast 0.000099",
+    "placeBetWarning":"Please login to place bet.",
+    "autoRateWarning": "Auto rate should be greater than or equal to 1.01.",
+    "noBalance": "Not enough balance.",
+    "maxBetAmount": "Max bet amount",
+    "limit": "limit exceeded.",
+    "minBetAmount": "Min bet amount",
+    "notAchieved" : "not achieved.",
+    "placeBetOnNextRound":"Please wait till next round.",
+    "placeAutoBetOnNextRound":"Please wait till next round.",
+    "autoBetFinish": "Auto bet finished!",
+    "noCurrentBets": "No Bets found in this current round",
+    "copyNotSupported": "Copy not supported.",
+    "copied": "ID copied."
+  },
+  "toolTip":{
+    "deposit":"Deposit",
+    "statReset":"Reset stats",
+    "maxProfit": "Max Profit",
+    "noBalance": "Can't be more than balance!",
+    "minBetAmount": "This must be greater than or equal to {{minBetData}}",
+    "minAutoRate": "Auto rate should be greater than or equal to {{minPayout}}"
+  },
+  "rollOver": {
+    "title": "Number of Rolls",
+    "placeholder": "Enter Number of Rolls",
+    "confirmBtn": "Confirm",
+    "rollsLimitMsg": "Number of rolls must be less than or equal to 100."
+  },
+  "buttonText":{
+      "placeBet": "Play",
+      "cancelBet": "Cancel",
+      "escapeBet": "Cashout",
+      "startAutoBet": "Start Auto Play ",
+      "cancelAutoBet": "Cancel Auto Play ",
+      "loading": "Loading",
+      "cancelNext": "Cancel (Next Round)",
+      "playNext": "Play (Next Round)",
+      "autoNext": "Auto Play (Next Round)",
+      "reset": "Reset:",
+      "increaseBy": "Increase by:"
+  },
+  "tabs":{
+    "placeBet": "PlaceBet",
+    "AutoBet": "Autobet",
+    "roundHistory":"Round History"
+    },
+  "timerText":{
+      "currentPayout":"Current payout",
+      "starting":"Starting in",
+      "sec":"s",
+      "flewAway":"Crashed",
+      "wait": "Please wait..",
+      "preparingRound": "Preparing round",
+      "loadingRound": "Loading Round"    
+  },
+  "roundHistoryPopup": {
+    "gameName": "Crash Game",
+    "on": "On",
+    "at": "at",
+    "result": "Result",
+    "leaderboard":"Leader board",
+    "roundHash": "Round Hash",
+    "roundSign": "Round Signature",
+    "verifyBtn": "Verify Game",
+    "user": "User",
+    "noData": "No data found"
+  },
+  "crashHistory": {
+    "title": "Crash History",
+    "header": {
+      "time": "Time",
+      "multi": "Multiplier",
+      "detail": "Details"
+    },
+    "footer": {
+      "prev": "Previous",
+      "next": "Next"
+    }
+  },
+  "comingSoon": "Coming Soon"
+}

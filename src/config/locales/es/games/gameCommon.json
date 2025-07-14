@@ -1,0 +1,100 @@
+{
+  "gameFooter": {
+    "settingMenuList": {
+      "instantBet": "Apuesta instantánea",
+      "animation": "animaciones",
+      "maxBet": "Apuesta máxima",
+      "gameInfo": "Información del juego"
+    },
+    "titles": {
+      "setting": "Configuraciones de juego",
+      "theater": "Modo teatro",
+      "liveStats": "Estadísticas en vivo",
+      "favs": "Favoritos"
+    },
+    "buttons": {
+      "fairness": "Justicia"
+    }
+  },
+  "aboutCurrentGame": {
+    "originals": "Originales fuera de horario",
+    "bigWinsTable": {
+      "rank": "Rango",
+      "user": "Usuario",
+      "date": "Fecha",
+      "bet": "Apuesta",
+      "multi": "Multiplicador",
+      "payout": "Pagar",
+      "noData": "Datos no encontrados"
+    }
+  },
+  "gameInfoSection": {
+    "title": "Normas",
+    "dice": {
+      "rule1": "Sólo los resultados de las tiradas que lleguen al área verde son ganadores.",
+      "rule2": "Los jugadores tienen prohibido utilizar sus propios dados.",
+      "rule3": "Absolutamente no se permiten hufflepuffs.",
+      "rule4": "El importe máximo de la apuesta del juego de dados es {{gameMaxBet}}"
+    },
+    "crash": {
+      "rule1": "El punto mínimo de caída está en el multiplicador x1,00.",
+      "rule2": "El punto máximo de colisión está en el multiplicador x1.000.000,00.",
+      "rule3": "El retiro mínimo es del multiplicador x1.01.",
+      "rule4": "El monto máximo de la apuesta del juego Crash es {{gameMaxBet}}"
+    },
+    "roulette": {
+      "rule1": "Las apuestas se pueden realizar directamente en cualquier ficha, pero no se pueden realizar en las líneas para dividirlas entre resultados.",
+      "rule2": "Sólo hay un resultado verde posible, lo que reduce la ventaja de la casa respecto a la ruleta tradicional."
+    },
+    "blackjack": {
+      "rule1": "Mazos ilimitados en juego",
+      "rule2": "El seguro es una apuesta adicional opcional que solo está disponible cuando el crupier revela una carta con figura de As.",
+      "rule3": "Si tanto el jugador como el crupier tienen blackjack natural, entonces el resultado es un empujón.",
+      "rule4": "Si el crupier tiene blackjack natural, el juego concluye y se paga el seguro si se acepta.",
+      "rule5": "Sólo puedes dividir una vez.",
+      "rule6": "No puedes pedir ases divididos.",
+      "rule7": "Puedes doblar con cualquiera de las dos primeras cartas.",
+      "rule8": "Puedes doblar en una división.",
+      "rule9": "El dealer se planta con un 17 suave."
+    }
+  },
+  "fairnessContent": {
+    "messages": {
+      "copyNotSupported": "No se admite copia.",
+      "copied": "Texto copiado."
+    },
+    "tabs": {
+      "seeds": "Semillas",
+      "verify": "Verificar"
+    },
+    "labels": {
+      "lastSeed": "Semilla de cliente de última apuesta",
+      "lastCrash": "Tasa de caída de la última apuesta",
+      "lastHash": "Hash de la última ronda de apuestas",
+      "lastServerSeed": "Semilla del servidor de última apuesta",
+      "rotateSeed": "Girar par de semillas",
+      "newSeed": "Nueva semilla de cliente",
+      "change": "Cambiar",
+      "roundSign": "Firma de la Ronda actual",
+      "newServerSeed": "Siguiente semilla del servidor (hash)",
+      "dealer": "Distribuidor",
+      "player": "Jugador",
+      "roundSignature": "Firma redonda -",
+      "game": "Juego",
+      "clientSeed": "Semilla de cliente",
+      "roundHash": "Hash redondo",
+      "serverSeed": "Semilla del servidor"
+    }
+  },
+  "maxPopup": {
+    "content": "¿Estás seguro de que deseas habilitar el botón de apuesta máxima?",
+    "btn": "Permitir"
+  },
+  "liveStatsContent": {
+    "bets": "Apuestas",
+    "profit": "Ganancia",
+    "wagered": "Apostado",
+    "win": "gana",
+    "losses": "Pérdidas"
+  }
+}

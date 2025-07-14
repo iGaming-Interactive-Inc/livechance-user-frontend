@@ -1,0 +1,98 @@
+{
+  "transaction": {
+  "title": "Transactions",
+  "betId": "Bet ID",
+  "user": "User",
+  "payout": "Payout",
+  "amount": "Amount",
+  "time": "Date",
+  "profit": "Profit",
+  "cashout":"Cashout",
+  "bet":"Bet",
+  "multix":"Multi.x",
+  "win":"Win",
+  "fairness":"Fairness",
+  "referFriend":"Refer a Friend",
+  "total":"Total Bets",
+  "wins":"Wins",
+  "refresh":"Refresh",
+  "filter":{
+    "topMultipliers":"Top Multipliers",
+    "HugeWins":"Huge Wins",
+    "BiggestWins":"Biggest Wins",
+    "Multipliers":"Multipliers"
+  },
+  "realBalance": "Real Balance"
+	},
+   "tabs":{
+    "myBets":"My Bets",
+    "deposit":"Deposit",
+    "cashout":"Cashouts",
+    "allbets":"All Bets",
+    "topbets":"Top Bets",
+    "bonus":"Bonus",
+    "jackpot":"Jackpot",
+    "betHistory": "Bet History"
+   },
+  "depositWithdrawTX": {
+    "date": "Date",
+    "amount": "Amount",
+    "txId": "TxID",
+    "txType": "Transaction type",
+    "status": "Status",
+    "noData":"No data available."
+  },
+  "deposit": {
+    "title": "Deposit",
+    "history": "History",
+    "sub-title":"User can not deposit or withdraw fiat currency. Please contact Admin to transact in fiat currency.",
+    "copyNotSupported": "Your browser does not support automatic Copy to Clipboard.\nPlease try to copy the code manually.",
+    "copied": "Address copied.",
+    "addressCreated": "Address created successfully.",
+    "generateAddress": "Generate address",
+    "warningText":"Please do NOT deposit via cross-chain transfer"
+  },
+  "messages":{
+    "copyNotSupported": "Your browser does not support automatic Copy to Clipboard.\nPlease try to copy the code manually.",
+    "copied": "Text copied."
+  },
+  "withdraw": {
+    "title": "Withdraw",
+    "sub-title":"User can not deposit or withdraw fiat currency. Please contact Admin to transact in fiat currency.",
+    "noteDesc":"Please ensure that you do NOT input BEP2, BEP20 (BSC) address as a LTC withdraw address wallets",
+    "note-Sublist":" Please do NOT withdraw as cross-chain transfer",
+    "history": "History",
+    "withdrawBtn": "Withdraw Request",
+    "fees": "Withdrawal fee {{fees}} {{token}}",
+    "withdrawPending": "Your withdraw request is pending. Admin will Appprove it soon.",
+    "enterFields": "Enter withdraw amount and your wallet address.",
+    "selectWallet": "Please select wallet to withdraw.",
+    "amountField": {
+      "title": "Amount (Min. 0.03 {{wallet.currency.code}})",
+      "placeholder": "0"
+    },
+    "addressField": {
+      "title":"Your {{wallet.currency.code}} address",
+      "placeholder": "Type your address"
+    },
+    "noBalance": "Not enough balance.",
+    "minAmount": "Please enter amount greater than or equal to {{min}} ."
+  },
+  "fiatCurrencyInfo": "User can not deposit or withdraw fiat currency. Please contact Admin to transact in fiat currency.",
+  "pagination": {
+    "nextBtn": "Next",
+    "prevBtn": "Previous"
+  },
+  "wentWrong": "Something went wrong.",
+  "referral":{
+    "title":"Referral",
+    "sub-title":"Refer your Friends",
+    "earn":" Earn ₹150 each",
+    "referAndEarn":"Refer and earn bonus for each referral",
+    "referPara":" If you refer this code to any user & user signUp with your referral code then you will get 100% bonus in your account",
+    "ReferLink":"Refer Link",
+    "CopyReferralCode":"Copy Referral Code",
+    "TotalRewards":"Total Reward"
+
+  }
+}

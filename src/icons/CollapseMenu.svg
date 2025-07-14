@@ -1,0 +1,9 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14" width="22" height="14">
+	<title>MENU ICONS</title>
+	<defs>
+		<image  width="22" height="14" id="img1" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAOCAMAAAAc7xz/AAAAAXNSR0IB2cksfwAAAFRQTFRFAAAAv83/wM3/w87/w8v/xMT/us7/wdP/wM3/wc7/wM7/trb/v8//wc3/wM7/wM7/wM7/wMv/v83/qtT/wsz/vs3/wM7/wM7/v9T/wM7/wMr/wM3/uCkOXwAAABx0Uk5TAExmWVkNGimZ9cwHEH/v/99ZYAYZiuzSDFlNTcZXwBUAAABoSURBVHicbc+9DoAgDATgnoqTCUYnfP+H09GYuPiD0IiV6o1fydGCQgDK4xlKr7hgNojZhQ1zg1gzv54joeKERKvohvb5bhG2/xw26U7/Kalj7z1Qm6TBh3uE+3GIVsxuojyWeRgVuwuyxxeDr9sEKAAAAABJRU5ErkJggg=="/>
+	</defs>
+	<style>
+	</style>
+	<use id="Background" href="#img1" x="0" y="0"/>
+</svg>

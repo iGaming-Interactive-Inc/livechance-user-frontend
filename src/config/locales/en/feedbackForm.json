@@ -1,0 +1,11 @@
+{
+  "feedback": {
+    "title": "Are you enjoying AfterHours Casino?",
+    "rating": "Rate your experience:",
+    "feedbackHeading": "Give us your feedback:",
+    "errors": {
+      "rating": "Please rate us!",
+      "feedback": "Please enter your feedback!"
+    }
+  }
+}

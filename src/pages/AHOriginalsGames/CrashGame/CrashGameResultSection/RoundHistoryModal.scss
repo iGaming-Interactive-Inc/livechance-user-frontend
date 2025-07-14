@@ -1,0 +1,43 @@
+.leaderboard-container {
+    background-color: var(--primaryDark);
+    padding: 10px;
+    height: 230px;
+    overflow-y: auto;
+    font-size: 14px;
+    overflow-x: hidden;
+}
+.result-link-section {
+    background-color: var(--primaryDark);
+}
+.leaderboard-container{
+    max-height: 700px;
+    height: -moz-fit-content;
+    height: fit-content;
+}
+.history-table {
+    color: #b1bad3;
+    tr {
+        td, th {
+            border: 0;
+            padding: 1rem;
+            &:first-child {
+                text-align: left;
+                border-top-left-radius: 0.25rem;
+                border-bottom-left-radius: 0.25rem;
+            }
+            &:last-child {
+                text-align: right;
+                border-top-right-radius: 0.25rem;
+                border-bottom-right-radius: 0.25rem;
+            }
+        }
+    }
+    tbody>tr:nth-of-type(odd) {
+        background-color: var(--darkSlate);
+    }
+}
+#roundHistoryModal {
+    .modal-dialog {
+        max-width: 500px;
+    }
+}

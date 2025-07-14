@@ -1,0 +1,146 @@
+{
+  "mobileLeftNav": {
+    "register": "Registre",
+    "login": "Se connecter",
+    "grand": "Grandiose",
+    "major": "Majeur",
+    "minor": "Mineure",
+    "mini": "Mini"
+  },
+  "title": "Accident",
+  "gameName": "accident",
+  "fairness": "Justice",
+  "maxBet": "Pari maximum",
+  "gameInfo": "Informations sur le jeu",
+  "gameTab": {
+    "manual": "Manuel",
+    "auto": "Auto",
+    "controls": "Contrôles",
+    "leaderboard": "Classement"
+  },
+  "inputField": {
+    "betAmount": "Montant",
+    "cashoutAt": "Retrait à",
+    "profit": "Profit",
+    "payout": "Paiement cible",
+    "chance": "Chance de gagner",
+    "betBtn": "Pari",
+    "autoCashout": "Retrait automatique",
+    "netGain": "Gain net sur Win",
+    "numbersOfBets": "Nombre de paris",
+    "onWin": "Sur la victoire",
+    "onLoss": "En cas de perte",
+    "stopOnProfit": "Arrêtez-vous sur le profit",
+    "stopOnLoss": "Arrêter en cas de perte",
+    "btn": {
+      "half": "½",
+      "double": "2×",
+      "max": "Max."
+    }
+  },
+  "fields": {
+    "profit": "Profit",
+    "wagered": "Parié",
+    "lost": "Perdu",
+    "won": "Gagné",
+    "streak": "Traînée",
+    "highestWin": "Gain le plus élevé",
+    "highestLost": "Le plus haut perdu",
+    "highestBet": "Pari le plus élevé",
+    "maxStreak": "Série maximale",
+    "maxProfit": "Bénéfice maximum : ",
+    "bal": "Bal : ",
+    "hidden": "Caché"
+  },
+  "messages": {
+    "placeBetSuccess": "Pari placé avec succès",
+    "cancelBetSuccess": "Pari annulé avec succès",
+    "escapeBetSuccess": "Pari échappé avec succès",
+    "maxProfitWarning": "Dépasse le profit maximum pour ce jeu",
+    "minAmountWarning": "Le montant doit être d'au moins 0,00000001",
+    "noAmountWarning": "S'il vous plaît, vérifiez le montant de votre pari",
+    "inSufficientBalanceWarning": "Pas assez d'équilibre.",
+    "noTargetPayoutWarning": "Veuillez vérifier votre objectif de paiement",
+    "minTargetPayoutWarning": "Le paiement cible doit être d'au moins 1,01",
+    "minWinChanceWarning": "La chance de gagner doit être d'au moins 0,000099",
+    "placeBetWarning": "Veuillez vous connecter pour placer un pari.",
+    "autoRateWarning": "Le taux automatique doit être supérieur ou égal à 1,01.",
+    "noBalance": "Pas assez d'équilibre.",
+    "maxBetAmount": "Montant maximum de la mise",
+    "limit": "limite dépassée.",
+    "minBetAmount": "Montant minimum de la mise",
+    "notAchieved": "non accompli.",
+    "placeBetOnNextRound": "Veuillez attendre le prochain tour.",
+    "placeAutoBetOnNextRound": "Veuillez attendre le prochain tour.",
+    "autoBetFinish": "Pari automatique terminé !",
+    "noCurrentBets": "Aucun pari trouvé dans ce tour en cours",
+    "copyNotSupported": "Copie non prise en charge.",
+    "copied": "Pièce d'identité copiée."
+  },
+  "toolTip": {
+    "deposit": "Dépôt",
+    "statReset": "Réinitialiser les statistiques",
+    "maxProfit": "Bénéfice maximum",
+    "noBalance": "Cela ne peut pas être plus qu'un équilibre !",
+    "minBetAmount": "Celui-ci doit être supérieur ou égal à {{minBetData}}",
+    "minAutoRate": "Le tarif automatique doit être supérieur ou égal à {{minPayout}}"
+  },
+  "rollOver": {
+    "title": "Nombre de rouleaux",
+    "placeholder": "Entrez le nombre de rouleaux",
+    "confirmBtn": "Confirmer",
+    "rollsLimitMsg": "Le nombre de lancers doit être inférieur ou égal à 100."
+  },
+  "buttonText": {
+    "placeBet": "Jouer",
+    "cancelBet": "Annuler",
+    "escapeBet": "Retrait",
+    "startAutoBet": "Démarrer la lecture automatique ",
+    "cancelAutoBet": "Annuler la lecture automatique ",
+    "loading": "Chargement",
+    "cancelNext": "Annuler (prochain tour)",
+    "playNext": "Jouer (prochain tour)",
+    "autoNext": "Lecture automatique (prochain tour)",
+    "reset": "Réinitialiser:",
+    "increaseBy": "Augmenté de:"
+  },
+  "tabs": {
+    "placeBet": "Parier",
+    "AutoBet": "Pari automatique",
+    "roundHistory": "Histoire du tour"
+  },
+  "timerText": {
+    "currentPayout": "Paiement actuel",
+    "starting": "À partir de",
+    "sec": "s",
+    "flewAway": "Écrasé",
+    "wait": "S'il vous plaît, attendez..",
+    "preparingRound": "Tour de préparation",
+    "loadingRound": "Chargement du tour"
+  },
+  "roundHistoryPopup": {
+    "gameName": "Jeu de crash",
+    "on": "Sur",
+    "at": "à",
+    "result": "Résultat",
+    "leaderboard": "Classement",
+    "roundHash": "Hachage rond",
+    "roundSign": "Signature ronde",
+    "verifyBtn": "Vérifier le jeu",
+    "user": "Utilisateur",
+    "noData": "Aucune donnée disponible"
+  },
+  "crashHistory": {
+    "title": "Historique des accidents",
+    "header": {
+      "time": "Temps",
+      "multi": "Multiplicateur",
+      "detail": "Détails"
+    },
+    "footer": {
+      "prev": "Précédent",
+      "next": "Suivant"
+    }
+  },
+  "comingSoon": "À venir"
+}

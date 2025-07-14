@@ -1,0 +1,47 @@
+{
+  "gameName": "roleta",
+  "labels": {
+    "chip": "Valor da ficha:",
+    "amount": "Montante total",
+    "profitOnWin": "Ganho líquido na vitória",
+    "onWin": "Na vitória",
+    "onLoss": "Em caso de perda",
+    "stopOnProfit": "Pare no lucro",
+    "stopOnLoss": "Pare na perda",
+    "fairness": "Justiça",
+    "maxBet": "Aposta máxima",
+    "play": "Jogar",
+    "startAutoBet": "Iniciar aposta automática",
+    "stopAutoBet": "Pare a aposta automática",
+    "reset": "Reiniciar",
+    "increaseBy": "Aumentar em:",
+    "undo": "Desfazer",
+    "clear": "Claro"
+  },
+  "tabs": {
+    "manual": "Manual",
+    "auto": "Auto"
+  },
+  "inputs": {
+    "noOfBets": "Número de apostas",
+    "auto": "Auto",
+    "half": "1/2",
+    "double": "2×",
+    "start": "Começar",
+    "cancel": "Cancelar"
+  },
+  "gameFooter": {
+    "titles": {
+      "setting": "Configurações do jogo",
+      "theater": "Modo Teatro",
+      "liveStats": "Estatísticas ao vivo",
+      "favs": "Favoritos"
+    },
+    "settingMenuList": {
+      "instantBet": "Aposta Instantânea",
+      "animation": "Animações",
+      "gameInfo": "Informação do Jogo"
+    },
+    "fairness": "Justiça"
+  }
+}

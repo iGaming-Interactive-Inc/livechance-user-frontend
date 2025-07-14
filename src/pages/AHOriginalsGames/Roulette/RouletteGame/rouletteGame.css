@@ -1,0 +1,551 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800&display=swap");
+html,
+body {
+  overflow: auto !important;
+  /* overflow-x: hidden !important; */
+  font-family: "Inter", sans-serif !important;
+}
+
+#root {
+  height: 100%;
+}
+
+.game-background {
+  /* background-image: url('../../../public/assets/images/stock-images/roulette-game-background.png'); */
+  height: 100%;
+  width: 100%;
+  background-size:100% 100%;
+  background-repeat: no-repeat;
+  max-height: calc(100vh - 78px);
+  padding: 30px 10px 20px;
+  overflow: auto;
+  display: grid;
+  /* background-image: url('/assets/images/roulette-bg/plink-bg.png'); */
+  /* display: flex;
+  justify-content: center;
+  align-items: center; */
+}
+
+.roulette-pixi-container {
+  padding: 0;
+  position: relative;
+  z-index: 0;
+}
+.roulette-pixi-box .roulette-pixi-container {
+  max-width: 320px;
+  margin: auto;
+}
+
+#pixi-roulette-game canvas {
+  width: 100% !important;
+  height: 100%;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  object-fit: cover;
+}
+
+.roulette-game-control {
+  background-color: #440073;
+  border-radius: 20px;
+  padding: 48px 30px;
+  max-width: 300px;
+  z-index: 1;
+}
+
+.line-btn.active {
+  background-color: #ffd200;
+  color: black;
+}
+
+.tabSection,
+.gameHeading,
+.betAmountSection,
+.lineSection,
+.fastMode {
+  margin-bottom: 12px;
+}
+
+.roulette-game-control p {
+  margin: 0;
+}
+
+.fastModeBtn {
+  width: 100%;
+  background: #ffd200;
+  border-radius: 10px;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 120%;
+  color: #0d0710;
+  border: none;
+  padding: 12px 0;
+}
+
+.fastModeBtn:disabled, .fastModeBtn[disabled] {
+  background-color: #ffd200;
+  opacity: 0.5;
+}
+
+.bet-amount-container {
+  position: relative;
+}
+
+.bet-button {
+  border: none;
+  padding: 2px 7px 2px 7px
+}
+
+.bet-amount-input {
+  padding-right: 111px;
+}
+
+.bet-amount-btns {
+  position: absolute;
+  right: 15px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+}
+
+.depositSection {
+  display: inline-block;
+  width: 100%;
+}
+
+.bet-button {
+background: #440073;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 4.2399px;
+  gap: 7px;
+  color: #ffffff;
+}
+
+.depositInput input {
+  background: #38035c;
+  border: none;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 120%;
+  color: #ffffff;
+  height: 45px;
+  padding-left: 40px;
+}
+
+.depositBtn {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+}
+
+.depositBtn button {
+  border: none;
+  background: #230e2f;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 4.2399px;
+  min-width: 150px;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 120%;
+  color: #ffffff;
+  padding: 7px 0;
+}
+
+.betAmountSection input[type="number"] {
+  background: #230e2f;
+  border-radius: 10px;
+  border: none;
+}
+
+.lineSection label {
+  margin-bottom: 7px;
+}
+
+.lineSection button {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 19px;
+  color: #ffffff;
+  background: #230e2f;
+  border-radius: 10px;
+  padding: 0;
+  min-width: 37px;
+  height: 30px;
+}
+
+.change-seed-btn {
+  background: #230e2f;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 4.2399px;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 120%;
+  color: #ffffff;
+  border: none;
+  padding: 9.5px 22px;
+}
+.change-seed-btn:hover, .change-seed-btn:focus  {
+  background: #ffd200;
+  color: #0d0710;
+  border: none;
+}
+
+.tabSection nav {
+  display: flex;
+  justify-content: space-between;
+  border: 2px dotted #fff;
+}
+
+.tabSection nav button, .tabSection nav button:hover {
+  background-color: transparent;
+  border: none;
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 120%;
+  color: #ffffff;
+}
+
+.tabSection nav button.active,  .tabSection nav button:hover {
+  background: #ffd200;
+  color: #0d0710;
+}
+
+.fast-text {
+  margin-left: 35px;
+}
+
+
+/* custom swith button design */
+
+.betswitch, .fastModeSwitch {
+  position: relative;
+  line-height: 22px;
+}
+
+.betswitch input, .fastModeSwitch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.betswitch .slider, .fastModeSwitch .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 4px;
+  left: -30px;
+  right: 0;
+  bottom: 0;
+   border: 1px solid black;
+  border-radius: 2px;
+  -webkit-transition: .4s;
+  transition: .4s;
+   height: 15px;
+  width: 24px;
+}
+
+.scroll-wrapper {
+  display: flex;
+  overflow-x: auto;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: 10px;
+  background: #230e2f;
+}
+.scroll-wrapper .scroll-next,
+.scroll-wrapper .scroll-prev {
+  padding: 10px;
+  border-radius: 10px;
+  background: #230e2f;
+  border: none;
+}
+
+.scroll-prev {
+  left: 0;
+}
+
+.scroll-next {
+  right: 0;
+}
+
+.scroll-content {
+  display: flex;
+  justify-content: center;
+  padding: 6px;
+}
+
+
+.fastModeSwitch .slider {
+  left: 0px;
+}
+
+.betswitch .slider:before, .fastModeSwitch .slider:before {
+  position: absolute;
+  content: "";
+  height: 11px;
+  width: 10px;
+  left: 2px;
+  bottom: 1px;
+  background-color: black;
+  -webkit-transition: .4s;
+  transition: .4s;
+   border-radius: 2px;
+}
+
+
+.betswitch input:checked + .slider, .fastModeSwitch input:checked + .slider {
+  border: 1px solid #ffd200;
+  border-radius: 2px;
+}
+
+.betswitch input:checked + .slider:before, .fastModeSwitch input:checked + .slider:before {
+  -webkit-transform: translateX(10px);
+  -ms-transform: translateX(10px);
+  transform: translateX(10px);
+  background-color: #ffd200;
+}
+
+.bottom-content h2 {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 44px;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+  margin-top: 33px;
+}
+
+.bottom-content p {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #FFFFFF;
+  margin-bottom: 0;
+}
+
+@media screen and (min-width: 1400px) {
+  .game-background {
+    max-height: calc(100vh - 69px);
+  }
+}
+@media screen and (max-width: 1536px) {
+  .lineSection button {
+    min-width: 37px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .roulette-game-control {
+    padding: 48px 20px;
+  }
+
+  .lineSection button {
+    min-width: 33px;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .game-background .container > .row {
+    flex-direction: column-reverse;
+  }
+  .game-background {
+    max-height: calc(100vh - 102px);
+  }
+  #pixi-roulette-game canvas {
+    border-radius: 20px;
+  }
+  .roulette-pixi-container {
+    max-width: 539px;
+    margin: auto;
+  }
+  .roulette-pixi-box {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 99;
+    background: radial-gradient(#6602a9, #200135);
+    border-radius: 20px;
+    display: flex;
+    overflow: hidden;
+    transition: 300ms ease-in-out;
+    transform: scale(0);
+  }
+  .roulette-pixi-box.roulette-show {
+    transform: scale(1);
+  }
+}
+
+@media screen and (max-width: 768px){
+  .game-background{
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .game-background .container > .row {
+    flex-direction: column-reverse;
+  }
+
+  .roulette-game-control {
+    padding: 15px;
+  }
+  .bottom-content {
+    display: none;
+  }
+}
+@media screen and (max-width: 540px){
+  .nav-link {
+    padding: 0.5rem 0.5rem
+  }
+}
+.roulette-game-column {
+  background-color: rgba(0, 0, 0, 0.4);
+  position: relative;
+  z-index: 0;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+@media screen and (max-width: 992px){
+  .roulette-game-column {
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+  }
+  .roulette-game-control,
+  .roulette-game-column {
+    max-width: 539px;
+    margin: auto;
+  }
+}
+@media screen and (min-width: 992px){
+  .roulette-game-column::before {
+    content: '';
+    background-color: rgba(0, 0, 0, 0.4);
+    display: block;
+    width: 20px;
+    position: absolute;
+    bottom: 0;
+    top: 0;
+    left: -20px;
+    z-index: -1;
+  }
+  .tabSection,
+  .gameHeading,
+  .betAmountSection,
+  .lineSection,
+  .fastMode {
+    margin-bottom: 32px;
+  }
+  .roulette-game-column::before {
+    content: '';
+    background-color: rgba(0, 0, 0, 0.4);
+    display: block;
+    width: 20px;
+    position: absolute;
+    bottom: 0;
+    top: 0;
+    left: -20px;
+    z-index: -1;
+  }
+  .roulette-game-column {
+    box-shadow: 9px 10px 20px rgba(123, 14, 197, 0.302), -30px 10px 20px rgba(123, 14, 197, 0.302);
+  }
+  .roulette-game-control {
+    box-shadow: -9px 10px 20px rgba(123, 13, 196, 0.302);
+  }
+}
+body .container.wrapper {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  max-width: 1100px;
+  flex-direction: column;
+  transition: .3s ease;
+  align-self: center;
+}
+header .navbar .btn {
+  font-size: 1.5rem;
+}
+.roulette-result-box {
+  max-width: 120px;
+  font-size: 14px;
+  width: 100%;
+  background-color: #440073;
+  border-radius: 10px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+.roulette-result-store-item {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  background-color: #440073;
+  transition: 2s linear;
+  animation: show 600ms 100ms cubic-bezier(0.38, 0.97, 0.56, 0.76) forwards;
+  transform: rotateX(-90deg);
+  transform-origin: top center;
+}
+@keyframes show {
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.roulette-result-store-item:not(:last-child) {
+  margin-bottom: 0.5rem;
+}
+.roulette-result-store {
+  max-height: 235px;
+  overflow: auto;
+}
+.roulette-result-store-item:nth-child(2) {
+  opacity: 0.75 !important;
+}
+.roulette-result-store-item:nth-child(3) {
+  opacity: 0.5 !important;
+}
+.roulette-result-store-item:nth-child(4) {
+  opacity: 0.25 !important;
+}
+
+.colorBlack {
+  background-color: rgb(68, 0, 115);
+}
+.colorBlack:hover {
+background-color: rgb(102 0 173);
+}
+.colorRed {
+  background-color: rgb(255, 7, 76);
+}
+.colorRed:hover {
+background-color: rgb(255 63 117);
+}
+.colorZero {
+  background-color: rgb(65, 158, 63);
+}
+
+.undo-clear-section button {
+  padding: 4px;
+}
+
+.undo-clear-section button:hover:enabled {
+  background-color:rgb(102 0 173) !important;
+  border-radius: 5px;
+}

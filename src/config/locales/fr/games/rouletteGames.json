@@ -1,0 +1,47 @@
+{
+  "gameName": "roulette",
+  "labels": {
+    "chip": "Valeur de la puce :",
+    "amount": "Montant total",
+    "profitOnWin": "Gain net sur victoire",
+    "onWin": "Sur la victoire",
+    "onLoss": "En cas de perte",
+    "stopOnProfit": "Arrêtez-vous sur le profit",
+    "stopOnLoss": "Arrêter en cas de perte",
+    "fairness": "Justice",
+    "maxBet": "Pari maximum",
+    "play": "Jouer",
+    "startAutoBet": "Démarrer le pari automatique",
+    "stopAutoBet": "Arrêter le pari automatique",
+    "reset": "Réinitialiser",
+    "increaseBy": "Augmenté de:",
+    "undo": "annuler",
+    "clear": "Clair"
+  },
+  "tabs": {
+    "manual": "Manuel",
+    "auto": "Auto"
+  },
+  "inputs": {
+    "noOfBets": "Nombre de paris",
+    "auto": "Auto",
+    "half": "1/2",
+    "double": "2×",
+    "start": "Commencer",
+    "cancel": "Annuler"
+  },
+  "gameFooter": {
+    "titles": {
+      "setting": "Paramètres de jeu",
+      "theater": "Mode Théâtre",
+      "liveStats": "Statistiques en direct",
+      "favs": "Favoris"
+    },
+    "settingMenuList": {
+      "instantBet": "Pari instantané",
+      "animation": "Animations",
+      "gameInfo": "Informations sur le jeu"
+    },
+    "fairness": "Justice"
+  }
+}

@@ -1,0 +1,600 @@
+.reward-page {
+  color: var(--white);
+
+  .reward-profit-page {
+    display: flex;
+    width: 75%;
+    justify-content: space-between;
+    margin-top: 3rem;
+
+    .profit-detail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .profit-vip-status {
+        display: flex;
+        align-items: center;
+
+        .progress-bar-container {
+          width: 200px; /* Adjust width as needed */
+          height: 20px;
+          background-color: #222; /* Dark background color */
+          border-radius: 10px;
+          position: relative;
+          margin: 0 1rem;
+        }
+
+        .progress-bar {
+          height: 100%;
+          background-color: var(--secondaryButtonColor); /* Progress bar color */
+          border-radius: 10px;
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 50%; /* Adjust width for initial progress */
+          transition: width 0.3s ease; /* Smooth animation */
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  .reward-statistic-page {
+    margin-top: 2rem;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+
+    .reward-data {
+      width: 100%;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      .reward-top-row {
+        display: flex;
+        justify-content: space-between;
+        width: 60%;
+      }
+    }
+  }
+
+  .reward-bonus-page {
+    margin-top: 2rem;
+    display: flex;
+    // width: 75%;
+    // justify-content: space-between;
+
+    .bonus-data{
+      margin-left: 5rem;
+      margin-top: 2rem;
+
+      h3 {
+        font-size: 1.25rem;
+      }
+      
+      .bonus-row {
+        display: flex;
+        margin-top: 2.5rem;
+
+        div {
+          margin-right: 4rem;
+        }
+      }
+    }
+
+  }
+
+  .theme-card {
+    background: var(--gray-90);
+    border-radius: 0.5rem;
+    transition: transform 0.15s ease-out 0s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+
+    @media screen and (max-width: 767.98px) {
+      padding: 1rem;
+    }
+  }
+
+  .total-section {
+    .total-content-card {
+      display: flex;
+      flex-direction: column;
+      color: var(--white);
+
+      h4 {
+        color: var(--gray-40);
+        font-size: 0.875rem;
+        margin: 0;
+      }
+
+      p {
+        color: var(--white);
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      button {
+        background-color: var(--gray-80);
+        color: var(--gray-20);
+
+        &:hover {
+          color: var(--white);
+        }
+      }
+    }
+
+    .total-content-card-details {
+      @media screen and (max-width: 767.98px) {
+        width: 100%;
+
+        button {
+          width: 100%;
+        }
+      }
+    }
+
+    .total-reward {
+      @media screen and (max-width: 767.98px) {
+        width: 100%;
+        border-bottom: 1px solid var(--gray-80);
+        padding-bottom: .75rem;
+
+        .total-content-card-icon {
+          justify-content: center;
+        }
+      }
+
+      @media screen and (max-width: 575.98px) {
+        .total-content-card-icon {
+          justify-content: start;
+        }
+      }
+    }
+
+    .total-content-card-icon {
+      display: flex;
+
+      & img {
+        margin-right: 0.625rem;
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+
+      p {
+        color: var(--live-green);
+      }
+    }
+
+    .theme-card {
+      @media screen and (max-width: 767.98px) {
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  .reward-section {
+    background: var(--gray-90);
+    padding: 1.5rem;
+    border-radius: 0.625rem;
+
+    @media screen and (max-width: 767.98px) {
+      padding: 1rem;
+    }
+
+    .reward-slider-wrap {
+
+      .swiper {
+        margin: 0 -0.375rem;
+      }
+
+      .swiper-slide {
+        padding: 0 0.375rem;
+        width: 20%;
+        min-width: 210px;
+      }
+
+      .theme-card {
+        display: flex;
+        background: var(--darkGray);
+        align-items: center;
+        justify-content: space-between;
+        color: var(--white);
+        flex-direction: column;
+        min-height: 192px;
+        position: relative;
+        height: 100%;
+
+        &.active {
+          border: 2px solid var(--blue-300);
+          background: var(--gray-85);
+        }
+
+        .reward-action {
+          // position: absolute;
+          // transform: translate(-50%, -50%);
+          // top: 50%;
+          // left: 50%;
+          width: 100%;
+          padding: 0;
+          display: grid;
+          gap: 6px;
+          justify-content: center;
+          grid-template-columns: 1fr 1fr 1fr;
+          align-items: center;
+        }
+
+        .reward-claim {
+          height: 36px;
+          width: 36px;
+          border-radius: 100%;
+          padding: 10px;
+          background-color: #72f23810;
+        }
+
+        .reward-reject {
+          height: 36px;
+          width: 36px;
+          border-radius: 100%;
+          padding: 10px;
+          background-color: #FF494910;
+        }
+
+        .reward-progress {
+          height: 36px;
+          width: 36px;
+          border-radius: 100%;
+          padding: 10px;
+          background-color: var(--gray-85);
+
+          path {
+            fill: var(--gray-20);
+          }
+        }
+
+        .rewards-coin {
+          height: 36px;
+          width: 36px;
+          border-radius: 100%;
+          padding: 6.5px 11.01px;
+          border: 2px solid var(--live-green);
+          color: var(--live-green);
+        }
+      }
+    }
+
+    .reward-top {
+      h4 {
+        margin: 0;
+        color: var(--white);
+        font-size: 0.75rem;
+        text-align: center;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      p {
+        font-size: 0.75rem;
+        color: var(--gray-40);
+        font-weight: 400;
+
+        .highlight {
+          font-weight: 500;
+        }
+
+      }
+    }
+
+    .reward-bottom {
+      width: 100%;
+      text-align: center;
+
+      button {
+        min-height: 2.5rem !important;
+      }
+
+      p {
+        color: var(--gray-20);
+        font-weight: 500;
+      }
+    }
+
+    .reward-placeholder {
+      color: var(--gray-40);
+      font-size: 0.875rem;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 50%;
+    }
+
+    .reward-heading {
+      display: flex;
+      justify-content: space-between;
+
+      .reward-heading-left {
+        align-items: center;
+
+        @media screen and (max-width: 767.98px) {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        h4 {
+          font-weight: 700;
+          text-transform: uppercase;
+          color: var(--white);
+          font-size: 1rem;
+          margin-right: 0.5rem;
+          margin-bottom: 0;
+
+
+        }
+
+        h3 {
+          font-size: 1.125rem;
+          font-weight: 700;
+          color: var(--live-green);
+          margin: 0 .5rem 0 0;
+        }
+      }
+
+      p {
+        color: var(--gray-20);
+        font-size: 0.875rem;
+        margin: 0;
+        font-weight: 400;
+      }
+
+      .reward-heading-right {
+        margin-right: 4rem;
+
+        a {
+          font-size: 0.874rem;
+          font-weight: 700;
+          color: var(--blue-300);
+        }
+      }
+    }
+  }
+
+  .reward-rank-section {
+    padding-right: 6.5px;
+    margin-bottom: 4rem;
+
+    @media screen and (max-width: 767.98px) {
+      margin-bottom: 3rem;
+    }
+
+    .reward-rank-card {
+      background: var(--gray-90);
+      padding: 1.5rem;
+      border-radius: 0.625rem;
+      height: 100%;
+
+      @media screen and (max-width: 767.98px) {
+        flex-direction: column;
+        row-gap: 0.5rem;
+        padding: 1rem;
+
+      }
+
+      .reward-rank-left {
+        margin-right: 2rem;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-direction: column;
+
+        @media screen and (max-width: 767.98px) {
+          margin-right: 0rem;
+        }
+
+        h4 {
+          color: var(--white);
+          text-transform: uppercase;
+          font-weight: 700;
+          font-size: 1rem;
+          margin: 0;
+          padding-bottom: 0.313rem;
+        }
+
+        p {
+          color: var(--gray-40);
+          font-size: 0.875rem;
+          font-weight: 500;
+          margin-bottom: 0;
+
+          span {
+            color: var(--blue-300);
+          }
+        }
+
+        .rank-title {
+          font-size: 0.875rem;
+          font-weight: 600;
+        }
+
+        .reward-rank-chart {
+          img {
+            max-width: 180px;
+          }
+        }
+
+        .progress {
+          min-width: 100px;
+          height: 6px;
+          width: 100%;
+
+          .progress-bar {
+            background-color: var(--data-bg-color, --blue-300);
+          }
+        }
+      }
+
+      .reward-rank-right {
+        flex: 1;
+
+        .reward-rank-header {
+          h4 {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+          }
+
+          a {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--blue-300);
+            transition: color 0.3s;
+
+            &:hover {
+              color: var(--blue-400);
+            }
+          }
+        }
+
+        .reward-rank-right-card {
+          padding: 0.625rem 0;
+          margin-bottom: 0.313rem;
+
+          img {
+            margin-right: 0.625rem;
+            height: 2.5rem;
+            width: 2.5rem;
+          }
+
+          p {
+            color: var(--white);
+            font-size: 0.875rem;
+            margin: 0;
+          }
+
+          .reward-progress-wrap {
+            p {
+              padding-bottom: 0.313rem;
+              font-size: 0.874rem;
+            }
+          }
+
+          .btn {
+            height: auto;
+            min-height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            svg {
+              width: 1rem;
+              height: 1rem;
+              margin-right: 0.313rem;
+            }
+          }
+        }
+      }
+
+      .reward-rank-header {
+        h4 {
+          color: var(--white);
+          font-size: 0.874rem;
+          text-transform: uppercase;
+        }
+      }
+
+      .reward-category-icon {
+        text-align: center;
+        margin: 1rem 0;
+
+        img {
+          width: 150px;
+          margin: 0 auto;
+        }
+      }
+
+      &.rackback-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+
+        .btn {
+          height: auto;
+          min-height: 35px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          svg {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.313rem;
+          }
+        }
+      }
+    }
+
+    .rollback-card {
+      background: var(--gray-90);
+      padding: 1.125rem 1.5rem 1.5rem;
+      border-radius: 0.625rem;
+      height: 100%;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+
+      @media screen and (max-width: 767.98px) {
+        padding: .875rem 1rem 1rem;
+        min-height: 300px;
+      }
+
+      .reward-rank-header {
+        h4 {
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: var(--white);
+        }
+      }
+
+      .reward-category-icon {
+        text-align: center;
+        padding: 1rem 0.625rem;
+
+        img {
+          max-width: 196px;
+          margin: 0 auto;
+        }
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+
+        svg {
+          width: 1.25rem;
+          height: 1.25rem;
+          margin-right: 0.625rem;
+        }
+
+        .rollback-card-button-text {
+          padding-top: 3px;
+        }
+      }
+    }
+  }
+}

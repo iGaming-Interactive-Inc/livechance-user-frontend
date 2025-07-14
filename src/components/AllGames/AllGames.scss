@@ -1,0 +1,42 @@
+$small: 500px;
+$medium: 900px;
+$large: 1024px;
+
+.view-all-games-wrapper {
+    .heading {
+        p {
+            font-weight: 800;
+             font-size: 18px;
+        }
+        img {
+            transform: translateY(-2px);
+            margin-right: 10px;
+        }
+    }
+    .wrapper {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 20px 10px;
+        .casino-card {
+            min-height: 145px;
+        }
+        @media screen and (max-width: $small) {
+            grid-template-columns: repeat(2, 1fr);
+            .casino-card {
+                min-height: 120px;
+            }
+          }
+        @media screen and (min-width: $small) {
+            grid-template-columns: repeat(5, 1fr);
+        }
+        @media screen and (min-width: $medium) {
+            grid-template-columns: repeat(5, 1fr);
+            .casino-card {
+                min-height: 200px;
+            }
+        }
+        @media screen and (min-width: $large) {
+            grid-template-columns: repeat(8, 1fr);
+        }
+    }
+}

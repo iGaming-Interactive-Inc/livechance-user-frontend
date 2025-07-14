@@ -1,0 +1,171 @@
+body.landing-wrap-styles {
+  background: url('../../../public/assets//landingPage/banner-image-bg.png') var(--mainColor) !important;
+  background-repeat: no-repeat;
+  background-size: cover !important;
+  .email-landing-img {
+    // height: 250px;
+    object-fit: contain;
+    @media screen and (max-width: 768px) {
+      height: auto;
+      padding: 0 1rem;
+      width: 75%;
+    }
+  }
+  // .input-upcoming-subscription {
+  //   @media screen and (max-width: 768px) {
+  //     margin-bottom: 1rem;
+  //   }
+  // }
+  .btn-subscription-box {
+    @media screen and (max-width: 767px) {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      padding: 4px;
+      .btn-subscription {
+        font-size: 16px !important;
+      }
+    }
+    .btn-subscription {
+      background-color: #C728B7;
+      font-size: 1.2rem;
+      color: white;
+      height: 100%;
+      border-radius: 50em;
+      padding:  0.6rem 2.2rem;
+      font-weight: 600;
+      // @media screen and (max-width: 768px) {
+      //   font-size: 0.875rem;
+      // }
+      // box-shadow: 0px 0px 37.671234130859375px 0px #C728B799;
+      // box-shadow: 8px 8px 16px rgba(0,0,0, 0.2), inset -8px -8px 12px rgba(0,0,0, 0.2), inset 8px 8px 12px rgba(255, 255, 255, 0.4);
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+  @media screen and (min-width: 768px) {
+    .pe-md-12 {
+      padding-right: 12rem;
+    }
+  }
+  a {
+    color: #C728B7;
+    text-decoration: none;
+  }
+  .mb-80 {
+    margin-bottom: 5rem;
+  }
+  .landing-banner-card {
+    max-width: 333px;
+    opacity: 0.9;
+  }
+  .landing-banner-girl {
+    height: 100vh;
+    width: auto;
+    max-width: unset;
+    opacity: 0.9;
+    position: relative;
+    z-index: -1;
+    mix-blend-mode: screen;
+    @media screen and (max-width: 991px) {
+      position: fixed;
+      top: 30px;
+      left: 0;
+      opacity: 1;
+      object-fit: contain;
+      width: 100%;
+      height: auto;
+    }
+  }
+  // .landing-banner-girl-col {
+  //   @media screen {
+      
+  //   }
+  // }
+  .start-landing-container {
+    video {
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: screen;
+      @media screen and (max-width: 991px) {
+        width: 80%;
+      }
+      @media screen and (max-width: 767px) {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: auto;
+        width: 200px;
+      }
+    }
+  }
+  .email-landing-cross-icon {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    cursor: pointer;
+    // &:hover {
+      // opacity: .8;
+    // }
+  }
+  .form-section {
+    .form-group {
+      max-width: 450px;
+    }
+    .form-control {
+      font-weight: 500;
+      border-radius: 50em !important;
+      font-size: 0.875rem;
+      min-height: 48px;
+      @media screen and (min-width: 768px) {
+        font-size: 18px;
+      }
+      &::placeholder {
+        color: #6396c0;
+        font-size: 0.875rem;
+        @media screen and (min-width: 768px) {
+          font-size: 18px;
+        }
+      }
+    }
+    .form-label {
+      font-size: 18px;
+    }
+  }
+}
+.input-upcoming-subscription {
+  // @media screen and (min-width: 768px) {
+  //   min-height: 70px;
+  // }
+  border-radius: 50em !important;
+}
+// .skeleton {
+  // position: relative;
+  // overflow: hidden;
+  // &::before {
+  //   content: '';
+  //   background-color: transparent;
+  //   background-image: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 136, 235, 0.5), rgba(255, 255, 255, 0));
+  //   background-size: 40px 500%;
+  //   background-repeat: no-repeat;
+  //   background-position: left -40px top 0;
+  //   -webkit-animation: shine 2s ease infinite;
+  //   animation: shine 2s ease infinite;
+  //   position: absolute;
+  //   inset: 0;
+  //   height: 350%;
+  //   transform: rotateZ(45deg) translate(-20%, -25%);
+  // }
+// }
+@keyframes shine {
+  100% {
+    background-position: right -40px top 0;
+  }
+}
+// img {
+//   filter: blur(40px)
+// }

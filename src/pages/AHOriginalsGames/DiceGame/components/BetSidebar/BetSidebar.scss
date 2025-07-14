@@ -1,0 +1,46 @@
+.dice-game-wrap {
+  .bet-section {
+    width: 100%;
+    background-color: #001737;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+    height: auto;
+    @media screen and (min-width: 991px) {
+      height: calc(100vh - 165px);
+      max-width: 330px;
+      border-radius: 10px;
+    }
+    .logo-box {
+      background-color: var(--primaryDark);
+      border: 2px solid var(--aquaBlue);
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+      padding: 18px;
+    }
+    .form-box {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .img-box {
+      margin: 0 -1rem -1rem;
+      padding: 10px;
+
+      img {
+        width: 100%;
+        // filter: blur(20px);
+        // -webkit-filter: blur(20px);
+      }
+
+      @media screen and (max-width: 1199.98px) {
+        & {
+          display: none !important;
+        }
+      }
+    }
+  }
+  
+  .dice-bet {
+    font-size: 16px;
+    padding: 14px 30px;
+  }
+}

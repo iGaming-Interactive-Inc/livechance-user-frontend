@@ -1,0 +1,103 @@
+{
+  "profile": {
+    "title": "Détails personnels",
+    "fName": "Prénom",
+    "lname": "Nom de famille",
+    "userName": "Nom d'utilisateur",
+    "dob": "Date de naissance",
+    "email": "Adresse e-mail",
+    "phone": "Numéro de téléphone",
+    "change": "Changement",
+    "save": "Sauvegarder les modifications",
+    "password": "Mot de passe",
+    "submit": "Soumettre",
+    "UploadProfile": "Télécharger le profil",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "nouveau mot de passe",
+    "confirmPassword": "Confirmez le mot de passe",
+    "ScanQRCode": "Scanner le code QR",
+    "EnterSecretCode": "Entrez le code secret",
+    "errors": {
+      "firstName": {
+        "required": "Le prénom est requis.",
+        "pattern": "Veuillez saisir un nom valide.",
+        "minLength": "Minimum 3 caractères autorisés.",
+        "maxLength": "20 caractères maximum autorisés."
+      },
+      "lastName": {
+        "required": "Le nom de famille est requis.",
+        "pattern": "Veuillez saisir un nom valide.",
+        "minLength": "Minimum 3 caractères autorisés.",
+        "maxLength": "20 caractères maximum autorisés."
+      },
+      "changePasswordOld": {
+        "required": "L'ancien mot de passe est requis.",
+        "pattern": "Veuillez saisir un mot de passe valide.",
+        "minLength": "8 caractères minimum autorisés.",
+        "maxLength": "16 caractères maximum autorisés."
+      },
+      "changePasswordNew": {
+        "required": "Un nouveau mot de passe est requis.",
+        "pattern": "Veuillez saisir un mot de passe valide.",
+        "minLength": "8 caractères minimum autorisés.",
+        "maxLength": "16 caractères maximum autorisés.",
+        "passwordNotMatched": "Les mots de passe ne correspondent pas.",
+        "passwordMatched": "Le nouveau mot de passe ne peut pas être le même que le mot de passe actuel.",
+        "requiredConfirmPass": "Confirmer le mot de passe est requis."
+      },
+      "userName": {
+        "required": "Nom d'utilisateur est nécessaire.",
+        "pattern": "Veuillez saisir un nom valide.",
+        "minLength": "Minimum 3 caractères autorisés.",
+        "maxLength": "20 caractères maximum autorisés."
+      },
+      "dob": {
+        "required": "La date de naissance est obligatoire."
+      },
+      "email": {
+        "required": "Un e-mail est requis.",
+        "pattern": "Veuillez saisir une adresse e-mail valide.",
+        "minLength": "Minimum 3 caractères autorisés.",
+        "maxLength": "20 caractères maximum autorisés."
+      }
+    },
+    "messages": {
+      "profileUpdate": "Mise à jour du profil réussie.",
+      "changePassword": "Mot de passe mis à jour avec succès."
+    },
+    "profilePic": {
+      "profilePicUpload": "Télécharger l'image de profil"
+    },
+    "noNewChanges": "Impossible de mettre à jour le profil ! ",
+    "loggedInWithSocial": "Vous vous êtes connecté avec une connexion sociale."
+  },
+  "profileSideNavigator": {
+    "Sound": "Son",
+    "music": "Musique",
+    "profile": "Mon profil",
+    "betHistory": "Historique des paris",
+    "transactions": "Transactions",
+    "Deposit": "Dépôt",
+    "Withdraw": "Retirer",
+    "GameLimits": "Limites de jeu",
+    "Referral": "Référence",
+    "ChangePassword": "Changer le mot de passe",
+    "TermsConditions": "Conditions",
+    "LogOut": "Se déconnecter",
+    "ProvablyFair": "Prouvablement juste"
+  },
+  "WalletInfoSection": {
+    "notAvailable": "Pas disponible",
+    "realBalance": "Équilibre réel"
+  },
+  "GameLimits": {
+    "minimumBet": "Mise minimale",
+    "maximumBet": "Mise maximale",
+    "maxWinFor1Bet": "Gain maximum pour un pari"
+  },
+  "ProvablyFair": {
+    "subTitle": "Ce jeu utilise la technologie Provably Fair pour déterminer le résultat du jeu. ",
+    "maximumBet": "Mise maximale :",
+    "maxWinFor1Bet": "Gain maximum pour un pari"
+  }
+}

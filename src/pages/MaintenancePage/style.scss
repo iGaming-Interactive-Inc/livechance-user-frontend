@@ -1,0 +1,58 @@
+.maintenance-wrapper {
+    padding: 1.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+
+    .maintenance-code-icn {
+        margin: 0 0 1rem;
+
+        @media screen and (max-width:321px) {
+            height: 77px;
+            width: auto;
+        }
+    }
+
+    img.maintenace-img {
+        max-width: 100%;
+    }
+
+    .maintenance-card {
+        max-width: 28.375rem;
+        width: 100%;
+        margin: auto;
+        background: url('../../../public//assets/images/png//blur-img-bg.png') no-repeat;
+        background-position: center bottom;
+
+        @media screen and (max-width:767px) {
+            height: 100%;
+            background-image: none;
+        }
+
+        .maintenance-title-wrapp {
+            padding: 1.5rem 0 3.313rem;
+
+            h1 {
+                font-size: 1.5rem;
+                line-height: 1.2;
+                margin: 0 0 1rem;
+            }
+
+            p {
+                font-size: 1rem;
+                line-height: 1.25rem;
+                font-weight: 400;
+                color: var(--light-blue);
+            }
+        }
+
+        .secondary-btn-color {
+            @media screen and (max-width:767px) {
+                margin-top: auto;
+            }
+        }
+    }
+}

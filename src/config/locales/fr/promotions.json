@@ -1,0 +1,53 @@
+{
+  "promotions": {
+    "title": "Promotions",
+    "noLosingData": "Désolé, les promotions de bonus No Losing sont disponibles pour ",
+    "noDepositData": "Désolé, les promotions de bonus sans dépôt sont disponibles pour ",
+    "currency": " monnaie.",
+    "viewBtn": "Voir",
+    "claimSuccess": "Vous avez réclamé avec succès",
+    "availability": "Disponibilité: ",
+    "tab": {
+      "losing": "Perte de bonus",
+      "deposit": "Bonus de dépôt"
+    },
+    "depositBonusTable": {
+      "code": "Code",
+      "minDeposit": "Min. ",
+      "percentage": "Pourcentage",
+      "maxBonus": "Bonus maximum",
+      "rolloverMultipler": "Multiplicateur de roulement",
+      "maxRolloverPerBet": "Renversement maximum par pari",
+      "timeToAchieveRolloverTarget": "Temps nécessaire pour atteindre l'objectif de roulement"
+    },
+    "bonusCode": "CODE BONUS: ",
+    "lossesClaim": "Les pertes peuvent être réclamées pour (pendant la période de campagne) : ",
+    "losingBonusTable": {
+      "percentage": "Pourcentage",
+      "minLosingAmount": "Min. "
+    },
+    "bonusStatus": "Statut bonus : ",
+    "bonusAmount": "Montant de la prime : ",
+    "rolloverTarget": "Objectif de roulement : ",
+    "rolloverAchieved": "Roulement atteint : ",
+    "activatebtn": "ACTIVER",
+    "claimBtn": "RÉCLAMATION",
+    "cancelBtn": "ANNULER",
+    "backBtn": "DOS",
+    "bonus": "Prime",
+    "term&conditions": " Conditions",
+    "claimDepositBonus": {
+      "title": "Étapes pour réclamer le bonus de dépôt",
+      "1st": "Activer le code bonus",
+      "2nd": "Montant du dépôt dans le portefeuille",
+      "3rd": "Atteindre l'objectif de roulement pour réclamer le bonus"
+    },
+    "claimLosingBonus": {
+      "title": "Étapes pour réclamer le bonus de perte",
+      "1st": "Activer le code bonus",
+      "2nd": "Jouez à vos jeux préférés",
+      "3rd": "Cliquez sur \"Réclamer les pertes\" pour réclamer les pertes pendant la période de campagne"
+    },
+    "wentWrong": "Quelque chose s'est mal passé !"
+  }
+}

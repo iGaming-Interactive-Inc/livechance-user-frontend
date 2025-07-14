@@ -1,0 +1,306 @@
+
+/* ==========================================================================
+  LANGUAGES
+  ========================================================================== */
+
+const LANGUAGES = [
+  { label: 'English', languageCode: 'en' },
+  { label: 'German', languageCode: 'de' },
+  { label: 'Spanish', languageCode: 'es' },
+  { label: 'French', languageCode: 'fr' },
+  { label: 'Portuguese', languageCode: 'pt' },
+  { label: 'Russian', languageCode: 'ru' }
+]
+
+/* ==========================================================================
+  HTTP Method Types
+========================================================================== */
+const METHOD_TYPES = {
+  get: 'get',
+  post: 'post',
+  put: 'put',
+  delete: 'delete',
+  patch: 'patch'
+}
+
+/* ==========================================================================
+LocalStorage / Cookie data
+========================================================================== */
+const TOKEN = 'ah_authtoken'
+const ZEGO_CLOUD_TOKEN = 'ah_ZC_authtoken'
+const LANGUAGE = 'operator_language'
+const WALLET_SETTING = 'operator_walletSetting'
+const OPERATOR_ID = 'operator_id'
+const ROLE = 'operator_role'
+const DEFAULT_LIVE_STATS = { profit: 0, wins: 0, wagered: 0, losses: 0 }
+const IS_MP4_STREAM = 'ATOMIC_ROULETTE_IS_STREAM'
+const MP4_LINK = 'ATOMIC_ROULETTE_DEFAULT_STREAM_URL'
+
+/* ==========================================================================
+Operator Roles
+========================================================================== */
+const OPERATOR_ROLES = {
+  operator: 'OPERATOR',
+  operatorUser: 'OPERATOR_USER'
+}
+
+/* ==========================================================================
+Loader types
+========================================================================== */
+const LOADER = {
+  BUTTON: 'button',
+  CONTENT: 'content',
+  TABLE_CELL: 'tableCell'
+}
+
+/* ==========================================================================
+  TOASTER / NOTIFICATION Types
+========================================================================== */
+const TOASTER_TYPE = {
+  success: 'success',
+  error: 'error',
+  warning: 'warning',
+  info: 'info'
+}
+
+/* ==========================================================================
+  Loader Types
+========================================================================== */
+const LOADER_HANDLER_TYPES = {
+  page: 'pageLoader',
+  submit: 'submitButtonLoader',
+  table: 'tableLoader'
+}
+
+/* ==========================================================================
+  Table Cell Type
+========================================================================== */
+const TABLE_CELL_TYPE = {
+  status: 'status',
+  switch: 'switch',
+  button: 'button',
+  date: 'date',
+  text: 'text',
+  number: 'number',
+  default: 'default',
+  updateIconButton: 'updateIconButton',
+  deleteIconButton: 'deleteIconButton',
+  actionCell: 'actionCell'
+}
+
+/* ==========================================================================
+  All the navigation route Paths
+========================================================================== */
+
+const ROUTE_PATHS = {
+  HOME: '/',
+  HOME_SIGNUP: '/signUp',
+  LOGIN: '/login',
+  SIGNUP: '/signUp',
+  FEEDBACK: '/user/feedback',
+  PARTNER_PROGRAM: '/user/become-partner',
+  LOYALTY_PROGRAM: '/user/loyalty-program',
+  BLOG: '/blog',
+  LIVE_SUPPORT: '/live-support',
+  PROMOTION: '/promotion',
+  SPONSORSHIP: '/sponsorship',
+  PARTNER_TYPE: '/user/become-partner/partner/:id',
+  CRASH_GAME: '/casino/game/crash-game',
+  DICE_GAME: '/casino/game/dice-game',
+  DICE_GAME_DEMO: '/dice-game/demo',
+  MINE_GAME: '/mine-game',
+  VERIFY_EMAIL: '/verify/:userId/:verificationToken',
+  RESET_PASSWORD: '/reset-password/:userId/:resetToken',
+  ABOUT: '/about',
+  SITE_INFO: '/site-info/:pageName',
+  GAME_CATEGORY: '/casino/games/:gameCategory',
+  FAV_CATEGORY: '/games/favorites',
+  TERMS_AND_CONDITION: '/terms-condition',
+  SPORTS_BOOK: '/sports-book',
+  CASINO_GAMES: '/casino/play-game/:gameId/:gameCode',
+  SETTINGS: '/settings',
+  KYC: '/kyc',
+  TRANSACTIONS: '/transactions',
+  CASINO: '/casino',
+  BLACKJACK_GAME: '/casino/game/blackjack',
+  ALL_BLACKJACK_GAMES: '/casino/game/blackjack-category',
+  ALL_ROULETTE_GAMES: '/casino/game/roulette-category',
+  ROULETTE: '/casino/game/roulette',
+
+  REWARDS: '/rewards',
+
+  ATOMIC_ROULETTE: '/casino/game/atomic-roulette',
+  ATOMIC_ROULETTE_ROOMS_LIST: '/casino/game/atomic-roulette/list',
+  ATOMIC_ROULETTE_GAME: '/casino/game/atomic-roulette/:hostId/:streamId/game',
+
+  BACCARAT: '/casino/game/baccarat',
+  SLOTS: '/casino/game/video-slot',
+  GAME_SHOW: '/casino/game/game-show',
+  RECENTLY_PLAYED: '/games/recently-played',
+  PROFILE: {
+    ROOT: '/profile',
+    BET_HISTORY: '/profile/bet-history',
+    TRANSACTIONS: '/profile/transactions',
+    DEPOSIT: '/profile/deposit',
+    CASHOUT: '/profile/cashout',
+    GAME_LIMITS: '/profile/game-limits',
+    REFERRAL: '/profile/referral',
+    CHANGE_PASSWORD: '/profile/change-password'
+  },
+  FEEDBACK_PAGE: '/feedback',
+  MAINTENANCE_PAGE: '/maintenance'
+}
+
+/* ==========================================================================
+  DIALOG Types
+========================================================================== */
+const DIALOG_TYPE = {
+  add: 'add',
+  update: 'update',
+  delete: 'delete',
+  hide: ''
+}
+
+const DEFAULT_GAME_ID = {
+  CRASH: '1',
+  DICE: '2',
+  BLACKJACK: '3',
+  ROULETTE: '4',
+  ATOMIC_ROULETTE: '5'
+}
+const MAX_BET_COUNT = {
+  CRASH: 1
+}
+const MAX_INCREASED_BY_PERCENTAGE = {
+  CRASH: 1
+}
+const MIN_PAYOUT = {
+  CRASH: 1
+}
+const DEFAULT_SPORTS_BOOK_GAME_ID = 3
+
+const BET_RESULT = {
+  WON: 'won',
+  LOST: 'lost',
+  CANCELLED: 'cancelled'
+}
+
+const TABLE_TABS = {
+  AFTER_HOURS_ORIGINALS: 'after_hours_originals',
+  VIVA_ORIGINALS: 'viva-originals',
+  MY_BETS: 'my-bets',
+  CASINO: 'casino',
+  SPORTS_BOOK: 'sports-book'
+}
+
+export const CUSTOM_GAMES_ICONS = {
+  dice: '/assets/images/dice/dice-icon.svg',
+  crash: '/assets/images/casino/crash-table.svg'
+}
+
+export const PAGINATION_LIMIT = 10
+export const PAGINATION_LIMIT_FOR_ALL_BETS = 30
+export const DEFAULT_PAGE_CALLS = 10
+export const MIN_WITHDRAW_AMOUNT = 0.003
+export const WITHDRAW_FEES = 0.000006
+export const TAB_SELECTION = Object.freeze({
+  placed: Symbol('placed'),
+  previous: Symbol('previous')
+})
+
+export const BET_MODES = {
+  MANUAL: 'manual',
+  AUTO: 'auto',
+  STRATEGY: 'strategy'
+}
+
+const LANGUAGE_LIST = [
+  {
+    label: 'English',
+    code: 'en',
+    img: '/assets/images/stock-images/united-kingdom.jpg'
+  },
+  {
+    label: 'Spanish',
+    code: 'es',
+    img: '/assets/images/stock-images/spain-flag.png'
+  },
+  {
+    label: 'Portuguess',
+    code: 'pt',
+    img: '/assets/images/stock-images/portugal-flag.png'
+  },
+  {
+    label: 'Italian',
+    code: 'it',
+    img: '/assets/images/stock-images/italy-flag.png'
+  },
+  {
+    label: 'French',
+    code: 'fr',
+    img: '/assets/images/stock-images/france-flag.png'
+  }
+]
+
+// Export All constant variables
+export {
+  LANGUAGES,
+  TOASTER_TYPE,
+  TOKEN,
+  ZEGO_CLOUD_TOKEN,
+  LANGUAGE,
+  OPERATOR_ID,
+  ROLE,
+  OPERATOR_ROLES,
+  ROUTE_PATHS,
+  LOADER,
+  METHOD_TYPES,
+  LOADER_HANDLER_TYPES,
+  BET_RESULT,
+  TABLE_CELL_TYPE,
+  DIALOG_TYPE,
+  WALLET_SETTING,
+  DEFAULT_GAME_ID,
+  DEFAULT_SPORTS_BOOK_GAME_ID,
+  TABLE_TABS,
+  DEFAULT_LIVE_STATS,
+  MAX_BET_COUNT,
+  MAX_INCREASED_BY_PERCENTAGE,
+  MIN_PAYOUT,
+  LANGUAGE_LIST,
+  IS_MP4_STREAM,
+  MP4_LINK
+}
+
+export const PartnerProgramsTabs = [
+  {
+    id: 'investor',
+    name: 'Become An Investor',
+    path: 'investor'
+  },
+  {
+    id: 'affiliate',
+    name: 'Become An Affiliate',
+    path: 'affiliate'
+  }
+]
+
+export const BONUS_STATUS = Object.freeze({
+  ACTIVE: 'active',
+  CLAIMED: 'claimed',
+  CANCELLED: 'cancelled',
+  EXPIRED: 'expired',
+  FORFEIT: 'forfeit',
+  READY_TO_CLAIM: 'readyToClaim'
+})
+
+export const BONUS_TYPES = Object.freeze({
+  CASHBACK: 'cashback',
+  DAILY: 'daily',
+  WEEKLY: 'weekly',
+  REFERRAL: 'referral',
+  OTHER: 'other',
+  WEEKLY_SPLITTED: 'weeklysplitted'
+})
+
+export const DEFAULT_PRECISION = 2

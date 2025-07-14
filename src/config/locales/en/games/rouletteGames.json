@@ -1,0 +1,47 @@
+{
+	"gameName": "roulette",
+  "labels": {
+		"chip": "Chip Value:",
+    "amount": "Total Amount",
+    "profitOnWin": "Net Gain on Win",
+    "onWin": "On Win",
+    "onLoss": "On Loss",
+    "stopOnProfit": "Stop on Profit",
+    "stopOnLoss": "Stop on Loss",
+    "fairness": "Fairness",
+    "maxBet": "Max Bet",
+		"play": "Play",
+    "startAutoBet": "Start Autobet",
+    "stopAutoBet": "Stop Autobet",
+		"reset": "Reset",
+		"increaseBy": "Increase by:",
+		"undo": "Undo",
+		"clear": "Clear"
+  },
+  "tabs": {
+    "manual": "Manual",
+    "auto": "Auto"
+  },
+  "inputs": {
+    "noOfBets": "Number of bets",
+    "auto": "Auto",
+    "half": "1/2",
+    "double": "2×",
+    "start": "Start",
+    "cancel": "Cancel"
+  },
+	"gameFooter": {
+		"titles": {
+			"setting": "Game Settings",
+			"theater": "Theater Mode",
+			"liveStats": "Live Stats",
+			"favs": "Favorites"
+		},
+		"settingMenuList": {
+			"instantBet": "Instant Bet",
+			"animation": "Animations",
+			"gameInfo": "Game Info"
+		},
+		"fairness": "Fairness"
+	}
+}

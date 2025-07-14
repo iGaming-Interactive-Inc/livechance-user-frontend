@@ -1,0 +1,198 @@
+{
+  "login": "Sign In ",
+  "register": "Register",
+  "submit": "Submit",
+  "footer": {
+    "copyright": "| All Rights Reserved"
+  },
+  "signin": {
+    "title": "Sign In to your Account",
+    "username": "Email or Username",
+    "password": "Password",
+    "loginBtn": "Sign In",
+    "signUp": "Sign Up!",
+    "forgetPassword": "Forgot Password?",
+    "doNotHaveAccount": "Don't have an account? ",
+    "createAccount": "Register an Account",
+    "loginDescription": "AfterHours is protected by hCaptcha.",
+    "privacyPolicyBtn": "Privacy Policy",
+    "and": "and",
+    "termsBtn": "Terms of Service",
+    "apply": "apply",
+    "errors": {
+      "userName": {
+        "required": "*Please enter username.",
+        "minLength": "Minimum 4 characters allowed.",
+        "maxLength": "Maximum 20 characters allowed.",
+        "pattern": "Please enter valid username, only letters and numbers are allowed."
+      },
+      "password": {
+        "required": "*Password is required.",
+        "minLength": "Minimum 8 characters allowed.",
+        "maxLength": "Maximum 16 characters allowed.",
+        "pattern": "*Password should be 8 to 16 alphanumeric and special characters. It is case-sensitive."
+      },
+      "oldPassword": {
+        "required": "*Old Password is required."
+      },
+      "newPassword": {
+        "required": "*New Password is required."
+      },
+      "confirmNewPassword": {
+        "required": "*Confirm New Password is required.",
+        "shouldMatch": "*Password don't match"
+      }
+    },
+    "successfullyLoggedIn": "Successfully logged in.",
+    "resetMailSent": "Reset password email sent.",
+    "tryAgain": "Something went wrong!, Please try again.",
+    "resetPasswordUsernameErr": "Please enter username/email to reset password.",
+    "resetMailSentSuccessContent": "We sent you a reset password link on your email. Please check your email and reset your password."
+  },
+  "signUp": {
+    "title": "Register",
+    "username": "Username",
+    "email": "Email",
+    "dateOfBirth": "Date of Birth",
+    "promoCode": "Promo Code (Optional)",
+    "TermsConditions": "Terms & Conditions",
+    "WalletConnect": "Login with Wallet ",
+    "password": "Password",
+    "country": "Country",
+    "registerBtn": "signUp",
+    "createNewAccount": "Create New Account",
+    "confirmPassword": "Confirm Password",
+    "haveAccount": "Already have an account? ",
+    "loginBtn": "Sign In",
+    "loginDescription": "AfterHours is protected by hCaptcha.",
+    "privacyPolicyBtn": "Privacy Policy",
+    "and": "and",
+    "termsBtn": "Terms of Service",
+    "apply": "apply",
+    "errors": {
+      "userName": {
+        "required": "*Please enter username.",
+        "minLength": "Minimum 4 characters allowed.",
+        "maxLength": "Maximum 20 characters allowed.",
+        "pattern": "Please enter valid username, only letters and numbers are allowed."
+      },
+      "fullName": {
+        "required": "*Please enter full name.",
+        "pattern": "Please enter valid full name, only letters and numbers are allowed."
+      },
+      "email": {
+        "required": "*Please enter email.",
+        "minLength": "Minimum 4 characters allowed.",
+        "maxLength": "Maximum 20 characters allowed.",
+        "pattern": "Please enter valid email."
+      },
+      "password": {
+        "required": "*Password is required.",
+        "minLength": "Minimum 8 characters allowed.",
+        "pattern": "*Password should be 8 alphanumeric (upper and lower case) and special characters."
+      },
+      "dateOfBirth": {
+        "required": "*Date of birth is required."
+      },
+      "confirmPassword": {
+        "match": "Password must match."
+      }
+    },
+    "placeholder": {
+      "userName": "Your username must be 3-14 characters long.",
+      "email": "e.g. abc@gmail.com",
+      "password": "Min. 8 character with a number or symbol"
+    },
+    "somethingWentWrong": "Something went wrong!",
+    "registered": "Successfully registered.",
+    "confirmAge": "Please confirm you are 18 years old.",
+    "signUpFacebook": "Successfully signUp with Facebook.",
+    "cookiesConsent": "Please allow third party cookies from your browser's settings to use Social login.",
+    "registerEmailPopupContent": "We sent you a verification email. Please check your email and verify your account."
+  },
+  "forgetPass": {
+    "email": "Email",
+    "recoverBtn": "Recover Password"
+  },
+  "accountMenu": { },
+  "404": "404",
+  "pageNotFound": "We can't find the page you are looking for!",
+  "error": "Error",
+  "somethingWentWrong": "Something went wrong!",
+  "verifyEmail": {
+    "thankYou": "Thank You!",
+    "emailIsVerified": "Your email is verified.",
+    "goToLogin": "Go to Login page",
+    "wentWrong": "Something went wrong!",
+    "goToHome": "Go to Home page",
+    "successMsg": "Email successfully verified."
+  },
+  "gameCard": {
+    "title": "AfterHours Provably Fair Crypto Gambling Site"
+  },
+  "gameFilter": {
+    "lobby": "Lobby",
+    "liveCasino": "Live Casino",
+    "slots": "Featured Slots",
+    "shows": "Game Shows",
+    "original": "AfterHours Originals",
+    "allGames": "All Games"
+  },
+  "betsTable": {
+    "tableTabs": {
+      "myBets": "My Bets",
+      "allBets": "All Bets",
+      "highRoller": "High Rollers"
+    },
+    "tableHeading": {
+      "game": "Game",
+      "user": "User",
+      "betAmount": "Bet Amount",
+      "multiplier": "Multiplier",
+      "payout": "Payout"
+    },
+    "sideBetTableHeading": {
+      "game": "Game",
+      "player": "Player",
+      "bet": "Bet",
+      "multiplier": "Multiplier",
+      "win": "Win"
+    },
+    "noData": "No data Found"
+  },
+  "sideNavBar": {
+    "tabs": {
+      "casino": "Casino",
+      "sports": "Sports"
+    },
+    "casinoTabsList": {
+      "favorites": "Favorites",
+      "recent": "Recent",
+      "challenges": "Challenges",
+      "original": "AH Originals",
+      "exclusives": "AH Exclusives",
+      "slots": "Slots",
+      "live": "Live Casino",
+      "shows": "Game Shows",
+      "newReleases": "New Releases",
+      "buyIn": "Feature Buy-in",
+      "rtp": "Enhanced RTP",
+      "tables": "Table Games",
+      "blackjack": "Blackjack",
+      "baccarat": "Baccarat",
+      "roulette": "Roulette",
+      "atomicRoulette": "Atomic Roulette",
+      "sports": "Sports",
+      "promotions": "Promotions",
+      "sponsorships": "Sponsorships",
+      "blog": "Blog",
+      "liveSupport": "Live Support",
+      "feedback": "Feedback",
+      "partnerProgram": "Become a Partner",
+      "loyaltyProgram": "Loyalty Program"
+    },
+    "comingSoon": "Coming Soon",
+    "menu": "Menu"
+  },
+  "liveStats": "Live Stats"
+}

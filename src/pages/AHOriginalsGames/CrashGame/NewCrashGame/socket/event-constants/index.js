@@ -1,0 +1,6 @@
+export const CRASH_GAME_ROUND_STARTED = '/crash-game/roundStarted'
+export const CRASH_GAME_ROUND_STOPPED = '/crash-game/roundStopped'
+export const CRASH_GAME_ROUND_BETTING_HOLD = '/crash-game/roundBettingOnHold'
+export const WAITING_TIMER = '/crash-game/waitingTimer'
+export const GRAPH_TIMER = '/crash-game/graphTimer'
+export const CRASH_GAME_PLACED_BETS = '/crash-game/placedBets'

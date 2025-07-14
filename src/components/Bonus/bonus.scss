@@ -1,0 +1,26 @@
+
+// .modal-dialog {
+//   min-width: 700px;
+// }
+.reward-bonus-page {
+  margin-top: 2rem;
+  display: flex;
+  color: #ffffff;
+
+  .bonus-data{
+
+    h3 {
+      font-size: 1.25rem;
+    }
+    
+    .bonus-row {
+      display: flex;
+      margin-top: 2.5rem;
+
+      div {
+        margin-right: 4rem;
+      }
+    }
+  }
+
+}

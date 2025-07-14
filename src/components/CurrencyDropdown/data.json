@@ -1,0 +1,27 @@
+{
+  "fiatCurrency":[
+    {
+      "id":"1",
+      "code":"USD",
+      "img":""
+    },
+    {
+      "id":"2",
+      "code":"INR",
+      "img":""
+    },
+    
+    {
+      "id":"3",
+      "code":"GBP",
+      "img":""
+    },
+    {
+      "id":"4",
+      "code":"EUR",
+      "img":""
+    }
+
+  ]
+
+}

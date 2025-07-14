@@ -1,0 +1,20 @@
+{
+    "jackpotWinners": {
+        "noWinnerAvailable": "No winners Available",
+        "new": "New",
+        "header": "Jackpot Winner"
+    },
+    "jackpotDetails":{
+        "header": "Jackpot detail",
+        "campaignPeriod": "Campaign Period",
+        "from": "From",
+        "to": "To",
+        "bettingRule": "Betting Rule",
+        "minBetAmount": "Min bet amount",
+        "maxBetAmount": "Max bet amount",
+        "betPercentage": "Bet percentage",
+        "winningRuleHeader": "Winning Rule",
+        "winningRule":"Placing bets with higher bet amount will increase chances of winning.",
+        "profitRule":"If bet amount is between minBetAmount and maxBetAmount then betPercentage% of bet amount will be added to jackpot amount."
+    }
+}

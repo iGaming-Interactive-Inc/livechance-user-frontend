@@ -1,0 +1,93 @@
+{
+  "transaction": {
+    "title": "Transactions",
+    "betId": "ID de pari",
+    "user": "Utilisateur",
+    "payout": "Paiement",
+    "amount": "Montant",
+    "time": "Date",
+    "profit": "Profit",
+    "cashout": "Encaissement",
+    "bet": "Pari",
+    "multix": "Multi.x",
+    "win": "Gagner",
+    "fairness": "Justice",
+    "referFriend": "Référez un ami",
+    "total": "Paris totaux",
+    "wins": "Gagne",
+    "refresh": "Rafraîchir",
+    "filter": {
+      "topMultipliers": "Principaux multiplicateurs",
+      "HugeWins": "Énormes victoires",
+      "BiggestWins": "Plus grandes victoires",
+      "Multipliers": "Multiplicateurs"
+    },
+    "realBalance": "Équilibre réel"
+  },
+  "tabs": {
+    "myBets": "Mes paris",
+    "deposit": "Dépôt",
+    "cashout": "Encaissements",
+    "allbets": "Tous les paris",
+    "topbets": "Meilleurs paris",
+    "bonus": "Prime",
+    "jackpot": "Cagnotte",
+    "betHistory": "Historique des paris"
+  },
+  "depositWithdrawTX": {
+    "date": "Date",
+    "amount": "Montant",
+    "txId": "TxID",
+    "txType": "Type de transaction",
+    "status": "Statut",
+    "noData": "Pas de données disponibles."
+  },
+  "deposit": {
+    "title": "Dépôt",
+    "history": "Histoire",
+    "sub-title": "L'utilisateur ne peut pas déposer ou retirer de la monnaie fiduciaire. ",
+    "copyNotSupported": "Votre navigateur ne prend pas en charge la copie automatique dans le presse-papiers.\n",
+    "copied": "Adresse copiée.",
+    "addressCreated": "Adresse créée avec succès.",
+    "generateAddress": "Générer une adresse",
+    "warningText": "Veuillez NE PAS déposer par transfert inter-chaînes"
+  },
+  "withdraw": {
+    "title": "Retirer",
+    "sub-title": "L'utilisateur ne peut pas déposer ou retirer de la monnaie fiduciaire. ",
+    "noteDesc": "Veuillez vous assurer que vous n'entrez PAS l'adresse BEP2, BEP20 (BSC) en tant qu'adresse de retrait LTC.",
+    "note-Sublist": " Veuillez NE PAS retirer en tant que transfert inter-chaînes",
+    "history": "Histoire",
+    "withdrawBtn": "Demande de retrait",
+    "fees": "Frais de retrait {{fees}} {{token}}",
+    "withdrawPending": "Votre demande de retrait est en attente. ",
+    "enterFields": "Entrez le montant du retrait et l'adresse de votre portefeuille.",
+    "selectWallet": "Veuillez sélectionner le portefeuille à retirer.",
+    "amountField": {
+      "title": "Montant (min. 0,03 {{wallet.currency.code}})",
+      "placeholder": "0"
+    },
+    "addressField": {
+      "title": "Ton {{wallet.currency.code}} adresse",
+      "placeholder": "Tapez votre adresse"
+    },
+    "noBalance": "Pas assez d'équilibre.",
+    "minAmount": "Veuillez saisir un montant supérieur ou égal à {{min}} ."
+  },
+  "fiatCurrencyInfo": "L'utilisateur ne peut pas déposer ou retirer de la monnaie fiduciaire. ",
+  "pagination": {
+    "nextBtn": "Suivant",
+    "prevBtn": "Précédent"
+  },
+  "wentWrong": "Quelque chose s'est mal passé.",
+  "referral": {
+    "title": "Référence",
+    "sub-title": "Parrainez vos amis",
+    "earn": " Gagnez 150 ₹ chacun",
+    "referAndEarn": "Parrainez et gagnez un bonus pour chaque parrainage",
+    "referPara": " Si vous renvoyez ce code à n'importe quel utilisateur",
+    "ReferLink": "Lien de référence",
+    "CopyReferralCode": "Copier le code de parrainage",
+    "TotalRewards": "Récompense totale"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "gameName": "roulette",
+  "labels": {
+    "chip": "Valore del chip:",
+    "amount": "Importo totale",
+    "profitOnWin": "Guadagno netto sulla vittoria",
+    "onWin": "Sulla vittoria",
+    "onLoss": "Sulla perdita",
+    "stopOnProfit": "Stop al profitto",
+    "stopOnLoss": "Stop in caso di perdita",
+    "fairness": "Equità",
+    "maxBet": "Scommessa massima",
+    "play": "Giocare",
+    "startAutoBet": "Avvia la scommessa automatica",
+    "stopAutoBet": "Interrompi la scommessa automatica",
+    "reset": "Ripristina",
+    "increaseBy": "Aumenta di:",
+    "undo": "Disfare",
+    "clear": "Chiaro"
+  },
+  "tabs": {
+    "manual": "Manuale",
+    "auto": "Auto"
+  },
+  "inputs": {
+    "noOfBets": "Numero di scommesse",
+    "auto": "Auto",
+    "half": "1/2",
+    "double": "2×",
+    "start": "Inizio",
+    "cancel": "Annulla"
+  },
+  "gameFooter": {
+    "titles": {
+      "setting": "Impostazioni di gioco",
+      "theater": "Modalità teatro",
+      "liveStats": "Statistiche in tempo reale",
+      "favs": "Preferiti"
+    },
+    "settingMenuList": {
+      "instantBet": "Scommessa istantanea",
+      "animation": "Animazioni",
+      "gameInfo": "Informazioni del gioco"
+    },
+    "fairness": "Equità"
+  }
+}

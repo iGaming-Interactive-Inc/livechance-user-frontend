@@ -1,0 +1,25 @@
+{
+  "partnersTabs": {
+    "affiliate": "Affiliate",
+    "investor": "investor"
+  },
+  "formFields": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "company": "Company Name",
+    "comment": "Comment"
+  },
+  "errors": {
+    "firstName": "Please enter first name",
+    "lastName": "Please enter last name",
+    "email": {
+      "required": "*Please enter email.",
+      "minLength": "Minimum 4 characters allowed.",
+      "maxLength": "Maximum 20 characters allowed.",
+      "pattern": "Please enter valid email."
+    },
+    "company": "Please enter your company name",
+    "comment": "Please add your comment"
+  }
+}

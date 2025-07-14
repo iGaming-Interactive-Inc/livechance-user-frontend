@@ -1,0 +1,33 @@
+{
+	"input": {
+		"amount" : "Amount",
+		"half": "1/2",
+    "double": "2×",
+		"max": "Max"
+	},
+	"buttons": {
+		"hit": "Hit",
+		"stand": "Stand",
+		"split": "Split",
+		"double": "Double",
+		"insurance": "Insurance?",
+		"acceptInsurance": "Accept Insurance",
+		"noInsurance": "No Insurance",
+		"play": "Play"
+	},
+	"gameFooter": {
+		"titles": {
+			"setting": "Game Settings",
+			"theater": "Theater Mode",
+			"liveStats": "Live Stats",
+			"favs": "Favorites"
+		},
+		"settingMenuList": {
+			"instantBet": "Instant Bet",
+			"animation": "Animations",
+			"maxBet": "Max Bet",
+			"gameInfo": "Game Info"
+		},
+		"fairness": "Fairness"
+	}
+}

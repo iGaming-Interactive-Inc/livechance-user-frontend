@@ -1,0 +1,100 @@
+{
+	"gameFooter": {
+		"settingMenuList": {
+			"instantBet": "Instant Bet",
+			"animation": "Animations",
+			"maxBet": "Max Bet",
+			"gameInfo": "Game Info"
+		},
+		"titles": {
+			"setting": "Game Settings",
+			"theater": "Theater Mode",
+			"liveStats": "Live Stats",
+			"favs": "Favorites"
+		},
+		"buttons": {
+			"fairness": "Fairness"
+		}
+	},
+	"aboutCurrentGame": {
+		"originals": "AfterHours Originals",
+		"bigWinsTable": {
+			"rank": "Rank",
+			"user": "User",
+			"date": "Date",
+			"bet": "Bet",
+			"multi": "Multiplier",
+			"payout": "Payout",
+			"noData": "No data found"
+		}
+	},
+	"gameInfoSection": {
+		"title": "Rules",
+		"dice": {
+			"rule1": "Only roll outcomes that hit the green area are winners.",
+			"rule2": "Players are prohibited from using their own dice.",
+			"rule3": "Absolutely no hufflepuffs allowed.",
+			"rule4": "Dice game max bet amount is {{gameMaxBet}}"
+		},
+		"crash": {
+			"rule1": "The minimum crash point is at the x1.00 multiplier.",
+			"rule2": "The maximum crash point is at the x1,000,000.00 multiplier.",
+			"rule3": "The minimum cash out is at the x1.01 multiplier.",
+			"rule4": "Crash game max bet amount is {{gameMaxBet}}"
+		},
+		"roulette": {
+			"rule1": "Bets can be placed directly on any tile, but can’t be placed on the lines to split between outcomes.",
+			"rule2": "There is only one possible green outcome, therefore reducing the house edge from traditional roulette."
+		},
+		"blackjack": {
+			"rule1":"Unlimited decks in play",
+			"rule2":"Insurance is an optional side bet only available when the dealers reveals an Ace face card.",
+			"rule3":"If both the player and the dealer have natural blackjack, then the result is a push.",
+			"rule4":"If the dealer has natural blackjack, game concludes and insurance is paid if taken.",
+			"rule5":"You can only split once.",
+			"rule6":"You cannot hit on split aces.",
+			"rule7":"You can double on any first two cards.",
+			"rule8":"You can double on a split.",
+			"rule9":"Dealer stands on soft 17."
+		}
+	},
+  "fairnessContent": {
+    "messages": {
+      "copyNotSupported": "Copy not supported.",
+      "copied": "Text copied."
+    },
+    "tabs": {
+      "seeds": "Seeds",
+      "verify": "Verify"
+    },
+    "labels": {
+      "lastSeed": "Last Bet Client Seed",
+      "lastCrash": "Last Bet Crash Rate",
+      "lastHash": "Last Bet Round Hash",
+      "lastServerSeed": "Last Bet Server Seed",
+      "rotateSeed": "Rotate Seed Pair",
+      "newSeed": "New Client Seed",
+      "change": "Change",
+      "roundSign": "Current Round signature",
+      "newServerSeed": "Next Server Seed (Hashed)",
+      "dealer": "Dealer",
+      "player": "Player",
+      "roundSignature": "Round Signature -",
+      "game": "Game",
+      "clientSeed": "Client Seed",
+			"roundHash": "Round Hash",
+			"serverSeed": "Server Seed"
+    }
+  },
+	"maxPopup": {
+		"content": "Are you sure you want to enable the max bet button?",
+		"btn": "Enable"
+	},
+	"liveStatsContent": {
+		"bets": "Bets",
+		"profit": "Profit",
+		"wagered": "Wagered",
+		"win": "Wins",
+		"losses": "Losses"
+	}
+}

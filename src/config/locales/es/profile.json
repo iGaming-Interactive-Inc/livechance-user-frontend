@@ -1,0 +1,213 @@
+{
+  "404": "404",
+  "level": {
+    "grand": "GRANDIOSO",
+    "major": "IMPORTANTE",
+    "minor": "MENOR",
+    "mini": "MINI"
+  },
+  "bannerContent": {
+    "winDaily": "Gana $1000 diarios ",
+    "contest": "Concursos ahora ",
+    "join": "¡Únete a nuestro concurso de apuestas diarias y conviértete en el héroe!  ",
+    "playNow": "Reproducir ahora",
+    "title": "Gana el premio mayor",
+    "content": "Juega más",
+    "gameName": "JUEGO DE CHOQUE",
+    "gameDesc": "Juega más"
+  },
+  "partners": "Socios",
+  "games": {
+    "goldenDragon": "Dragón dorado",
+    "crashGame": "juego de choque",
+    "dice": "Dado",
+    "hilo": "hilo"
+  },
+  "allBets": {
+    "title": "Todas las apuestas",
+    "betId": "ID de apuesta",
+    "user": "Usuario",
+    "payout": "Pagar",
+    "amount": "Cantidad",
+    "time": "Tiempo",
+    "profit": "Ganancia"
+  },
+  "login": "Acceso",
+  "register": "Registro",
+  "LoginwithOtp": "Iniciar sesión con Otp",
+  "EnterLoginOtp": "Entrar Otp de inicio de sesión",
+  "submit": "Entregar",
+  "footer": {
+    "aboutUs": "Sobre nosotros",
+    "faq": "preguntas frecuentes",
+    "sitePolicy": "Política del sitio",
+    "responsibleGambling": "Juego Responsable",
+    "terms": "Términos y condiciones",
+    "copyright": "LÍNEA CRIPTO 2022. "
+  },
+  "signin": {
+    "title": "Acceso",
+    "username": "Nombre de usuario / Correo electrónico",
+    "password": "Contraseña",
+    "loginBtn": "Acceso",
+    "signUp": "¡Inscribirse!",
+    "forgetPassword": "¿Has olvidado tu contraseña?",
+    "doNotHaveAccount": "¿No tienes una cuenta? ",
+    "createAccount": "Crear una cuenta",
+    "loginDescription": "En ocasiones, AfterHours puede enviarle ofertas gratuitas y promociones especiales por correo electrónico o SMS. ",
+    "errors": {
+      "userName": {
+        "required": "*Por favor ingrese nombre de usuario.",
+        "minLength": "Mínimo 4 caracteres permitidos.",
+        "maxLength": "Se permite un máximo de 20 caracteres.",
+        "pattern": "Ingrese un nombre de usuario válido, solo se permiten letras y números."
+      },
+      "password": {
+        "required": "*Se requiere pasaporte.",
+        "minLength": "Mínimo 8 caracteres permitidos.",
+        "maxLength": "Máximo de 16 caracteres permitidos.",
+        "pattern": "*La contraseña debe tener de 8 a 16 caracteres alfanuméricos y especiales. "
+      }
+    },
+    "successfullyLoggedIn": "Iniciado sesión con éxito.",
+    "resetMailSent": "Correo electrónico de restablecimiento de contraseña enviado.",
+    "tryAgain": "Algo salió mal. Por favor, vuelva a intentarlo.",
+    "resetPasswordUsernameErr": "Ingrese el nombre de usuario/correo electrónico para restablecer la contraseña.",
+    "resetMailSentSuccessContent": "Le enviamos un enlace para restablecer la contraseña en su correo electrónico. "
+  },
+  "signUp": {
+    "title": "Registro",
+    "username": "Nombre de usuario",
+    "email": "Correo electrónico",
+    "TermsConditions": "Términos",
+    "WalletConnect": "Iniciar sesión con Monedero ",
+    "password": "Contraseña",
+    "18plus": "Soy mayor de 18 años y acepto los Términos de servicio",
+    "registerBtn": "Inscribirse",
+    "useSocialAccount": "O usa una cuenta social",
+    "facebook": " Facebook",
+    "google": " Google",
+    "haveAccount": "¿Tener una cuenta? ",
+    "loginBtn": "Acceso",
+    "errors": {
+      "userName": {
+        "required": "*Por favor ingrese nombre de usuario.",
+        "minLength": "Mínimo 4 caracteres permitidos.",
+        "maxLength": "Se permite un máximo de 20 caracteres.",
+        "pattern": "Ingrese un nombre de usuario válido, solo se permiten letras y números."
+      },
+      "email": {
+        "required": "*Por favor ingrese correo electrónico.",
+        "minLength": "Mínimo 4 caracteres permitidos.",
+        "maxLength": "Se permite un máximo de 20 caracteres.",
+        "pattern": "Por favor introduzca un correo electrónico válido."
+      },
+      "password": {
+        "required": "*Se requiere pasaporte.",
+        "minLength": "Mínimo 8 caracteres permitidos.",
+        "maxLength": "Máximo de 16 caracteres permitidos.",
+        "pattern": "*La contraseña debe tener de 8 a 16 caracteres alfanuméricos y especiales. "
+      }
+    },
+    "placeholder": {
+      "userName": "mín. ",
+      "email": "p.ej. ",
+      "password": "mín. "
+    },
+    "somethingWentWrong": "¡Algo salió mal!",
+    "signUpGoogle": "Registrarse con éxito en Google.",
+    "registered": "Registrado exitosamente.",
+    "confirmAge": "Confirma que tienes 18 años.",
+    "signUpFacebook": "Registrarse con éxito en Facebook.",
+    "cookiesConsent": "Permita las cookies de terceros desde la configuración de su navegador para usar el inicio de sesión social.",
+    "registerEmailPopupContent": "Te enviamos un correo electrónico de verificación. "
+  },
+  "accountMenu": {
+    "deposit": "Depósito",
+    "cashout": "retiro",
+    "jackpotWinners": "Ganadores del premio mayor",
+    "transactions": "Actas",
+    "promotions": "Promociones",
+    "profile": "Perfil",
+    "logout": "Cerrar sesión",
+    "Sound": "Sonido",
+    "music": "Música",
+    "withdraw": "Retirar"
+  },
+  "pageNotFound": "¡No podemos encontrar la página que estás buscando!",
+  "error": "Error",
+  "somethingWentWrong": "¡Algo salió mal!",
+  "verifyEmail": {
+    "thankYou": "¡Gracias!",
+    "emailIsVerified": "Su correo electrónico está verificado.",
+    "goToLogin": "Ir a la página de inicio de sesión",
+    "wentWrong": "¡Algo salió mal!",
+    "goToHome": "Ir a la página de inicio",
+    "successMsg": "Correo electrónico verificado con éxito."
+  },
+  "gameCard": {
+    "title": "Sitio de apuestas criptográficas Provably Fair de AfterHours"
+  },
+  "bonusSection": {
+    "title": "JUEGO DE BITS",
+    "span_text": "presenta los más generosos y variados",
+    "bonuses": "Bonos",
+    "subtitle-text": "Juega con placer y obtén recompensas adicionales durante el juego. ",
+    "heading-text": "Bonos de AfterHours",
+    "desc": "Como el mejor casino de Bitcoin, AfterHours tiene un elaborado sistema de generosos bonos. "
+  },
+  "JoiningBonus": {
+    "title": "Bono de unión",
+    "button": "Reclama ahora",
+    "desc": "Dichos bonos alientan a los jugadores de casino en línea a apostar usando Bitcoin u otras criptomonedas. "
+  },
+  "depositBonus": {
+    "title": "Bono de depósito",
+    "button": "Depósito",
+    "desc": "Dichos bonos alientan a los jugadores de casino en línea a apostar usando Bitcoin u otras criptomonedas. "
+  },
+  "refferBonus": {
+    "title": "Bono de recomendación",
+    "button": "Depósito",
+    "desc": "Dichos bonos alientan a los jugadores de casino en línea a apostar usando Bitcoin u otras criptomonedas. "
+  },
+  "aboutSection": {
+    "title": "¿Qué es AfterHours",
+    "span_text1": " AfterHours es un sitio de casino de Bitcoin innovador, creado con nuevos conceptos de juego en línea en mente. ",
+    "span_text2": "El casino en línea le permite jugar sus juegos favoritos de forma gratuita o con criptomonedas. ",
+    "span_text3": " En este mundo virtual de apuestas con Bitcoin, puede disfrutar de muchas oportunidades: jugar sus juegos de casino favoritos, obtener bonificaciones, participar en concursos y promociones."
+  },
+  "verifiedSection": {
+    "title": "Software verificado y con licencia",
+    "span_text1": "No copiamos ni adoptamos software de otros sitios web. "
+  },
+  "faqSection": {
+    "title": "Preguntas frecuentes de los jugadores",
+    "forgetPassword": {
+      "title": "Olvidé mi contraseña.",
+      "desc": "No proporcionó una dirección de correo electrónico de recuperación para su cuenta. "
+    },
+    "MyDepositCredited": {
+      "title": "Mi depósito no ha sido acreditado.",
+      "desc": " Contenido de marcador de posición para este acordeón, que pretende demostrar la clase. "
+    }
+  },
+  "SupportedCurrency": {
+    "title": "Moneda admitida",
+    "span_text1": "No copiamos ni adoptamos software de otros sitios web. "
+  },
+  "CarouselSection": {
+    "title": "ACCIDENTE DE HODL",
+    "subTitle": " Juega más juegos y ten la oportunidad de ganar. "
+  },
+  "WalletSetting": {
+    "title": "Configuración de billetera",
+    "hideZero": "Ocultar saldos cero",
+    "hideZeroInfo": "Su saldo cero no aparecerá en su billetera",
+    "displayFiat": "Mostrar criptografía en fiat",
+    "displayFiatInfo": "Todas las apuestas",
+    "noteForApprox": "Tenga en cuenta que estas son aproximaciones de moneda.",
+    "save": "Ahorrar",
+    "noWalletFound": "No se encontró la billetera"
+  }
+}

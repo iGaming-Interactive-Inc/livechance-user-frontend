@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+
+.bg-color {
+	background: linear-gradient(-45deg, #000510 0%, #001236 20%, #000510 80%);
+	min-height: 780px;
+	padding: 5rem 0;
+
+	.center-content {
+		min-width: 475px;
+		margin: 44px 0;
+		@media screen and (max-width: 574.99px) {
+			min-width: 100%;
+			width: 100%;
+		}
+
+		ul {
+			padding: 20px;
+			background-color: #0A1A34;
+			border-radius: 12px;
+			margin-bottom: 0;
+
+			li {
+				align-items: center;
+				margin-bottom: 18px;
+				p {
+					font-size: 20px;
+					font-weight: bold;
+					width: 60%;
+					text-align: left;
+					font-family: "Source Sans 3", serif;
+					position: relative;
+					margin-bottom: 0;
+					@media screen and (max-width: 574.98px) {
+						font-size: 12px;
+					}
+					&::after{
+						content: " : ";
+						right: 60px;
+						top: 0;
+						bottom: 0;
+						position: absolute;
+					}
+				}
+
+				div.custom-select-dropdown {
+					width: 40%;
+
+					input,
+					select {
+						width: 100%;
+						color: var(--white);
+						font-size: 20px;
+						background-color: #1F3477;
+						border-radius: 8px;
+						border: none;
+						padding: 7px 12px;						
+						font-family: "Source Sans 3", serif;
+						height: 40px;
+						&:focus {
+							outline: none;
+						}
+					}
+				}
+			}
+		}
+
+		.check-box {
+			input {
+				height: 22px;
+				width: 22px;
+				border-radius: 5px;
+			}
+
+			label {
+				font-size: 16px;
+				color: var(--white);
+
+				a {
+					color: var(--white);
+					text-decoration: underline;
+				}
+			}
+		}
+	}
+
+	.check-box {
+		label span::after {
+			content: '✔';
+			color: #fff;
+			font-size: 14px;
+			position: absolute;
+			top: 2px;
+			left: 4px;
+			display: none;
+		}
+
+		input[type="checkbox"] {
+			display: none;
+		}
+		label {
+			display: inline-flex;
+			align-items: center;
+			cursor: pointer;
+		}
+
+		label span {
+			width: 22px;
+			height: 22px;
+			border-radius: 5px;
+			display: inline-block;
+			position: relative;
+			background-color: white;
+			transition: background-color 0.3s, border-color 0.3s;
+			margin-right: 6px;			
+		}
+
+		label span::after {
+			content: '';
+			width: 6px;
+			height: 12px;
+			border: solid #000;
+			border-width: 0 2px 2px 0;
+			position: absolute;
+			top: 4px;
+			left: 8px;
+			transform: rotate(45deg);
+			display: none;
+		}
+
+		/* Add styles for the checked state */
+		input[type="checkbox"]:checked+label span {
+			background-color: #00E0EA;
+			border-color: #00E0EA;			
+		}
+
+		input[type="checkbox"]:checked+label span::after {
+			display: block;
+		}
+	}
+
+}
+
+.playNowBtn {
+	background-color: #00E0EA;
+	font-size: 20px;
+	font-weight: bold;
+	padding: 9px 20px;
+	margin-top: 24px;
+	border: none;
+	border-radius: 8px;
+	@media screen and (max-width: 574.98px) {
+		font-size: 15px;
+	}
+}
