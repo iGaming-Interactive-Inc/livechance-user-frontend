@@ -56,7 +56,7 @@ const HighlightedBetsSection = () => {
 
   return (
     <section className='bets-table-section'>
-      <div className='container px-0'>
+      <div className=''>
         <div className='bet-table-card'>
           <div className='d-flex justify-content-between flex-wrap'>
             <ul className='nav' id='ex1' role='tablist'>

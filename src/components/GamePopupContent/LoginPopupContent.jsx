@@ -134,16 +134,16 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
                     {showPassword
                       ? (
                         <FontAwesomeIcon icon={faEyeSlash} />
-                        )
+                      )
                       : (
                         <FontAwesomeIcon icon={faEye} />
-                        )}
+                      )}
                   </button>
                 </span>
               </div>
               {errors && errors.password && (
                 <ErrorMessage
-                  className='text-danger error-msg login-input small'
+                  className='text-danger error-msg login-input'
                   message={errors.password.message}
                 />
               )}
@@ -151,19 +151,19 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
           </div>
           <div className='col-sm-12'>
             <div className='btn-box mt-2'>
-              <button type='submit' className='btn secondary-btn-color w-100' disabled={loading}>
+              <button type='submit' className='w-100 common-btn' disabled={loading}>
                 {loading
                   ? (
                     <Loader component={LOADER.BUTTON} />
-                    )
+                  )
                   : (
-                      t('signin.loginBtn')
-                    )}
+                    t('signin.loginBtn')
+                  )}
               </button>
             </div>
           </div>
         </div>
-        <div className='col-sm-12'>
+        {/* <div className='col-sm-12'>
           <div className='text-center forgot-btn-wrap'>
             <button
               type='button'
@@ -175,9 +175,9 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
               {t('signin.forgetPassword')}
             </button>
           </div>
-        </div>
+        </div> */}
         <div className='col-sm-12'>
-          <p className='pera-text mb-2'>
+          <p className='pera-text mb-0'>
             <span className='mx-1'>{t('signin.doNotHaveAccount')}</span>
             <button
               type='button'
@@ -189,16 +189,11 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
               {t('signin.createAccount')}
             </button>
           </p>
-          <p className='pera-text pera-text2 mb-0'>
-            <span className='mx-1 captcha-txt'>{t('signin.loginDescription')}</span>
-            <button type='button' className='btn text-btn fw-light' onClick={handleRedirectToTnC}>
-              {t('signin.privacyPolicyBtn')}
-            </button> <br />
-            <span className='mx-1  fw-light'>and</span>
-            <button type='button' className='btn text-btn fw-light' onClick={handleRedirectToTnC}>
-              Terms of Service
-            </button>
-            <span className='mx-1'>apply</span>
+          <p className='auth-bottom mb-0'>
+            LiveChance is protected by hCaptcha.
+          </p>
+          <p className='auth-bottom mb-0'>
+            Privacy Policy and <a href='#' onClick={handleRedirectToTnC}> Terms of Service apply. </a>
           </p>
         </div>
       </div>

@@ -10,7 +10,7 @@ const GamePopup = ({ id, handleClose, title, modalContentClass, handleCloseModal
         <div className={`modal-content ${modalContentClass || ''}`}>
           <div className='modal-header'>
             <div className='modal-brand'>
-              <img src='/assets/images/logo/logo-1.png' alt='brand' />
+              <img src='/assets/images/logo/logo.svg' alt='brand logo' />
             </div>
 
             <button
@@ -25,7 +25,6 @@ const GamePopup = ({ id, handleClose, title, modalContentClass, handleCloseModal
           </div>
           <div className='modal-body'>
             <h5 className='modal-title' id='exampleModalLabel'>
-              <UserCircleIcn />
               {title}
             </h5>
 

@@ -754,7 +754,7 @@ const BlackjackGame = () => {
                               </button>
                             </div>
                           </>
-                          )
+                        )
                         : (
                           <>
                             <div className='col-12' style={{ marginBottom: '-1rem' }}>
@@ -771,7 +771,7 @@ const BlackjackGame = () => {
                               </button>
                             </div>
                           </>
-                          )}
+                        )}
                     </div>
                   </div>
                   <div className='col-sm-12 main-column'>
@@ -865,16 +865,16 @@ const BlackjackGame = () => {
               </button>
             </div>
             <div className='logo-box'>
-              <img src='/assets/images/logo/logo-1.png' className='img-fluid d-block mx-auto' alt='Brand Logo' />
+              <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
             </div>
             <div className='btn-box'>
               <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.fairness')}</button>
             </div>
           </div>
           <AboutCurrentGame currentGame='Blackjack' />
-          <div className='game-bet-list-mobile'>
-            <HighlightedBetsSection />
-          </div>
+        </div>
+        <div className='game-bet-list-mobile'>
+          <HighlightedBetsSection />
         </div>
       </section>
 
@@ -903,7 +903,7 @@ const BlackjackGame = () => {
           dispatch={dispatch}
           addToast={addToast}
           currentGame='BlackJack'
-          generateClientSeed={() => {}}
+          generateClientSeed={() => { }}
         />
       </GamePopup>
     </main>

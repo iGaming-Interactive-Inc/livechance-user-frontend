@@ -558,7 +558,7 @@ body {
 				}
 				min-width: 3rem;
 				&:hover {
-					color: var(--whiteColor);
+					color: var(--white);
 				}
 			}
 			.light-input {
@@ -586,7 +586,7 @@ body {
 			background-color: var(--crashBlueColor);
 			&:hover {
 				background-color: var(--primaryDarkColor);
-				color: var(--whiteColor);
+				color: var(--white);
 			}
 		}
 		.cashout-container {

@@ -60,14 +60,16 @@ const HomeProviderSection = () => {
 
   return (
     <section className='game-slider-section all-game-slider-section'>
-      <div className='container'>
+      <div className=''>
         <div className='casino-game provider-section'>
-          <h1 className='section-title section-icon-title'>
-            <span className='icon'>
-              <CircleRightArrow />
-            </span>
-            <span className='text'>Our Providers</span>
-          </h1>
+          <div className='game-heading'>
+            <h1 className='section-title section-icon-title'>
+              <span className='icon'>
+                <CircleRightArrow />
+              </span>
+              <span className='text'>Our Providers</span>
+            </h1>
+          </div>
           <Slider {...gameSlider}>
             {providers?.rows?.length > 0 && providers?.rows?.filter(provider => provider?.status)?.map((provider, i) => {
               // const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]

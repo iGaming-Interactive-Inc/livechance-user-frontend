@@ -39,10 +39,32 @@
   }
 }
 
+body[data-att="dark"] .copyright-section {
+  background: pink;
+}
+
 footer {
   overflow: hidden;
   padding: 2rem 0;
-  margin-top: 2.5rem;
+  margin-top: 1rem;
+  background-color: #020922;
+  border-radius: .3125rem;
+
+  .footer-wrapper {
+    width: 590px;
+    margin: 0 auto;
+
+    .footer-quick-links {
+      a {
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 16px;
+        line-height: 24px;
+        color: #E8EDFF;
+        text-decoration: none;
+      }
+    }
+  }
 
   @media screen and (max-width: 767.98px) {
     & {
@@ -64,12 +86,12 @@ footer {
       margin-bottom: 1rem;
 
       img {
-        width: 10rem;
+        width: 18rem;
       }
     }
 
     .pera-text {
-      color: var(--whiteColor);
+      color: var(--white);
       text-align: center;
       font-size: 0.875rem;
       font-weight: 400;

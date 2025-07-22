@@ -21,6 +21,7 @@ const homeSlider = {
 const HomeBannerSection = () => {
   const dispatch = useDispatch()
   const [banners, setBanners] = useState([])
+  console.log('✌️banners --->', banners);
   const { homeBanner } = useSelector(state => state.gameSetting)
 
   const fetchBanners = useCallback(async () => {
@@ -44,22 +45,22 @@ const HomeBannerSection = () => {
 
   return (
     <section className='home-banner-section'>
-      <div className='container'>
+      <div className=''>
         <Slider {...homeSlider}>
           {banners?.length > 0
             ? (
-                banners.map((banner) => (
-                  <a href={banner?.redirectUrl} target='_blank' className='img-box' key={banner.id} rel='noreferrer'>
-                    <LazyLoadImage src={banner?.imageUrl} className='img-fluid desktop-banner' alt='Img' />
-                    <LazyLoadImage src={banner?.mobileImageUrl || '/assets/images/stock-images/mobile-home-banner-img.png'} className='img-fluid mobile-banner' alt='Img' />
-                  </a>
-                ))
-              )
+              banners.map((banner) => (
+                <a href={banner?.redirectUrl} target='_blank' className='img-box' key={banner.id} rel='noreferrer'>
+                  <LazyLoadImage src={banner?.imageUrl} className='img-fluid desktop-banner' alt='Img' />
+                  <LazyLoadImage src={banner?.mobileImageUrl || '/assets/images/stock-images/mobile-home-banner-img.png'} className='img-fluid mobile-banner' alt='Img' />
+                </a>
+              ))
+            )
             : (
               <div className='img-loader'>
                 <Loader component={LOADER.TABLE_CELL} />
               </div>
-              )}
+            )}
         </Slider>
       </div>
     </section>

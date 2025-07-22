@@ -1,11 +1,7 @@
 import React, { useEffect } from 'react'
-// import { useTranslation } from 'react-i18next'
-// import { GameFilter } from './homeFilterList'
 import { useDispatch, useSelector } from 'react-redux'
 import { getAllCasinoCategory } from '../../redux-store/redux/thunk/Games/casinoGame'
-import { HeaderSearchIcon } from '../../icons'
-// import Slider from 'react-slick'
-// import { settings } from '../../helpers/slidersSettings'
+import { HeaderSearchIcon, LiveIcon } from '../../icons'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { setShowSearchPopup } from '../../redux-store/redux-slices/settings'
@@ -33,7 +29,7 @@ const HomeFilterSection = ({ selectedFilter, setSelectedFilter }) => {
   }, [])
 
   return (
-    <section className='container'>
+    <section className=''>
       <div className='lobby-search-filter'>
         <button
           className={`btn btn-primary search-btn position-relative ${showSearchPopup ? 'active' : ''}`}
@@ -41,34 +37,33 @@ const HomeFilterSection = ({ selectedFilter, setSelectedFilter }) => {
         >
           <input type='search' placeholder='Search Game' readOnly />
           <div className='icon'>
-            <HeaderSearchIcon fill='var(--gray-20)' />
+            <HeaderSearchIcon fill='#00E0EA' />
           </div>
         </button>
       </div>
-      {/* <div className='home-filter-section'>
-        <div>
-          <div className='home-filter-nav'>
-            <Slider {...chategorySettings}>
-              {GameFilter.slice(4, 6)?.map((filter) => (
-                <a href='#' className={`nav-link d-flex ${selectedFilter === filter.id ? 'active' : ''}`} key={filter.id} onClick={() => handleTabChange(filter.id)}>
-                  <span className='icon'>
-                    {filter.icon}
-                  </span>
-                  <span className='text'>{t(filter.name)}</span>
-                </a>
-              ))}
-              {casinoCategories?.map((filter) => (
-                <a href='#' className={`nav-link d-flex ${selectedFilter === filter.gameCategory ? 'active' : ''}`} key={filter.id} onClick={() => handleTabChange(filter.gameCategory)}>
-                  <span className='icon'>
-                    <LiveCasinoIcon />
-                  </span>
-                  <span className='text'>{filter.gameCategory}</span>
-                </a>
-              ))}
-            </Slider>
-          </div>
+      <div className='atomic-roulette d-flex justify-content-between align-items-center'>
+        <div className='atomic-content'>
+          <h2>
+            LIVE
+            <span>
+              Atomic Roulette <sup>BET</sup>
+            </span>
+          </h2>
+          <p className='m-0'>
+            Live Player Auto-Roulette synced to the Atomic Clock.
+          </p>
+          <button className='common-btn w-100 border-0 mb-2'>
+            Play Now
+          </button>
+          <button className='live-btn bg-transparent w-100 d-flex justify-content-center align-items-center gap-2'>
+            <LiveIcon /> Go Live
+          </button>
         </div>
-      </div> */}
+
+        <div className='atomic-img'>
+          <img src="/assets/images/atomic-process.png" alt='atomic process' />
+        </div>
+      </div>
     </section>
   )
 }

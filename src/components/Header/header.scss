@@ -1,420 +1,491 @@
+// header {
+//   width: 100%;
+//   background: var(--headerBg);
+//   .account-btn {
+//     padding: 0 8px;
+
+//     .account-btn-mid-content {
+//       filter: invert(1);
+//       width: 1.4rem;
+//     }
+//   }
+
+//   .search-btn {
+//     width: inherit !important;
+//   }
+
+//   .desktop-btn {
+//     svg {
+//       fill: var(--text-color);
+
+//       path {
+//         fill: var(--text-color);
+//       }
+//     }
+//   }
+
+//   &.main-home-page {
+//     box-shadow: rgba(0, 0, 0, 0.25) 0px 3px 6px, rgba(0, 0, 0, 0.40) 0px 3px 6px;
+//   }
+
+//   &.sticky-top {
+//     z-index: 1100;
+//   }
+
+//   @media screen and (max-width: 767.98px) {
+//     & {
+//       height: 3.875rem;
+//     }
+//   }
+
+//   .navbar {
+
+//     .sub-text {
+//       font-size: 15px;
+//       font-weight: 700;
+//       color: var(--secondaryButtonColor);
+//     }
+
+//     .navbar-brand {
+
+//       @media screen and (max-width: 767.98px) {
+//         margin-right: 0;
+//       }
+
+//       .desktop-logo {
+//         width: 10rem;
+//         display: block;
+//       }
+
+//       .mobile-logo {
+//         width: 3.363rem;
+//         display: none;
+//       }
+
+//       @media screen and (max-width: 991.98px) {
+//         & {
+//           .desktop-logo {
+//             display: none;
+//           }
+
+//           .mobile-logo {
+//             display: block;
+//           }
+//         }
+//       }
+
+//       @media screen and (max-width: 767.98px) {
+//         & {
+//           .mobile-logo {
+//             width: 2.5rem;
+//             transform: scale(1.4);
+//             -webkit-transform: scale(1.4);
+//             -moz-transform: scale(1.4);
+//             -ms-transform: scale(1.4);
+//             -o-transform: scale(1.4);
+//           }
+//         }
+//       }
+//     }
+
+//     .wallet-wrap {
+
+//       @media screen and (max-width: 767.98px) {
+//         margin-left: auto;
+//         flex: 1;
+//       }
+
+//       .wallet-btn {
+//         @media screen and (max-width: 575.98px) {
+//           padding: 0.25rem 0.625rem;
+//         }
+//       }
+
+//       .btn-box {
+//         display: flex;
+//         justify-content: baseline;
+
+//         @media screen and (max-width:767px) {
+//           gap: 1rem;
+//           justify-content: space-between;
+
+//         }
+
+//         @media screen and (max-width:320.8px) {
+//           gap: 0;
+//         }
+
+//         .dropdown {
+//           .dropdown-menu {
+//             min-width: 8rem;
+//             left: 50% !important;
+//             transform: translate(-50%, 41px) !important;
+//             -webkit-transform: translate(-50%, 41px) !important;
+//             -moz-transform: translate(-50%, 41px) !important;
+//             -ms-transform: translate(-50%, 41px) !important;
+//             -o-transform: translate(-50%, 41px) !important;
+//             inset: 0px auto auto 0px;
+//             margin: 0px;
+
+//             @media screen and(max-width: 575.98px) {
+//               & {
+//                 transform: translate(-50%, 33px) !important;
+//                 -webkit-transform: translate(-50%, 33px) !important;
+//                 -moz-transform: translate(-50%, 33px) !important;
+//                 -ms-transform: translate(-50%, 33px) !important;
+//                 -o-transform: translate(-50%, 33px) !important;
+//               }
+//             }
+//           }
+
+
+//           .btn {
+//             display: flex;
+//             justify-content: center;
+//             align-items: center;
+//             gap: 0.25rem;
+//             color: var(--text-color);
+//             font-weight: 500;
+
+//             &:hover,
+//             &:focus,
+//             &:active,
+//             &.active {}
+
+//             .icon {
+//               display: flex;
+//               justify-content: center;
+//               align-items: center;
+
+//               img {
+//                 width: 0.875rem;
+//                 height: 0.875rem;
+//               }
+//             }
+
+//             svg {
+//               min-height: 22px;
+//             }
+
+//             .header-dollar-icons {
+//               width: 1.625rem;
+//               height: 1.625rem;
+//               margin-right: 0.25rem;
+
+//               @media screen and (max-width:'767px') {
+//                 width: 1rem;
+//                 height: 1rem;
+//               }
+//             }
+
+//             &[aria-expanded="true"] {
+//               svg {
+//                 transform: scale(-1);
+//                 -webkit-transform: scale(-1);
+//                 -moz-transform: scale(-1);
+//                 -ms-transform: scale(-1);
+//                 -o-transform: scale(-1);
+//               }
+//             }
+
+//             &:hover {
+//               background-color: transparent;
+//             }
+
+//             @media screen and (max-width: 767.98px) {
+//               & {
+//                 font-size: 0.875rem;
+//                 flex-direction: row-reverse;
+//                 gap: 0;
+
+//                 svg.svg-inline--fa {
+//                   display: none;
+//                 }
+//               }
+//             }
+//           }
+
+//           &+.btn {
+
+//             .icon {
+//               display: none;
+//             }
+
+//             @media screen and (max-width: 767.98px) {
+//               & {
+//                 .text {
+//                   display: none;
+//                 }
+
+//                 .icon {
+//                   display: block;
+//                 }
+//               }
+//             }
+//           }
+//         }
+
+//         .wallet-btn {
+//           line-height: 22px;
+//           background-color: hsla(350, 48%, 57%, 0.8);
+//           border-radius: 0.2rem;
+//         }
+//       }
+
+//       .header-wrallet-btn {
+//         line-height: 22px;
+//         box-shadow: var(--btn-hover-shadow);
+//         padding-inline: 1rem;
+
+//         @media screen and (max-width:767px) {
+//           padding-inline: 0.75rem;
+
+//         }
+//       }
+
+//     }
+
+//     .menu-wrap {
+//       .btn-box {
+//         display: flex;
+//         justify-content: flex-end;
+//         align-items: center;
+//         gap: 0.5rem;
+
+//         @media screen and (max-width: 767.98px) {
+//           gap: 0.25rem;
+
+//           & {
+//             .desktop-btn {
+//               display: none;
+//             }
+//           }
+//         }
+
+//         .after-logged-btn {
+//           padding: 0.438rem;
+//           width: 2rem !important;
+//           height: 2rem;
+//           border-radius: 0.313rem;
+
+//           @media screen and (max-width: 320.98px) {
+//             width: 1.35rem !important;
+//             height: 1.35rem;
+//             padding: 0.138rem;
+//           }
+
+//           svg {
+//             fill: var(--text-color);
+//             width: 1.125rem;
+//             height: 1.125rem;
+
+//             path {
+//               fill: var(--text-color);
+//             }
+
+//             @media screen and (max-width: 767.98px) {
+//               width: 1rem;
+//               height: 1rem;
+//             }
+//           }
+
+//           &:hover {
+//             svg {
+//               fill: var(--header-bg) !important;
+
+//               path {
+//                 fill: var(--header-bg) !important;
+//               }
+//             }
+
+//           }
+
+//           &.notification-btn {
+//             svg {
+//               width: 0.875rem;
+//               height: auto;
+//             }
+//           }
+//         }
+//       }
+//     }
+
+//     .btn {
+//       @media screen and (max-width: 575.98px) {}
+//     }
+
+//     .navbar-container {
+//       flex-wrap: nowrap;
+//       gap: 0.25rem;
+
+//       @media screen and (max-width: 767px) {}
+//     }
+//   }
+// }
+
+
+// .search-dilog {
+//   max-width: 43.5rem;
+//   width: 100%;
+//   margin: 5rem auto 1rem;
+
+//   @media screen and (max-width:767.98px) {
+//     margin: 3.75rem auto;
+//     max-width: 100%;
+//   }
+
+//   .search-container {
+//     margin-left: 0;
+//     min-height: auto;
+//     padding: 1.25rem;
+
+//     @media screen and (max-width:767.98px) {
+//       padding: 1rem;
+//     }
+//   }
+
+//   .global-casino-section .card-group {
+//     grid-template-columns: repeat(5, minmax(0, 1fr));
+
+//     @media screen and (max-width:767.98px) {
+//       grid-template-columns: repeat(4, minmax(0, 1fr));
+//     }
+//   }
+
+
+//   .search-modal {
+//     background-color: rgba(7, 16, 50, 0.95) !important;
+//     border-color: rgba(7, 16, 50, 0.95) !important;
+
+//     .shrink-container {
+//       max-width: 100%;
+//     }
+
+//     .search-modal-wrap {
+//       padding: 2rem;
+
+//       @media screen and (max-width: 1199.98px) {
+//         padding: 2rem 2rem 5rem 2rem;
+//       }
+
+
+//     }
+//   }
+// }
+
+// .btn-close {
+//   position: absolute;
+//   height: 1rem;
+//   width: 1rem;
+//   right: 0.313rem;
+//   top: 0.313rem;
+//   border-radius: 100%;
+//   background: var(--gray-80);
+//   z-index: 1;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   background: #ffffff;
+
+//   @media screen and (max-width: 767.98px) {
+//     right: 0.625rem;
+//     top: 0.625rem;
+//   }
+
+//   &:hover {
+//     opacity: 1;
+//   }
+
+//   svg {
+//     width: 0.625rem;
+//     height: 0.625rem;
+//   }
+// }
+
+// .popupHide {
+//   display: none !important;
+// }
+
 header {
-  width: 100%;
-  height: 4.875rem;
-  background: var(--header-bg);
-  z-index: 1100;
+  background-color: var(--headerBg);
+  height: 60px;
+  padding: 0 1.25rem;
 
-  .account-btn {
-    padding: 0 8px;
+  .btn-box {
+    button {
+      color: var(--Gray-White, #E8EDFF);
+      text-align: center;
+      font-family: Montserrat;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 27px;
+      border-radius: 8px;
+      padding: 0;
 
-    .account-btn-mid-content {
-      filter: invert(1);
-      width: 1.4rem;
-    }
-  }
+      svg {
+        max-width: 18px;
+      }
 
-  .search-btn {
-    width: inherit !important;
-  }
-
-  .desktop-btn {
-    svg {
-      fill: var(--text-color);
-
-      path {
-        fill: var(--text-color);
+      &.signUp-btn {
+        color: var(--black);
+        font-weight: 700;
+        background: var(--buttonBg);
+        padding: .375rem 1.875rem;
       }
     }
   }
 
-  &.main-home-page {
-    box-shadow: rgba(0, 0, 0, 0.25) 0px 3px 6px, rgba(0, 0, 0, 0.40) 0px 3px 6px;
-  }
+  .wallet-section {
+    ul {
+      cursor: pointer;
 
-  &.sticky-top {
-    z-index: 1100;
-  }
+      li {
+        padding: .4375rem 1.6875rem;
+        border: 1px solid #00E0EA40;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0%;
+        gap: 8px;
 
-  @media screen and (max-width: 767.98px) {
-    & {
-      height: 3.875rem;
-    }
-  }
-
-  .navbar {
-
-    .sub-text {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--secondaryButtonColor);
-    }
-
-    .navbar-brand {
-
-      @media screen and (max-width: 767.98px) {
-        margin-right: 0;
-      }
-
-      .desktop-logo {
-        width: 10rem;
-        display: block;
-      }
-
-      .mobile-logo {
-        width: 3.363rem;
-        display: none;
-      }
-
-      @media screen and (max-width: 991.98px) {
-        & {
-          .desktop-logo {
-            display: none;
-          }
-
-          .mobile-logo {
-            display: block;
-          }
+        svg {
+          backdrop-filter: blur(78px);
+          background-color: #000;
         }
-      }
 
-      @media screen and (max-width: 767.98px) {
-        & {
-          .mobile-logo {
-            width: 2.5rem;
-            transform: scale(1.4);
-            -webkit-transform: scale(1.4);
-            -moz-transform: scale(1.4);
-            -ms-transform: scale(1.4);
-            -o-transform: scale(1.4);
-          }
+        @media screen and (max-width: 767px) {
+          font-size: 13px;
+          padding: 0 .875rem;
+        }
+
+        &:not(:last-child) {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+
+        &:not(:first-child) {
+          border-top-left-radius: 0;
+          border-bottom-left-radius: 0;
+          border-left: 0;
+        }
+
+        &.activeIndex {
+          background-color: #34C77940;
+          border-color: #00E0EA40;
         }
       }
     }
 
-    .wallet-wrap {
+    .plus-icon {
+      background-color: var(--buttonBg);
+      padding: .5rem 1.25rem;
+      border-radius: var(--borderRadius8);
 
-      @media screen and (max-width: 767.98px) {
-        margin-left: auto;
-        flex: 1;
-      }
-
-      .wallet-btn {
-        @media screen and (max-width: 575.98px) {
-          padding: 0.25rem 0.625rem;
-        }
-      }
-
-      .btn-box {
-        display: flex;
-        justify-content: baseline;
-
-        @media screen and (max-width:767px) {
-          gap: 1rem;
-          justify-content: space-between;
-
-        }
-
-        @media screen and (max-width:320.8px) {
-          gap: 0;
-        }
-
-        .dropdown {
-          .dropdown-menu {
-            min-width: 8rem;
-            left: 50% !important;
-            transform: translate(-50%, 41px) !important;
-            -webkit-transform: translate(-50%, 41px) !important;
-            -moz-transform: translate(-50%, 41px) !important;
-            -ms-transform: translate(-50%, 41px) !important;
-            -o-transform: translate(-50%, 41px) !important;
-            inset: 0px auto auto 0px;
-            margin: 0px;
-
-            @media screen and (max-width: 575.98px) {
-              & {
-                transform: translate(-50%, 33px) !important;
-                -webkit-transform: translate(-50%, 33px) !important;
-                -moz-transform: translate(-50%, 33px) !important;
-                -ms-transform: translate(-50%, 33px) !important;
-                -o-transform: translate(-50%, 33px) !important;
-              }
-            }
-          }
-
-
-          .btn {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0.25rem;
-            color: var(--text-color);
-            font-weight: 500;
-
-            &:hover,
-            &:focus,
-            &:active,
-            &.active {}
-
-            .icon {
-              display: flex;
-              justify-content: center;
-              align-items: center;
-
-              img {
-                width: 0.875rem;
-                height: 0.875rem;
-              }
-            }
-
-            svg {
-              min-height: 22px;
-            }
-
-            .header-dollar-icons {
-              width: 1.625rem;
-              height: 1.625rem;
-              margin-right: 0.25rem;
-
-              @media screen and (max-width:'767px') {
-                width: 1rem;
-                height: 1rem;
-              }
-            }
-
-            &[aria-expanded="true"] {
-              svg {
-                transform: scale(-1);
-                -webkit-transform: scale(-1);
-                -moz-transform: scale(-1);
-                -ms-transform: scale(-1);
-                -o-transform: scale(-1);
-              }
-            }
-
-            &:hover {
-              background-color: transparent;
-            }
-
-            @media screen and (max-width: 767.98px) {
-              & {
-                font-size: 0.875rem;
-                flex-direction: row-reverse;
-                gap: 0;
-
-                svg.svg-inline--fa {
-                  display: none;
-                }
-              }
-            }
-          }
-
-          &+.btn {
-
-            .icon {
-              display: none;
-            }
-
-            @media screen and (max-width: 767.98px) {
-              & {
-                .text {
-                  display: none;
-                }
-
-                .icon {
-                  display: block;
-                }
-              }
-            }
-          }
-        }
-
-        .wallet-btn {
-          line-height: 22px;
-          background-color: hsla(350, 48%, 57%, 0.8);
-          border-radius: 0.2rem;
-        }
-      }
-
-      .header-wrallet-btn {
-        line-height: 22px;
-        box-shadow: var(--btn-hover-shadow);
-        padding-inline: 1rem;
-
-        @media screen and (max-width:767px) {
-          padding-inline: 0.75rem;
-
-        }
-      }
-
-    }
-
-    .menu-wrap {
-      .btn-box {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 0.5rem;
-
-        @media screen and (max-width: 767.98px) {
-          gap: 0.25rem;
-
-          & {
-            .desktop-btn {
-              display: none;
-            }
-          }
-        }
-
-        .after-logged-btn {
-          padding: 0.438rem;
-          width: 2rem !important;
-          height: 2rem;
-          border-radius: 0.313rem;
-
-          @media screen and (max-width: 320.98px) {
-            width: 1.35rem !important;
-            height: 1.35rem;
-            padding: 0.138rem;
-          }
-
-          svg {
-            fill: var(--text-color);
-            width: 1.125rem;
-            height: 1.125rem;
-
-            path {
-              fill: var(--text-color);
-            }
-
-            @media screen and (max-width: 767.98px) {
-              width: 1rem;
-              height: 1rem;
-            }
-          }
-
-          &:hover {
-            svg {
-              fill: var(--header-bg) !important;
-
-              path {
-                fill: var(--header-bg) !important;
-              }
-            }
-
-          }
-
-          &.notification-btn {
-            svg {
-              width: 0.875rem;
-              height: auto;
-            }
-          }
-        }
+      @media screen and (max-width: 767px) {
+        padding: .25rem .625rem;
       }
     }
-
-    .btn {
-      @media screen and (max-width: 575.98px) {}
-    }
-
-    .signUp-btn {
-      min-width: 8.25rem;
-
-      @media screen and (max-width: 320.98px) {
-        min-width: 6.25rem;
-      }
-
-    }
-
-
-    .navbar-container {
-      flex-wrap: nowrap;
-      gap: 0.25rem;
-
-      @media screen and (max-width: 767px) {}
-    }
   }
-}
-
-
-.search-dilog {
-  max-width: 43.5rem;
-  width: 100%;
-  margin: 5rem auto 1rem;
-
-  @media screen and (max-width:767.98px) {
-    margin: 3.75rem auto;
-    max-width: 100%;
-  }
-
-  .search-container {
-    margin-left: 0;
-    min-height: auto;
-    padding: 1.25rem;
-
-    @media screen and (max-width:767.98px) {
-      padding: 1rem;
-    }
-  }
-
-  .global-casino-section .card-group {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-
-    @media screen and (max-width:767.98px) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-
-  .search-modal {
-    background-color: rgba(7, 16, 50, 0.95) !important;
-    border-color: rgba(7, 16, 50, 0.95) !important;
-
-    .shrink-container {
-      max-width: 100%;
-    }
-
-    .search-modal-wrap {
-      padding: 2rem;
-
-      @media screen and (max-width: 1199.98px) {
-        padding: 2rem 2rem 5rem 2rem;
-      }
-
-
-    }
-  }
-}
-
-.btn-close {
-  position: absolute;
-  height: 1rem;
-  width: 1rem;
-  right: 0.313rem;
-  top: 0.313rem;
-  border-radius: 100%;
-  background: var(--gray-80);
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffffff;
-
-  @media screen and (max-width: 767.98px) {
-    right: 0.625rem;
-    top: 0.625rem;
-  }
-
-  &:hover {
-    opacity: 1;
-  }
-
-  svg {
-    width: 0.625rem;
-    height: 0.625rem;
-  }
-}
-
-.popupHide {
-  display: none !important;
 }

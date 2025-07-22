@@ -215,138 +215,99 @@ const Header = (props) => {
   return (
     <>
       {/* NEW HEADER DESIGN START */}
-      <header className={`sticky-top ${!!showLandingPage && 'd-none'}`}>
-        <nav className='navbar'>
-          <div className='container p-0 px-lg-3 navbar-container'>
-            <div className='d-flex justify-content-center align-items-center flex-shrink-0'>
-              <NavLink to={ROUTE_PATHS.HOME} className='navbar-brand' onClick={handleLogoClick}>
-                <img src='/assets/images/logo/logo-1.png' className='img-fluid mx-auto desktop-logo' alt='Brand-logo' />
-                <img src='/assets/images/logo/logo-2.png' className='img-fluid mx-auto mobile-logo' alt='Brand-logo' />
-              </NavLink>
-              <small className='d-none d-xl-block sub-text'>- EXCLUSIVE CRYPTO BETA -</small>
-            </div>
-            {!!token && !isDemoGame &&
-              <WalletSubscription
-                handleSelectWallet={handleSelectWallet}
-                setShowWalletSetting={setShowWalletSetting}
-                setShowWalletPopup={setShowWalletPopup}
-              />}
-            <div className='menu-wrap'>
-              <div className='btn-box'>
-                {token
-                  ? (
-                    <>
-                      {/* <button type='button' className='btn text-btn desktop-btn'>
-                        <SearchIcon />
-                        <span className='ms-2'>Search</span>
-                      </button> */}
-                      <NavLink
-                        className='btn account-btn text-btn align-items-center after-logged-btn'
-                        to={ROUTE_PATHS.REWARDS}
-                      >
-                        <RewardIcon />
-                      </NavLink>
-                      <button
-                        className={`btn btn-primary search-btn text-btn border-0 after-logged-btn ${showSearchPopup ? 'active' : ''}`}
-                        onClick={() => dispatch(setShowSearchPopup(true))}
-                      >
-                        <WhiteSearch />
-                      </button>
-                      <div className='dropdown'>
-                        <button className='btn text-btn after-logged-btn' type='button' id='profileMenuButton' data-bs-toggle='dropdown' aria-expanded='false'>
-                          <UserIcon />
-                        </button>
-                        <ul className='dropdown-menu dropdown-menu-end' aria-labelledby='profileMenuButton'>
-                          {/* <li>
-                            <a href='#' className='dropdown-item' data-bs-toggle='modal' data-bs-target='#walletModal'>
-                              <img src='/assets/images/common/wallet.png' className='icon' alt='wallet' width={15} />
-                              <span className='text'>Wallet</span>
-                            </a>
-                          </li> */}
-                          <li>
-                            {/* <a href='#' className='dropdown-item' onClick={() => setProfilePopup(true)}> */}
-                            <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
-                              <MyProfileMenuIcon />
-                              <span className='text'>My Profile</span>
-                              {/* </a> */}
-                            </NavLink>
-                          </li>
-                          {/* <li>
-                            <a href='#' className='dropdown-item' onClick={() => setStatisticPopup(true)}>
-                              <UserIcon />
-                              <span className='text'>Statistics</span>
-                            </a>
-                          </li> */}
-                          {/* <li>
-                            <a href='#' className='dropdown-item' onClick={() => setBonusPopup(true)}>
-                              <img src='/assets/images/common/wallet.png' className='icon' alt='wallet' width={15} />
-                              <span className='text'>Bonus</span>
-                            </a>
-                          </li> */}
-                          <li>
-                            <NavLink to='/transactions' className='dropdown-item'>
-                              <span className='icon'>
-                                <TransactionMenuIcon />
-                              </span>
-                              <span className='text'>Transactions</span>
-                            </NavLink>
-                          </li>
-                          <li>
-                            <NavLink to='/settings' className='dropdown-item'>
-                              <span className='icon'>
-                                <SettingMenuIcon />
-                              </span>
-                              <span className='text'>Settings</span>
-                            </NavLink>
-                          </li>
-                          <li>
-                            <NavLink to={ROUTE_PATHS.KYC} className='dropdown-item'>
-                              <span className='icon'>
-                                <KycMenuIcon />
-                              </span>
-                              <span className='text'>KYC Verification</span>
-                            </NavLink>
-                          </li>
-                          <li>
-                            <a href='#' className='dropdown-item' onClick={handleLogOut}>
-                              <span className='icon'>
-                                <LogOutIcon />
-                              </span>
-                              <span className='text'>Logout</span>
-                            </a>
-                          </li>
-                        </ul>
-                      </div>
-                      {/* Open bet List */}
-                      <button type='button' className='btn text-btn desktop-btn after-logged-btn' id='bet-list-button' onClick={handleSideBetListToggle} title='Bet List'>
-                        <BetListIcon />
-                      </button>
+      <header className={`sticky-top d-flex  ${!!showLandingPage && 'd-none'} justify-content-between align-items-center`}>
+        <div className='d-flex justify-content-between align-items-center w-100 h-100'>
+          <div className='d-flex justify-content-start align-items-center flex-1'>
+            <NavLink to={ROUTE_PATHS.HOME} onClick={handleLogoClick}>
+              <img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto' alt='Brand-logo' />
+            </NavLink>
+          </div>
+          {!!token && !isDemoGame &&
+            <WalletSubscription
+              handleSelectWallet={handleSelectWallet}
+              setShowWalletSetting={setShowWalletSetting}
+              setShowWalletPopup={setShowWalletPopup}
+            />}
+          <div className='menu-wrap'>
+            <div className='btn-box d-flex gap-4 align-items-center'>
+              {token
+                ? (
+                  <>
+                    <button
+                      className={`border-0 bg-transparent d-none d-sm-block ${showSearchPopup ? 'active' : ''}`}
+                      onClick={() => dispatch(setShowSearchPopup(true))}
+                    >
+                      <WhiteSearch />
+                    </button>
 
-                      {/* Open Side notification */}
-                      <button
-                        className={`btn btn-primary notification-btn text-btn border-0 after-logged-btn ${showNotification ? 'active' : ''}`}
-                        onClick={handleShowNotification}
-                      >
-                        <BellSolidIcon fill='var(--gray-20)' />
+                    <div className='dropdown'>
+                      <button className='border-0 bg-transparent' type='button' id='profileMenuButton' data-bs-toggle='dropdown' aria-expanded='false'>
+                        <UserIcon />
                       </button>
-                    </>
-                    )
-                  : (
-                    <>
-                      <button
-                        className={`btn btn-primary search-btn text-btn border-0 after-logged-btn ${showSearchPopup ? 'active' : ''}`}
-                        onClick={() => dispatch(setShowSearchPopup(true))}
-                      >
-                        <HeaderSearchIcon fill='var(--gray-20)' />
-                      </button>
-                      <button type='button' className='btn text-btn fw-light' data-bs-toggle='modal' data-bs-target='#loginModal'>{t('login')}</button>
-                      <button type='button' className='btn secondary-btn-color signUp-btn' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('register')}</button>
-                    </>
-                    )}
-              </div>
+                      <ul className='dropdown-menu dropdown-menu-end' aria-labelledby='profileMenuButton'>
+                        <li>
+                          <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
+                            <MyProfileMenuIcon />
+                            <span className='text'>My Profile</span>
+                            {/* </a> */}
+                          </NavLink>
+                        </li>
+                        <li>
+                          <NavLink to='/transactions' className='dropdown-item'>
+                            <span className='icon'>
+                              <TransactionMenuIcon />
+                            </span>
+                            <span className='text'>Transactions</span>
+                          </NavLink>
+                        </li>
+                        <li>
+                          <NavLink to='/settings' className='dropdown-item'>
+                            <span className='icon'>
+                              <SettingMenuIcon />
+                            </span>
+                            <span className='text'>Settings</span>
+                          </NavLink>
+                        </li>
+                        <li>
+                          <NavLink to={ROUTE_PATHS.KYC} className='dropdown-item'>
+                            <span className='icon'>
+                              <KycMenuIcon />
+                            </span>
+                            <span className='text'>KYC Verification</span>
+                          </NavLink>
+                        </li>
+                        <li>
+                          <a href='#' className='dropdown-item' onClick={handleLogOut}>
+                            <span className='icon'>
+                              <LogOutIcon />
+                            </span>
+                            <span className='text'>Logout</span>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <button type='button' className='border-0 bg-transparent d-none d-sm-block' id='bet-list-button' onClick={handleSideBetListToggle} title='Bet List'>
+                      <BetListIcon />
+                    </button>
+
+                    <button
+                      className={`border-0 bg-transparent notification-btn d-none d-sm-block  ${showNotification ? 'active' : ''}`}
+                      onClick={handleShowNotification}
+                    >
+                      <BellSolidIcon />
+                    </button>
+                  </>
+                )
+                : (
+                  <>
+                    <button type='button' className='border-0 bg-transparent border' data-bs-toggle='modal' data-bs-target='#loginModal'>{t('login')}</button>
+                    <button type='button' className='signUp-btn border-0' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('register')}</button>
+                  </>
+                )}
             </div>
           </div>
-        </nav>
+        </div>
       </header>
       {/* NEW HEADER DESIGN END */}
 
@@ -359,7 +320,7 @@ const Header = (props) => {
       {loading && <Loader />}
 
       {showPopup && (
-        // Popup after successful reset password link sent
+
         <Popup
           handleClose={() => {
             setShowPopup(false)
@@ -367,7 +328,7 @@ const Header = (props) => {
           content={t('signUp.registerEmailPopupContent')}
         />
       )}
-      {/* {showsignUpPopup && <Register setShowPopup={setShowPopup} />} */}
+
       {showResetMailPopup && (
         <Popup
           handleClose={() => {
@@ -376,7 +337,6 @@ const Header = (props) => {
           content={t('signin.resetMailSentSuccessContent')}
         />
       )}
-      {/* {showLoginPopup && <Login />} */}
 
       {showLoginOtp && (
         <LoginOtpPopUp

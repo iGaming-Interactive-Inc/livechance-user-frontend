@@ -126,8 +126,20 @@ import { ReactComponent as LogOutIcon } from './logout_icon.svg'
 import { ReactComponent as MyProfileMenuIcon } from './my_profile_menu_icon.svg'
 import { ReactComponent as SettingMenuIcon } from './setting_menu_icon.svg'
 import { ReactComponent as TransactionMenuIcon } from './transaction_menu_icon.svg'
+import { ReactComponent as ChipsIcon } from './chips.svg'
+import { ReactComponent as NoteIcon } from './note.svg'
+import { ReactComponent as PlusIcon } from './plus.svg'
+import { ReactComponent as InfoIcon1 } from './pwd-icon-1.svg'
+import { ReactComponent as InfoIcon2 } from './pwd-icon-2.svg'
+import { ReactComponent as LiveIcon } from './live-icon.svg'
 
 export {
+  ChipsIcon,
+  NoteIcon,
+  PlusIcon,
+  InfoIcon1,
+  InfoIcon2,
+  LiveIcon,
   MaintenanceCodeIcn,
   GraphUpIcn,
   StarUnfilledIcn,

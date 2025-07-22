@@ -323,13 +323,12 @@ const AtomicRouletteGame = (props) => {
             </div>
 
             <AboutCurrentGame currentGame='Atomic Roulette' />
-            <div className='game-bet-list-mobile'>
-              <HighlightedBetsSection />
-            </div>
           </div>
         </section>
-
       </main>
+      <div className='game-bet-list-mobile'>
+        <HighlightedBetsSection />
+      </div>
       {/* GAME INFO MODAL START */}
       <GamePopup id='gameInfoModal' title={t('gameFooter.settingMenuList.gameInfo')}>
         <GameRuleContent game='roulette' />

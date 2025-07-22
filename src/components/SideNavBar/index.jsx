@@ -22,8 +22,9 @@ import { setSelectedCasinoGameType } from '../../redux-store/redux-slices/Games/
 import { CasinoGameTypeList } from './constant'
 import CustomSelect from '../CustomSelect'
 import { DEFAULT_LANGUAGE_OPTIONS } from '../../pages/AHOriginalsGames/Roulette/AtomicRoulette/Game/constants'
+import Header from '../Header'
 
-function SideNavbar () {
+const SideNavbar = () => {
   const { t } = useTranslation('home')
   const dispatch = useDispatch()
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
@@ -66,7 +67,7 @@ function SideNavbar () {
     /**
      * Alert if clicked on outside of element
      */
-    function handleClickOutside (event) {
+    function handleClickOutside(event) {
       if (sliderRef.current && !sliderRef.current.contains(event.target) && isAsideOpen) {
         console.log('Hello')
         setIsAsideOpen(false)
@@ -106,49 +107,14 @@ function SideNavbar () {
 
   return (
     <>
+      {/* <Header /> */}
       {/* NEW SIDEBAR DESIGN START */}
       <aside
         ref={sliderRef}
         className={`${isAsideOpen ? 'sidebar-open' : ''} ${isToggled ? 'IsCollapsed' : 'aside'}`}
       >
-        <div className='btn-wrap'>
-          <NavLink
-            to={ROUTE_PATHS.CASINO}
-            className='btn custom-btn custom-btn-color casino-btn'
-            isActive={(_, location) => {
-              const isCasinoRoutes = !!location.pathname.match(ROUTE_PATHS.HOME) || !!location.pathname.match(ROUTE_PATHS.CRASH_GAME) ||
-                !!location.pathname.match(ROUTE_PATHS.DICE_GAME) || !!location.pathname.match(ROUTE_PATHS.DICE_GAME_DEMO) ||
-                !!location.pathname.match(ROUTE_PATHS.MINE_GAME) || !!location.pathname.match(ROUTE_PATHS.GAME_CATEGORY) ||
-                !!location.pathname.match(ROUTE_PATHS.FAV_CATEGORY) || !!location.pathname.match(ROUTE_PATHS.CASINO_GAMES) ||
-                !!location.pathname.match(ROUTE_PATHS.BLACKJACK_GAME) || !!location.pathname.match(ROUTE_PATHS.ROULETTE) ||
-                !!location.pathname.match(ROUTE_PATHS.RECENTLY_PLAYED || !!location.pathname.match(ROUTE_PATHS.BACCARAT) || !!location.pathname.match(ROUTE_PATHS.SLOTS) ||
-                  !!location.pathname.match(ROUTE_PATHS.GAME_SHOW))
-
-              if (isCasinoRoutes || location.pathname === '/casino') {
-                return true
-              }
-              return false
-            }}
-            title='Casino'
-            onClick={() => dispatch(setSelectedCasinoGameType('All'))}
-          >
-            <span className='text'>{t('sideNavBar.tabs.casino')}</span>
-          </NavLink>
-
-          <a href='#' className='btn custom-btn sports-btn' title={t('sideNavBar.comingSoon')}>
-            <span className='text'>{t('sideNavBar.tabs.sports')}</span>
-          </a>
-
-          <div className='d-block d-md-none'>
-            {/* <LanguageSwitcher /> */}
-          </div>
-        </div>
         <div className='sidenav-warp'>
-          {/* <NavLink to={ROUTE_PATHS.CASINO} className='text-decoration-none' onClick={() => setIsAsideOpen(false)}>
-            <h6 className='title-text'>{t('sideNavBar.tabs.casino')}</h6>
-          </NavLink> */}
           <div className='sidenav-list'>
-
             <div className='sub-list' onClick={toggleClass}>
               <a href='#' className='list-item' data-placement='top' data-toggle='tooltip'>
                 <span className='icon collapse-icon'>
@@ -374,7 +340,7 @@ function SideNavbar () {
           </div>
         </div>
       </aside>
-      <div className='sidebar-overlay' />
+
 
       <div className='mobile-bottom-bar d-md-none'>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center'>
@@ -389,6 +355,7 @@ function SideNavbar () {
 
         </ul>
       </div>
+
     </>
   )
 }

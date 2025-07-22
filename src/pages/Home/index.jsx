@@ -12,9 +12,8 @@ import { verifyEmail } from '../../redux-store/redux/thunk/Auth/Auth'
 import { GameFilter } from './homeFilterList'
 import HomeTabContentSection from './HomeTabContentSection'
 import { ROUTE_PATHS } from '../../utils/constants'
-// import { showToast } from '../../utils/common-services/toaster.services'
 
-function Home (props) {
+function Home(props) {
   const { child: Child } = props
 
   const { addToast } = useToasts()
@@ -46,35 +45,24 @@ function Home (props) {
       }
     }
   }, [pathname])
-
-  // useEffect(() => {
-  //   addToast('KYC must be completed', { appearance: 'error' })
-  //   addToast('KYC must be completed', { appearance: 'success' })
-  //   addToast('KYC must be completed', { appearance: 'warning' })
-  //   addToast('KYC must be completed', { appearance: 'info' })
-  // }, [])
-
-  // useEffect(() => {
-  //   showToast('KYC Required', 'Please complete KYC verification.', 'error')
-  //   showToast('KYC Approved', 'Your KYC verification is successful!', 'success')
-  //   showToast('Warning', 'KYC is pending approval.', 'warning')
-  //   showToast('Info', 'KYC documents are being reviewed.', 'info')
-  // }, [])
-
   return (
-    <main className='main-section'>
-      <>
-        {/* Home Banner Section */}
-        <HomeBannerSection />
-        {/* Home Filter Section */}
-        <HomeFilterSection selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
-        {/* Home Silder Section */}
-        <HomeTabContentSection selectedFilter={selectedFilter} />
-        {/* All bets, My Bets and High roller */}
-        <HighlightedBetsSection />
-      </>
-      {Child && (<Child />)}
-    </main>
+    <>
+      <main className='main-section'>
+        <div className='wrapper'>
+          <>
+            {/* Home Banner Section */}
+            <HomeBannerSection />
+            {/* Home Filter Section */}
+            <HomeFilterSection selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
+            {/* Home Silder Section */}
+            <HomeTabContentSection selectedFilter={selectedFilter} />
+            {/* All bets, My Bets and High roller */}
+          </>
+          {Child && (<Child />)}
+        </div>
+      </main>
+      <HighlightedBetsSection />
+    </>
   )
 }
 

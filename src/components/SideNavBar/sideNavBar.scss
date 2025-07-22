@@ -279,7 +279,7 @@
       flex: 1 0 0%;
 
       .nav-link {
-        color: var(--whiteColor);
+        color: var(--white);
         fill: var(--greyColor);
         font-size: 0.75rem;
         display: flex;
@@ -335,9 +335,6 @@ aside {
   width: 230px;
   height: 100vh;
   z-index: 1101;
-  position: fixed;
-  top: 0;
-  left: 0;
   transition: all 300ms ease-in-out;
   -webkit-transition: all 300ms ease-in-out;
   -moz-transition: all 300ms ease-in-out;
@@ -361,8 +358,8 @@ aside {
       -moz-border-radius: 1.125rem;
       -ms-border-radius: 1.125rem;
       -o-border-radius: 1.125rem;
-      color: var(--whiteColor);
-      fill: var(--whiteColor);
+      color: var(--white);
+      fill: var(--white);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -384,8 +381,8 @@ aside {
         border-radius: 8px;
 
         &:hover {
-          color: var(--whiteColor);
-          fill: var(--whiteColor);
+          color: var(--white);
+          fill: var(--white);
         }
       }
 
@@ -468,6 +465,9 @@ aside {
     height: calc(100% - 4.875rem);
     overflow-y: auto;
     padding: 0.5rem 1rem;
+    box-shadow: 0px 1px 2px 0px #0000001F, 0px 1px 3px 0px #00000033;
+    background: var(--sidebarBg);
+
 
     &::-webkit-scrollbar {
       width: 3px;
@@ -485,9 +485,9 @@ aside {
 
     .sidenav-list {
       .sub-list {
-        background-color: var(--mainDark100);
-        border-radius: 0.313rem;
-        margin: 0.5rem 0;
+        background-color: var(--sidebarInnerBg);
+        border-radius: .3125rem;
+        margin-top: 0.5rem;
 
         &:first-child {
           margin-bottom: 0.75rem;

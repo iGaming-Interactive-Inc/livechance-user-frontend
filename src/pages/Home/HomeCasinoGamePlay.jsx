@@ -85,35 +85,38 @@ const HomeCasinoGamePlay = () => {
   }
 
   return (
-    <section className='game-section blackjack-section'>
-      <div className={`container ${!isTheatreMode ? 'shrink-container' : ''}`}>
-        <div className='game-wrap overflow-visible'>
-          <div className='casino-iframe-container'>
-            {iframeLoading && !gameUrl && <Loader />}
-            <iframe
-              src={gameUrl}
-              loading='eager'
-              onLoad={handleIframeLoad}
-              style={{ display: iframeLoading ? 'none' : 'block' }}
-              className='mx-auto'
-            />
-          </div>
-        </div>
-        <div className='footer-controllers-box'>
-          <div className='grp-btn-box'>
-            <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'>
-              {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
-            </button>
-            <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title='fav' onClick={favoriteGameHandler}>
-              {isGameFav ? <StarFillIcon /> : <StarIcon />}
-            </button>
-            <div class='form-check form-switch'>
-              <input class='form-check-input' type='checkbox' role='switch' id='flexSwitchCheckDefault' disabled={!hasDemo} value={isDemoMode} onChange={handleDemoModeChange} />
-              <label class='form-check-label' for='flexSwitchCheckDefault'>{!isDemoMode ? 'Demo Mode' : 'Game Mode'}</label>
+    <section className='wrapper'>
+      <div className='game-section blackjack-section'>
+        <div className={`${!isTheatreMode ? 'shrink-container' : ''}`}>
+          <div className='game-wrap overflow-visible'>
+            <div className='casino-iframe-container'>
+              {iframeLoading && !gameUrl && <Loader />}
+              <iframe
+                src={gameUrl}
+                loading='eager'
+                onLoad={handleIframeLoad}
+                style={{ display: iframeLoading ? 'none' : 'block' }}
+                className='mx-auto'
+              />
             </div>
           </div>
-          <div className='logo-box'>
-            <img src='/assets/images/logo/logo-1.png' className='img-fluid d-block mx-auto' alt='Brand Logo' />
+          <div className='footer-controllers-box justify-content-between'>
+            <div className='grp-btn-box'>
+              <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'>
+                {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
+              </button>
+              <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title='fav' onClick={favoriteGameHandler}>
+                {isGameFav ? <StarFillIcon /> : <StarIcon />}
+              </button>
+              <div class='form-check form-switch'>
+                <input class='form-check-input' type='checkbox' role='switch' id='flexSwitchCheckDefault' disabled={!hasDemo} value={isDemoMode} onChange={handleDemoModeChange} />
+                <label class='form-check-label' for='flexSwitchCheckDefault'>{!isDemoMode ? 'Demo Mode' : 'Game Mode'}</label>
+              </div>
+            </div>
+            
+            <div className='logo-box'>
+              <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
+            </div>
           </div>
         </div>
       </div>

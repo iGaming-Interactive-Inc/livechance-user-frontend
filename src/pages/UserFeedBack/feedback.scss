@@ -83,14 +83,14 @@ textarea {
     background-color: var(--primaryDarkColor);
     border-color: var(--primaryDarkColor);
     border-radius: 8px;
-    color: var(--whiteColor);
+    color: var(--white);
     padding: 10px;
 
     &:focus {
         background-color: var(--primaryColor);
         border: var(--primaryColor);
         box-shadow: none;
-        color: var(--whiteColor);
+        color: var(--white);
         outline: 0;
     }
 }

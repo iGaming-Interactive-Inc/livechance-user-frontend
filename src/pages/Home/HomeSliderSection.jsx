@@ -18,7 +18,7 @@ const gameSlider = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 5,
+  slidesToShow: 4,
   slidesToScroll: 1,
   initialSlide: 0,
   prevArrow: <button type='button'><FontAwesomeIcon icon={faArrowLeft} /></button>,
@@ -27,37 +27,37 @@ const gameSlider = {
     {
       breakpoint: 1299,
       settings: {
-        slidesToShow: 5,
-        slidesToScroll: 5
+        slidesToShow: 4,
+        slidesToScroll: 4
       }
     },
     {
       breakpoint: 1024,
       settings: {
-        slidesToShow: 5,
-        slidesToScroll: 5
+        slidesToShow: 4,
+        slidesToScroll: 4
       }
     },
     {
       breakpoint: 991,
       settings: {
-        slidesToShow: 3,
-        slidesToScroll: 3
+        slidesToShow: 2,
+        slidesToScroll: 2
       }
     },
     {
       breakpoint: 767,
       settings: {
-        slidesToShow: 4,
-        slidesToScroll: 4
+        slidesToShow: 2,
+        slidesToScroll: 2
       }
     },
 
     {
       breakpoint: 575,
       settings: {
-        slidesToShow: 3,
-        slidesToScroll: 3
+        slidesToShow: 2,
+        slidesToScroll: 2
       }
     }
   ]
@@ -98,8 +98,6 @@ const gameDefaultDetails = [
 
 const HomeSilderSection = ({ allFilter = false }) => {
   const dispatch = useDispatch()
-  // const { addToast } = useToasts()
-  // const [games, setGames] = useState([])
   const { allGameImages } = useSelector(state => state.gameSetting)
 
   useEffect(() => {
@@ -108,47 +106,26 @@ const HomeSilderSection = ({ allFilter = false }) => {
     })()
   }, [])
 
-  // useEffect(() => {
-  //   if (allGameImages?.length) {
-  //     const enabledGame = [...allGameImages, ...allGameImages]
-  //     setGames(enabledGame)
-  //   }
-  // }, [allGameImages])
-
   return (
     <section className='game-slider-section all-game-slider-section mb-0'>
-      <div className='container'>
-        <div className='casino-game md-mb-0'>
+      <div className=''>
+        <div className='casino-game '>
           {
             allFilter && (
-              <h1 className='section-title section-icon-title'>
-                <span className='icon'>
-                  <FireIcon />
-                </span>
-                <span className='text fw-semi-bold'>AfterHours Originals</span>
-              </h1>)
+              <div className='game-heading'>
+                <h1 className='section-title section-icon-title'>
+                  <span className='icon'>
+                    <FireIcon />
+                  </span>
+                  <span className='text fw-semi-bold'>Originals</span>
+                </h1>
+              </div>)
           }
           <Slider {...gameSlider}>
-            {/* {games?.length && games.map((gameDetail, i) => {
-            const { enabled, imageUrl, name: gameName, id } = gameDetail || {}
-            const currentGameDetail = gameDefaultDetails[gameName]
-            return (
-              <NavLink key={id} to={currentGameDetail.route} className='img-box'>
-                <ImageLazyLoad
-                  src={(enabled && imageUrl) ? imageUrl : currentGameDetail.altGameImgUrl}
-                  placeholderImg='/assets/images/casino/AHO_slider_bg.png'
-                  className='img-fluid'
-                  alt='Img'
-                />
-              </NavLink>
-            )
-          })} */}
             {allGameImages?.length > 0 && [...gameDefaultDetails, ...gameDefaultDetails]?.map((gameDetail, i) => {
               const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]
 
               return (
-                // game
-                //   ? (
                 <div key={game?.id} className='theme-card-wrap'>
                   <div className='theme-card'>
                     <div className='casino-img-wrap'>
@@ -167,52 +144,7 @@ const HomeSilderSection = ({ allFilter = false }) => {
                   </div>
                 </div>
               )
-              // : (
-              //   <NavLink
-              //     to='#'
-              //     className='img-box'
-              //     onClick={() => {
-              //       addToast('Coming Soon', { appearance: 'info' })
-              //     }}
-              //   >
-              //     <ImageLazyLoad
-              //       src='https://after-hour-staging-storage.s3.ap-south-1.amazonaws.com/AHGameIcon_Atomic_Roulette_61d986f8-db74-41eb-b18b-d5267e6b310d.jpeg'
-              //       placeholderImg='/assets/images/casino/AHO_slider_bg.png'
-              //       className='img-fluid'
-              //       alt='Img'
-              //     />
-              //     {/* <img src='/assets/images/stock-images/atomic-roulette.png' className='img-fluid name-img atomic-image' alt='Img' /> */}
-              //   </NavLink>)
-              // )
             })}
-            {/* {games.length > 0 &&
-            <NavLink
-              to='#'
-              className='img-box'
-              onClick={() => {
-                addToast('Coming Soon', { appearance: 'info' })
-              }}
-            >
-              <ImageLazyLoad
-                src='https://after-hour-staging-storage.s3.ap-south-1.amazonaws.com/AHGameIcon_Atomic_Roulette_61d986f8-db74-41eb-b18b-d5267e6b310d.jpeg'
-                placeholderImg='/assets/images/casino/AHO_slider_bg.png'
-                className='img-fluid'
-                alt='Img'
-              />
-            </NavLink>} */}
-
-            {/*  <NavLink to={ROUTE_PATHS.ROULETTE} className='img-box'>
-            <img src='/assets/images/stock-images/girl-2.png' className='img-fluid' alt='Img' />
-            <img src='/assets/images/stock-images/roulette-img.png' className='img-fluid name-img' alt='Img' />
-          </NavLink>
-          <a href='#' className='img-box'>
-            <img src='/assets/images/stock-images/girl-3.png' className='img-fluid' alt='Img' />
-            <img src='/assets/images/stock-images/dice-img.png' className='img-fluid name-img' alt='Img' />
-          </a>
-          <NavLink to={ROUTE_PATHS.CRASH_GAME} className='img-box'>
-            <img src='/assets/images/stock-images/girl-4.png' className='img-fluid' alt='Img' />
-            <img src='/assets/images/stock-images/crash-img.png' className='img-fluid name-img' alt='Img' />
-          </NavLink> */}
           </Slider>
         </div>
       </div>

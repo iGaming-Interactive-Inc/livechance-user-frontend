@@ -6,9 +6,9 @@
     "copyright": "| All Rights Reserved"
   },
   "signin": {
-    "title": "Sign In to your Account",
+    "title": "Sign in",
     "username": "Email or Username",
-    "password": "Password",
+    "password": "Password",    
     "loginBtn": "Sign In",
     "signUp": "Sign Up!",
     "forgetPassword": "Forgot Password?",
@@ -58,6 +58,7 @@
     "TermsConditions": "Terms & Conditions",
     "WalletConnect": "Login with Wallet ",
     "password": "Password",
+    "repeatPassword": "Repeat Password",
     "country": "Country",
     "registerBtn": "signUp",
     "createNewAccount": "Create New Account",

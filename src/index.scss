@@ -1,61 +1,12 @@
-@font-face {
-  font-family: 'Myriad Pro';
-  src: url('../public/assets/fonts/MyriadPro-Bold.eot');
-  src: url('../public/assets/fonts/MyriadPro-Bold.eot?#iefix') format('embedded-opentype'),
-    url('../public/assets/fonts/MyriadPro-Bold.woff2') format('woff2'),
-    url('../public/assets/fonts/MyriadPro-Bold.woff') format('woff'),
-    url('../public/assets/fonts/MyriadPro-Bold.ttf') format('truetype'),
-    url('../public/assets/fonts/MyriadPro-Bold.svg#MyriadPro-Bold') format('svg');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-@font-face {
-  font-family: 'Myriad Pro';
-  src: url('../public/assets/fonts/MyriadPro-Light.eot');
-  src: url('../public/assets/fonts/MyriadPro-Light.eot?#iefix') format('embedded-opentype'),
-    url('../public/assets/fonts/MyriadPro-Light.woff2') format('woff2'),
-    url('../public/assets/fonts/MyriadPro-Light.woff') format('woff'),
-    url('../public/assets/fonts/MyriadPro-Light.ttf') format('truetype'),
-    url('../public/assets/fonts/MyriadPro-Light.svg#MyriadPro-Light') format('svg');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Myriad Pro';
-  src: url('../public/assets/fonts/MyriadPro-Regular.eot');
-  src: url('../public/assets/fonts/MyriadPro-Regular.eot?#iefix') format('embedded-opentype'),
-    url('../public/assets/fonts/MyriadPro-Regular.woff2') format('woff2'),
-    url('../public/assets/fonts/MyriadPro-Regular.woff') format('woff'),
-    url('../public/assets/fonts/MyriadPro-Regular.ttf') format('truetype'),
-    url('../public/assets/fonts/MyriadPro-Regular.svg#MyriadPro-Regular') format('svg');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Myriad Pro';
-  src: url('../public/assets/fonts/MyriadPro-Semibold.eot');
-  src: url('../public/assets/fonts/MyriadPro-Semibold.eot?#iefix') format('embedded-opentype'),
-    url('../public/assets/fonts/MyriadPro-Semibold.woff2') format('woff2'),
-    url('../public/assets/fonts/MyriadPro-Semibold.woff') format('woff'),
-    url('../public/assets/fonts/MyriadPro-Semibold.ttf') format('truetype'),
-    url('../public/assets/fonts/MyriadPro-Semibold.svg#MyriadPro-Semibold') format('svg');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
+:root {
+  --promoCode: 1px solid var(--promoBorder);
 }
 
 body {
-  font-family: "Montserrat", sans-serif;
-  background: url("../public/assets/images/stock-images/bg-img.png") var(--mainColor);
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center top;
+  background: radial-gradient(94.9% 242.93% at 100% 7.11%, #00354E 0%, #001B3B 59.68%, #001033 100%);
+  font-family: "Poppins", sans-serif;
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -86,14 +37,6 @@ body {
       background-color: #000d3b;
     }
   }
-
-  // &:has(.spinner-border) {
-  //   width: 100vw;
-  //   height: 100vh;
-  //   display: flex;
-  //   justify-content: center;
-  //   align-items: center;
-  // }
 
   .loader-wrap {
     height: 100vh;
@@ -371,11 +314,12 @@ body.live-stats-data .modal-backdrop {
 input:-webkit-autofill {
   -webkit-text-fill-color: white !important;
   -webkit-box-shadow: 0 0 0 30px var(--mainDark100) inset !important;
+  border-radius: 0.5rem !important;
+  border: 1px solid var(--inputFocusBorder);
 }
 
 .input-coin {
   background-image: var(--input-coin-img);
-  // background-image: url('../public/assets/images/currency/currency-brl.png');
   background-repeat: no-repeat;
   background-position: calc(100% - 15px) center;
   background-size: 16px;
@@ -399,11 +343,6 @@ body.home-wrap-styles {
       box-shadow: none;
     }
   }
-
-  .sidenav-warp {
-    box-shadow: var(--shadows-sm);
-    background: var(--mainLightColor);
-  }
 }
 
 .rc-tooltip {
@@ -414,6 +353,50 @@ body.home-wrap-styles {
   object-fit: contain;
 }
 
-// img {
-//   filter: blur(20px)
-// }
+.error-msg {
+  font-size: 0.75rem;
+}
+
+.common-btn {
+  background-color: var(--buttonBg);
+  border-radius: var(--borderRadius12);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 27px;
+  letter-spacing: 0%;
+  text-align: center;
+  color: var(--headerBg);
+  border: 0;
+  padding: 7px 10px;
+}
+
+.promo-code {
+  border-top: var(--promoCode);
+  border-bottom: var(--promoCode);
+  padding: 10px 0;
+}
+
+.pwd-info {
+  background-color: #020922;
+  border: 1px solid #FFFFFF0D;
+  padding: 1rem;
+  border-radius: 5px;
+  right: 0;
+  bottom: 4.8rem;
+  z-index: 9;
+
+  ul {
+    li {
+      display: flex;
+      gap: 10px;
+      font-weight: 400;
+      font-size: 12px;      
+      line-height: 100%;      
+      color: #E2EBFF;
+      align-items: center;
+      &:not(:last-child){
+        margin-bottom: 10px;
+      }
+    }
+  }
+}

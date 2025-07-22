@@ -136,7 +136,8 @@ input::-webkit-inner-spin-button {
 
     .modal-content {
         box-shadow: var(--popup-shadow);
-        background-color: var(--header-bg) !important;
+        background-color: var(--sideBarBg) !important;
+        border: 1px solid #D9EEFD26;
 
         .btn-close {
             position: static !important;
@@ -155,26 +156,22 @@ input::-webkit-inner-spin-button {
             }
 
             .modal-title {
-                font-size: 1.25rem;
+                font-size: 1.5rem;
                 line-height: 1.5rem;
-                font-weight: 700;
-                color: var(--white);
-                margin: 0.5rem 0 1.5rem;
-
-                @media screen and (max-width:767px) {}
-
-                & svg {
-                    margin: 0 0.5rem 0 0;
-                }
+                font-weight: 500;
+                color: var(--color100);
+                margin-bottom: 1.5rem;
             }
         }
     }
 
     .form-label {
-        font-size: 0.75rem !important;
-        line-height: 1.313rem;
         font-weight: 600;
-        color: var(--blueGrey);
+        font-size: 12px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: var(--color200);
     }
 
     .btn-box {
@@ -195,10 +192,6 @@ input::-webkit-inner-spin-button {
                 color: var(--white) !important;
             }
         }
-    }
-
-    .signUp-btn-wrap {
-        margin-bottom: 14px;
     }
 }
 

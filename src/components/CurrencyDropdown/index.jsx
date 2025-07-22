@@ -13,7 +13,7 @@ import {
 import './CurrencyDropdown.scss'
 // import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
-import { DollarIcn } from '../../icons'
+import { ChipsIcon, DollarIcn, NoteIcon, PlusIcon } from '../../icons'
 
 const CurrencyDropdown = (props) => {
   // const { handleSelectWallet } = props
@@ -77,84 +77,34 @@ const CurrencyDropdown = (props) => {
     }
   }, [])
 
-  // const statusHandler = () => {
-  //   addToast('Fill kyc detail before deposit/withdrawal', { appearance: 'error' })
-  // }
+  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div ref={ref} className='wallet-wrap'>
-      <div className='btn-box'>
-        <div className='dropdown' ref={dropdownRef}> {/* Add ref here */}
-          <span className='btn text-btn' onClick={toggleDropdown}> {/* Add onClick handler */}
-            <span className='text'>
-              {selectedWallet?.amount ? parseFloat(selectedWallet?.amount).toFixed(2) : '0.00'}
-            </span>
-            <span className='icon'>
-              {/* <img
-                src={`/assets/images/currency/currency-${selectedWallet?.currency?.code?.toLowerCase() || 'default'}.png`}
-                className='img-fluid'
-                alt='Icon'
-                style={{ width: '20px', height: '20px' }}
-              /> */}
-              <DollarIcn className='header-dollar-icons' />
-            </span>
-            <FontAwesomeIcon icon={faAngleDown} />
-          </span>
-          <ul className={`dropdown-menu ${isDropdownOpen ? 'show' : ''}`} aria-labelledby='dropdownMenuButton1'> {/* Conditional class */}
-            <li>
-              <a className='dropdown-item' onClick={() => customHandleSelectWallet(selectedWallet)}>
-                <div className='d-flex justify-content-between align-items-center'>
-                  <span className='text'>
-                    {parseFloat(selectedWallet?.amount).toFixed(2)}
-                  </span>
-                  <span className='d-flex align-items-center ms-3'>
-                    <span className='icon me-2'>
-                      <img
-                        src={`/assets/images/currency/currency-${selectedWallet?.currency?.code?.toLowerCase() || 'default'}.png`}
-                        className='img-fluid'
-                        alt='Icon'
-                        style={{ minWidth: '20px', height: '20px' }}
-                      />
-                    </span>
-                  </span>
-                </div>
-              </a>
+    <>
+      <section className='me-3 me-sm-4'>
+        <div className='wallet-section d-flex gap-2 align-items-center'>
+          <ul className=' list-unstyled d-flex m-0 p-0'>
+            <li
+              className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
+              onClick={() => setActiveIndex(0)}
+            >
+              540.00
+              <ChipsIcon />
             </li>
-            <li>
-              <a className='dropdown-item' onClick={() => customHandleSelectWallet(selectedWallet)}>
-                <div className='d-flex justify-content-between align-items-center'>
-                  <span className='text'>{parseFloat(selectedWallet?.nonCashAmount).toFixed(2)}</span>
-                  <span className='d-flex align-items-center ms-3'>
-                    <span className='me-2'>Bonus Balance</span>
-                  </span>
-                </div>
-              </a>
+            <li
+              className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
+              onClick={() => setActiveIndex(1)}
+            >
+              851.70
+              <NoteIcon />
             </li>
           </ul>
+          <button className='plus-icon border-0' data-bs-toggle='modal' data-bs-target='#walletModal'>
+            <PlusIcon />
+          </button>
         </div>
-        {/* {user?.sumsubKycStatus === 'completed'
-          ? ( */}
-        <button type='button' className='btn secondary-btn-color header-wrallet-btn' data-bs-toggle='modal' data-bs-target='#walletModal'>
-          <span className='text'>Wallet</span>
-          <img src='/assets/images/common/wallet.png' className='icon' alt='wallet' width={15} />
-        </button>
-        {/* )
-          : (
-            <Tooltip
-              placement='top'
-              trigger={['hover']}
-              overlayStyle={{ fontSize: '16px', zIndex: 10000 }}
-              overlay={
-                <span>Fill kyc detail before deposit/withdrawal</span>
-              }
-            >
-              <button className='btn secondary-btn wallet-btn' onClick={statusHandler}>
-                <span className='text'>Wallet</span>
-                <img src='/assets/images/common/wallet.png' className='icon' alt='wallet' width={15} />
-              </button>
-            </Tooltip>)} */}
-      </div>
-    </div>
+      </section>
+    </>
   )
 }
 

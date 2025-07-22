@@ -62,8 +62,8 @@
 
 .selected-tab {
     border-radius: 8px !important;
-    color: var(--whiteColor) !important;
-    fill: var(--whiteColor);
+    color: var(--white) !important;
+    fill: var(--white);
     text-decoration: none !important;
     white-space: nowrap;
     display: flex;
@@ -86,7 +86,7 @@
 
     &:hover {
         background-color: var(--secondaryColor);
-        color: var(--whiteColor);
+        color: var(--white);
         fill: var(--primaryColor);
     }
 
@@ -98,10 +98,10 @@
         -o-border-radius: 0.4rem;
         background-color: var(--secondaryColor);
         box-shadow: none;
-        color: var(--whiteColor);
+        color: var(--white);
 
         &:hover {
-            fill: var(--whiteColor);
+            fill: var(--white);
         }
     }
 

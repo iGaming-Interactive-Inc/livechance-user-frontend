@@ -95,8 +95,8 @@ const WonderGirlSection = ({ altImg }) => {
           <ImageLazyLoad
             src='/assets/landingPage/logo-glory.gif'
             className='img-fluid logo-gif d-block mx-auto '
-            alt='AF Logo'
-            placeholderImg='/assets/images/logo/logo-1.png'
+            alt='Live chance Logo'
+            placeholderImg='/assets/images/logo/logo.svg'
           />
         </div>
       </>

@@ -121,7 +121,7 @@ const SelectedMyBetHistory = () => {
               </div>
               <p className='text-center text-white small text-muted mb-3 px-3'>{t('selectBetHistoryPopup.on')} {moment.utc(createdAt).format('MM/DD/YYYY')} {t('selectBetHistoryPopup.at')} {moment.utc(createdAt).format('h:mm A')}</p>
               <div className='modal-logo-section my-4 mx-3'>
-                <img src='/assets/images/logo/logo-1.png' className='img-fluid mx-auto bg-line-design' alt='Brand-logo' />
+                <img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto bg-line-design' alt='Brand-logo' />
               </div>
               {/* modal dice multiplier section */}
               <div className='dice-modal-multiplier-section p-3 rounded mx-3'>
