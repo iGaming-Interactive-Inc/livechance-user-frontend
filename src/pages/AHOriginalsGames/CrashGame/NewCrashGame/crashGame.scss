@@ -330,7 +330,7 @@
 			.bet-user-body-scroll {
 				min-height: 45px;
 				height: calc(100vh - 604px) !important;
-				@media screen and(min-width: 768px) and (max-width: 991px) {
+				@media screen and (min-width: 768px) and (max-width: 991px) {
 					height: calc(100vh - 530px) !important;
 				}
 			}
@@ -340,7 +340,7 @@
 
 .crash-game-wrap {
 	&.container {
-		@media screen and(min-width: 768px) and (max-width: 991px) {
+		@media screen and (min-width: 768px) and (max-width: 991px) {
 			max-width: 870px;
 		}
 	}
