@@ -95,6 +95,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
                     type='text'
                     className='form-control'
                     name='firstName'
+                    placeholder='Enter your first name'
                     {...register('firstName')}
                   />
                 </div>
@@ -118,6 +119,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
                     type='text'
                     className='form-control'
                     name='lastName'
+                    placeholder='Enter your last name'
                     {...register('lastName')}
                   />
                 </div>
@@ -140,6 +142,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
                     type='email'
                     className='form-control'
                     name='email'
+                    placeholder='Enter your email'
                     maxLength={50}
                     {...register('email')}
                   />
@@ -163,6 +166,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
                     type='text'
                     className='form-control'
                     name='companyName'
+                    placeholder='Enter your company name'
                     {...register('companyName')}
                   />
                 </div>
@@ -185,6 +189,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
                     type='text'
                     className='form-control'
                     name='comment'
+                    placeholder='Your message to our marketing team'
                     {...register('comment')}
                     style={{ height: '300px', resize: 'none' }}
                   />
@@ -198,9 +203,9 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
               </div>
             </div>
 
-            <div className='btn-box mt-2 w-100 d-flex justify-content-center'>
+            <div className='btn-box mt-2 w-100 d-flex justify-content-center mb-3 mb-lg-0'>
               <button
-                className='btn secondary-btn-color d-flex justify-content-center'
+                className='w-100 btn secondary-btn-color d-flex justify-content-center'
                 type='submit'
               >
                 {loading ? <Loader component={LOADER.BUTTON} /> : 'Submit Form'}

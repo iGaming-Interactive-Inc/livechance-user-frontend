@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 
 import PartnerProgramForm from './programForm'
 import { PartnerProgramsTabs } from '../../utils/constants'
+import { GraphUpIcn } from '../../icons'
 
 const PartnerPrograms = () => {
   const programTab = PartnerProgramsTabs[0].id
@@ -10,44 +11,25 @@ const PartnerPrograms = () => {
 
   return (
     <div className='main-container'>
-      <section className='container mt-3'>
-        {/* <Partnership /> */}
-
-        {/* <div className='tab-selection d-flex justify-content-center flex-wrap'>
-          <ul className='nav' id='ex1'>
-            {PartnerProgramsTabs?.map((tab) => (
-              <li key={tab.id} role='presentation'>
-                <a
-                  role='tab'
-                  className={`selected-tab ${programTab === tab.id ? 'active' : ''
-                    }`}
-                  onClick={(e) => {
-                    setProgramTab(tab.id)
-                  }}
-                >
-                  {tab.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div> */}
+      <section className='wrapper mt-3'>
         {id === 'investor'
           ? (
-            <div className='d-flex align-items-center justify-content-center gap-4'>
-              <span className='before-line' />
-              <h3 className='text-white text-center fw-bold my-3 text-uppercase investment-heading'>Become An Affiliate</h3>
-              <span className='after-line' />
-            </div>
-            )
+            <div className='d-flex flex-column'>
+              <h3 className='text-white fw-bold my-4 affiliate-heading'>Become An Affiliate</h3>
+              <div className='partnership-card d-flex align-items-center'>
+                <GraphUpIcn />
+                <p className='affiliate-title p-0 m-0'>Get paid to drive traffic to our site.</p>
+              </div>
+            </div>)
           : (
-            <div className='d-flex align-items-center justify-content-center gap-4'>
-              <span className='before-line' />
-              <h3 className='text-white text-center fw-bold my-3 text-uppercase investment-heading'>
-                Become An Early Investor
-              </h3>
-              <span className='after-line' />
-            </div>
-            )}
+            <div className='d-flex flex-column'>
+              <h3 className='text-white fw-bold my-4 affiliate-heading'>Become An Early Investor</h3>
+              <div className='partnership-card d-flex align-items-center'>
+                <GraphUpIcn />
+                <p className='affiliate-title p-0 m-0'>Get paid to drive traffic to our site.</p>
+              </div>
+            </div>)
+        }
         <div className='tab-content d-flex justify-content-center'>
           {PartnerProgramsTabs.map((tab) => (
             <PartnerProgramForm

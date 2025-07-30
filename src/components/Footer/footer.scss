@@ -111,7 +111,7 @@ footer {
       line-height: 1.313rem;
       margin-bottom: 1rem;
 
-      @media screen and (max-width:'767.98px') {
+      @media screen and (max-width: 767.98px) {
         text-align: left;
         font-size: 0.75rem;
       }
@@ -125,31 +125,19 @@ footer {
       text-decoration: none;
       margin: 0 0 1.5rem;
 
-      @media screen and (max-width:'767.98px') {
+      @media screen and (max-width: 767.98px) {
         font-size: 0.75rem;
         line-height: 1.5rem;
       }
     }
+  }
 
-    .site-info-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-
-      @media screen and (max-width:'767.98px') {
-        row-gap: 0.25rem;
-
-        span.footer-quick-links {
-          width: calc(50% - 8px);
-          white-space: nowrap;
-
-          &:nth-child(2) {
-            text-align: right;
-          }
-        }
-      }
-
-
+  .site-info-container {
+    align-items: center;
+    .footer-quick-links {
+      width: 100%;
+      text-align: center;
     }
+
   }
 }
