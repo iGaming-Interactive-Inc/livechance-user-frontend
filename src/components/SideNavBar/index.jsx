@@ -23,6 +23,7 @@ import { CasinoGameTypeList } from './constant'
 import CustomSelect from '../CustomSelect'
 import { DEFAULT_LANGUAGE_OPTIONS } from '../../pages/AHOriginalsGames/Roulette/AtomicRoulette/Game/constants'
 import Header from '../Header'
+import HomeFilterSection from '../../pages/Home/HomeFilterSection'
 
 const SideNavbar = () => {
   const { t } = useTranslation('home')
@@ -109,247 +110,257 @@ const SideNavbar = () => {
     <>
       {/* <Header /> */}
       {/* NEW SIDEBAR DESIGN START */}
-      <aside
-        ref={sliderRef}
-        className={`${isAsideOpen ? 'sidebar-open' : ''} ${isToggled ? 'IsCollapsed' : 'aside'}`}
-      >
-        <div className='sidenav-warp'>
-          <div className='sidenav-list'>
-            <div className='sub-list' onClick={toggleClass}>
-              <a href='#' className='list-item' data-placement='top' data-toggle='tooltip'>
-                <span className='icon collapse-icon'>
-                  <CollapseMenuIcon />
-                </span>
-                <span className='text fw-light'>Collapse Menu</span>
-              </a>
-            </div>
+      <div className={`${isAsideOpen ? 'sidebar-open-bg' : 'sidebar-close-bg'}`}>
+        <aside
+          ref={sliderRef}
+          className={`${isAsideOpen ? 'sidebar-open' : 'sidebar-close'} ${isToggled ? 'IsCollapsed' : 'aside'}`}
+        >
+          <div className='sidenav-warp'>
+            <div className='sidenav-list'>
+              <div className='sub-list d-none d-sm-block' onClick={toggleClass}>
+                <a href='#' className='list-item' data-placement='top' data-toggle='tooltip'>
+                  <span className='icon collapse-icon'>
+                    <CollapseMenuIcon />
+                  </span>
+                  <span className='text fw-light'>Collapse Menu</span>
+                </a>
+              </div>
 
-            <div className='sub-list'>
-              {/* All Games */}
-              <NavLink
-                to={ROUTE_PATHS.CASINO}
-                exact
-                className='list-item'
-                data-placement='top'
-                data-toggle='tooltip'
-                title='All Games'
-                onClick={() => dispatch(setSelectedCasinoGameType('All'))}
-              >
-                <span className='icon'>
-                  <AllGamesIcon />
-                </span>
-                <span className='text'>All Games</span>
-              </NavLink>
+              <div className='sidebar-menu d-sm-none'>
+                <HomeFilterSection
+                  show='true'
+                />
+              </div>
 
-              {/* Favorite */}
-              <NavLink
-                to={ROUTE_PATHS.FAV_CATEGORY}
-                className='list-item'
-                data-placement='top'
-                data-toggle='tooltip'
-                title={t('sideNavBar.comingSoon')}
-                onClick={() => handleProtectedRoutes(ROUTE_PATHS.FAV_CATEGORY)}
-              >
-                <span className='icon'>
-                  <FavoritesIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.favorites')}</span>
-              </NavLink>
+              <div className='sub-list'>
+                {/* All Games */}
+                <NavLink
+                  to={ROUTE_PATHS.CASINO}
+                  exact
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title='All Games'
+                  onClick={() => dispatch(setSelectedCasinoGameType('All'))}
+                >
+                  <span className='icon'>
+                    <AllGamesIcon />
+                  </span>
+                  <span className='text'>All Games</span>
+                </NavLink>
 
-              {/* Recent */}
-              <NavLink
-                to={ROUTE_PATHS.RECENTLY_PLAYED}
-                className='list-item'
-                data-placement='top'
-                data-toggle='tooltip'
-                title={t('sideNavBar.comingSoon')}
-                onClick={() => handleProtectedRoutes(ROUTE_PATHS.RECENTLY_PLAYED)}
-              >
-                <span className='icon'>
-                  <RecentIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.recent')}</span>
-              </NavLink>
-            </div>
+                {/* Favorite */}
+                <NavLink
+                  to={ROUTE_PATHS.FAV_CATEGORY}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title={t('sideNavBar.comingSoon')}
+                  onClick={() => handleProtectedRoutes(ROUTE_PATHS.FAV_CATEGORY)}
+                >
+                  <span className='icon'>
+                    <FavoritesIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.favorites')}</span>
+                </NavLink>
 
-            <div className='sub-list'>
-              {/* Slot Games */}
-              <NavLink to={ROUTE_PATHS.SLOTS} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.SLOTS)}>
-                <span className='icon'>
-                  <SlotsIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.slots')}</span>
-              </NavLink>
+                {/* Recent */}
+                <NavLink
+                  to={ROUTE_PATHS.RECENTLY_PLAYED}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title={t('sideNavBar.comingSoon')}
+                  onClick={() => handleProtectedRoutes(ROUTE_PATHS.RECENTLY_PLAYED)}
+                >
+                  <span className='icon'>
+                    <RecentIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.recent')}</span>
+                </NavLink>
+              </div>
 
-              {/* Game Show */}
-              <NavLink to={ROUTE_PATHS.GAME_SHOW} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.GAME_SHOW)}>
-                <span className='icon'>
-                  <GameShowsIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.shows')}</span>
-              </NavLink>
+              <div className='sub-list'>
+                {/* Slot Games */}
+                <NavLink to={ROUTE_PATHS.SLOTS} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.SLOTS)}>
+                  <span className='icon'>
+                    <SlotsIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.slots')}</span>
+                </NavLink>
 
-              {/* Blackjack Game */}
-              <NavLink
-                to={ROUTE_PATHS.ALL_BLACKJACK_GAMES}
-                className='list-item'
-                data-placement='top'
-                data-toggle='tooltip'
-                title='Blackjack'
-              >
-                <span className='icon'>
-                  <BlackJackIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.blackjack')}</span>
-              </NavLink>
+                {/* Game Show */}
+                <NavLink to={ROUTE_PATHS.GAME_SHOW} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.GAME_SHOW)}>
+                  <span className='icon'>
+                    <GameShowsIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.shows')}</span>
+                </NavLink>
 
-              {/* Roulette Game */}
-              <NavLink
-                to={ROUTE_PATHS.ALL_ROULETTE_GAMES}
-                className='list-item'
-                data-placement='top'
-                data-toggle='roulette'
-                title='Roulette'
-              >
-                <span className='icon icon-roulette'>
-                  <RouletteIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.roulette')}</span>
-              </NavLink>
+                {/* Blackjack Game */}
+                <NavLink
+                  to={ROUTE_PATHS.ALL_BLACKJACK_GAMES}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title='Blackjack'
+                >
+                  <span className='icon'>
+                    <BlackJackIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.blackjack')}</span>
+                </NavLink>
 
-              {/* Atomic Roulette Game */}
-              <NavLink
-                to={ROUTE_PATHS.ATOMIC_ROULETTE}
-                className='list-item'
-                data-placement='top'
-                data-toggle='atomic_roulette'
-                title='Atomic-Roulette'
-                onClick={() => setIsAsideOpen(false)}
-              >
-                <span className='icon'>
-                  <AtomicRouletteIcon />
-                </span>
-                <span className='text'><span style={{ color: 'red' }}>LIVE</span> {t('sideNavBar.casinoTabsList.atomicRoulette')}</span>
-              </NavLink>
+                {/* Roulette Game */}
+                <NavLink
+                  to={ROUTE_PATHS.ALL_ROULETTE_GAMES}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='roulette'
+                  title='Roulette'
+                >
+                  <span className='icon icon-roulette'>
+                    <RouletteIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.roulette')}</span>
+                </NavLink>
 
-              {/* Baccarat Game */}
-              <NavLink
-                to={ROUTE_PATHS.BACCARAT}
-                className='list-item'
-                data-placement='top'
-                data-toggle='tooltip'
-                title={t('sideNavBar.comingSoon')}
-                onClick={() => handleGameTypeSelection(CasinoGameTypeList.BACCARAT)}
-              >
-                <span className='icon'>
-                  <BaccaratIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.baccarat')}</span>
-              </NavLink>
-            </div>
+                {/* Atomic Roulette Game */}
+                <NavLink
+                  to={ROUTE_PATHS.ATOMIC_ROULETTE}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='atomic_roulette'
+                  title='Atomic-Roulette'
+                  onClick={() => setIsAsideOpen(false)}
+                >
+                  <span className='icon'>
+                    <AtomicRouletteIcon />
+                  </span>
+                  <span className='text'><span style={{ color: 'red' }}>LIVE</span> {t('sideNavBar.casinoTabsList.atomicRoulette')}</span>
+                </NavLink>
 
-            <div className='sub-list'>
+                {/* Baccarat Game */}
+                <NavLink
+                  to={ROUTE_PATHS.BACCARAT}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title={t('sideNavBar.comingSoon')}
+                  onClick={() => handleGameTypeSelection(CasinoGameTypeList.BACCARAT)}
+                >
+                  <span className='icon'>
+                    <BaccaratIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.baccarat')}</span>
+                </NavLink>
+              </div>
 
-              {/* Feedbacks */}
-              <NavLink
-                to={ROUTE_PATHS.FEEDBACK_PAGE} className='list-item' data-placement='top' data-toggle='tooltip' title='Feedback'
-                onClick={() =>
-                  handleProtectedRoutes(ROUTE_PATHS.FEEDBACK_PAGE)}
-              >
-                <span className='icon'>
-                  <FeedbackIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.feedback')}</span>
-              </NavLink>
+              <div className='sub-list'>
 
-              {/* Partner Program */}
-              <NavLink
-                to={ROUTE_PATHS.PARTNER_PROGRAM} className='list-item' data-placement='top' data-toggle='tooltip' title='Partner Program'
-                onClick={() => history.push(ROUTE_PATHS.PARTNER_PROGRAM)}
-              >
-                <span className='icon'>
-                  <BecomeAPartnerIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.partnerProgram')}</span>
-              </NavLink>
+                {/* Feedbacks */}
+                <NavLink
+                  to={ROUTE_PATHS.FEEDBACK_PAGE} className='list-item' data-placement='top' data-toggle='tooltip' title='Feedback'
+                  onClick={() =>
+                    handleProtectedRoutes(ROUTE_PATHS.FEEDBACK_PAGE)}
+                >
+                  <span className='icon'>
+                    <FeedbackIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.feedback')}</span>
+                </NavLink>
 
-              {/* Loyalty Program */}
-              <NavLink
-                to={ROUTE_PATHS.LOYALTY_PROGRAM} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
-                onClick={() => history.push(ROUTE_PATHS.LOYALTY_PROGRAM)}
-              >
-                <span className='icon'>
-                  <LoyaltyProgramIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.loyaltyProgram')}</span>
-              </NavLink>
+                {/* Partner Program */}
+                <NavLink
+                  to={ROUTE_PATHS.PARTNER_PROGRAM} className='list-item' data-placement='top' data-toggle='tooltip' title='Partner Program'
+                  onClick={() => history.push(ROUTE_PATHS.PARTNER_PROGRAM)}
+                >
+                  <span className='icon'>
+                    <BecomeAPartnerIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.partnerProgram')}</span>
+                </NavLink>
 
-              {/* BLOG */}
-              <NavLink
-                to={ROUTE_PATHS.BLOG} className='list-item' data-placement='top' data-toggle='tooltip' title='Blog'
-                onClick={() => history.push(ROUTE_PATHS.BLOG)}
-              >
-                <span className='icon'>
-                  <BlogIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.blog')}</span>
-              </NavLink>
+                {/* Loyalty Program */}
+                <NavLink
+                  to={ROUTE_PATHS.LOYALTY_PROGRAM} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
+                  onClick={() => history.push(ROUTE_PATHS.LOYALTY_PROGRAM)}
+                >
+                  <span className='icon'>
+                    <LoyaltyProgramIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.loyaltyProgram')}</span>
+                </NavLink>
 
-              {/* LIVE_SUPPORT */}
-              <NavLink
-                to={ROUTE_PATHS.LIVE_SUPPORT} className='list-item' data-placement='top' data-toggle='tooltip' title='Live Support'
-                onClick={() => history.push(ROUTE_PATHS.LIVE_SUPPORT)}
-              >
-                <span className='icon'>
-                  <LiveSupportIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.liveSupport')}</span>
-              </NavLink>
+                {/* BLOG */}
+                <NavLink
+                  to={ROUTE_PATHS.BLOG} className='list-item' data-placement='top' data-toggle='tooltip' title='Blog'
+                  onClick={() => history.push(ROUTE_PATHS.BLOG)}
+                >
+                  <span className='icon'>
+                    <BlogIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.blog')}</span>
+                </NavLink>
 
-              {/* PROMOTION */}
-              <NavLink
-                to={ROUTE_PATHS.PROMOTION} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
-                onClick={() => history.push(ROUTE_PATHS.PROMOTION)}
-              >
-                <span className='icon'>
-                  <PromotionIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.promotions')}</span>
-              </NavLink>
+                {/* LIVE_SUPPORT */}
+                <NavLink
+                  to={ROUTE_PATHS.LIVE_SUPPORT} className='list-item' data-placement='top' data-toggle='tooltip' title='Live Support'
+                  onClick={() => history.push(ROUTE_PATHS.LIVE_SUPPORT)}
+                >
+                  <span className='icon'>
+                    <LiveSupportIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.liveSupport')}</span>
+                </NavLink>
 
-              {/* SPONSORSHIP */}
-              <NavLink
-                to={ROUTE_PATHS.SPONSORSHIP} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
-                onClick={() => history.push(ROUTE_PATHS.SPONSORSHIP)}
-              >
-                <span className='icon'>
-                  <SponsorshipIcon />
-                </span>
-                <span className='text'>{t('sideNavBar.casinoTabsList.sponsorships')}</span>
-              </NavLink>
+                {/* PROMOTION */}
+                <NavLink
+                  to={ROUTE_PATHS.PROMOTION} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
+                  onClick={() => history.push(ROUTE_PATHS.PROMOTION)}
+                >
+                  <span className='icon'>
+                    <PromotionIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.promotions')}</span>
+                </NavLink>
 
-              {/* Language */}
-              <CustomSelect
-                className='language-select'
-                icon={<GlobalIcon />}
-                options={DEFAULT_LANGUAGE_OPTIONS}
-                placeholder='Select Language'
-                onChange={handleSelectLanguageChange}
-              />
+                {/* SPONSORSHIP */}
+                <NavLink
+                  to={ROUTE_PATHS.SPONSORSHIP} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
+                  onClick={() => history.push(ROUTE_PATHS.SPONSORSHIP)}
+                >
+                  <span className='icon'>
+                    <SponsorshipIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.sponsorships')}</span>
+                </NavLink>
+
+                {/* Language */}
+                <CustomSelect
+                  className='language-select'
+                  icon={<GlobalIcon />}
+                  options={DEFAULT_LANGUAGE_OPTIONS}
+                  placeholder='Select Language'
+                  onChange={handleSelectLanguageChange}
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </aside>
+        </aside>
+      </div>
 
 
       <div className='mobile-bottom-bar d-md-none'>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center'>
           <li className='nav-item flex-0'>
-            <span className='nav-link' onClick={() => setIsAsideOpen(!isAsideOpen)}>
+            <span className='nav-link cursor-pointer' onClick={() => setIsAsideOpen(!isAsideOpen)}>
               <span className='icon'>
                 {isAsideOpen ? <CloseXIcon /> : <MenuIcon />}
               </span>
-              <span className='text'>{t('sideNavBar.menu')}</span>
+              <span className='text text-uppercase'>
+                {isAsideOpen ? 'Close' : 'MENU'}
+              </span>
             </span>
           </li>
 

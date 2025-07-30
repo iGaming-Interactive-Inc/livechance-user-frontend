@@ -99,71 +99,12 @@ const CasinoPage = () => {
   useEffect(() => {
     setItems(casinoPageGamesList)
   }, [casinoPageGamesList])
-  // useEffect(() => {
-  //   dispatch(getCasinoProvidersList());
-  //   const body = document.body;
-  //   body?.classList.add("overflowHidden");
-  //   return () => {
-  //     body?.classList.remove("overflowHidden");
-  //   };
-  // }, []);
 
   return (
     <>
       <main className='main-section'>
-        <section className='container shrink-container'>
+        <section className='wrapper'>
           <div className='d-flex'>
-
-            {/* Temporary comment this code may be used in future for reference */}
-            {/* <div className='game-filter d-none d-lg-block'>
-              <div
-                className='nav flex-column nav-pills profile-tabs w-100'
-                id='v-pills-tab'
-                role='tablist'
-                aria-orientation='vertical'
-              >
-                <button
-                  className={`d-flex gap-3 text-light nav-link ${selectedFilter === 'All' ? 'active' : ''
-                    }`}
-                  id='v-pills-all-games-tab'
-                  data-bs-toggle='pill'
-                  data-bs-target='#v-pills-all-games'
-                  type='button'
-                  role='tab'
-                  aria-controls='v-pills-all-games'
-                  aria-selected='true'
-                  onClick={() => setSelectedFilter('All')}
-                >
-                  <span className='icon'>
-                    <LiveCasinoIcon />
-                  </span>
-                  <span className='text'>All</span>
-                </button>
-                {casinoCategories.map((filter) => (
-                  <button
-                    key={filter.id}
-                    className={`d-flex gap-3 text-light nav-link ${selectedFilter === filter.gameCategory ? 'active' : ''
-                      }`}
-                    id='v-pills-messages-tab'
-                    data-bs-toggle='pill'
-                    data-bs-target='#v-pills-messages'
-                    type='button'
-                    role='tab'
-                    aria-controls='v-pills-messages'
-                    aria-selected='false'
-                    onClick={() => {
-                      setSelectedFilter(filter?.gameCategory)
-                    }}
-                  >
-                    <span className='icon'>
-                      <LiveCasinoIcon />
-                    </span>
-                    <span className='text'>{filter.gameCategory}</span>
-                  </button>
-                ))}
-              </div>
-            </div> */}
-
             <div className='all-game'>
               <div className='search-modal-right-section text-white'>
                 <section className='search-modal-heading'>SEARCH GAMES</section>
@@ -181,7 +122,7 @@ const CasinoPage = () => {
                   {items?.rows?.length === 0
                     ? (
                       <ContentNotFound message='No Result Found!!!' />
-                      )
+                    )
                     : (
                       <div className='card-group d-grid'>
                         {items?.rows?.map((game) => {
@@ -193,15 +134,12 @@ const CasinoPage = () => {
                               onGamePlayRedirect={goToPlayGamePage}
                               cardClasses='casino-card'
                               isLoggedIn={isLoggedIn}
-                            // favoriteGameHandler={favoriteGameHandler}
-                            // actionLoading={actionLoading}
-                            // isFavorite={item?.isFavorite}
+
                             />
                           )
                         })}
                       </div>
-                      )}
-                  {/* {loading && <Loader variant={LOADER_HANDLER_TYPES.content} />} */}
+                    )}
                   {casinoPageGamesList?.count !== 0 && (
                     <button
                       className='btn btn-outline-primary d-flex mx-auto my-2 pt-2 px-4'
@@ -223,10 +161,10 @@ const CasinoPage = () => {
                           <div style={{ width: '60px' }}>
                             <Loader component={LOADER.TABLE_CELL} />
                           </div>
-                          )
+                        )
                         : (
-                            'Load More'
-                          )}
+                          'Load More'
+                        )}
                     </button>
                   )}
                 </section>

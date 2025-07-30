@@ -85,7 +85,7 @@ const SearchPopup = ({ providerId }) => {
       modalContentClass='search-modal'
     >
       <main className='main-section search-container'>
-        <section className='shrink-container'>
+        <section className='wrapper'>
           <div className='d-flex'>
             <div className='all-game'>
               <div className='search-modal-right-section text-white'>

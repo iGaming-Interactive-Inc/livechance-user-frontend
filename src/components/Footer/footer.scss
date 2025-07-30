@@ -50,9 +50,18 @@ footer {
   background-color: #020922;
   border-radius: .3125rem;
 
+  @media screen and (max-width: 767.98px) {
+    padding: 0;
+  }
+
   .footer-wrapper {
     width: 590px;
     margin: 0 auto;
+
+    @media screen and (max-width: 767.98px) {
+      width: 100%;
+      padding: 1rem;
+    }
 
     .footer-quick-links {
       a {
@@ -62,6 +71,10 @@ footer {
         line-height: 24px;
         color: #E8EDFF;
         text-decoration: none;
+
+        @media screen and (max-width: 767.98px) {
+          font-size: 12px;
+        }
       }
     }
   }

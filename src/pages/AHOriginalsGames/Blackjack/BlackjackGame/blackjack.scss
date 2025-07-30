@@ -116,8 +116,6 @@
 
     // OVERWRITE DESIGN CHANGES
     .game-wrap {
-        border: 1px solid #3e3fc8;
-
         .game-controllers-box {
             border-radius: 1rem 0 0 1rem;
 
@@ -227,8 +225,6 @@
     }
 
     .footer-controllers-box {
-        border: 1px solid #3e3fc8;
-
         .dropdown-menu {
             z-index: 1101;
         }
@@ -249,7 +245,7 @@
 
     .accordion {
         .accordion-item {
-            border: 1px solid #3e3fc8;
+            border: 1px solid var(--headerBg);
         }
     }
 

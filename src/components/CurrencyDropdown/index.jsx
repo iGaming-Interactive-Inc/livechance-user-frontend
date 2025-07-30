@@ -81,7 +81,7 @@ const CurrencyDropdown = (props) => {
 
   return (
     <>
-      <section className='me-3 me-sm-4'>
+      <section className='me-2 me-sm-4'>
         <div className='wallet-section d-flex gap-2 align-items-center'>
           <ul className=' list-unstyled d-flex m-0 p-0'>
             <li
@@ -89,14 +89,18 @@ const CurrencyDropdown = (props) => {
               onClick={() => setActiveIndex(0)}
             >
               540.00
-              <ChipsIcon />
+              <div className='icon-bg'>
+                <ChipsIcon />
+              </div>
             </li>
             <li
               className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
               onClick={() => setActiveIndex(1)}
             >
               851.70
-              <NoteIcon />
+              <div className='icon-bg2'>
+                <NoteIcon />
+              </div>
             </li>
           </ul>
           <button className='plus-icon border-0' data-bs-toggle='modal' data-bs-target='#walletModal'>

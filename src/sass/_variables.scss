@@ -24,4 +24,139 @@
   --popup-shadow: 15px 4px 113.4px 0px rgba(55, 202, 255, 0.15);
 
   --promoBorder: #E2EBFF26;
+
+
+
+  --lightkGray: #A4A4A4;
+  --gray: #879096;
+  --darkGray: #0f181f;
+  --mediumGrey: #7C7C7C;
+  --shipGray: #3C3C3C;
+  --table-gray: #272727;
+  --primaryDark: #0F212E;
+  --secondaryDark: #0F212E;
+  --dark: #1C1E22;
+  --lightDark: #31343A;
+  --primaryBtn: linear-gradient(270deg, #016C92 0%, #AEA127 100%);
+  --primaryBtnHover: linear-gradient(270deg, #AEA127 0%, #016C92 100%);
+  --gradientHover: linear-gradient(270deg, rgba(7, 214, 241, 0.735) 0%, rgba(167, 36, 200, 0.216) 100%);
+  --darkSlate: #1A2C38;
+  --lightSlate: #081F30;
+  --aquaBlue: #0387c3; // #016C92;
+  --darkAqua: #0378ad;
+  --denim: #3E7083;
+  --red: #FF0000;
+  --green: #00e701;
+  --hoverGreen: #1fff20;
+  --blackCat: #3F3F41;
+  --cinder: #0A1924;
+  --casal: #305167;
+  --darkBlue: #0F181F;
+
+  /* New Variable */
+  --gradientText: linear-gradient(165deg, #07D4F1, #0177FC);
+  --blurGradient: linear-gradient(90deg, transparent, #0f181f);
+  --modalBG: #0F212E;
+  --modalInputBG: #222126;
+  --modalInputFocus: linear-gradient(270deg, #AEA127 0%, #016C92 100%);
+  --inputBG: #0F181F;
+  --inputText: #276895;
+  --blueGrey: #b1bad3;
+  --inputFocusBG: #0F181F;
+  --inputFocusText: #8F8F8F;
+  --login-input-label: #9D9D9D;
+  --borderLight: rgba(157, 157, 157, 0.4);
+  --blackOpacity50: rgba(0, 0, 0, 0.50);
+  --blackOpacity35: rgba(0, 0, 0, 0.35);
+  --orange: #dc3545;
+  --orangeHover: #ca2233;
+  --gameBg: #091117;
+  --activeBlue: #006B92;
+  --btnBgGrey: #2f4553;
+  --btnBgGreyHover: #3d5564;
+  --muted: #b1bad3;
+  --blue-300: #00A4FA;
+  --gray-90: #162331;
+
+  /* shadow variables */
+
+  --shadow-xs: 0px 4px 8.3px 0px rgba(0, 0, 0, 0.25);
+  --shadows-sm: 0 1px 3px 0 rgba(0, 0, 0, .2), 0 1px 2px 0 rgba(0, 0, 0, .12);
+  --shadows-md: 0 4px 6px -1px rgba(27, 23, 23, .2), 0 2px 4px -1px rgba(0, 0, 0, .12);
+  --shadows-lg: 0 10px 15px -3px rgba(0, 0, 0, .2), 0 4px 6px -2px rgba(0, 0, 0, .1);
+  --shadows-xl: 0 20px 25px -5px rgba(0, 0, 0, .2), 0 10px 10px -5px rgba(0, 0, 0, .08);
+  --shadows-2xl: 0 25px 50px -12px rgba(0, 0, 0, .4);
+
+  --mainLightColor: #0a153c;
+  --mainColor: #001033;
+  --mainDarkColor: #00091b;
+  --mainDarkOpacity50: rgba(192, 206, 255, 0.05);
+  --mainDarkOpacity75: rgba(2, 9, 34, 0.75);
+  --mainDarkOpacity100: rgba(192, 206, 255, 0.1);
+  --mainDark100: #0D1A46;
+
+  --primaryColor: #1139c3;
+  --primaryDarkColor: #153a81;
+
+  --secondaryColor: #b83bb2;
+  --secondaryButtonColor: #00e0ea;
+  --secondaryOpacity100: rgba(0, 224, 234, 0.1);
+  --secondaryOpacity150: rgba(0, 224, 234, 0.15);
+  --secondaryOpacity250: rgba(0, 224, 234, 0.25);
+  --secondaryOpacity500: rgba(0, 224, 234, 0.5);
+  --successColor: #00cc45;
+  --dangerColor: #d90664;
+  --optionalColor: #e35e7e;
+  --optionalColor2: #dd60c5;
+  --slateColor: #3e4a5c;
+  --SteelColor: #24344d;
+  --SteelColor2: #172a66;
+  --denimColor: #6a7fa7;
+  --whiteColor: #ffffff;
+  --lightColor: #cccccc;
+  --greyColor: #888d96;
+  --blackColor: #000000;
+  // crash game var
+  --crashSidebarColor: #001838;
+  --crashMainBgColor: #000D2B;
+  --crashPixiBgColor: #000218;
+  --formButtonColor: #00355D;
+  --formButtonColorMobile: #3e6695;
+  --formFieldColor: #000625;
+  --crashBlueColor: #0037C9;
+  // roulette game var
+  --mobileBtnDark: #00295A;
+  --desktopBtnDark: #14324E;
+  --rouletteMobilePinkCell: #FF4B8D;
+  --rouletteDesktopPinkCell: #E14469;
+
+  --filterBg: #000F3B;
+  --activeFilterBg: #012782;
+  --atomicRouletteBg: linear-gradient(-45deg, #000510 0%, #001236 20%, #000510 80%);
+
+  //new variables
+  --header-bg: #020922;
+  --sidebar-header-bg: #040D2D;
+  --text-color: #E8EDFF;
+  --textcolor-opcty-70: rgb(232, 237, 255, 0.7);
+  --textcolor-opcty-50: rgb(232, 237, 255, 0.5);
+  --light-blue: #C0CEFF;
+  --lightblue-opcty50: rgba(192, 206, 255, 0.5);
+  --white-100: #FFF1FB;
+  --white-200: #F8F8F8;
+  --overlayBg: rgba(13, 26, 70, 0.9);
+  --btn-hover-shadow: 2px 3px 18.1px 0px rgba(241, 217, 252, 0.45);
+  --filter-card-bg: rgba(2, 9, 34, 0.5);
+  --toaster-bg: #0C171E;
+  --toaster-border: #D0DCEE0D;
+  --toaster-text: #D0DCEE;
+  --yellow: #FF9500;
+  --gradient-card-bg: linear-gradient(85.28deg, #0D1A46 -2.31%, #22082D 112.92%);
+  --widgets-card-bg: linear-gradient(180deg, rgba(2, 9, 34, 0.75) 0%, rgba(0, 6, 48, 0.75) 100%);
+  --popup-shadow: 15px 4px 113.4px 0px rgba(55, 202, 255, 0.15);
+  --success: #27AE60;
+  --light-purple: #F1D9FC;
+  --input-border: #e8edff1c;
+  --light-border-bg: #E8EDFF0D;
+  --textarea-border-bg: #E8EDFF26;
 }

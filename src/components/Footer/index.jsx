@@ -22,7 +22,7 @@ const Footer = () => {
           <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Beand-logo' />
         </a>
 
-        <p className='pera-text d-sm-block d-none text-center my-4'>&copy; {`${copyRightYear} ${t('footer.copyright')}`}</p>
+        <p className='pera-text text-center my-4'>&copy; {`${copyRightYear} ${t('footer.copyright')}`}</p>
 
         <div className='site-info-container mb-2 justify-content-center gap-3 d-flex'>
           {siteInfo?.map(info => (
@@ -32,9 +32,8 @@ const Footer = () => {
           ))}
         </div>
 
-        <p className='pera-text text-center mb-0'>LiveChance offers an electrifying gaming experience with a diverse selection of classic and modern casino games. Dive into the thrill of real-time action, from traditional card games to cutting-edge slots. Our user-friendly app ensures seamless navigation, while exclusive bonuses and promotions elevate the excitement. Join us for an immersive journey into the world of AfterHours Casino – where the fun never stops!</p>
+        <p className='pera-text text-center mb-5 mb-sm-0'>LiveChance offers an electrifying gaming experience with a diverse selection of classic and modern casino games. Dive into the thrill of real-time action, from traditional card games to cutting-edge slots. Our user-friendly app ensures seamless navigation, while exclusive bonuses and promotions elevate the excitement. Join us for an immersive journey into the world of AfterHours Casino – where the fun never stops!</p>
 
-        <p className='pera-text d-sm-none  d-block mb-5'>&copy; {`${copyRightYear} ${t('footer.copyright')}`}</p>
       </div>
     </footer>
   )

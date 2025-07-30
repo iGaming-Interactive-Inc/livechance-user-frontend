@@ -101,8 +101,8 @@
     svg {
       width: 2rem;
       height: 2rem;
-      color: var(--lightColor);
-      fill: var(--lightColor);
+      color: rgba(0, 224, 234, 1);
+      fill: rgba(0, 224, 234, 1);
     }
 
     &.slick-prev {
@@ -140,7 +140,72 @@
     }
 
     .desktop-banner {
-      display: block;
+      display: inline-block;
+    }
+
+    .banner-content {
+      top: 50%;
+      bottom: 0;
+      transform: translateY(-50%);
+      right: 78px;
+      min-width: 457px;
+
+      @media screen and (max-width: 767.98px) {
+        top: unset;
+        transform: translateY(0);
+        right: 0;
+        min-width: 100%;
+        width: 100%;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      h2 {
+        font-weight: 800;
+        font-size: 64px;
+        line-height: 100%;
+        color: #D9EEFD;
+        // box-shadow: 4.5px 0px 0px 0px #00E0EA80;
+        text-shadow: 4px 0px 0px #239A8C80;
+        position: relative;
+
+        @media screen and (max-width: 767.98px) {
+          font-size: 40px;
+        }
+
+        &:after {
+          content: " ";
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 100%;
+          background-color: rgba(0, 224, 234, 0.1);
+          // backdrop-filter: blur(45.65333557128906px);
+          border-radius: 100%;
+          filter: blur(45.65333557128906px);
+        }
+      }
+
+      p.free-play {
+        font-weight: 800;
+        font-size: 32px;
+        line-height: 100%;
+        color: #00E0EA;
+
+        @media screen and (max-width: 767.98px) {
+          font-size: 20px;
+        }
+      }
+
+
+      p.no-purchase {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 24px;
+        color: #E8EDFF;
+
+      }
     }
 
     .mobile-banner {
@@ -499,11 +564,16 @@
   margin-bottom: 2rem;
 
   @media screen and (max-width:767px) {
-    margin: 0;
+    margin-top: 2rem;
+    margin-bottom: 0;
   }
 
   .provider-section {
     padding-bottom: 1.875rem;
+
+    @media screen and (max-width:767px) {
+      padding-bottom:0;
+    }
 
     .theme-card {
       display: flex !important;
@@ -596,7 +666,7 @@
       align-items: center;
       gap: .6875rem;
       text-decoration: none;
-
+      padding-right: 2.5rem;
       svg {
         width: 10px;
       }
@@ -710,6 +780,10 @@
   .casino-game {
     margin-bottom: 1.65rem;
     position: relative;
+
+    @media screen and (max-width:767.98px) {
+      margin-bottom: 0;
+    }
   }
 }
 
@@ -768,18 +842,32 @@
     background-color: #020922;
     border-radius: .3125rem;
 
+    @media screen and (max-width: 767.98px) {
+      padding: 1rem;
+    }
+
     ul {
+      @media screen and (max-width: 767.98px) {
+        width: 100%;
+        background-color: #0A153C;
+        border-radius: 16px;
+        padding: 4px;
+      }
+
       li {
         &.nav-item {
           background-color: transparent;
           border: 1px solid transparent;
           cursor: pointer;
+
           .nav-link {
             font-weight: 400;
             font-size: 14px;
             line-height: 21px;
             color: #C0CEFF;
-            &:focus-visible,&:active{
+
+            &:focus-visible,
+            &:active {
               outline: none;
             }
 
@@ -933,8 +1021,35 @@
   background-color: var(--headerBg);
   border-radius: var(--borderRadius12);
 
+  @media screen and (max-width: 767.98px) {
+    flex-direction: column;
+    padding: 1.25rem 1rem;
+    gap: 2rem;
+    position: relative;
+
+    &:after {
+      content: url(../../../public/assets/images/ellipse-img-mobile.png);
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 0;
+      right: 0;
+    }
+  }
+
   .atomic-content {
     padding-left: 4.25rem;
+    z-index: 1;
+
+    @media screen and (max-width: 767.98px) {
+      padding-left: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
 
     h2 {
       font-weight: 600;
@@ -946,6 +1061,10 @@
       align-items: center;
       gap: 0.5rem;
 
+      @media screen and (max-width: 767.98px) {
+        font-size: 20px;
+      }
+
       span {
         color: #D9EEFD;
 
@@ -954,6 +1073,9 @@
           font-size: 20px;
           line-height: 20px;
 
+          @media screen and (max-width: 767.98px) {
+            font-size: 16px;
+          }
         }
       }
 
@@ -965,6 +1087,10 @@
       line-height: 24px;
       color: #D9EEFD;
       padding-bottom: 1.75rem;
+
+      @media screen and (max-width: 767.98px) {
+        max-width: 298px;
+      }
     }
 
     .live-btn {
@@ -981,6 +1107,7 @@
 
   .atomic-img {
     max-width: 815px;
+    z-index: 1;
 
     img {
       width: 100%;

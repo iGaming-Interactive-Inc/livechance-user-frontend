@@ -35,7 +35,7 @@ import WalletPopupContent from '../GamePopupContent/WalletPopupContent'
 import './header.scss'
 import '../../pages/Casino/casinoPage.scss'
 import { setShowNotification, setShowSearchPopup, setShowSideBetList } from '../../redux-store/redux-slices/settings'
-import { BetListIcon, UserIcon, HeaderSearchIcon, BellSolidIcon, WhiteSearch, RewardIcon, KycMenuIcon, LogOutIcon, MyProfileMenuIcon, SettingMenuIcon, TransactionMenuIcon } from '../../icons'
+import { BetListIcon, UserIcon, HeaderSearchIcon, BellSolidIcon, WhiteSearch, RewardIcon, KycMenuIcon, LogOutIcon, MyProfileMenuIcon, SettingMenuIcon, TransactionMenuIcon, RightArrowIcon } from '../../icons'
 import { setAppendNewAllBets } from '../../redux-store/redux-slices/games'
 import AllRoundHistory from '../../pages/AHOriginalsGames/CrashGame/CrashGameResultSection/AllRoundHistoryModal'
 import SelectedMyBetHistory from '../../pages/AHOriginalsGames/DiceGame/components/BetHistoryModal/SelectedMyBetHistory'
@@ -218,7 +218,7 @@ const Header = (props) => {
       <header className={`sticky-top d-flex  ${!!showLandingPage && 'd-none'} justify-content-between align-items-center`}>
         <div className='d-flex justify-content-between align-items-center w-100 h-100'>
           <div className='d-flex justify-content-start align-items-center flex-1'>
-            <NavLink to={ROUTE_PATHS.HOME} onClick={handleLogoClick}>
+            <NavLink to={ROUTE_PATHS.HOME} onClick={handleLogoClick} className='header-logo'>
               <img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto' alt='Brand-logo' />
             </NavLink>
           </div>
@@ -241,15 +241,30 @@ const Header = (props) => {
                     </button>
 
                     <div className='dropdown'>
-                      <button className='border-0 bg-transparent' type='button' id='profileMenuButton' data-bs-toggle='dropdown' aria-expanded='false'>
+                      <button className='border-0 bg-transparent profile-menu position-relative' type='button' id='profileMenuButton' data-bs-toggle='dropdown' aria-expanded='false'>
                         <UserIcon />
+                        <span className='count-number position-absolute'>
+                          2
+                        </span>
                       </button>
-                      <ul className='dropdown-menu dropdown-menu-end' aria-labelledby='profileMenuButton'>
+                      <ul className='dropdown-menu dropdown-menu-end p-0 overflow-hidden' aria-labelledby='profileMenuButton'>
                         <li>
                           <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
                             <MyProfileMenuIcon />
-                            <span className='text'>My Profile</span>
-                            {/* </a> */}
+                            <span className='text flex-1'>My Profile</span>
+                            <RightArrowIcon style={{ width: '8px' }} />
+                          </NavLink>
+                        </li>
+                        <li>
+                          <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
+                            <BetListIcon />
+                            <span className='text'>Bet History</span>
+                          </NavLink>
+                        </li>
+                        <li>
+                          <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
+                            <BellSolidIcon />
+                            <span className='text'>Notification<span className='notification-number'>(2 New)</span></span>
                           </NavLink>
                         </li>
                         <li>
@@ -277,7 +292,7 @@ const Header = (props) => {
                           </NavLink>
                         </li>
                         <li>
-                          <a href='#' className='dropdown-item' onClick={handleLogOut}>
+                          <a href='#' className='dropdown-item logout-menu' onClick={handleLogOut}>
                             <span className='icon'>
                               <LogOutIcon />
                             </span>

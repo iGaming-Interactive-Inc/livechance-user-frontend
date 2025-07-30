@@ -269,6 +269,8 @@
   bottom: 0;
   left: 0;
   right: 0;
+  background: rgba(0, 33, 66, 1);
+  box-shadow: 0px -9px 8px 0px rgba(0, 0, 0, 0.25);
 
   .mobile-nav-wrap {
     list-style-type: none;
@@ -280,7 +282,7 @@
 
       .nav-link {
         color: var(--white);
-        fill: var(--greyColor);
+        fill: #00E0EA;
         font-size: 0.75rem;
         display: flex;
         justify-content: space-between;
@@ -310,7 +312,12 @@
         }
 
         .text {
-          color: var(--text-color);
+          color: #D9EEFD;
+          font-weight: 600;
+          font-size: 12px;
+          line-height: 16px;
+          letter-spacing: 0%;
+          text-align: center;
           display: inline-block;
         }
       }
@@ -328,13 +335,34 @@
   }
 }
 
+@media screen and (max-width: 767.98px) {
+  .sidebar-open-bg {
+    display: inline-block;
+    width: 100%;
+    background: radial-gradient(140.22% 355.56% at 143.99% -45.67%, #00354ead 0%, #001b3be8 59.68%, #00103300 100%);
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    height: 100%;
+    left: 0;
+    transition: all 300ms ease-in-out;
+    -webkit-transition: all 300ms ease-in-out;
+    -moz-transition: all 300ms ease-in-out;
+    -ms-transition: all 300ms ease-in-out;
+    -o-transition: all 300ms ease-in-out;
+  }
+
+  .sidebar-close-bg {
+    left: -100%;
+  }
+}
 
 aside {
-  background-color: var(--mainLightColor);
+  background-color: #0A153C;
   box-shadow: var(--shadows-sm);
   width: 230px;
   height: 100vh;
-  z-index: 1101;
+  z-index: 0;
   transition: all 300ms ease-in-out;
   -webkit-transition: all 300ms ease-in-out;
   -moz-transition: all 300ms ease-in-out;
@@ -465,9 +493,7 @@ aside {
     height: calc(100% - 4.875rem);
     overflow-y: auto;
     padding: 0.5rem 1rem;
-    box-shadow: 0px 1px 2px 0px #0000001F, 0px 1px 3px 0px #00000033;
-    background: var(--sidebarBg);
-
+    // box-shadow: 0px 1px 2px 0px #0000001F, 0px 1px 3px 0px #00000033;
 
     &::-webkit-scrollbar {
       width: 3px;
@@ -573,10 +599,10 @@ aside {
 
         span.arrow {
           svg {
-            fill: var(--secondaryButtonColor);
+            fill: #fff;
 
             path {
-              fill: var(--secondaryButtonColor);
+              fill: #fff;
             }
           }
         }
@@ -604,10 +630,10 @@ aside {
     & {
       height: calc(100vh - 3.875rem - 60px);
       box-shadow: 0 6px 6px black;
-      background-color: var(--mainColor);
-      top: 3.875rem;
+      top: 3.75rem;
       left: -100%;
       width: 18.75rem;
+      position: absolute;
 
       &+.sidebar-overlay {
         right: 100%;
@@ -617,6 +643,7 @@ aside {
 
       &.sidebar-open {
         left: 0;
+        z-index: 9;
 
         &+.sidebar-overlay {
           background-color: rgba(0, 0, 27, 0.75);
@@ -633,7 +660,7 @@ aside {
       }
 
       .sidenav-warp {
-        height: calc(100% - 3.875rem);
+        height: 100%;
         padding: 1rem;
 
         .sidenav-list {
@@ -690,6 +717,15 @@ aside {
 
         }
       }
+    }
+  }
+}
+
+.sidebar-menu {
+  .lobby-search-filter {
+    margin: 0;
+    input {
+      border-radius: 8px;
     }
   }
 }

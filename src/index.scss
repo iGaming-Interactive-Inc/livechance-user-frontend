@@ -7,36 +7,40 @@
 body {
   background: radial-gradient(94.9% 242.93% at 100% 7.11%, #00354E 0%, #001B3B 59.68%, #001033 100%);
   font-family: "Poppins", sans-serif;
+  background-repeat: repeat;
+  background-attachment: fixed;
+
+  .cursor-pointer{
+    cursor: pointer;
+  }
 
   &::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 2px;
+    height: 2px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: rgba(var(--primaryColor), 0.5);
-    border: 1px solid var(--primaryColor);
-    border-radius: 10px;
+    background-color: #00354E;
   }
 
   &::-webkit-scrollbar-track {
-    background: var(--mainColor);
+    background: var(--headerBg);
   }
 
-  &.game-section-body {
-    background: url("../public/assets/images/stock-images/game-bg.png") var(--mainDarkColor);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center -20%;
+  // &.game-section-body {
+  //   background: url("../public/assets/images/stock-images/game-bg.png") var(--mainDarkColor);
+  //   background-repeat: no-repeat;
+  //   background-size: cover;
+  //   background-position: center -20%;
 
-    header {
-      background: #010821;
-    }
+  //   header {
+  //     background: #010821;
+  //   }
 
-    .main-section {
-      background-color: #000d3b;
-    }
-  }
+  //   .main-section {
+  //     background-color: #000d3b;
+  //   }
+  // }
 
   .loader-wrap {
     height: 100vh;
@@ -390,11 +394,12 @@ body.home-wrap-styles {
       display: flex;
       gap: 10px;
       font-weight: 400;
-      font-size: 12px;      
-      line-height: 100%;      
+      font-size: 12px;
+      line-height: 100%;
       color: #E2EBFF;
       align-items: center;
-      &:not(:last-child){
+
+      &:not(:last-child) {
         margin-bottom: 10px;
       }
     }

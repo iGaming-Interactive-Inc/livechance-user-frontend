@@ -72,7 +72,7 @@ const CustomSelect = ({ options, placeholder, onChange, icon, className }) => {
         <span className='text'>
           {selectedOption?.label || placeholder}
         </span>
-        <span className='arrow'>{isOpen ? <UpIcon /> : <DownIcon />}</span>
+        <span className='arrow'>{isOpen ? <UpIcon fill='#fff' /> : <DownIcon fill='#fff' />}</span>
       </button>
       {isOpen && (
         <ul
