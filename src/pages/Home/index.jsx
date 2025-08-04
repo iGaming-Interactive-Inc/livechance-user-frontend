@@ -48,7 +48,7 @@ function Home(props) {
   return (
     <>
       <main className='main-section'>
-        <div className='wrapper'>
+        <div className='custom-wrapper'>
           <>
             {/* Home Banner Section */}
             <HomeBannerSection />

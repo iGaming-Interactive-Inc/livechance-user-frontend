@@ -103,7 +103,7 @@ const CasinoPage = () => {
   return (
     <>
       <main className='main-section'>
-        <section className='wrapper'>
+        <section className='custom-wrapper'>
           <div className='d-flex'>
             <div className='all-game'>
               <div className='search-modal-right-section text-white'>

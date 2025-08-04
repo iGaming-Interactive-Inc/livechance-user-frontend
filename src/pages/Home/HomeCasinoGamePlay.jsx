@@ -85,7 +85,7 @@ const HomeCasinoGamePlay = () => {
   }
 
   return (
-    <section className='wrapper'>
+    <section className='custom-wrapper'>
       <div className='game-section blackjack-section'>
         <div className={`${!isTheatreMode ? 'shrink-container' : ''}`}>
           <div className='game-wrap overflow-visible'>

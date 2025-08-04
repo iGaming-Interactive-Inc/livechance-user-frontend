@@ -25,7 +25,7 @@ const CasinoPage = () => {
   return (
     <>
       <main className='main-section'>
-        <section className='wrapper'>
+        <section className='custom-wrapper'>
           <div>
             {path !== 'video-slot' && path !== 'game-show' && path !== 'baccarat' &&
               <>

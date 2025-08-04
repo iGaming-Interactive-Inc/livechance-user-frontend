@@ -219,7 +219,8 @@ const Header = (props) => {
         <div className='d-flex justify-content-between align-items-center w-100 h-100'>
           <div className='d-flex justify-content-start align-items-center flex-1'>
             <NavLink to={ROUTE_PATHS.HOME} onClick={handleLogoClick} className='header-logo'>
-              <img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto' alt='Brand-logo' />
+              <img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-none d-sm-block' alt='Brand-logo' />
+              <img src='/assets/images/logo/logo-icon.svg' className='img-fluid mx-auto d-block d-sm-none' alt='Brand-logo' />
             </NavLink>
           </div>
           {!!token && !isDemoGame &&
@@ -329,7 +330,7 @@ const Header = (props) => {
       <Login showLoginPopUp={showLoginPopup} handleLogInPopClose={handleLogInPopClose} />
       <Register setShowPopup={setShowPopup} showsignUpPopup={showsignUpPopup} handlesignUpPopClose={handlesignUpPopClose} />
       <ForgetPassword />
-      <GamePopup className={walletPopup && 'popupHide'} id='walletModal' title='Wallet'>
+      <GamePopup className={walletPopup && 'popupHide'} id='walletModal'>
         <WalletPopupContent setWalletPopup={setWalletPopup} />
       </GamePopup>
       {loading && <Loader />}

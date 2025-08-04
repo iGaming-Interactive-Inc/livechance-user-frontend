@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux'
 import { cryptoToFiat } from '../../utils/helper'
 import { CryptoNetworkList } from '../WalletSections/constant'
 import { ROUTE_PATHS } from '../../utils/constants'
+import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 
 const convertReducer = (state, action) => {
   switch (action?.type) {
@@ -107,10 +108,126 @@ const WalletPopupContent = ({ setWalletPopup }) => {
     setWalletPopup(true)
   }
 
+  const coinData = [
+    {
+      amount: '10K',
+      price: '$10',
+      free: 'Free 10.10',
+    },
+    {
+      amount: '20K',
+      price: '$20',
+      free: 'Free 20.20',
+    },
+    {
+      amount: '30K',
+      price: '$30',
+      free: 'Free 30.30',
+    },
+    {
+      amount: '40K',
+      price: '$10',
+      free: 'Free 10.10',
+    },
+    {
+      amount: '50K',
+      price: '$20',
+      free: 'Free 20.20',
+    },
+    {
+      amount: '60K',
+      price: '$30',
+      free: 'Free 30.30',
+    },
+  ];
+
+
   return (
     <>
       <div>
-        <ul className='nav nav-pills' id='myTab' role='tablist'>
+        <div>
+          <p>
+            Purchase BlueChips
+          </p>
+        </div>
+        <div className='d-flex justify-content-between wallet-bundle-section flex-column flex-lg-row'>
+          <p>
+            Select the amount you would like to purchase and <br /> proceed to check out. 100% secure.
+          </p>
+
+          <ul className='d-flex list-unstyled mb-0 align-items-center gap-3 p-3'>
+            <li className='d-flex gap-2 align-items-center'>
+              <span>
+                1
+              </span>
+              Choose Bundle
+            </li>
+
+            <li className='d-flex gap-2 align-items-center'>
+              <span>
+                2
+              </span>
+              Checkout on next page
+            </li>
+          </ul>
+        </div>
+
+        <div className='coin-group-parent mt-3'>
+          {coinData.map((item, index) => (
+            <div className='coin-group position-relative' key={index}>
+              <div className='coin-wrapper'>
+                <div className='large-coin position-relative'>
+                  <ChipsIcon />
+                  <p className='amount position-absolute'>{item.amount}</p>
+                </div>
+              </div>
+
+              <div className='group-bottom'>
+                <h4>{item.price}</h4>
+                <p>
+                  {item.free}
+                  <NoteIcon />
+                </p>
+              </div>
+
+              <div className='position-absolute top-0 end-0'>
+                <button className='pulse-icon'>
+                  <PlusIcon />
+                </button>
+              </div>
+              <div className='p-4 gap-3 position-absolute inset-0 group-overlay h-100 w-100 d-flex justify-content-center align-items-center flex-column'>
+                <div className='d-flex gap-4'>
+                  <span className='d-flex gap-2 align-items-center'>
+                    10K
+                    <ChipsIcon />
+                  </span>
+                  <span className='d-flex gap-2 align-items-center'>
+                    10
+                    <NoteIcon />
+                  </span>
+                </div>
+
+                <div className='d-flex flex-column'>
+                  <span>
+                    Price:
+                  </span>
+                  <h5 className='m-0'>
+                    $10
+                  </h5>
+                </div>
+
+                <div className='buy-button w-100'>
+                  <button className='common-btn w-100'>
+                    Buy
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+
+        {/* <ul className='nav nav-pills' id='myTab' role='tablist'>
           <li className='nav-item' role='presentation'>
             <button className='nav-link active' id='deposit-tab' data-bs-toggle='tab' data-bs-target='#deposit' type='button' role='tab' aria-controls='deposit' aria-selected='true' onClick={() => handleTabChange(TABS.DEPOSIT)}>Deposit</button>
           </li>
@@ -148,12 +265,8 @@ const WalletPopupContent = ({ setWalletPopup }) => {
             handleCurrencyChange={handleCurrencyChange}
             handleConversion={handleConversion}
           />
-        </div>
+        </div> */}
       </div>
-      {/* <div className='body-footer-box'>
-        <p className='pera-text'>Improve your account security with Two-Factor Authentication</p>
-        <a href='#' className='btn primary-btn px-lg-4'>Enable Two-Factor Authentication</a>
-      </div> */}
     </>
   )
 }

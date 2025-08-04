@@ -150,6 +150,10 @@
       right: 78px;
       min-width: 457px;
 
+      @media screen and (max-width: 1024.98px) {
+        min-width: 250px;
+      }
+
       @media screen and (max-width: 767.98px) {
         top: unset;
         transform: translateY(0);
@@ -169,7 +173,7 @@
         text-shadow: 4px 0px 0px #239A8C80;
         position: relative;
 
-        @media screen and (max-width: 767.98px) {
+        @media screen and (max-width: 1024.98px) {
           font-size: 40px;
         }
 
@@ -181,7 +185,6 @@
           height: 100%;
           width: 100%;
           background-color: rgba(0, 224, 234, 0.1);
-          // backdrop-filter: blur(45.65333557128906px);
           border-radius: 100%;
           filter: blur(45.65333557128906px);
         }
@@ -193,8 +196,9 @@
         line-height: 100%;
         color: #00E0EA;
 
-        @media screen and (max-width: 767.98px) {
+        @media screen and (max-width: 1024.98px) {
           font-size: 20px;
+          margin-bottom: 0;
         }
       }
 
@@ -572,7 +576,7 @@
     padding-bottom: 1.875rem;
 
     @media screen and (max-width:767px) {
-      padding-bottom:0;
+      padding-bottom: 0;
     }
 
     .theme-card {
@@ -667,6 +671,7 @@
       gap: .6875rem;
       text-decoration: none;
       padding-right: 2.5rem;
+
       svg {
         width: 10px;
       }
@@ -1020,21 +1025,13 @@
 .atomic-roulette {
   background-color: var(--headerBg);
   border-radius: var(--borderRadius12);
+  overflow: hidden;
 
   @media screen and (max-width: 767.98px) {
     flex-direction: column;
-    padding: 1.25rem 1rem;
     gap: 2rem;
     position: relative;
-
-    &:after {
-      content: url(../../../public/assets/images/ellipse-img-mobile.png);
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      left: 0;
-      right: 0;
-    }
+    padding: 1rem;
   }
 
   .atomic-content {
@@ -1042,8 +1039,8 @@
     z-index: 1;
 
     @media screen and (max-width: 767.98px) {
-      padding-left: 0;
       text-align: center;
+       padding-left: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1111,6 +1108,19 @@
 
     img {
       width: 100%;
+
+      &.mobile-image {
+        display: none;
+        @media screen and (max-width: 767.98px) {
+          display: block;
+        }
+      }
+
+      &.desktop-image {
+        @media screen and (max-width: 767.98px) {
+          display: none;
+        }
+      }
     }
   }
 }

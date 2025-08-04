@@ -1,4 +1,4 @@
-import React, { lazy, useCallback, useLayoutEffect, useRef } from 'react'
+import React, { lazy, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { Route, Switch, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
@@ -57,17 +57,20 @@ const Wrapper = ({ showLandingPage }) => {
     myRef.current.scrollTo(0, 0)
   }, [myRef.current, location.pathname])
 
-  // const resetLiveStats = useCallback(() => {
-  //   dispatch(resetLiveStatsData(DEFAULT_LIVE_STATS))
-  // }, [])
-
+  const [isToggled, setIsToggled] = useState(true)
+  const toggleClass = () => {
+    setIsToggled(!isToggled)
+  }
   return (
     <>
       <Header />
 
       <section className='d-flex'>
-        <SideNavBar />
-        <div ref={myRef} className={`page-container ${showSideBetList ? 'open-bets' : ''} ${!showSideNav ? 'sidebar-close' : ''}`}>
+        <SideNavBar
+          toggleClass={toggleClass}
+          isToggled={isToggled}
+        />
+        <div ref={myRef} className={`page-container ${showSideBetList ? 'open-bets' : ''} ${isToggled ? 'sidebar-open' : 'sidebar-close'}`}>
           <Switch>
             {routes.map((route) => (
               <Route

@@ -25,7 +25,7 @@ import { DEFAULT_LANGUAGE_OPTIONS } from '../../pages/AHOriginalsGames/Roulette/
 import Header from '../Header'
 import HomeFilterSection from '../../pages/Home/HomeFilterSection'
 
-const SideNavbar = () => {
+const SideNavbar = ({ isToggled, toggleClass }) => {
   const { t } = useTranslation('home')
   const dispatch = useDispatch()
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
@@ -101,20 +101,17 @@ const SideNavbar = () => {
   }, [windowHeight, windowWidth])
 
   // sidebar toggle class
-  const [isToggled, setIsToggled] = useState(false)
-  const toggleClass = () => {
-    setIsToggled(!isToggled)
-  }
+  // const [isToggled, setIsToggled] = useState(false)
+  // const toggleClass = () => {
+  //   setIsToggled(!isToggled)
+  // }
 
   return (
     <>
       {/* <Header /> */}
       {/* NEW SIDEBAR DESIGN START */}
-      <div className={`${isAsideOpen ? 'sidebar-open-bg' : 'sidebar-close-bg'}`}>
-        <aside
-          ref={sliderRef}
-          className={`${isAsideOpen ? 'sidebar-open' : 'sidebar-close'} ${isToggled ? 'IsCollapsed' : 'aside'}`}
-        >
+      <div className={`sidebar ${isToggled ? 'sidebar-open-bg' : 'sidebar-close-bg'}`}>
+        <aside ref={sliderRef}>
           <div className='sidenav-warp'>
             <div className='sidenav-list'>
               <div className='sub-list d-none d-sm-block' onClick={toggleClass}>
@@ -337,13 +334,15 @@ const SideNavbar = () => {
                 </NavLink>
 
                 {/* Language */}
-                <CustomSelect
-                  className='language-select'
-                  icon={<GlobalIcon />}
-                  options={DEFAULT_LANGUAGE_OPTIONS}
-                  placeholder='Select Language'
-                  onChange={handleSelectLanguageChange}
-                />
+                <div className='language-selection'>
+                  <CustomSelect
+                    className='language-select'
+                    icon={<GlobalIcon />}
+                    options={DEFAULT_LANGUAGE_OPTIONS}
+                    placeholder='Select Language'
+                    onChange={handleSelectLanguageChange}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -351,7 +350,7 @@ const SideNavbar = () => {
       </div>
 
 
-      <div className='mobile-bottom-bar d-md-none'>
+      <div className='mobile-bottom-bar'>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center'>
           <li className='nav-item flex-0'>
             <span className='nav-link cursor-pointer' onClick={() => setIsAsideOpen(!isAsideOpen)}>

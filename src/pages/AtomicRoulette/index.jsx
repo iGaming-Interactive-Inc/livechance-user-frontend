@@ -23,8 +23,8 @@ const AtomicRoulette = () => {
             </div>
 
             <div className='atomic-img'>
-                <img src="/assets/images/atomic-process.png" alt='atomic process' className='d-none d-sm-block' />
-                <img src="/assets/images/atomic-process-mobile.png" alt='atomic process' className='d-sm-none' />
+                <img src="/assets/images/atomic-process.png" alt='atomic process' className='desktop-image' />
+                <img src="/assets/images/atomic-process-mobile.png" alt='atomic process' className='mobile-image' />
             </div>
         </div>
     )
