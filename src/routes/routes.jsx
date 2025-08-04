@@ -1,21 +1,13 @@
-import React, { lazy, useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, useLayoutEffect, useRef, useState } from 'react'
+import { useSelector } from 'react-redux'
 import { Route, Switch, useLocation } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-import { useDispatch, useSelector } from 'react-redux'
-import routes from './routesList'
-import PrivateRoute from './HOC/PrivateRoutes/index'
-import PublicRoutes from './HOC/PublicRoutes/index'
-import { getAuthToken } from '../utils/common-services/cookie.services'
 import Footer from '../components/Footer'
-import SideBetHistory from '../pages/SideBetHistory'
-import NotificationSideBar from '../pages/NotificationSideBar'
-import DraggablePopup from '../components/GamePopup/DraggablePopup'
-import LiveStatsContent from '../components/GamePopupContent/LiveStatsContent'
-import { DEFAULT_LIVE_STATS } from '../utils/constants'
-import { resetLiveStatsData } from '../redux-store/redux-slices/games'
-import { handleLiveStatsVisibilityChange } from '../utils/helper'
 import Header from '../components/Header'
 import SideNavBar from '../components/SideNavBar'
+import { getAuthToken } from '../utils/common-services/cookie.services'
+import PrivateRoute from './HOC/PrivateRoutes/index'
+import PublicRoutes from './HOC/PublicRoutes/index'
+import routes from './routesList'
 
 const NotFoundComponent = lazy(() => import('../components/404'))
 
@@ -33,25 +25,25 @@ const RouteRenderer = (route, showLandingPage) => {
             Component={Component}
             child={Child}
           />
-        )
+          )
         : (
           <PublicRoutes
             isAuthenticated={isAuthenticated}
             Component={Component}
             child={Child}
           />
-        )}
+          )}
       {(!showLandingPage && showFooter) && <Footer />}
     </>
   )
 }
 
 const Wrapper = ({ showLandingPage }) => {
-  const { showSideBetList, showSideNav, showNotification } = useSelector(state => state?.settings)
-  const { liveStatsData } = useSelector(state => state.games)
-  const { t } = useTranslation('home')
+  const { showSideBetList } = useSelector(state => state?.settings)
+  // const { liveStatsData } = useSelector(state => state.games)
+  // const { t } = useTranslation('home')
   const location = useLocation()
-  const dispatch = useDispatch()
+  // const dispatch = useDispatch()
   const myRef = useRef(null)
   useLayoutEffect(() => {
     myRef.current.scrollTo(0, 0)
@@ -96,8 +88,8 @@ const Wrapper = ({ showLandingPage }) => {
 
 const CustomRoutes = () => {
   const { showLandingPage } = useSelector((state) => state.settings)
-  const location = useLocation()
-  const isCasinoGamePlayPage = location.pathname?.split('/')[2] === 'play-game'
+  // const location = useLocation()
+  // const isCasinoGamePlayPage = location.pathname?.split('/')[2] === 'play-game'
   return (
     <>
       <>

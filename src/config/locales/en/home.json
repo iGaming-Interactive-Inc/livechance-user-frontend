@@ -8,13 +8,13 @@
   "signin": {
     "title": "Sign in",
     "username": "Email or Username",
-    "password": "Password",    
+    "password": "Password",
     "loginBtn": "Sign In",
     "signUp": "Sign Up!",
     "forgetPassword": "Forgot Password?",
     "doNotHaveAccount": "Don't have an account? ",
     "createAccount": "Register an Account",
-    "loginDescription": "AfterHours is protected by hCaptcha.",
+    "loginDescription": "LiveChance is protected by hCaptcha.",
     "privacyPolicyBtn": "Privacy Policy",
     "and": "and",
     "termsBtn": "Terms of Service",
@@ -65,7 +65,7 @@
     "confirmPassword": "Confirm Password",
     "haveAccount": "Already have an account? ",
     "loginBtn": "Sign In",
-    "loginDescription": "AfterHours is protected by hCaptcha.",
+    "loginDescription": "LiveChance is protected by hCaptcha.",
     "privacyPolicyBtn": "Privacy Policy",
     "and": "and",
     "termsBtn": "Terms of Service",
@@ -129,14 +129,14 @@
     "successMsg": "Email successfully verified."
   },
   "gameCard": {
-    "title": "AfterHours Provably Fair Crypto Gambling Site"
+    "title": "LiveChance Provably Fair Crypto Gambling Site"
   },
   "gameFilter": {
     "lobby": "Lobby",
     "liveCasino": "Live Casino",
     "slots": "Featured Slots",
     "shows": "Game Shows",
-    "original": "AfterHours Originals",
+    "original": "LiveChance Originals",
     "allGames": "All Games"
   },
   "betsTable": {

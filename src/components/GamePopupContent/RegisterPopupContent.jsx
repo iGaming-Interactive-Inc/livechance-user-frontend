@@ -14,7 +14,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
   const { t } = useTranslation('home')
   const [showPassword, setShowPassword] = useState(false)
 
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState('')
 
   // const handleShowPassword = () => setShowPassword(prev => !prev);
 
@@ -22,8 +22,8 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     minLength: password.length >= 8,
     hasNumber: /\d/.test(password),
     hasSpecialChar: /[!@#$%^&*(),.?":{}|<>]/.test(password),
-    hasUpperCase: /[A-Z]/.test(password),
-  };
+    hasUpperCase: /[A-Z]/.test(password)
+  }
 
   const schema = yup.object().shape({
     userName: yup
@@ -238,7 +238,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
 
         <div className='col-sm-12'>
           <div className='mb-3 promo-code'>
-            <div className='d-flex justify-content-between align-items-center' onClick={() => setOpenPromo(prev => !prev)} >
+            <div className='d-flex justify-content-between align-items-center' onClick={() => setOpenPromo(prev => !prev)}>
               <label className='form-label'>
                 {t('signUp.promoCode')}
               </label>

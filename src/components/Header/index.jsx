@@ -1,52 +1,52 @@
-import React, { useEffect, lazy, useState, useRef, useCallback } from 'react'
+import React, { lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
+import { NavLink, useHistory, useLocation, withRouter } from 'react-router-dom'
 import { useToasts } from 'react-toast-notifications'
+import { BellSolidIcon, BetListIcon, KycMenuIcon, LogOutIcon, MyProfileMenuIcon, RightArrowIcon, SettingMenuIcon, TransactionMenuIcon, UserIcon, WhiteSearch } from '../../icons'
+import AllRoundHistory from '../../pages/AHOriginalsGames/CrashGame/CrashGameResultSection/AllRoundHistoryModal'
+import RoundHistoryModal from '../../pages/AHOriginalsGames/CrashGame/CrashGameResultSection/RoundHistoryModel'
+import SelectedMyBetHistory from '../../pages/AHOriginalsGames/DiceGame/components/BetHistoryModal/SelectedMyBetHistory'
+import '../../pages/Casino/casinoPage.scss'
+import ForgetPassword from '../../pages/ForgetPassword'
+import Login from '../../pages/Login'
+import LoginOtpPopUp from '../../pages/QrCode/OtpPopup'
+import Register from '../../pages/Register'
+import Wallet from '../../pages/Wallet'
+import { setAppendNewAllBets } from '../../redux-store/redux-slices/games'
+import { resetCasinoLaunchData } from '../../redux-store/redux-slices/Games/casinoGame'
+import {
+  setAffilateCode,
+  setShowLoginPopup,
+  setShowsignUpPopup
+} from '../../redux-store/redux-slices/gameSetting'
+import { setShowNotification, setShowSearchPopup, setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import {
   setSelectedWallet,
   showLoginOtpHandle
 } from '../../redux-store/redux-slices/Users/user'
-import Login from '../../pages/Login'
-import Register from '../../pages/Register'
-import Popup from '../Popup'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
 import { userLogout } from '../../redux-store/redux/thunk/Auth/Auth'
-import { useHistory, useLocation, withRouter, NavLink } from 'react-router-dom'
+import { getAllFavoriteGames, getCustomGameDetails } from '../../redux-store/redux/thunk/game'
 import {
   getAllCurrency,
   // getEncourageWordsSetting,
   getGameSetting,
   setUpdateAffilateCount
 } from '../../redux-store/redux/thunk/gameSetting'
-import LoginOtpPopUp from '../../pages/QrCode/OtpPopup'
-import {
-  setAffilateCode,
-  setShowLoginPopup,
-  setShowsignUpPopup
-} from '../../redux-store/redux-slices/gameSetting'
-import RoundHistoryModal from '../../pages/AHOriginalsGames/CrashGame/CrashGameResultSection/RoundHistoryModel'
-import WalletSetting from '../CurrencyDropdown/WalletSetting'
+import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
+import useCurrentGameAllBetsSocket from '../../socket-resources/hooks/useCurrentGameAllBetsSocket'
+import { getAuthToken } from '../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../utils/constants'
-import Wallet from '../../pages/Wallet'
-import ForgetPassword from '../../pages/ForgetPassword'
+import WalletSetting from '../CurrencyDropdown/WalletSetting'
 import GamePopup from '../GamePopup'
 import WalletPopupContent from '../GamePopupContent/WalletPopupContent'
-import './header.scss'
-import '../../pages/Casino/casinoPage.scss'
-import { setShowNotification, setShowSearchPopup, setShowSideBetList } from '../../redux-store/redux-slices/settings'
-import { BetListIcon, UserIcon, HeaderSearchIcon, BellSolidIcon, WhiteSearch, RewardIcon, KycMenuIcon, LogOutIcon, MyProfileMenuIcon, SettingMenuIcon, TransactionMenuIcon, RightArrowIcon } from '../../icons'
-import { setAppendNewAllBets } from '../../redux-store/redux-slices/games'
-import AllRoundHistory from '../../pages/AHOriginalsGames/CrashGame/CrashGameResultSection/AllRoundHistoryModal'
-import SelectedMyBetHistory from '../../pages/AHOriginalsGames/DiceGame/components/BetHistoryModal/SelectedMyBetHistory'
-import { resetCasinoLaunchData } from '../../redux-store/redux-slices/Games/casinoGame'
-import useCurrentGameAllBetsSocket from '../../socket-resources/hooks/useCurrentGameAllBetsSocket'
-import { getAllFavoriteGames, getCustomGameDetails } from '../../redux-store/redux/thunk/game'
+import Popup from '../Popup'
 import SearchPopup from '../SearchPopup'
+import './header.scss'
 // import { invert } from 'lodash'
+import Bonus from '../Bonus'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
-import Bonus from '../Bonus'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
@@ -314,13 +314,13 @@ const Header = (props) => {
                       <BellSolidIcon />
                     </button>
                   </>
-                )
+                  )
                 : (
                   <>
                     <button type='button' className='border-0 bg-transparent border' data-bs-toggle='modal' data-bs-target='#loginModal'>{t('login')}</button>
                     <button type='button' className='signUp-btn border-0' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('register')}</button>
                   </>
-                )}
+                  )}
             </div>
           </div>
         </div>

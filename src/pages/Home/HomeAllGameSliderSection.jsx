@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from 'react'
-import Slider from 'react-slick'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowLeft,
   faArrowRight
 } from '@fortawesome/free-solid-svg-icons'
-import { NavLink } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { NavLink } from 'react-router-dom'
+import Slider from 'react-slick'
 import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casinoGame'
 
 import { capitalize } from 'lodash'
-import { RightArrowIcon, SlotsIcon } from '../../icons'
+import { SlotsIcon } from '../../icons'
 
 const gameSlider = {
   dots: false,
@@ -96,7 +96,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                     </span>
                     <span className='text'>{item.gameCategory}</span>
                   </h1>
-                  <NavLink to="/" className='see-more'>
+                  <NavLink to='/' className='see-more'>
                     See More
                   </NavLink>
                 </div>
@@ -146,7 +146,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                     </span>
                     <span className='text fw-medium'>{item.gameCategory}</span>
                   </h1>
-                  <NavLink to="/" className='see-more'>
+                  <NavLink to='/' className='see-more'>
                     See More
                   </NavLink>
                 </div>
@@ -156,37 +156,37 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                       <Slider {...gameSlider}>
                         {filteredGames?.length > 0
                           ? (
-                            filteredGames.map((gameDetail) => {
-                              const { image, id, gameCode } = gameDetail || {}
+                              filteredGames.map((gameDetail) => {
+                                const { image, id, gameCode } = gameDetail || {}
 
-                              return (
-                                <div key={id} className='theme-card-wrap'>
-                                  <div className='theme-card'>
-                                    <div className='casino-img-wrap'>
-                                      <NavLink
-                                        key={id}
-                                        to={`/casino/play-game/${id}/${gameCode}`}
-                                        className='img-box'
-                                      >
-                                        <ImageLazyLoad
-                                          src={image}
-                                          placeholderImg='/assets/images/casino/AHO_slider_bg.png'
-                                          className='img-fluid'
-                                          alt='Img'
-                                        />
-                                        <div className='card-overlay'>
-                                          <h4>{capitalize('play now')}</h4>
-                                        </div>
-                                      </NavLink>
+                                return (
+                                  <div key={id} className='theme-card-wrap'>
+                                    <div className='theme-card'>
+                                      <div className='casino-img-wrap'>
+                                        <NavLink
+                                          key={id}
+                                          to={`/casino/play-game/${id}/${gameCode}`}
+                                          className='img-box'
+                                        >
+                                          <ImageLazyLoad
+                                            src={image}
+                                            placeholderImg='/assets/images/casino/AHO_slider_bg.png'
+                                            className='img-fluid'
+                                            alt='Img'
+                                          />
+                                          <div className='card-overlay'>
+                                            <h4>{capitalize('play now')}</h4>
+                                          </div>
+                                        </NavLink>
+                                      </div>
                                     </div>
                                   </div>
-                                </div>
-                              )
-                            })
-                          )
+                                )
+                              })
+                            )
                           : (
                             <p>No games available for this category</p>
-                          )}
+                            )}
 
                       </Slider>)
                     : (

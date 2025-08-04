@@ -11,8 +11,8 @@ const FeedbackPage = () => {
             <div className='col-lg-6'>
               <div className='feedback-form-wrapper'>
                 <h2 className='feedback-subtitle'> <ChatBubbleIcn /> Your voice counts</h2>
-                <h1 className='feedback-titel'>Are you enjoying AfterHours Casino?</h1>
-                <p className='feedback-title-para'>Your feedback matters! We use player feedback to enhance the overall atmosphere and experience at AfterHours Casino. Please give detailed feedback below!</p>
+                <h1 className='feedback-titel'>Are you enjoying LiveChance Casino?</h1>
+                <p className='feedback-title-para'>Your feedback matters! We use player feedback to enhance the overall atmosphere and experience at LiveChance Casino. Please give detailed feedback below!</p>
 
                 <form action='#'>
                   <div className='form-group mb-4'>

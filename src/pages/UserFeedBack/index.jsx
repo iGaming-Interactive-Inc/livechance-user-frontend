@@ -73,12 +73,12 @@ const UserFeedBackPage = () => {
           </h2>
           <div className='feedback-heading mb-3 mt-3 d-flex justify-content-center text-center'>
             <span className='before-line' />
-            Are you enjoying AfterHours Casino?
+            Are you enjoying LiveChance Casino?
             <span className='after-line' />
           </div>
 
           <div className='mt-4 feedback-para'>
-            Your feedback matters! We use player feedback to enhance the overall atmosphere and experience at AfterHours Casino. Please give detailed feedback below!
+            Your feedback matters! We use player feedback to enhance the overall atmosphere and experience at LiveChance Casino. Please give detailed feedback below!
           </div>
 
           <form className='feedback-form' onSubmit={handleSubmit(handleFeedBackSubmit)}>

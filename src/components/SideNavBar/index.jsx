@@ -1,29 +1,40 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { NavLink, useHistory } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
 import { useTranslation } from 'react-i18next'
+import { useDispatch } from 'react-redux'
+import { NavLink, useHistory } from 'react-router-dom'
 
+import {
+  AllGamesIcon,
+  AtomicRouletteIcon,
+  BaccaratIcon,
+  BecomeAPartnerIcon,
+  BlackJackIcon,
+  BlogIcon,
+  CloseXIcon,
+  CollapseMenuIcon,
+  FavoritesIcon,
+  FeedbackIcon,
+  GameShowsIcon,
+  GlobalIcon,
+  LiveSupportIcon,
+  LoyaltyProgramIcon,
+  MenuIcon,
+  PromotionIcon,
+  RecentIcon,
+  RouletteIcon, SlotsIcon,
+  SponsorshipIcon
+} from '../../icons'
 import { setShowSideNav } from '../../redux-store/redux-slices/settings'
 import { getItem, setItem } from '../../utils/common-services/localstorage.services'
 import { ROUTE_PATHS } from '../../utils/constants'
-import {
-  BlackJackIcon, CloseXIcon, MenuIcon, RouletteIcon, SlotsIcon,
-  AtomicRouletteIcon, FeedbackIcon, LoyaltyProgramIcon,
-  BlogIcon, LiveSupportIcon, PromotionIcon, SponsorshipIcon,
-  CollapseMenuIcon, AllGamesIcon, FavoritesIcon, RecentIcon,
-  GameShowsIcon, BecomeAPartnerIcon,
-  GlobalIcon,
-  BaccaratIcon
-} from '../../icons'
 
-import './sideNavBar.scss'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { setSelectedCasinoGameType } from '../../redux-store/redux-slices/Games/casinoGame'
-import { CasinoGameTypeList } from './constant'
-import CustomSelect from '../CustomSelect'
 import { DEFAULT_LANGUAGE_OPTIONS } from '../../pages/AHOriginalsGames/Roulette/AtomicRoulette/Game/constants'
-import Header from '../Header'
 import HomeFilterSection from '../../pages/Home/HomeFilterSection'
+import { setSelectedCasinoGameType } from '../../redux-store/redux-slices/Games/casinoGame'
+import { getAuthToken } from '../../utils/common-services/cookie.services'
+import CustomSelect from '../CustomSelect'
+import { CasinoGameTypeList } from './constant'
+import './sideNavBar.scss'
 
 const SideNavbar = ({ isToggled, toggleClass }) => {
   const { t } = useTranslation('home')
@@ -68,7 +79,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
     /**
      * Alert if clicked on outside of element
      */
-    function handleClickOutside(event) {
+    function handleClickOutside (event) {
       if (sliderRef.current && !sliderRef.current.contains(event.target) && isAsideOpen) {
         console.log('Hello')
         setIsAsideOpen(false)
@@ -348,7 +359,6 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
           </div>
         </aside>
       </div>
-
 
       <div className='mobile-bottom-bar'>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center'>

@@ -122,7 +122,7 @@ const CasinoPage = () => {
                   {items?.rows?.length === 0
                     ? (
                       <ContentNotFound message='No Result Found!!!' />
-                    )
+                      )
                     : (
                       <div className='card-group d-grid'>
                         {items?.rows?.map((game) => {
@@ -139,7 +139,7 @@ const CasinoPage = () => {
                           )
                         })}
                       </div>
-                    )}
+                      )}
                   {casinoPageGamesList?.count !== 0 && (
                     <button
                       className='btn btn-outline-primary d-flex mx-auto my-2 pt-2 px-4'
@@ -161,10 +161,10 @@ const CasinoPage = () => {
                           <div style={{ width: '60px' }}>
                             <Loader component={LOADER.TABLE_CELL} />
                           </div>
-                        )
+                          )
                         : (
-                          'Load More'
-                        )}
+                            'Load More'
+                          )}
                     </button>
                   )}
                 </section>

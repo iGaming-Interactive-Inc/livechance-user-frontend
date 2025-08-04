@@ -1,5 +1,4 @@
-import React from 'react'
-import { ClosedIcn, UserCircleIcn } from '../../icons'
+import { ClosedIcn } from '../../icons'
 
 const GamePopup = ({ id, handleClose, title, modalContentClass, handleCloseModal, children, className }) => {
   return (

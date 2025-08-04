@@ -1,19 +1,14 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 // import { useToasts } from 'react-toast-notifications'
-import useComponentVisible from '../../Hooks/useComponentVisible'
 import currencyList from '../../utils/currency.json'
 // import { useToasts } from 'react-toast-notifications'
 // import { updateCurrencySetting } from '../../redux-store/redux/thunk/gameSetting'
 // import { useTranslation } from 'react-i18next'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faAngleDown
-} from '@fortawesome/free-solid-svg-icons'
 import './CurrencyDropdown.scss'
 // import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
-import { ChipsIcon, DollarIcn, NoteIcon, PlusIcon } from '../../icons'
+import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 
 const CurrencyDropdown = (props) => {
   // const { handleSelectWallet } = props
@@ -22,7 +17,7 @@ const CurrencyDropdown = (props) => {
   // const { t } = useTranslation('home')
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
-  const { ref } = useComponentVisible(false)
+  // const { ref } = useComponentVisible(false)
   const allCurencyObj = {}
   const updatedCurrencyList = {}
   // const { addToast } = useToasts()
@@ -40,33 +35,33 @@ const CurrencyDropdown = (props) => {
     })
   }
 
-  const customHandleSelectWallet = async (wallet) => {
-    console.log('✌️wallet --->', wallet)
-    // setIsComponentVisible(false)
-    // handleSelectWallet(wallet)
-    // if (wallet?.id) {
-    //   try {
-    //     const params = {
-    //       walletId: wallet?.id
-    //     }
-    //     dispatch(updateCurrencySetting({ params }))
-    //   } catch (e) {
-    //     addToast(e.message, { appearance: 'error' })
-    //   }
-    // }
-  }
+  // const customHandleSelectWallet = async (wallet) => {
+  //   console.log('✌️wallet --->', wallet)
+  //   // setIsComponentVisible(false)
+  //   // handleSelectWallet(wallet)
+  //   // if (wallet?.id) {
+  //   //   try {
+  //   //     const params = {
+  //   //       walletId: wallet?.id
+  //   //     }
+  //   //     dispatch(updateCurrencySetting({ params }))
+  //   //   } catch (e) {
+  //   //     addToast(e.message, { appearance: 'error' })
+  //   //   }
+  //   // }
+  // }
 
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  // const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef(null) // Ref for the dropdown container
 
-  const toggleDropdown = () => {
-    setIsDropdownOpen(!isDropdownOpen)
-  }
+  // const toggleDropdown = () => {
+  //   setIsDropdownOpen(!isDropdownOpen)
+  // }
 
   // Close the dropdown if the user clicks outside of it
   const handleClickOutside = (event) => {
     if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-      setIsDropdownOpen(false)
+      // setIsDropdownOpen(false)
     }
   }
 
@@ -77,7 +72,7 @@ const CurrencyDropdown = (props) => {
     }
   }, [])
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0)
 
   return (
     <>

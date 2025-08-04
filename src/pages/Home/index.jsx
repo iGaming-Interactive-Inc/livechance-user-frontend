@@ -13,7 +13,7 @@ import { GameFilter } from './homeFilterList'
 import HomeTabContentSection from './HomeTabContentSection'
 import { ROUTE_PATHS } from '../../utils/constants'
 
-function Home(props) {
+function Home (props) {
   const { child: Child } = props
 
   const { addToast } = useToasts()

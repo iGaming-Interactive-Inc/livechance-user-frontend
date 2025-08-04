@@ -1,13 +1,12 @@
-import React, { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Provider } from 'react-redux'
-import store from './redux-store/store'
-import Routes from './routes'
-import Loader from './components/Loader'
+import 'react-responsive-carousel/lib/styles/carousel.min.css'
 import { ToastProvider } from 'react-toast-notifications'
 import ErrorBoundary from './components/ErrorBoundary'
-import 'react-responsive-carousel/lib/styles/carousel.min.css'
+import Loader from './components/Loader'
 import ToastWrapper from './components/ToastWrapper/ToastWrapper'
-import { color } from 'highcharts'
+import store from './redux-store/store'
+import Routes from './routes'
 
 /**
  * The top-level component for the application.
@@ -77,7 +76,7 @@ const App = () => {
             style={styles.input}
           />
           {error && <p style={{ color: 'red' }}>{error}</p>}
-          <div style={{ display: "flex", justifyContent: 'flex-end' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button style={styles.button} onClick={handleLogin}>Login</button>
           </div>
         </div>
@@ -139,7 +138,7 @@ const styles = {
     marginTop: '10px',
     fontWeight: 'bold',
     padding: '0.4rem 2rem',
-    borderRadius: '0.5rem',
+    borderRadius: '0.5rem'
   }
 }
 

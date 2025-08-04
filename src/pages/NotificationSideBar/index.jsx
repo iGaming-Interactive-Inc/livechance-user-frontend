@@ -120,7 +120,7 @@ const SideNotificationSection = () => {
                         <li>Wager $500 or more = $5 bonus</li>
                         <li>Wager $500 or more = $5 bonus</li>
                       </ul>
-                      <p>Grab your weekly bonus boost every Saturday with AfterHours Casino.</p>
+                      <p>Grab your weekly bonus boost every Saturday with LiveChance Casino.</p>
                     </div>
                   </div>
                 </div>

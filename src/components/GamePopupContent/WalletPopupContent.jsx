@@ -1,13 +1,11 @@
-import React, { useEffect, useMemo, useReducer, useState } from 'react'
-import { useToasts } from 'react-toast-notifications'
-import { useHistory } from 'react-router-dom'
-import DepositSection from '../WalletSections/DepositSection'
-import WithdrawSection from '../WalletSections/WithdrawalSection'
+import { useEffect, useReducer, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { cryptoToFiat } from '../../utils/helper'
-import { CryptoNetworkList } from '../WalletSections/constant'
-import { ROUTE_PATHS } from '../../utils/constants'
+// import { useHistory } from 'react-router-dom'
+// import { useToasts } from 'react-toast-notifications'
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
+// import { ROUTE_PATHS } from '../../utils/constants'
+import { cryptoToFiat } from '../../utils/helper'
+// import { CryptoNetworkList } from '../WalletSections/constant'
 
 const convertReducer = (state, action) => {
   switch (action?.type) {
@@ -26,22 +24,22 @@ const convertReducer = (state, action) => {
   }
 }
 
-const TABS = Object.freeze({
-  DEPOSIT: Symbol('Deposit'),
-  WITHDRAW: Symbol('Withdraw')
-})
+// const TABS = Object.freeze({
+//   DEPOSIT: Symbol('Deposit'),
+//   WITHDRAW: Symbol('Withdraw')
+// })
 
 const WalletPopupContent = ({ setWalletPopup }) => {
-  const history = useHistory()
-  const { addToast } = useToasts()
+  // const history = useHistory()
+  // const { addToast } = useToasts()
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const { user, selectedWallet } = useSelector((state) => state.user)
-  const primaryCurrency = useMemo(() => allCurrencies?.find((currency) => currency?.primary)?.code || 'USD', [allCurrencies])
-  const [cryptoCurrencies, setCryptoCurrencies] = useState({})
+  // const primaryCurrency = useMemo(() => allCurrencies?.find((currency) => currency?.primary)?.code || 'USD', [allCurrencies])
+  // const [cryptoCurrencies, setCryptoCurrencies] = useState({})
   const [selectedCurrency, setSelectedCurrency] = useState(null)
-  const [selectedCryptoNetwork, setSelectedCryptoNetwork] = useState(null)
-  const [selectedTab, setSelectedTab] = useState(TABS.DEPOSIT)
-  const [cryptoNetwork, setCryptoNetwork] = useState(Object.keys(CryptoNetworkList)[0])
+  // const [selectedCryptoNetwork, setSelectedCryptoNetwork] = useState(null)
+  // const [selectedTab, setSelectedTab] = useState(TABS.DEPOSIT)
+  // const [cryptoNetwork, setCryptoNetwork] = useState(Object.keys(CryptoNetworkList)[0])
 
   const [conversionState, convertDispatch] = useReducer(convertReducer, { fiatAmount: 0, cryptoAmount: 0 })
 
@@ -55,7 +53,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
         }
       })
       if (currencies && currencies[Object.keys(currencies)[0]]) setSelectedCurrency(selectedCurrency ? currencies[selectedCurrency?.currency?.code] : currencies[Object.keys(currencies)[0]])
-      setCryptoCurrencies(currencies)
+      // setCryptoCurrencies(currencies)
     }
   }, [allCurrencies, user?.wallets])
 
@@ -66,81 +64,80 @@ const WalletPopupContent = ({ setWalletPopup }) => {
         const value = { fiatAmount: conversionState?.fiatAmount, cryptoAmount: convertedValue }
         convertDispatch({ type: 'toCryptoConvert', value })
       }
-      if (selectedCurrency?.currency?.code) {
-        setSelectedCryptoNetwork(CryptoNetworkList[selectedCurrency?.currency?.code][0]?.networkName)
-      }
+      // if (selectedCurrency?.currency?.code) {
+      //   setSelectedCryptoNetwork(CryptoNetworkList[selectedCurrency?.currency?.code][0]?.networkName)
+      // }
     })()
   }, [selectedCurrency?.currency?.code])
 
-  const handleCurrencyChange = (currency) => {
-    setSelectedCurrency(currency)
-    setCryptoNetwork(currency?.currency?.code)
-    convertDispatch({ type: 'resetConversionState' })
-  }
+  // const handleCurrencyChange = (currency) => {
+  //   setSelectedCurrency(currency)
+  //   setCryptoNetwork(currency?.currency?.code)
+  //   convertDispatch({ type: 'resetConversionState' })
+  // }
 
-  const handleTabChange = (tab) => {
-    if (tab !== selectedTab) {
-      setSelectedTab(tab)
-      convertDispatch({ type: 'resetConversionState' })
-      setSelectedCurrency(cryptoCurrencies[Object.keys(cryptoCurrencies)[0]])
-      setCryptoNetwork(Object.keys(CryptoNetworkList)[0])
-    }
-  }
+  // const handleTabChange = (tab) => {
+  //   if (tab !== selectedTab) {
+  //     setSelectedTab(tab)
+  //     convertDispatch({ type: 'resetConversionState' })
+  //     setSelectedCurrency(cryptoCurrencies[Object.keys(cryptoCurrencies)[0]])
+  //     setCryptoNetwork(Object.keys(CryptoNetworkList)[0])
+  //   }
+  // }
 
-  const handleConversion = async (e, isFiat) => {
-    const amount = e.target.value
-    let value = { ...conversionState }
-    let convertedValue = 0
-    if (isFiat) {
-      convertedValue = await cryptoToFiat(selectedWallet?.currency?.code, selectedCurrency?.currency?.code, +amount)
-      value = { fiatAmount: +amount, cryptoAmount: +convertedValue }
-    } else {
-      convertedValue = await cryptoToFiat(selectedCurrency?.currency?.code, selectedWallet?.currency?.code, +amount)
-      value = { fiatAmount: +convertedValue, cryptoAmount: +amount }
-    }
-    convertDispatch({ type: isFiat ? 'toCryptoConvert' : 'toFiatConvert', value })
-    return value
-  }
+  // const handleConversion = async (e, isFiat) => {
+  //   const amount = e.target.value
+  //   let value = { ...conversionState }
+  //   let convertedValue = 0
+  //   if (isFiat) {
+  //     convertedValue = await cryptoToFiat(selectedWallet?.currency?.code, selectedCurrency?.currency?.code, +amount)
+  //     value = { fiatAmount: +amount, cryptoAmount: +convertedValue }
+  //   } else {
+  //     convertedValue = await cryptoToFiat(selectedCurrency?.currency?.code, selectedWallet?.currency?.code, +amount)
+  //     value = { fiatAmount: +convertedValue, cryptoAmount: +amount }
+  //   }
+  //   convertDispatch({ type: isFiat ? 'toCryptoConvert' : 'toFiatConvert', value })
+  //   return value
+  // }
 
-  const statusHandler = () => {
-    addToast('KYC must be completed', { appearance: 'error' })
-    history.push(ROUTE_PATHS.KYC)
-    setWalletPopup(true)
-  }
+  // const statusHandler = () => {
+  //   addToast('KYC must be completed', { appearance: 'error' })
+  //   history.push(ROUTE_PATHS.KYC)
+  //   setWalletPopup(true)
+  // }
 
   const coinData = [
     {
       amount: '10K',
       price: '$10',
-      free: 'Free 10.10',
+      free: 'Free 10.10'
     },
     {
       amount: '20K',
       price: '$20',
-      free: 'Free 20.20',
+      free: 'Free 20.20'
     },
     {
       amount: '30K',
       price: '$30',
-      free: 'Free 30.30',
+      free: 'Free 30.30'
     },
     {
       amount: '40K',
       price: '$10',
-      free: 'Free 10.10',
+      free: 'Free 10.10'
     },
     {
       amount: '50K',
       price: '$20',
-      free: 'Free 20.20',
+      free: 'Free 20.20'
     },
     {
       amount: '60K',
       price: '$30',
-      free: 'Free 30.30',
-    },
-  ];
-
+      free: 'Free 30.30'
+    }
+  ]
 
   return (
     <>
@@ -225,7 +222,6 @@ const WalletPopupContent = ({ setWalletPopup }) => {
             </div>
           ))}
         </div>
-
 
         {/* <ul className='nav nav-pills' id='myTab' role='tablist'>
           <li className='nav-item' role='presentation'>

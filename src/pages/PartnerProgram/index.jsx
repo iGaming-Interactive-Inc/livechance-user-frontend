@@ -28,8 +28,7 @@ const PartnerPrograms = () => {
                 <GraphUpIcn />
                 <p className='affiliate-title p-0 m-0'>Get paid to drive traffic to our site.</p>
               </div>
-            </div>)
-        }
+            </div>)}
         <div className='tab-content d-flex justify-content-center'>
           {PartnerProgramsTabs.map((tab) => (
             <PartnerProgramForm

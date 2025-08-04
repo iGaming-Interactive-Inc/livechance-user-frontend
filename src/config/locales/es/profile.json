@@ -54,7 +54,7 @@
     "forgetPassword": "¿Has olvidado tu contraseña?",
     "doNotHaveAccount": "¿No tienes una cuenta? ",
     "createAccount": "Crear una cuenta",
-    "loginDescription": "En ocasiones, AfterHours puede enviarle ofertas gratuitas y promociones especiales por correo electrónico o SMS. ",
+    "loginDescription": "En ocasiones, LiveChance puede enviarle ofertas gratuitas y promociones especiales por correo electrónico o SMS. ",
     "errors": {
       "userName": {
         "required": "*Por favor ingrese nombre de usuario.",
@@ -146,15 +146,15 @@
     "successMsg": "Correo electrónico verificado con éxito."
   },
   "gameCard": {
-    "title": "Sitio de apuestas criptográficas Provably Fair de AfterHours"
+    "title": "Sitio de apuestas criptográficas Provably Fair de LiveChance"
   },
   "bonusSection": {
     "title": "JUEGO DE BITS",
     "span_text": "presenta los más generosos y variados",
     "bonuses": "Bonos",
     "subtitle-text": "Juega con placer y obtén recompensas adicionales durante el juego. ",
-    "heading-text": "Bonos de AfterHours",
-    "desc": "Como el mejor casino de Bitcoin, AfterHours tiene un elaborado sistema de generosos bonos. "
+    "heading-text": "Bonos de LiveChance",
+    "desc": "Como el mejor casino de Bitcoin, LiveChance tiene un elaborado sistema de generosos bonos. "
   },
   "JoiningBonus": {
     "title": "Bono de unión",
@@ -172,8 +172,8 @@
     "desc": "Dichos bonos alientan a los jugadores de casino en línea a apostar usando Bitcoin u otras criptomonedas. "
   },
   "aboutSection": {
-    "title": "¿Qué es AfterHours",
-    "span_text1": " AfterHours es un sitio de casino de Bitcoin innovador, creado con nuevos conceptos de juego en línea en mente. ",
+    "title": "¿Qué es LiveChance",
+    "span_text1": " LiveChance es un sitio de casino de Bitcoin innovador, creado con nuevos conceptos de juego en línea en mente. ",
     "span_text2": "El casino en línea le permite jugar sus juegos favoritos de forma gratuita o con criptomonedas. ",
     "span_text3": " En este mundo virtual de apuestas con Bitcoin, puede disfrutar de muchas oportunidades: jugar sus juegos de casino favoritos, obtener bonificaciones, participar en concursos y promociones."
   },

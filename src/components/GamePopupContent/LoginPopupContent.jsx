@@ -134,10 +134,10 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
                     {showPassword
                       ? (
                         <FontAwesomeIcon icon={faEyeSlash} />
-                      )
+                        )
                       : (
                         <FontAwesomeIcon icon={faEye} />
-                      )}
+                        )}
                   </button>
                 </span>
               </div>
@@ -155,10 +155,10 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
                 {loading
                   ? (
                     <Loader component={LOADER.BUTTON} />
-                  )
+                    )
                   : (
-                    t('signin.loginBtn')
-                  )}
+                      t('signin.loginBtn')
+                    )}
               </button>
             </div>
           </div>

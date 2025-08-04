@@ -32,7 +32,11 @@ const Footer = () => {
           ))}
         </div>
 
-        <p className='pera-text text-center mb-5 mb-sm-0'>LiveChance offers an electrifying gaming experience with a diverse selection of classic and modern casino games. Dive into the thrill of real-time action, from traditional card games to cutting-edge slots. Our user-friendly app ensures seamless navigation, while exclusive bonuses and promotions elevate the excitement. Join us for an immersive journey into the world of AfterHours Casino – where the fun never stops!</p>
+        <p
+          className='pera-text text-center mb-5 mb-sm-0'
+        >
+          LiveChance offers an electrifying gaming experience with a diverse selection of classic and modern casino games. Dive into the thrill of real-time action, from traditional card games to cutting-edge slots. Our user-friendly app ensures seamless navigation, while exclusive bonuses and promotions elevate the excitement. Join us for an immersive journey into the world of LiveChance Casino – where the fun never stops!
+        </p>
 
       </div>
     </footer>

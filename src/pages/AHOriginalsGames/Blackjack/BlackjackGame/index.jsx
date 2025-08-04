@@ -752,7 +752,7 @@ const BlackjackGame = () => {
                                 </button>
                               </div>
                             </>
-                          )
+                            )
                           : (
                             <>
                               <div className='col-12' style={{ marginBottom: '-1rem' }}>
@@ -769,7 +769,7 @@ const BlackjackGame = () => {
                                 </button>
                               </div>
                             </>
-                          )}
+                            )}
                       </div>
                     </div>
                     <div className='col-sm-12 main-column'>
