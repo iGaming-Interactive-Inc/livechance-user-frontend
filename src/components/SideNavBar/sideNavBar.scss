@@ -1,7 +1,10 @@
 .sidebar {
   &.sidebar-open-bg {
-    width: 230px;
-    min-width: 230px;
+    width: 14.375rem;
+    min-width: 14.375rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
   }
 
   &.sidebar-close-bg {
@@ -12,6 +15,8 @@
     padding: 1rem;
     background: rgba(10, 21, 60, 1);
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.12), 0px 1px 3px 0px rgba(0, 0, 0, 0.2);
+    height: 100vh;
+
     .sub-list {
       display: flex;
       flex-direction: column;
@@ -37,8 +42,21 @@
       }
     }
   }
+
   .language-selection {
-    
+    .custom-select {
+      .select-btn {
+        background-color: transparent;
+        padding: 0.5rem;
+      }
+    }
   }
 
+}
+
+.mobile-bottom-bar {
+  display: none;
+  @media screen and (max-width: 1199.98px) {
+    display: block;
+  }
 }

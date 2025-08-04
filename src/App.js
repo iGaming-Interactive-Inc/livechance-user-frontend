@@ -85,7 +85,7 @@ const App = () => {
   }
 
   return (
-    <ToastProvider autoDismiss>
+    <ToastProvider>
       <ToastWrapper />
       <Suspense fallback={<Loader />}>
         <Provider store={store}>

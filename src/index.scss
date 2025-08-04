@@ -405,6 +405,7 @@ body.home-wrap-styles {
 
     .modal-content {
       padding: 2.1875rem;
+
       @media screen and (max-width: 767.98px) {
         padding: 1rem;
       }
@@ -463,11 +464,13 @@ body.home-wrap-styles {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
     text-align: center;
+
     @media screen and (max-width: 767.98px) {
-       grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
-     @media screen and (max-width: 474.98px) {
-       grid-template-columns: repeat(1, 1fr);
+
+    @media screen and (max-width: 474.98px) {
+      grid-template-columns: repeat(1, 1fr);
     }
 
     .coin-group {
@@ -578,6 +581,55 @@ body.home-wrap-styles {
           transform: translateY(0);
         }
       }
+    }
+  }
+}
+
+.custom-toast {
+  background-color: #0C171E;
+  border: 1px solid #D0DCEE0D;
+  box-shadow: 0px 4px 32px 0px #F1D9FC1A;
+  border-radius: 5px;
+  padding: 24px 16px;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 9999;
+  max-width: 395px;
+  min-width: 395px;
+  align-items: flex-start;
+  cursor: pointer;
+
+  .main-message {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #F8F8F8;
+  }
+
+  .sub-message {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #D0DCEE;
+    padding-top: 1rem;
+  }
+
+  .close-modal {
+    background-color: #0D1A46;
+    // padding: 5px;
+    border-radius: 2px;
+    border: 0;
+    min-height: 24px;
+    max-height: 24px;
+    min-width: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  &:hover {
+    .close-modal {
+      background-color: rgba(0, 224, 234, 0.1);
     }
   }
 }

@@ -47,6 +47,7 @@ import './header.scss'
 import Bonus from '../Bonus'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
+import CustomAddToast from '../AddToast'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
@@ -212,9 +213,20 @@ const Header = (props) => {
     dispatch(setShowNotification(!showNotification))
   }, [showNotification])
 
+
+  // addToast("Hello World", { appearance: 'error' })
+
   return (
     <>
       {/* NEW HEADER DESIGN START */}
+      {/* <CustomAddToast
+        message="Operation Successful"
+        SubMessage="Data saved successfully"
+        customIconUrl="success"
+      /> */}
+
+
+
       <header className={`sticky-top d-flex  ${!!showLandingPage && 'd-none'} justify-content-between align-items-center`}>
         <div className='d-flex justify-content-between align-items-center w-100 h-100'>
           <div className='d-flex justify-content-start align-items-center flex-1'>
