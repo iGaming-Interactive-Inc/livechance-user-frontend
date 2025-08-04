@@ -7,6 +7,7 @@ import { ToastProvider } from 'react-toast-notifications'
 import ErrorBoundary from './components/ErrorBoundary'
 import 'react-responsive-carousel/lib/styles/carousel.min.css'
 import ToastWrapper from './components/ToastWrapper/ToastWrapper'
+import { color } from 'highcharts'
 
 /**
  * The top-level component for the application.
@@ -76,8 +77,8 @@ const App = () => {
             style={styles.input}
           />
           {error && <p style={{ color: 'red' }}>{error}</p>}
-          <div style={styles.buttons}>
-            <button onClick={handleLogin}>Login</button>
+          <div style={{ display: "flex", justifyContent: 'flex-end' }}>
+            <button style={styles.button} onClick={handleLogin}>Login</button>
           </div>
         </div>
       </div>
@@ -115,7 +116,7 @@ const styles = {
     paddingTop: '40px'
   },
   modal: {
-    background: '#fff',
+    background: '#00091b',
     padding: '20px',
     borderRadius: '10px',
     minWidth: '300px',
@@ -129,10 +130,16 @@ const styles = {
     padding: '8px',
     fontSize: '16px'
   },
-  buttons: {
+  button: {
+    background: '#00E0EA',
+    border: '0',
+    color: '#000',
     display: 'flex',
     justifyContent: 'flex-end',
-    marginTop: '10px'
+    marginTop: '10px',
+    fontWeight: 'bold',
+    padding: '0.4rem 2rem',
+    borderRadius: '0.5rem',
   }
 }
 
