@@ -277,10 +277,6 @@ body {
   opacity: 0 !important;
 }
 
-div#search_modal {
-  background-color: rgba(2, 9, 34, 0.8) !important;
-}
-
 #liveStatsModal,
 body.live-stats-data .modal-backdrop {
   pointer-events: none;
@@ -627,9 +623,147 @@ body.home-wrap-styles {
     justify-content: center;
     align-items: center;
   }
+
   &:hover {
     .close-modal {
       background-color: rgba(0, 224, 234, 0.1);
+    }
+  }
+}
+
+
+#search_modal {
+  background-color: rgba(2, 9, 34, 0.8) !important;
+
+  .search-modal-heading {
+    font-family: Montserrat;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 20px;
+    leading-trim: NONE;
+    line-height: 24px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: var(--Gray-White, #E8EDFF);
+
+  }
+
+  .search-dilog {
+    max-width: 700px;
+
+    .search-modal {
+      background-color: rgba(10, 21, 60, 1);
+
+      .esc-btn {
+        color: rgba(192, 206, 255, 1);
+        font-size: 12px;
+
+        span {
+          padding-right: 1rem;
+        }
+
+        img {
+          background-color: rgba(0, 33, 66, 1);
+          padding: 6px;
+          height: 32px;
+          width: 32px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 3px;
+        }
+      }
+
+      .casino-search-content {
+        position: relative;
+
+        svg {
+          position: absolute;
+          top: 50%;
+          left: 15px;
+          transform: translateY(-50%);
+        }
+
+        input {
+          border: 2px solid rgba(0, 224, 234, 0.5);
+          border-radius: 50px !important;
+          background-color: rgba(2, 9, 34, 1);
+          padding-left: 40px;
+
+          &::-webkit-input-placeholder {
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 100%;
+            color: rgba(192, 206, 255, 1);
+          }
+
+          &::-moz-placeholder {
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 100%;
+            color: rgba(192, 206, 255, 1);
+          }
+
+          &:-ms-input-placeholder {
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 100%;
+            color: rgba(192, 206, 255, 1);
+            color: pink;
+          }
+
+          &:-moz-placeholder {
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 100%;
+            color: rgba(192, 206, 255, 1);
+          }
+        }
+      }
+
+      .global-casino-section {
+        span {
+          background-color: transparent;
+          color: var(--secondaryButtonColor);
+        }
+
+        .casino-img-wrap {
+          .card-overlay {
+            h4 {
+              color: #000 !important;
+            }
+          }
+        }
+      }
+
+      .search-container {
+        .custom-wrapper {
+          padding: 0;
+
+          .search-modal-right-section {
+            .global-casino-section {
+              .card-group {
+                gap: 12px;
+              }
+
+              .theme-card-wrap {
+                height: 100%;
+              }
+            }
+
+            .showing-result-wrapper {
+              .modal-heading {
+                margin: 1rem 0;
+                font-weight: 400;
+                font-size: 14px;
+                vertical-align: middle;
+                color: rgba(192, 206, 255, 1);
+                text-align: left;
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -89,7 +89,19 @@ const SearchPopup = ({ providerId }) => {
           <div className='d-flex'>
             <div className='all-game'>
               <div className='search-modal-right-section text-white'>
-                <h2 className='search-modal-heading'>Search games</h2>
+                <div className='d-flex align-items-center justify-content-between mb-4'>
+
+                  <h2 className='search-modal-heading mb-0'>Search games</h2>
+                  <button
+                    type='button'
+                    className='esc-btn d-flex align-items-center border-0 bg-transparent'
+                    style={{opacity: "1"}}
+                  >
+                    <span>ESC</span>
+                    <img src='assets/images/close.svg' alt='icon close' />
+
+                  </button>
+                </div>
                 <ProvidersSearchBar
                   setName={setGameName}
                   setProvider={setProvider}
@@ -102,7 +114,7 @@ const SearchPopup = ({ providerId }) => {
                 />
 
                 <div className='showing-result-wrapper'>
-                  <h4>
+                  <h4 className='modal-heading'>
                     Showing all games
                   </h4>
                 </div>
@@ -110,7 +122,7 @@ const SearchPopup = ({ providerId }) => {
                   {items?.rows?.length === 0
                     ? (
                       <ContentNotFound message='No Result Found!!!' />
-                      )
+                    )
                     : (
                       <div className='card-group d-grid'>
                         {items?.rows?.map((game) => {
@@ -126,7 +138,7 @@ const SearchPopup = ({ providerId }) => {
                           )
                         })}
                       </div>
-                      )}
+                    )}
                   {casinoPageGamesList?.count !== 0 && (
                     <button
                       className='btn secondary-btn-color load-more-btn d-flex mx-auto mt-3 '
@@ -148,10 +160,10 @@ const SearchPopup = ({ providerId }) => {
                           <div style={{ width: '60px' }}>
                             <Loader component={LOADER.TABLE_CELL} />
                           </div>
-                          )
+                        )
                         : (
-                            'Load More'
-                          )}
+                          'Load More'
+                        )}
                     </button>
                   )}
                 </section>
