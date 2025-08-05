@@ -153,7 +153,7 @@ const TransactionsSection = () => {
                     </li>
                   </ul>
               }
-              <div className='tabs-content-box'>
+              <div className='tabs-content-box transaction-table'>
                 <div className='tab-content' id='pills-tabContent'>
                   <div className='tab-pane fade show active' id='pills-deposits' role='tabpanel' aria-labelledby='pills-deposits-tab'>
                     <div className='tab-content' id='pills-tabContent'>

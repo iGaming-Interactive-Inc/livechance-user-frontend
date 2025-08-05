@@ -157,7 +157,7 @@ const SettingsSection = () => {
                           <div className='card-content'>
                             <div className=''>
                               <div className=''>
-                                <label className='form-label'>Old Password <span className='text-danger ms-1'>*</span></label>
+                                <label className='form-label input-label'>Old Password <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
                                   <input
                                     type={showPassword ? 'text' : 'password'}
@@ -165,6 +165,7 @@ const SettingsSection = () => {
                                     name='oldPassword'
                                     maxLength={50}
                                     autoComplete='off'
+                                    placeholder='Enter current password'
                                     {...register('oldPassword')}
                                   />
                                   <span className='addon addon-right cursor-pointer'>
@@ -184,7 +185,7 @@ const SettingsSection = () => {
                             </div>
                             <div className=''>
                               <div className=''>
-                                <label className='form-label'>New Password <span className='text-danger ms-1'>*</span></label>
+                                <label className='form-label input-label'>New Password <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
                                   <input
                                     type={showPassword ? 'text' : 'password'}
@@ -192,6 +193,7 @@ const SettingsSection = () => {
                                     name='newPassword'
                                     maxLength={50}
                                     autoComplete='off'
+                                      placeholder='Choose your new password'
                                     {...register('newPassword')}
                                   />
                                   <span className='addon addon-right cursor-pointer'>
@@ -209,7 +211,7 @@ const SettingsSection = () => {
                                 )}
                               </div>
                               <div className=''>
-                                <label className='form-label'>Confirm New Password <span className='text-danger ms-1'>*</span></label>
+                                <label className='form-label input-label'>Confirm New Password <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
                                   <input
                                     type={showPassword ? 'text' : 'password'}
@@ -217,6 +219,7 @@ const SettingsSection = () => {
                                     name='confirmNewPassword'
                                     maxLength={50}
                                     autoComplete='off'
+                                    placeholder='Choose your new password'
                                     {...register('confirmNewPassword')}
                                   />
                                   <span className='addon addon-right cursor-pointer'>
@@ -237,7 +240,7 @@ const SettingsSection = () => {
                           </div>
                           <div className='footer-card'>
                             <button type='submit' className='btn save-btn'>
-                              Save
+                              Save new password
                             </button>
                           </div>
                         </div>
@@ -246,15 +249,16 @@ const SettingsSection = () => {
                       <form>
                         <div className='card-wrapper'>
                           <div className='card-heading'>
-                            <h2 className='title-text'>Two Factor</h2>
-                            <h3 className='subtitle-text'>To keep your account extra secure leave a two factor authentication enabled.</h3>
+                            <h2 className='title-text mb-0'>Two Factor</h2>
+                            <h3 className='fa-text-1'>Keep your account safe, enable 2FA.</h3>
+                            <h3 className='fa-text-2'>Use this code in your authenticator app</h3>
                           </div>
                           <div className='card-content'>
                             <div className=''>
                               <div className=''>
-                                <label className='form-label'>Copy this code to your Authenticator App</label>
-                                <div className='input-group mb-3'>
-                                  <input type='text' className='form-control small' value='0xe18dbfb6a45ddacf68d5d1d4ed97c2253ab623d2' />
+                                {/* <label className='form-label'>Copy this code to your Authenticator App</label> */}
+                                <div className='input-group mb-1'>
+                                  <input type='text' className='form-control small fa-value-copy' value='0xe18dbfb6a45ddacf68d5d1d4ed97c2253ab623d2' />
                                   <span className='addon addon-right cursor-pointer'>
                                     <button type='button' className='input-btn'>
                                       <FontAwesomeIcon icon={faCopy} />
@@ -262,16 +266,21 @@ const SettingsSection = () => {
                                   </span>
                                 </div>
                               </div>
-                              <div className=''>
-                                <label className='form-label'>Don't let anyone see this!</label>
-                                <div className='qr-code-img-box mb-3'>
+                              <div className='barcode-text d-flex justify-content-between'>
+                                <p className='mb-0'>
+                                  Copy above code or scan with authenticator app  
+                                </p>
+                                <div>
+                                  <img src='/assets/images/arrow.svg' alt='arrow icon' />
+                                </div>
+                                <div className='qr-code-img-box'>
                                   <img src='/assets/images/stock-images/qr-code.png' className='img-fluid d-block mx-auto' alt='QR Code' />
                                 </div>
                               </div>
                               <div className=''>
                                 <label className='form-label'>Password <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
-                                  <input type='password' className='form-control' />
+                                  <input type='password' className='form-control' placeholder='Enter your password' />
                                   <span className='addon addon-right cursor-pointer'>
                                     <button type='button' className='input-btn'>
                                       <FontAwesomeIcon icon={faEye} />
@@ -283,14 +292,14 @@ const SettingsSection = () => {
                               <div className=''>
                                 <label className='form-label'>Two Factor Code <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
-                                  <input type='text' className='form-control' />
+                                  <input type='text' className='form-control' placeholder='Enter the 2FA code from your app' />
                                 </div>
                               </div>
                             </div>
                           </div>
                           <div className='footer-card'>
                             <button type='button' className='btn save-btn'>
-                              Submit
+                              Enable 2FA
                             </button>
                           </div>
                         </div>

@@ -1666,6 +1666,12 @@ select {
         }
       }
 
+      .transaction-table {
+        .content-box {
+          max-width: 100%;
+        }
+      }
+
       .tabs-content-box {
         background-color: var(--Card-BG-2, rgb(2, 9, 34));
         padding: 1rem 0 0;
@@ -1760,7 +1766,24 @@ select {
             font-size: 16px;
             line-height: 21px;
             letter-spacing: 0%;
-            color: rgba(177, 186, 211, 1)
+            color: rgba(177, 186, 211, 1);
+          }
+
+          .fa-text-1 {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 21px;
+            color: rgba(232, 237, 255, 1);
+            padding: 0.75rem 0;
+            margin-bottom: 0;
+          }
+
+          .fa-text-2 {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 21px;
+            color: rgba(177, 186, 211, 1);
+            margin-bottom: 0;
           }
         }
 
@@ -1771,6 +1794,32 @@ select {
             box-shadow: 0px 2px 4px -2px rgba(0, 0, 0, 0.1), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
             border-radius: 8px;
             background-clip: border-box;
+          }
+
+          .barcode-text {
+            // max-width: 300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: rgba(2, 9, 34, 1);
+            padding: 1rem 5rem;
+            margin-bottom: 1rem;
+            p {
+              font-weight: 500;
+              font-size: 12px;
+              line-height: 16px;
+              text-align: center;
+              color: rgba(232, 237, 255, 1);              
+            }
+            .qr-code-img-box {
+              width: 124px;
+            }
+          }
+
+          .fa-value-copy {
+            font-weight: 500;
+            color: rgba(232, 237, 255, 1);
           }
 
           .country-code {
@@ -1795,7 +1844,6 @@ select {
           }
         }
 
-        .form-label,
         .subtitle-text {
           font-weight: 400;
           font-size: 12px;
@@ -1829,6 +1877,14 @@ select {
             background-color: rgba(177, 186, 211, 1);
           }
         }
+      }
+
+      .input-label {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        vertical-align: middle;
+        color: rgba(177, 186, 211, 1);
       }
     }
 

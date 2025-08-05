@@ -49,9 +49,8 @@ footer {
   margin-top: 1rem;
   background-color: #020922;
   border-radius: .3125rem;
-
-  @media screen and (max-width: 767.98px) {
-    padding: 0;
+  @media screen and (max-width: 1024px) {
+    margin-bottom: 4rem;
   }
 
   .footer-wrapper {
