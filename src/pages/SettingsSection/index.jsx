@@ -14,6 +14,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { useToasts } from 'react-toast-notifications'
 import ErrorMessage from '../../components/ErrorMessage'
 import { changeUserPassword } from '../../redux-store/redux/thunk/Users/User'
+import { SettingMenuIcon } from '../../icons'
 
 const SettingsSection = () => {
   const { t } = useTranslation('home')
@@ -65,9 +66,12 @@ const SettingsSection = () => {
 
   return (
     <main className='main-section'>
-      <section className='transaction-section profile-inner-section'>
+      <section className='setting-section profile-inner-section'>
         <div className='container'>
-          <h1 className='section-heading'>Settings</h1>
+          <h1 className='section-heading'>
+            <SettingMenuIcon />
+            Settings
+          </h1>
           <div className='profile-inner-wrap'>
             <div className='tabs-nav-wrap'>
               <ul className='nav' id='pills-tab' role='tablist'>
@@ -80,44 +84,38 @@ const SettingsSection = () => {
               </ul>
             </div>
             <div className='tabs-content-wrap'>
-              <div className='tabs-content-box'>
+              <div className='tabs-content-box bg-transparent pt-0'>
                 <div className='tab-content' id='pills-tabContent'>
                   <div className='tab-pane fade show active' id='pills-general' role='tabpanel' aria-labelledby='pills-general-tab'>
                     <div className='content-box'>
                       <form>
-                        <div className='card'>
-                          <div className='card-header'>
+                        <div className='card-wrapper'>
+                          <div className='card-heading'>
                             <h2 className='title-text'>Email</h2>
                           </div>
-                          <div className='card-body'>
-                            <div className='row'>
-                              <div className='col-sm-6'>
-                                <label className='form-label'>Email <span className='text-danger ms-1'>*</span></label>
-                                <div className='input-group mb-3'>
-                                  <input type='email' className='form-control' />
-                                </div>
-                              </div>
+                          <div className='card-content'>
+                            <label className='form-label'>Enter new email <span className='text-danger ms-1'>*</span></label>
+                            <div className='input-group mb-3'>
+                              <input type='email' className='form-control' placeholder='Enter your email' />
                             </div>
                           </div>
-                          <div className='card-footer'>
-                            <div className='btn-box'>
-                              <button type='button' className='btn text-btn'>Resend Email</button>
-                              <button type='button' className='btn secondary-btn'>Save</button>
-                            </div>
+
+                          <div className='footer-card'>
+                            <button type='button' className='btn text-btn normal-btn-text'>Resend Email</button>
+                            <button type='button' className='btn save-btn'>Save</button>
                           </div>
                         </div>
                       </form>
 
                       <form>
-                        <div className='card'>
-                          <div className='card-header'>
+                        <div className='card-wrapper'>
+                          <div className='card-heading'>
                             <h2 className='title-text'>Phone Number</h2>
-                            <h3 className='subtitle-text'>We only service areas that are listed in the available country code list.</h3>
+                            <h3 className='subtitle-text'>We only service areas that are listed in the available country code list</h3>
                           </div>
-                          <div className='card-body'>
-                            <div className='row'>
-                              <div className='col-sm-6'>
-                                <label className='form-label'>Country Code <span className='text-danger ms-1'>*</span></label>
+                          <div className='card-content'>
+                            <div className='d-flex gap-1'>
+                              <div className='country-code'>
                                 <div className='input-group mb-3'>
                                   <select className='form-select'>
                                     <option selected>Open this select menu</option>
@@ -127,34 +125,37 @@ const SettingsSection = () => {
                                   </select>
                                 </div>
                               </div>
-                              <div className='col-sm-6'>
-                                <label className='form-label'>Phone Number <span className='text-danger ms-1'>*</span></label>
+                              <div className='phone-input'>
                                 <div className='input-group mb-3'>
-                                  <input type='text' className='form-control' />
+                                  <input type='text' className='form-control' placeholder='000 - 000 - 000' />
                                 </div>
                               </div>
                             </div>
                           </div>
-                          <div className='card-footer'>
-                            <div className='btn-box'>
-                              <button type='button' className='btn secondary-btn'>Submit</button>
-                            </div>
+                          <div className='footer-card'>
+                            <button type='button' className='btn save-btn'>Submit</button>
                           </div>
                         </div>
                       </form>
+                      <div className='bottom-text'>
+                        <p>
+                          Will be used it to inform you of our special deals and events, we will never <br />
+                          disclose your data to any 3rd party.
+                        </p>
+                      </div>
                     </div>
                   </div>
 
                   <div className='tab-pane fade' id='pills-security' role='tabpanel' aria-labelledby='pills-security-tab'>
                     <div className='content-box'>
                       <form onSubmit={handleSubmit(handleSubmitPassword)}>
-                        <div className='card'>
-                          <div className='card-header'>
+                        <div className='card-wrapper'>
+                          <div className='card-heading'>
                             <h2 className='title-text'>Password</h2>
                           </div>
-                          <div className='card-body'>
-                            <div className='row'>
-                              <div className='col-sm-6'>
+                          <div className='card-content'>
+                            <div className=''>
+                              <div className=''>
                                 <label className='form-label'>Old Password <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
                                   <input
@@ -180,8 +181,8 @@ const SettingsSection = () => {
                                 )}
                               </div>
                             </div>
-                            <div className='row'>
-                              <div className='col-sm-6'>
+                            <div className=''>
+                              <div className=''>
                                 <label className='form-label'>New Password <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
                                   <input
@@ -206,7 +207,7 @@ const SettingsSection = () => {
                                   />
                                 )}
                               </div>
-                              <div className='col-sm-6'>
+                              <div className=''>
                                 <label className='form-label'>Confirm New Password <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
                                   <input
@@ -233,28 +234,23 @@ const SettingsSection = () => {
                               </div>
                             </div>
                           </div>
-                          <div className='card-footer'>
-                            <div className='btn-box'>
-                              <button
-                                type='submit'
-                                className='btn secondary-btn'
-                              >
-                                Save
-                              </button>
-                            </div>
+                          <div className='footer-card'>
+                            <button type='submit' className='btn save-btn'>
+                              Save
+                            </button>
                           </div>
                         </div>
                       </form>
 
                       <form>
-                        <div className='card'>
-                          <div className='card-header'>
+                        <div className='card-wrapper'>
+                          <div className='card-heading'>
                             <h2 className='title-text'>Two Factor</h2>
                             <h3 className='subtitle-text'>To keep your account extra secure leave a two factor authentication enabled.</h3>
                           </div>
-                          <div className='card-body'>
-                            <div className='row'>
-                              <div className='col-sm-6'>
+                          <div className='card-content'>
+                            <div className=''>
+                              <div className=''>
                                 <label className='form-label'>Copy this code to your Authenticator App</label>
                                 <div className='input-group mb-3'>
                                   <input type='text' className='form-control small' value='0xe18dbfb6a45ddacf68d5d1d4ed97c2253ab623d2' />
@@ -265,13 +261,13 @@ const SettingsSection = () => {
                                   </span>
                                 </div>
                               </div>
-                              <div className='col-sm-12'>
+                              <div className=''>
                                 <label className='form-label'>Don't let anyone see this!</label>
                                 <div className='qr-code-img-box mb-3'>
                                   <img src='/assets/images/stock-images/qr-code.png' className='img-fluid d-block mx-auto' alt='QR Code' />
                                 </div>
                               </div>
-                              <div className='col-sm-6'>
+                              <div className=''>
                                 <label className='form-label'>Password <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
                                   <input type='password' className='form-control' />
@@ -283,7 +279,7 @@ const SettingsSection = () => {
                                   </span>
                                 </div>
                               </div>
-                              <div className='col-sm-6'>
+                              <div className=''>
                                 <label className='form-label'>Two Factor Code <span className='text-danger ms-1'>*</span></label>
                                 <div className='input-group mb-3'>
                                   <input type='text' className='form-control' />
@@ -291,15 +287,10 @@ const SettingsSection = () => {
                               </div>
                             </div>
                           </div>
-                          <div className='card-footer'>
-                            <div className='btn-box'>
-                              <button
-                                type='button'
-                                className='btn secondary-btn'
-                              >
-                                Submit
-                              </button>
-                            </div>
+                          <div className='footer-card'>
+                            <button type='button' className='btn save-btn'>
+                              Submit
+                            </button>
                           </div>
                         </div>
                       </form>

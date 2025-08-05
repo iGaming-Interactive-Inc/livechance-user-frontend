@@ -132,6 +132,7 @@ import { ReactComponent as PlusIcon } from './plus.svg'
 import { ReactComponent as InfoIcon1 } from './pwd-icon-1.svg'
 import { ReactComponent as InfoIcon2 } from './pwd-icon-2.svg'
 import { ReactComponent as LiveIcon } from './live-icon.svg'
+import { ReactComponent as TransactionIcon2 } from './transaction-icon.svg'
 
 export {
   ChipsIcon,
@@ -140,6 +141,7 @@ export {
   InfoIcon1,
   InfoIcon2,
   LiveIcon,
+  TransactionIcon2,
   MaintenanceCodeIcn,
   GraphUpIcn,
   StarUnfilledIcn,

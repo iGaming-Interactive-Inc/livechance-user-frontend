@@ -277,18 +277,12 @@ const routesList = [
     showFooter: true,
     isPrivate: false
   },
-  // {
-  //   path: ROUTE_PATHS.ABOUT,
-  //   component: About
-  // },
+ 
   {
     path: ROUTE_PATHS.SITE_INFO,
     component: SiteInfo
   },
-  // {
-  //   path: ROUTE_PATHS.TERMS_AND_CONDITION,
-  //   component: TermsCondition
-  // },
+ 
   {
     path: ROUTE_PATHS.SETTINGS,
     component: SettingsSection,

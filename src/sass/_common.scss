@@ -146,7 +146,7 @@ body {
       display: flex;
       align-items: center;
       position: relative;
-      overflow: hidden;
+      // overflow: hidden;
 
       .addon {
         width: auto;
@@ -792,7 +792,7 @@ select {
     thead {
       tr {
         th {
-          background-color: var(--mainColor);
+          background-color: var(--Card-BG-2, rgb(2, 9, 34));
           border: 0;
           color: #E8EDFF;
           font-size: 0.875rem;
@@ -1562,6 +1562,15 @@ select {
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 1.5rem;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    svg {
+      height: 32px;
+      width: 32px;
+    }
   }
 
   .profile-inner-wrap {
@@ -1572,7 +1581,7 @@ select {
 
     .tabs-nav-wrap {
       width: 100%;
-      max-width: 12.75rem;
+      max-width: 15.3125rem;
       padding: 0 0.75rem;
 
       .nav {
@@ -1585,8 +1594,8 @@ select {
         flex-direction: column;
         gap: 1px;
         padding: 0.5rem 0;
-        position: sticky;
-        top: 6.5rem;
+        // position: sticky;
+        // top: 6.5rem;
 
         .nav-item {
           .nav-link {
@@ -1596,23 +1605,19 @@ select {
             color: var(--white);
             text-align: left;
             position: relative;
-
-            &::before {
-              content: "";
-              width: 0.188rem;
-              height: 100%;
-              background-color: var(--white);
-              display: none;
-              position: absolute;
-              top: 0;
-              left: 0;
-            }
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(232, 237, 255, 1);
+            padding: .75rem 1rem;
 
             &:hover,
             &:focus,
             &:active,
             &.active {
-              background-color: var(--primaryDarkColor);
+              background-color: rgba(0, 224, 234, 1);
+              color: rgba(2, 9, 34, 1);
+              padding: .75rem 1rem;
+              border-radius: 8px 8px 0 0;
             }
 
             &.active {
@@ -1629,14 +1634,41 @@ select {
       width: calc(100% - 12.75rem);
       padding: 0 0.75rem;
 
-      .tabs-content-box {
-        background-color: var(--mainDarkColor);
-        border-radius: 0.625rem;
-        -webkit-border-radius: 0.625rem;
-        -moz-border-radius: 0.625rem;
-        -ms-border-radius: 0.625rem;
-        -o-border-radius: 0.625rem;
+      .transaction-tab {
+        background: var(--Card-BG-2, rgba(2, 9, 34, 1));
+        box-shadow: 0px 2px 4px -2px rgba(0, 0, 0, 0.1), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+        border-radius: 12px 12px 0 0;
         padding: 1rem;
+        width: 51%;
+        flex-wrap: nowrap;
+
+        li {
+          width: 100%;
+
+          button {
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 14px;
+            text-align: center;
+            color: rgba(232, 237, 255, 1);
+            width: 100%;
+            border: 1px solid transparent;
+
+            &.active,
+            &:hover,
+            &:focus,
+            &:focus-visible {
+              background: rgba(0, 224, 234, 0.1);
+              border: 1px solid rgba(0, 224, 234, 0.5);
+              border-radius: 12px;
+            }
+          }
+        }
+      }
+
+      .tabs-content-box {
+        background-color: var(--Card-BG-2, rgb(2, 9, 34));
+        padding: 1rem 0 0;
 
         .nav {
           width: fit-content;
@@ -1691,88 +1723,6 @@ select {
             }
           }
         }
-
-        .content-box {
-          form {
-            &:not(:last-child) {
-              margin-bottom: 1rem;
-            }
-          }
-
-          .card {
-            background-color: var(--mainLightColor);
-            border: 1px solid var(--slateColor);
-            border-radius: 0.625rem;
-            -webkit-border-radius: 0.625rem;
-            -moz-border-radius: 0.625rem;
-            -ms-border-radius: 0.625rem;
-            -o-border-radius: 0.625rem;
-
-            &:not(:last-child) {
-              margin-bottom: 1rem;
-            }
-
-            .card-header {
-              background-color: transparent;
-              border-color: var(--slateColor);
-              border-radius: 0.625rem 0.625rem 0 0;
-              -webkit-border-radius: 0.625rem 0.625rem 0 0;
-              -moz-border-radius: 0.625rem 0.625rem 0 0;
-              -ms-border-radius: 0.625rem 0.625rem 0 0;
-              -o-border-radius: 0.625rem 0.625rem 0 0;
-              padding: 1rem;
-
-              .title-text {
-                color: var(--white);
-                font-size: 1.25rem;
-                font-weight: 600;
-                margin-bottom: 0;
-              }
-
-              .subtitle-text {
-                color: var(--greyColor);
-                font-size: 0.875rem;
-                font-weight: 400;
-                margin-top: 0.5rem;
-                margin-bottom: 0;
-              }
-            }
-
-            .card-body {
-              padding: 1rem;
-
-              .qr-code-img-box {
-                width: 100%;
-                max-width: 11.125rem;
-                background-color: var(--white);
-                border-radius: 0.313rem;
-                -webkit-border-radius: 0.313rem;
-                -moz-border-radius: 0.313rem;
-                -ms-border-radius: 0.313rem;
-                -o-border-radius: 0.313rem;
-                padding: 0.5rem;
-              }
-            }
-
-            .card-footer {
-              background-color: transparent;
-              border-color: var(--slateColor);
-              border-radius: 0 0 0.625rem 0.625rem;
-              -webkit-border-radius: 0 0 0.625rem 0.625rem;
-              -moz-border-radius: 0 0 0.625rem 0.625rem;
-              -ms-border-radius: 0 0 0.625rem 0.625rem;
-              -o-border-radius: 0 0 0.625rem 0.625rem;
-              padding: 1rem;
-
-              .btn-box {
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                gap: 0.5rem;
-              }
-            }
-          }
-        }
       }
     }
 
@@ -1790,6 +1740,105 @@ select {
           width: 100%;
           margin-top: 1rem;
         }
+      }
+    }
+  }
+
+  .content-box {
+    max-width: 500px;
+
+    form {
+      padding: 1rem;
+      background-color: rgba(10, 21, 60, 1);
+      margin-bottom: 20px;
+      border-radius: 12px;
+
+      .card-wrapper {
+        .card-heading {
+          .title-text {
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 21px;
+            letter-spacing: 0%;
+            color: rgba(177, 186, 211, 1)
+          }
+        }
+
+        .card-content {
+          input {
+            background-color: rgba(2, 9, 34, 1);
+            border: 1px solid rgba(232, 237, 255, 0.05);
+            box-shadow: 0px 2px 4px -2px rgba(0, 0, 0, 0.1), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            background-clip: border-box;
+          }
+
+          .country-code {
+            width: 33%;
+
+            select {
+              width: 100%;
+              border-radius: 8px 0px 0px 8px !important;
+              background-color: rgba(2, 9, 34, 1);
+              border: 1px solid rgba(232, 237, 255, 0.05);
+              box-shadow: 0px 2px 4px -2px rgba(0, 0, 0, 0.1), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+          }
+
+          .phone-input {
+            width: calc(100% - 33%);
+
+            input {
+              border-radius: 0 8px 8px 0 !important;
+              width: 100%;
+            }
+          }
+        }
+
+        .form-label,
+        .subtitle-text {
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 21px;
+          color: rgba(177, 186, 211, 1);
+          padding: 0.75rem 0;
+        }
+
+        .footer-card {
+          display: flex;
+
+          button {
+            width: 50%;
+            margin-left: auto;
+          }
+
+          .normal-btn-text {
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 27px;
+            text-align: center;
+            color: rgba(232, 237, 255, 1)
+          }
+
+          .save-btn {
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 27px;
+            text-align: center;
+            color: rgba(2, 9, 34, 1);
+            background-color: rgba(177, 186, 211, 1);
+          }
+        }
+      }
+    }
+
+    .bottom-text {
+      p {
+        font-weight: 400;
+        font-size: 10px;
+        line-height: 15px;
+        text-align: right;
+        color: rgba(177, 186, 211, 1);
       }
     }
   }

@@ -12,6 +12,7 @@ import Pagination from '../../components/Pagination'
 import moment from 'moment'
 import Loader from '../../components/Loader'
 import RolloverDetails from './rolloverDetails'
+import { TransactionIcon2 } from '../../icons'
 
 const TRANSACTION_TYPE_TABS = Object.freeze({
   DEPOSIT: Symbol('deposit'),
@@ -121,7 +122,10 @@ const TransactionsSection = () => {
     <main className='main-section'>
       <section className='transactions-section profile-inner-section'>
         <div className='container'>
-          <h1 className='section-heading'>Transactions</h1>
+          <h1 className='section-heading'>
+            <TransactionIcon2 />
+            Transactions
+          </h1>
           <div className='profile-inner-wrap'>
             <div className='tabs-nav-wrap'>
               <ul className='nav' id='pills-tab' role='tablist'>
@@ -137,20 +141,20 @@ const TransactionsSection = () => {
               </ul>
             </div>
             <div className='tabs-content-wrap'>
+              {
+                currentTabInfo.selectedType !== TRANSACTION_TYPE_TABS.BONUS &&
+                <ul className='nav transaction-tab' id='pills-tab' role='tablist'>
+                  <li className='nav-item' role='presentation'>
+                    <button className={`nav-link ${currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.CRYPTO ? 'active' : ''}`} id='pills-depositsCrypto-tab' data-bs-toggle='pill' type='button' role='tab' aria-controls='pills-depositsCrypto' aria-selected='true' onClick={() => handleTabAndModeChange(currentTabInfo.selectedType, TRANSACTION_MODE_TABS.CRYPTO)}>CRYPTO</button>
+                  </li>
+                  <li className='nav-item' role='presentation'>
+                    <button className={`nav-link ${currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.FIAT ? 'active' : ''}`} id='pills-depositsBanking-tab' data-bs-toggle='pill' type='button' role='tab' aria-controls='pills-depositsBanking' aria-selected='false' onClick={() => handleTabAndModeChange(currentTabInfo.selectedType, TRANSACTION_MODE_TABS.FIAT)}>FIAT</button>
+                  </li>
+                </ul>
+              }
               <div className='tabs-content-box'>
                 <div className='tab-content' id='pills-tabContent'>
                   <div className='tab-pane fade show active' id='pills-deposits' role='tabpanel' aria-labelledby='pills-deposits-tab'>
-                    {
-                    currentTabInfo.selectedType !== TRANSACTION_TYPE_TABS.BONUS &&
-                      <ul className='nav' id='pills-tab' role='tablist'>
-                        <li className='nav-item' role='presentation'>
-                          <button className={`nav-link ${currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.CRYPTO ? 'active' : ''}`} id='pills-depositsCrypto-tab' data-bs-toggle='pill' type='button' role='tab' aria-controls='pills-depositsCrypto' aria-selected='true' onClick={() => handleTabAndModeChange(currentTabInfo.selectedType, TRANSACTION_MODE_TABS.CRYPTO)}>CRYPTO</button>
-                        </li>
-                        <li className='nav-item' role='presentation'>
-                          <button className={`nav-link ${currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.FIAT ? 'active' : ''}`} id='pills-depositsBanking-tab' data-bs-toggle='pill' type='button' role='tab' aria-controls='pills-depositsBanking' aria-selected='false' onClick={() => handleTabAndModeChange(currentTabInfo.selectedType, TRANSACTION_MODE_TABS.FIAT)}>FIAT</button>
-                        </li>
-                      </ul>
-                    }
                     <div className='tab-content' id='pills-tabContent'>
                       {currentTabInfo.selectedType === TRANSACTION_TYPE_TABS.BONUS
                         ? (
@@ -174,58 +178,58 @@ const TransactionsSection = () => {
                                     <tbody>
                                       {bonusTransactions?.userbonusDetails?.length > 0
                                         ? bonusTransactions?.userbonusDetails?.map((item) => {
-                                            const currencyCode = item?.bonus?.currencyCode?.toLowerCase()
-                                            return (
-                                              <tr key={item?.id}>
-                                                <td>
-                                                  <div className='text-box'>
-                                                    {/* <span className='icon'>
+                                          const currencyCode = item?.bonus?.currencyCode?.toLowerCase()
+                                          return (
+                                            <tr key={item?.id}>
+                                              <td>
+                                                <div className='text-box'>
+                                                  {/* <span className='icon'>
                                                         <FontAwesomeIcon icon={faFlagCheckered} />
                                                       </span> */}
-                                                    <span className='text'>{item?.bonusType}</span>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <div className='text-box'>
-                                                    <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <div className='text-box justify-content-center'>
-                                                    <span className='text'>{item?.bonusAmount?.toFixed(2)}</span>
+                                                  <span className='text'>{item?.bonusType}</span>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className='text-box'>
+                                                  <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className='text-box justify-content-center'>
+                                                  <span className='text'>{item?.bonusAmount?.toFixed(2)}</span>
+                                                  <span className='icon'>
+                                                    <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
+                                                  </span>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className='text-box justify-content-center'>
+                                                  <span className='text'>{item.status}</span>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className='text-box justify-content-end'>
+                                                  <button onClick={() => showInfoHandler(item)}>
                                                     <span className='icon'>
-                                                      <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
+                                                      i
                                                     </span>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <div className='text-box justify-content-center'>
-                                                    <span className='text'>{item.status}</span>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <div className='text-box justify-content-end'>
-                                                    <button onClick={() => showInfoHandler(item)}>
-                                                      <span className='icon'>
-                                                        i
-                                                      </span>
-                                                    </button>
-                                                  </div>
-                                                </td>
-                                              </tr>
-                                            )
-                                          })
+                                                  </button>
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          )
+                                        })
                                         : (
                                           <tr className='text-center'>
                                             <td colSpan='6'>
                                               {transactionLoading
                                                 ? (
                                                   <Loader component={LOADER.TABLE_CELL} />
-                                                  )
+                                                )
                                                 : 'No data found.'}
                                             </td>
                                           </tr>
-                                          )}
+                                        )}
                                     </tbody>
                                   </table>
                                 </div>
@@ -259,51 +263,51 @@ const TransactionsSection = () => {
                                       <tbody>
                                         {transactions?.rows?.length > 0
                                           ? transactions?.rows?.map((item) => {
-                                              const currencyCode = allCurrencies
-                                                .find((currency) => currency.id === item.currencyId)
-                                                ?.code.toLowerCase()
-                                              return (
-                                                <tr key={item?.id}>
-                                                  <td>
-                                                    <div className='text-box'>
-                                                      {/* <span className='icon'>
+                                            const currencyCode = allCurrencies
+                                              .find((currency) => currency.id === item.currencyId)
+                                              ?.code.toLowerCase()
+                                            return (
+                                              <tr key={item?.id}>
+                                                <td>
+                                                  <div className='text-box'>
+                                                    {/* <span className='icon'>
                                                         <FontAwesomeIcon icon={faFlagCheckered} />
                                                       </span> */}
-                                                      <span className='text'>{item?.transactionId}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box'>
-                                                      <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-center'>
-                                                      <span className='text'>{handleTabCryptoCurrency(item)}</span>
-                                                      <span className='icon'>
-                                                        <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
-                                                      </span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-center'>
-                                                      <span className='text'>{item?.amount?.toFixed(2)}</span>
-                                                      <span className='icon'>
-                                                        <img src='/assets/images/currency/currency-usd.png' className='img-fluid' alt='Icon' />
-                                                      </span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-center'>
-                                                      <span className='text'>{item.status}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-center'>
-                                                      <span className='text'>{item.comments || 'No comment added'}</span>
-                                                    </div>
-                                                  </td>
-                                                  {/* <td>
+                                                    <span className='text'>{item?.transactionId}</span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box'>
+                                                    <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box justify-content-center'>
+                                                    <span className='text'>{handleTabCryptoCurrency(item)}</span>
+                                                    <span className='icon'>
+                                                      <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
+                                                    </span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box justify-content-center'>
+                                                    <span className='text'>{item?.amount?.toFixed(2)}</span>
+                                                    <span className='icon'>
+                                                      <img src='/assets/images/currency/currency-usd.png' className='img-fluid' alt='Icon' />
+                                                    </span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box justify-content-center'>
+                                                    <span className='text'>{item.status}</span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box justify-content-center'>
+                                                    <span className='text'>{item.comments || 'No comment added'}</span>
+                                                  </div>
+                                                </td>
+                                                {/* <td>
                                                     <div className='text-box justify-content-end'>
                                                       <span className='text'>-1250.000000</span>
                                                       <span className='icon'>
@@ -311,20 +315,20 @@ const TransactionsSection = () => {
                                                       </span>
                                                     </div>
                                                   </td> */}
-                                                </tr>
-                                              )
-                                            })
+                                              </tr>
+                                            )
+                                          })
                                           : (
                                             <tr className='text-center'>
                                               <td colSpan='6'>
                                                 {transactionLoading
                                                   ? (
                                                     <Loader component={LOADER.TABLE_CELL} />
-                                                    )
+                                                  )
                                                   : 'No data found.'}
                                               </td>
                                             </tr>
-                                            )}
+                                          )}
                                       </tbody>
                                     </table>
                                   </div>
@@ -334,7 +338,7 @@ const TransactionsSection = () => {
                                 </div> */}
                               </div>
                             </div>
-                            )
+                          )
                           : (
                             <div className='tab-pane fade show active' role='tabpanel' aria-labelledby='pills-depositsBanking-tab'>
                               <div className='content-box'>
@@ -356,43 +360,43 @@ const TransactionsSection = () => {
                                       <tbody>
                                         {transactions?.rows?.length > 0
                                           ? transactions?.rows?.map((item) => {
-                                              const currencyCode = allCurrencies
-                                                .find((currency) => currency.id === item.currencyId)
-                                                ?.code.toLowerCase()
-                                              return (
-                                                <tr key={item?.id}>
-                                                  <td>
-                                                    <div className='text-box'>
-                                                      {/* <span className='icon'>
+                                            const currencyCode = allCurrencies
+                                              .find((currency) => currency.id === item.currencyId)
+                                              ?.code.toLowerCase()
+                                            return (
+                                              <tr key={item?.id}>
+                                                <td>
+                                                  <div className='text-box'>
+                                                    {/* <span className='icon'>
                                                         <FontAwesomeIcon icon={faFlagCheckered} />
                                                       </span> */}
-                                                      <span className='text'>{item?.transactionId}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box'>
-                                                      <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-end'>
-                                                      <span className='text'>{item?.amount}</span>
-                                                      <span className='icon'>
-                                                        <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
-                                                      </span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-end'>
-                                                      <span className='text'>{item.status}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-end'>
-                                                      <span className='text'>{item.comments || 'No comment added'}</span>
-                                                    </div>
-                                                  </td>
-                                                  {/* <td>
+                                                    <span className='text'>{item?.transactionId}</span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box'>
+                                                    <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box justify-content-end'>
+                                                    <span className='text'>{item?.amount}</span>
+                                                    <span className='icon'>
+                                                      <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
+                                                    </span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box justify-content-end'>
+                                                    <span className='text'>{item.status}</span>
+                                                  </div>
+                                                </td>
+                                                <td>
+                                                  <div className='text-box justify-content-end'>
+                                                    <span className='text'>{item.comments || 'No comment added'}</span>
+                                                  </div>
+                                                </td>
+                                                {/* <td>
                                                     <div className='text-box justify-content-end'>
                                                       <span className='text'>-1250.000000</span>
                                                       <span className='icon'>
@@ -400,27 +404,27 @@ const TransactionsSection = () => {
                                                       </span>
                                                     </div>
                                                   </td> */}
-                                                </tr>
-                                              )
-                                            })
+                                              </tr>
+                                            )
+                                          })
                                           : (
                                             <tr className='text-center'>
                                               <td colSpan='6'>
                                                 {transactionLoading
                                                   ? (
                                                     <Loader component={LOADER.TABLE_CELL} />
-                                                    )
+                                                  )
                                                   : 'No data found.'}
                                               </td>
                                             </tr>
-                                            )}
+                                          )}
                                       </tbody>
                                     </table>
                                   </div>
                                 </div>
                               </div>
                             </div>
-                            )}
+                          )}
                     </div>
                     <div className='d-flex justify-content-center'>
                       {showPagination && (<Pagination currentOffset={currentOffset} onPageChange={onPageChange} disableNext={showNextBtn} />)}
