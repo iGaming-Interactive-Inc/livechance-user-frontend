@@ -1,29 +1,38 @@
-import React, { useState, useCallback, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useForm } from 'react-hook-form'
-import * as yup from 'yup'
-import { yupResolver } from '@hookform/resolvers/yup'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { yupResolver } from '@hookform/resolvers/yup'
+import { useCallback, useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import * as yup from 'yup'
+import { DownArrowIcon, UpIcon } from '../../icons'
+import { LOADER } from '../../utils/constants'
 import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
-import { LOADER } from '../../utils/constants'
-import { DownArrowIcon, InfoIcon1, InfoIcon2, UpIcon } from '../../icons'
 
 const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToTnC }) => {
   const { t } = useTranslation('home')
   const [showPassword, setShowPassword] = useState(false)
 
-  const [password, setPassword] = useState('')
+  const [openPromo, setOpenPromo] = useState(false)
 
   // const handleShowPassword = () => setShowPassword(prev => !prev);
 
-  const passwordChecks = {
-    minLength: password.length >= 8,
-    hasNumber: /\d/.test(password),
-    hasSpecialChar: /[!@#$%^&*(),.?":{}|<>]/.test(password),
-    hasUpperCase: /[A-Z]/.test(password)
-  }
+  const getIcon = (isValid) =>
+    isValid ? '/assets/images/pwd-check.svg' : '/assets/images/pwd-uncheck.svg'
+
+  const [validation, setValidation] = useState({
+    minLength: false,
+    hasNumber: false,
+    hasSpecialChar: false,
+    hasUppercase: false
+  })
+  // const passwordChecks = {
+  //   minLength: password.length >= 8,
+  //   hasNumber: /\d/.test(password),
+  //   hasSpecialChar: /[!@#$%^&*(),.?":{}|<>]/.test(password),
+  //   hasUpperCase: /[A-Z]/.test(password)
+  // }
 
   const schema = yup.object().shape({
     userName: yup
@@ -35,10 +44,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     email: yup
       .string()
       .required(t('signUp.errors.email.required'))
-      .matches(
-        /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i,
-        t('signUp.errors.email.pattern')
-      ),
+      .matches(/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i, t('signUp.errors.email.pattern')),
     password: yup
       .string()
       .required(`${t('signUp.errors.password.required')}`)
@@ -48,15 +54,15 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
         t('signUp.errors.password.pattern')
       ),
+    confirmPassword: yup
+      .string()
+      .oneOf([yup.ref('password'), null], `${t('signUp.errors.confirmPassword.match')}`)
+      .required(`${t('signUp.errors.confirmPassword.required')}`),
     referralCode: yup
       .string()
       .min(4, `${t('signUp.errors.userName.minLength')}`)
       .max(20, `${t('signUp.errors.userName.maxLength')}`),
-    aggrementOne: yup
-      .bool()
-      .oneOf([true], 'Please accept.')
-      .required('Please accept.'),
-    aggrementTwo: yup
+    agreementOne: yup
       .bool()
       .oneOf([true], 'Please accept.')
       .required('Please accept.')
@@ -76,6 +82,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
   })
 
   const showCodeField = watch('showCode')
+  const checkPasswordField = watch('password')
 
   useEffect(() => {
     if (!showCodeField) {
@@ -92,10 +99,22 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     handleRegisterSubmit(data, reset)
   }
 
-  const [openPromo, setOpenPromo] = useState(false)
+  useEffect(() => {
+    const validate = {
+      minLength: checkPasswordField?.length >= 8,
+      hasNumber: /\d/.test(checkPasswordField),
+      hasSpecialChar: /[!@#$%^&*(),.?":{}|<>]/.test(checkPasswordField),
+      hasUppercase: /[A-Z]/.test(checkPasswordField)
+    }
+
+    setValidation(validate)
+  }, [checkPasswordField])
 
   return (
-    <form onSubmit={handleSubmit((data) => handleRegister(data))}>
+    <form onSubmit={handleSubmit((data) => {
+      handleRegister(data)
+    })}
+    >
       <div className='row justify-content-center'>
         <div className='col-sm-12'>
           <div className='mb-12'>
@@ -155,24 +174,13 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
               {t('signUp.password')} <span className='text-danger'>*</span>
             </label>
             <div className='input-group'>
-              {/* <input
-                type={showPassword ? 'text' : 'password'}
-                className='form-control pe-5'
-                name='password'
-                placeholder='Choose your password'
-                {...register('password')}
-              /> */}
-
               <input
                 type={showPassword ? 'text' : 'password'}
                 className='form-control pe-5'
                 name='password'
                 placeholder='Choose your password'
-                // value={password}
-                onChange={(e) => setPassword(e.target.value)}
                 {...register('password')}
               />
-
               <span className='addon addon-right cursor-pointer'>
                 <button type='button' className='input-btn' onClick={handleShowPassword}>
                   {showPassword ? <FontAwesomeIcon icon={faEyeSlash} /> : <FontAwesomeIcon icon={faEye} />}
@@ -187,20 +195,24 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
             )}
             <div className=' position-absolute pwd-info'>
               <ul className='p-0 m-0 list-unstyled'>
-                <li>
-                  {passwordChecks.minLength ? (<InfoIcon2 />) : (<InfoIcon1 />)}
+                <li className='d-flex gap-2 align-items-center'>
+                  {/* <img src='/assets/images/pwd-uncheck.svg' alt='pwd-uncheck' /> */}
+                  <img src={getIcon(validation.minLength)} alt='pwd-uncheck' />
                   Minimum length (8)
                 </li>
-                <li>
-                  {passwordChecks.minLength ? (<InfoIcon2 />) : (<InfoIcon1 />)}
+                <li className='d-flex gap-2 align-items-center'>
+                  {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
+                  <img src={getIcon(validation.hasNumber)} alt='pwd-check' />
                   1 number
                 </li>
-                <li>
-                  {passwordChecks.minLength ? (<InfoIcon2 />) : (<InfoIcon1 />)}
+                <li className='d-flex gap-2 align-items-center'>
+                  {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
+                  <img src={getIcon(validation.hasSpecialChar)} alt='pwd-check' />
                   1 special character
                 </li>
-                <li>
-                  {passwordChecks.minLength ? (<InfoIcon2 />) : (<InfoIcon1 />)}
+                <li className='d-flex gap-2 align-items-center'>
+                  {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
+                  <img src={getIcon(validation.hasUppercase)} alt='pwd-check' />
                   1 UPPERCASE character
                 </li>
               </ul>
@@ -217,9 +229,9 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
               <input
                 type={showPassword ? 'text' : 'password'}
                 className='form-control pe-5'
-                name='password'
+                name='confirmPassword'
                 placeholder='Choose your password'
-                {...register('password')}
+                {...register('confirmPassword')}
               />
               <span className='addon addon-right cursor-pointer'>
                 <button type='button' className='input-btn' onClick={handleShowPassword}>
@@ -227,10 +239,10 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
                 </button>
               </span>
             </div>
-            {errors && errors.password && (
+            {errors && errors.confirmPassword && (
               <ErrorMessage
                 className='text-danger error-msg login-input small'
-                message={errors.password.message}
+                message={errors.confirmPassword.message}
               />
             )}
           </div>
@@ -270,14 +282,14 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
         </div>
         <div style={{ margin: '10px 0' }}>
           <div className='register-checkbox-design'>
-            <input type='checkbox' name='aggrementOne' id='agreementId' {...register('aggrementOne')} />
+            <input type='checkbox' name='agreementOne' id='agreementId' {...register('agreementOne')} />
             <label htmlFor='agreementId' />
             I agree to the User Agreement & confirm I am at least 18 years old
           </div>
-          {errors && errors.aggrementOne && (
+          {errors && errors.agreementOne && (
             <ErrorMessage
               className='text-danger error-msg login-input small'
-              message={errors.aggrementOne.message}
+              message={errors.agreementOne.message}
             />
           )}
         </div>

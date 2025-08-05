@@ -23,6 +23,8 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
   const { addToast } = useToasts()
 
   const handleRegisterSubmit = useCallback(async (userDetails, reset) => {
+    console.log('✌️userDetails --->', userDetails)
+    console.log('✌️affiliateCode --->', affiliateCode)
     if (affiliateCode) {
       userDetails.affiliatedBy = affiliateCode
     }
@@ -38,6 +40,7 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
         })
       )
     } catch (e) {
+      console.log('✌️e --->', e)
       addToast(e.message, { appearance: 'error' })
     }
   }, [affiliateCode, addToast])
@@ -52,8 +55,17 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
 
   return (
     <>
-      <GamePopup id='registerModal' title='Create an Account' className={`auth-modal-form ${showsignUpPopup ? 'show d-block' : ''}`} handleClose={handlesignUpPopClose}>
-        <RegisterPopupContent handleRegisterSubmit={handleRegisterSubmit} loading={loading} handleRedirectToTnC={handleRedirectToTnC} />
+      <GamePopup
+        id='registerModal'
+        title='Create an Account'
+        className={`auth-modal-form ${showsignUpPopup ? 'show d-block' : ''}`}
+        handleClose={handlesignUpPopClose}
+      >
+        <RegisterPopupContent
+          handleRegisterSubmit={handleRegisterSubmit}
+          loading={loading}
+          handleRedirectToTnC={handleRedirectToTnC}
+        />
       </GamePopup>
     </>
   )
