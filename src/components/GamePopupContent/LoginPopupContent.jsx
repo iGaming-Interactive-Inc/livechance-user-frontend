@@ -83,13 +83,24 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
       )
     }
   }, [setValue])
-  const handleLocationCheckBeforeLogin = () => {
-    if (checkIfLocationInGeoFence().isAllowed === false) {
-      addToast('Login is not allowed in this location', { appearance: 'warning' })
-      console.log('Location not allowed for login')
-      return
+
+  const handleLocationCheckBeforeLogin = async (formData) => {
+    try {
+      const isAllowed = await checkIfLocationInGeoFence()
+      console.log('✌️ isAllowed from Radar --->', isAllowed)
+
+      if (!isAllowed) {
+        addToast('Login is not allowed in this location', { appearance: 'warning' })
+        console.log('Location not allowed for login')
+        return
+      }
+
+      // If location is allowed, proceed to submit
+      handleLoginSubmit(formData)
+    } catch (error) {
+      console.error('Error during location check:', error)
+      addToast('Unable to verify your location. Try again later.', { appearance: 'error' })
     }
-    handleLoginSubmit()
   }
   return (
     // <form onSubmit={handleSubmit(handleLoginSubmit)}>
