@@ -1,0 +1,261 @@
+import { createAsyncThunk } from '@reduxjs/toolkit'
+import { pixiResetRoulette } from '../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
+import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService } from '../../services/atomicRouletteGame.service'
+import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
+import { setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
+import { delay } from '../../../../../utils/helper'
+
+const updateUserBalanceOnWallet = (thunkApi, payload) => {
+  const { user, selectedWallet } = thunkApi?.getState()?.user
+  const { betDetails } = payload
+  const totalBetAmount = betDetails?.reduce(
+    (acc, cur) => acc + +cur.amount,
+    0
+  )
+  const updatedWalletData = {
+    id: selectedWallet?.id,
+    currencyId: selectedWallet?.currencyId,
+    amount: +selectedWallet?.amount - totalBetAmount
+  }
+
+  const userWalletData = user?.wallets
+  const updatedUserWalletData = userWalletData?.map(ele => {
+    if (ele.id === updatedWalletData.id) {
+      return { ...ele, amount: updatedWalletData.amount }
+    } else {
+      return ele
+    }
+  })
+  // if (selectedWallet?.currencyId === updatedWalletData?.currencyId) {
+  thunkApi?.dispatch(setSelectedWallet({
+    ...selectedWallet,
+    amount: updatedWalletData.amount
+  }))
+  // }
+  thunkApi?.dispatch(setUserData({
+    ...user,
+    wallets: updatedUserWalletData
+  }))
+}
+
+export const placedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette-game/place-bet',
+  async ({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet }, thunkApi) => {
+    try {
+      const res = await placeBetAtomicRouletteGameService(payload)
+      if (res?.winningNumber !== undefined) {
+        updateUserBalanceOnWallet(thunkApi, payload)
+        if (isAutoBet) addToast('Auto Bet Started', { appearance: 'success' })
+        setTimeout(() => {
+          addToast('Bet Place Successfully', { appearance: 'success' })
+        }, 4000)
+        await delay(1000)
+        generateRandomClientSeed()
+      } else {
+        pixiResetRoulette()
+      }
+      return { ...res, game: { id: '5', name: 'atomic-roulette' } }
+    } catch (error) {
+      pixiResetRoulette()
+      addToast(error[0].description, { appearance: 'error' })
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+export const hostPlacedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette-game/host-place-bet',
+  async ({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet }, thunkApi) => {
+    try {
+      const res = await hostPlaceBetAtomicRouletteGameService(payload)
+      if (res?.winningNumber !== undefined) {
+        updateUserBalanceOnWallet(thunkApi, payload)
+        if (isAutoBet) addToast('Auto Bet Started', { appearance: 'success' })
+        setTimeout(() => {
+          addToast('Bet Place Successfully', { appearance: 'success' })
+        }, 4000)
+        await delay(1000)
+        generateRandomClientSeed()
+      } else {
+        pixiResetRoulette()
+      }
+      return { ...res, game: { id: '5', name: 'atomic-roulette' } }
+    } catch (error) {
+      pixiResetRoulette()
+      addToast(error[0].description, { appearance: 'error' })
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const getLiveStreamingListing = createAsyncThunk('atomic-roulette-game/live-streaming-listing', async (_, thunkApi) => {
+  try {
+    const res = await getLiveStreamingListingService()
+    return res
+  } catch (error) {
+    console.log('✌️error --->', error)
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const fetchZegoCloudToken = createAsyncThunk('live-streaming-listing/get-zego-token', async (_, thunkApi) => {
+  try {
+    const res = await getZegoCloudTokenService()
+    setZegoCloudToken(res?.zegocloudToken)
+    return res
+  } catch (error) {
+    console.log('✌️error --->', error)
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const sendHostTip = createAsyncThunk('host/send-tip',
+  async ({ payload, addToast }, thunkApi) => {
+    try {
+      const res = await sendHostTipService(payload)
+      addToast('Tip Sent Successfully', { appearance: 'success' })
+      return res
+    } catch (error) {
+      addToast(error[0].description, { appearance: 'error' })
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const getRoundTopWins = createAsyncThunk(
+  'user/user-top-wins',
+  async (data, _, thunkApi) => {
+    try {
+      const res = await getRoundTopWinsService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const getUserTopBets = createAsyncThunk(
+  'user/user-top-bets',
+  async (data, _, thunkApi) => {
+    try {
+      const res = await getUserTopBetsService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const getAtomicRouletteLobbyListing = createAsyncThunk(
+  'user-host/live-stream-listing',
+  async (data, _, thunkApi) => {
+    try {
+      const res = await getAtomicRouletteLobbyListingService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const checkIfUserLikedStream = createAsyncThunk(
+  'user/check-if-liked-stream',
+  async (data, _, thunkApi) => {
+    try {
+      const res = await checkIfUserLikedStreamService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const likeDislikeStream = createAsyncThunk('host/send-tip',
+  async ({ payload, addToast }, thunkApi) => {
+    try {
+      const res = await likeDislikeStreamService(payload)
+      const message =
+      payload?.isLike === true
+        ? 'Liked Stream!'
+        : payload?.isLike === false
+          ? 'Disliked Stream!'
+          : 'Removed Reaction'
+      addToast(message, { appearance: 'success' })
+      return res
+    } catch (error) {
+      addToast(error[0].description, { appearance: 'error' })
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const getAtomicRouletteLastRoundsDetails = createAsyncThunk(
+  'atomic-roulette-game/last-rounds-details',
+  async (_, thunkApi) => {
+    try {
+      const res = await getAtomicRouletteLastRoundsDetailsService()
+      return res
+    } catch (error) {
+      console.log('✌️error --->', error)
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const getAtomicRouletteDefaultGameDetails = createAsyncThunk(
+  'atomic-roulette-game/default-game-details',
+  async (data, _, thunkApi) => {
+    try {
+      const res = await getAtomicRouletteDefaultGameDetailsService(data)
+      return res
+    } catch (error) {
+      console.log('✌️error --->', error)
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const saveAtomicRouletteDefaultGameDetails = createAsyncThunk(
+  'atomic-roulette-game/save-default-game-details',
+  async (data, { addToast }, thunkApi) => {
+    try {
+      const res = await saveAtomicRouletteDefaultGameDetailsService(data)
+      addToast('Default game details saved successfully', { appearance: 'success' })
+      return res
+    } catch (error) {
+      console.log('✌️error --->', error)
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const addStreamPoster = createAsyncThunk(
+  'add/stream-poster',
+  async (data, thunkApi) => {
+    try {
+      const res = await addStreamPosterService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+/**
+ * Host Publish Stream Thunk
+ */
+
+export const hostPublishStream = createAsyncThunk('host/publish-stream', async (data, thunkApi) => {
+  try {
+    const res = await hostPublishStreamService(data)
+    return res
+  } catch (error) {
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const hostStopPublishStream = createAsyncThunk('host/stop-publish-stream', async (data, thunkApi) => {
+  try {
+    const res = await closeLiveStreamOfHostService(data)
+    return res
+  } catch (error) {
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})

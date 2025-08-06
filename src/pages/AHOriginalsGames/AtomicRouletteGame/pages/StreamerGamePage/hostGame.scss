@@ -1,0 +1,557 @@
+video {
+  border-radius: 0.5rem;
+}
+
+.table-coin {
+  img {
+    filter: drop-shadow(0px 0px 11px #00E0EA);
+  }
+}
+
+.verify-roulette-table {
+  .roulette-table {
+    gap: 3px;
+  }
+}
+
+.overlay-state {
+  border-radius: 3px;
+  opacity: 0.95;
+  background: var(--LC---gradient-bg, radial-gradient(382.21% 197.36% at 143.99% -45.67%, #00354e6e 0%, #001B3B 59.68%, #00103369 100%));
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  // .mobile-screen {
+  //   @media screen and (max-width: 767.98px) {
+  //     display: none !important;
+  //   }
+  // }
+
+  p {
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #C0CEFF;
+  }
+
+  span {
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #E8EDFF;
+    margin-left: 0.5rem;
+  }
+}
+
+.win-number {
+  border: 0.57px solid var(--teal, #00E0EA);
+  box-shadow: 0px 0px 4.59px 0px #00E0EA inset;
+}
+
+.live-time,
+.total-player {
+  small {
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 1.5rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  p {
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: rgba(232, 237, 255, 1);
+  }
+}
+
+.volume-bg {
+  background: #0D1A46;
+  padding: 0.4rem 0.75rem;
+  box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+  border-radius: 0.5rem;
+}
+
+.volume-bg-none {
+  padding: 0.4rem 0.75rem;
+}
+
+.game-setting {
+  .content {
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #E8EDFF;
+  }
+
+  label {
+    font-weight: 500;
+    font-size: 0.875rem;
+    line-height: 1.05rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #C0CEFF;
+    min-width: 9.375rem;
+  }
+
+  .default-select {
+    @media screen and (max-width: 767.98px) {
+      width: 100%;
+    }
+  }
+
+  .custom-select {
+    .select-btn {
+      background-color: #020922;
+      border: 1px solid rgba(232, 237, 255, 0.0509803922);
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.05rem;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      color: #E8EDFF;
+      min-width: 13.75rem;
+      min-height: 3rem;
+      border-radius: 0.5rem;
+
+      @media screen and (max-width: 767.98px) {
+        min-width: 100%;
+      }
+    }
+  }
+
+  .copy-section {
+    background: var(--Card-BG-2, #020922);
+    border: 1px solid #E8EDFF0D;
+    box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+    font-weight: 500;
+    font-size: 0.875rem;
+    line-height: 1.3125rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #E8EDFF;
+    min-height: 3rem;
+    border-radius: 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    padding: 0 1rem;
+
+    .text-ellipses {
+      width: 88%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  ul {
+    margin-bottom: 0;
+    margin-top: 1.3rem;
+
+    li {
+      @media screen and (max-width: 576.98px) {
+        width: 100%;
+        button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      button {
+        background-color: #020922;
+        border-radius: 0.3125rem;
+        font-weight: 400;
+        font-size: 0.75rem;
+        line-height: 1.25rem;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.625rem 0.8125rem;
+        border: 0;
+
+        @media screen and (max-width: 1199.98px) {
+          padding: 0.625rem 0.5rem;
+        }
+
+
+        &.like {
+          color: rgba(192, 206, 255, 0.7);
+
+          &.active {
+            color: #00E0EA;
+          }
+        }
+
+        &.dislike {
+          color: rgba(192, 206, 255, 0.7);
+
+          &.active {
+            color: #00E0EA;
+          }
+        }
+
+        &.fairness {
+          color: rgba(192, 206, 255, 0.7);
+        }
+
+        &.report {
+          color: rgba(255, 149, 0, 0.7);
+        }
+
+      }
+    }
+  }
+}
+
+.bg-color {
+  background: radial-gradient(382.21% 197.36% at 143.99% -45.67%, #00354E 0%, #001B3B 59.68%, #001033 100%);
+  padding-top: 2.5rem;
+
+  .host-user-profile {
+    img {
+      width: 20%;
+    }
+  }
+
+  .roulette-game-bg {
+    max-width: 16.875rem;
+    min-width: 16.875rem;
+    margin: 0 auto;
+
+    @media screen and (max-width: 1199.98px) {
+      max-width: 12.875rem;
+      min-width: 12.875rem;
+    }
+
+    @media screen and (max-width: 767.98px) {
+      position: absolute;
+      max-width: 11.875rem;
+      min-width: 11.875rem;
+      inset: 0;
+      z-index: 11;
+    }
+  }
+  .show-mobile-roulette-delay {
+     @media screen and (max-width: 767.98px) {
+       display: none;
+     }
+  }
+
+  @keyframes fadeDelay {
+    0% {
+      transform: scale(1);
+    }
+
+    80% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(0);
+    }
+  }
+
+  .parent {
+    .leftSection {
+      width: calc(100% - 26.125rem);
+      display: flex;
+      flex-direction: column;
+
+      @media screen and (max-width: 991.98px) {
+        width: 100%;
+      }
+
+      .endstream {
+        .common-button {
+          background: rgba(13, 26, 70, 0.50);
+          padding: 0.6rem 1.25rem;
+        }
+
+        .history-detail {
+          gap: 0.5rem;
+          display: flex;
+          flex-direction: column;
+          margin-top: 1rem;
+          align-items: center;
+
+          li {
+            font-weight: 700;
+            font-size: 1.0713rem;
+            line-height: 1.5569rem;
+            letter-spacing: 0%;
+            text-align: center;
+            vertical-align: middle;
+            color: rgba(232, 237, 255, 1);
+            height: 2.375rem;
+            width: 2.375rem;
+            border-radius: 0.2188rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            @media screen and (max-width: 991.98px) {
+              height: 1.9375rem;
+              width: 1.9375rem;
+            }
+
+            &.red {
+              background: rgba(225, 68, 105, 1);
+              border: 2.08px solid rgba(225, 68, 105, 1);
+            }
+
+            &.blue {
+              border: 1.58px solid rgba(15, 31, 91, 1);
+              background: rgba(15, 31, 91, 1);
+            }
+
+            &.green {
+              background: rgba(87, 199, 133, 1);
+              border: 2.08px solid rgba(87, 199, 133, 1);
+            }
+
+            &:first-child {
+              min-width: 3.125rem;
+              min-height: 3.125rem;
+
+              @media screen and (max-width: 991.98px) {
+                min-width: 2.3125rem;
+                min-height: 2.3125rem;
+              }
+            }
+
+          }
+        }
+      }
+
+      .leftSection-bg {
+        background: #020922;
+        background: linear-gradient(180deg, rgba(2, 9, 34, 1) 0%, rgba(87, 199, 133, 0) 50%, rgba(2, 9, 34, 1) 100%);
+        font-size: 1.25rem;
+        flex-grow: 1;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        border-radius: 0.5rem;
+        height: 28.125rem;
+
+
+        @media screen and (max-width: 767.98px) {
+          height: 23.875rem;
+          font-size: 0.625rem;
+        }
+      }
+
+      .next-spin-text {
+        font-weight: 600;
+        font-size: 0.75rem;
+        line-height: 0.9375rem;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #C0CEFF;
+
+        @media screen and (max-width: 991.98px) {
+          font-size: 0.6875rem;
+        }
+      }
+
+      label.time {
+        font-weight: 600;
+        font-size: 1.25rem;
+        line-height: 1.5rem;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #E8EDFF;
+        margin-left: 0.5rem;
+      }
+
+      .chat-section {
+
+        .chat-container {
+          max-height: 12rem;
+          overflow: auto;
+        }
+
+        .chat-label {
+          font-size: 0.75rem;
+        }
+
+        .chat-user {
+          overflow: visible;
+        }
+
+        .chat-input {
+          width: 13.75rem;
+          position: relative;
+
+          @media screen and (max-width: 767.98px) {
+            width: 11.875rem;
+          }
+
+
+          input {
+            background: rgba(13, 26, 70, 0.25);
+            border: 1px solid rgba(232, 237, 255, 0.25);
+            min-height: 3rem;
+            border-radius: 0.5rem;
+            padding-left: 1rem;
+            width: 100%;
+            padding-right: 4rem;
+            color: rgb(244 247 247);;
+
+            &::placeholder {
+              font-size: 0.6875rem;
+            }
+          }
+
+          .send-btn {
+            background-color: transparent;
+            border: 0;
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.3125rem;
+            letter-spacing: 0%;
+            vertical-align: middle;
+            color: rgba(0, 224, 234, 1);
+            padding: 0 0.625rem;
+            background-color: rgba(13, 26, 70, 0.25);
+            height: 100%;
+
+            @media screen and (max-width: 991.98px) {
+              font-size: 0.875rem;
+            }
+          }
+        }
+
+        label {
+          font-weight: 500;
+          font-size: 0.875rem;
+          line-height: 21px;
+          letter-spacing: 0%;
+          vertical-align: middle;
+          color: rgba(232, 237, 255, 1);
+
+          @media screen and (max-width: 991.98px) {
+            font-size: 0.6875rem;
+          }
+        }
+
+        small {
+          font-weight: 600;
+          font-size: 12px;
+          line-height: 21px;
+          letter-spacing: 0%;
+          vertical-align: middle;
+          color: rgba(192, 206, 255, 1);
+        }
+      }
+
+      .top-section {
+        top: 1rem;
+        left: 1rem;
+        width: calc(100% - 2rem);
+        height: calc(100% - 2rem);
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    .rightSection {
+      width: 418px;
+      background-color: #020922;
+      border-radius: 8px;
+      padding: 1rem;
+
+      @media screen and (max-width: 991.98px) {
+        width: 100%;
+      }
+
+      h3 {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #E8EDFF;
+      }
+
+      ul {
+        li {
+          span {
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 21px;
+            letter-spacing: 0%;
+            vertical-align: middle;
+            color: #E8EDFF;
+
+            &:nth-child(2) {
+              font-weight: 600;
+              font-size: 16px;
+              line-height: 21px;
+              letter-spacing: 0%;
+              text-align: center;
+              vertical-align: middle;
+              color: #00E0EA;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+/* Works for most modern browsers */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 150px;
+  height: 8px;
+  border-radius: 5px;
+  outline: none;
+  transition: background 450ms ease-in;
+}
+
+/* Hide the default thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #00bcd4;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #00bcd4;
+  cursor: pointer;
+}
+
+/* Remove track color on Firefox */
+input[type="range"]::-moz-range-track {
+  background: #00E0EA;
+}

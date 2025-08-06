@@ -95,7 +95,7 @@ const SearchPopup = ({ providerId }) => {
                   <button
                     type='button'
                     className='esc-btn d-flex align-items-center border-0 bg-transparent'
-                    style={{opacity: "1"}}
+                    style={{ opacity: '1' }}
                   >
                     <span>ESC</span>
                     <img src='assets/images/close.svg' alt='icon close' />
@@ -122,7 +122,7 @@ const SearchPopup = ({ providerId }) => {
                   {items?.rows?.length === 0
                     ? (
                       <ContentNotFound message='No Result Found!!!' />
-                    )
+                      )
                     : (
                       <div className='card-group d-grid'>
                         {items?.rows?.map((game) => {
@@ -138,7 +138,7 @@ const SearchPopup = ({ providerId }) => {
                           )
                         })}
                       </div>
-                    )}
+                      )}
                   {casinoPageGamesList?.count !== 0 && (
                     <button
                       className='btn secondary-btn-color load-more-btn d-flex mx-auto mt-3 '
@@ -160,10 +160,10 @@ const SearchPopup = ({ providerId }) => {
                           <div style={{ width: '60px' }}>
                             <Loader component={LOADER.TABLE_CELL} />
                           </div>
-                        )
+                          )
                         : (
-                          'Load More'
-                        )}
+                            'Load More'
+                          )}
                     </button>
                   )}
                 </section>

@@ -9,8 +9,8 @@ import { getRouletteHighRollerTransactions } from '../../redux-store/redux/thunk
 import { getBlackJackHighRollerTransactions } from '../../redux-store/redux/thunk/Games/blackjack'
 import { getCrashHighRollerTransactions } from '../../redux-store/redux/thunk/Games/crashGame'
 import { getDiceGameHighRollerTransactions } from '../../redux-store/redux/thunk/Games/diceGame'
-import { getUserTopBets } from '../../redux-store/redux/thunk/Games/atomicRouletteGame'
-import { getLiveStreamingId } from '../../utils/common-functions'
+// import { getUserTopBets } from '../../redux-store/redux/thunk/Games/atomicRouletteGame'
+// import { getLiveStreamingId } from '../../utils/common-functions'
 // import Pagination from '../Pagination'
 
 const numberOfRecords = 3
@@ -19,7 +19,7 @@ const BigWins = () => {
   const { t } = useTranslation('gameCommon')
   const { pathname } = useLocation()
 
-  const meetingId = getLiveStreamingId()
+  // const meetingId = getLiveStreamingId()
 
   // const [currentOffset, setCurrentOffset] = useState(0)
   // const [showPagination, setShowPagination] = useState(false)
@@ -30,15 +30,15 @@ const BigWins = () => {
   const { rouletteHighRollerTransactions } = useSelector(state => state.rouletteGame)
   const { crashHighRollerTransactions } = useSelector(state => state.crashGame)
   const { diceHighRollerTransactions } = useSelector(state => state.diceGame)
-  const { atomicUserTopBets } = useSelector(state => state.atomicRouletteGame)
+  // const { atomicUserTopBets } = useSelector(state => state.atomicRouletteGame)
 
   useEffect(() => {
     if (pathname === ROUTE_PATHS.BLACKJACK_GAME && blackjackHighRollerTransactions) setTopWinners(blackjackHighRollerTransactions?.rows?.slice(0, 3))
     else if (pathname === ROUTE_PATHS.ROULETTE && rouletteHighRollerTransactions) setTopWinners(rouletteHighRollerTransactions?.rows?.slice(0, 3))
     else if (pathname === ROUTE_PATHS.CRASH_GAME && crashHighRollerTransactions) setTopWinners(crashHighRollerTransactions?.rows?.slice(0, 3))
     else if (pathname === ROUTE_PATHS.DICE_GAME && diceHighRollerTransactions) setTopWinners(diceHighRollerTransactions?.rows?.slice(0, 3))
-    else if (pathname.replace(/\/[^/]+\/[^/]+\/game$/, '/:hostId/:streamId/game') === ROUTE_PATHS.ATOMIC_ROULETTE_GAME && atomicUserTopBets) setTopWinners(atomicUserTopBets?.rows?.slice(0, 3))
-  }, [blackjackHighRollerTransactions, rouletteHighRollerTransactions, crashHighRollerTransactions, diceHighRollerTransactions, pathname, atomicUserTopBets])
+    // else if (pathname.replace(/\/[^/]+\/[^/]+\/game$/, '/:hostId/:streamId/game') === ROUTE_PATHS.ATOMIC_ROULETTE_GAME && atomicUserTopBets) setTopWinners(atomicUserTopBets?.rows?.slice(0, 3))
+  }, [blackjackHighRollerTransactions, rouletteHighRollerTransactions, crashHighRollerTransactions, diceHighRollerTransactions, pathname])
 
   useEffect(() => {
     (async () => {
@@ -47,7 +47,7 @@ const BigWins = () => {
       else if (pathname === ROUTE_PATHS.ROULETTE) await dispatch(getRouletteHighRollerTransactions(payload))
       else if (pathname === ROUTE_PATHS.CRASH_GAME) await dispatch(getCrashHighRollerTransactions({ ...payload, type: 'HUGE_WIN' }))
       else if (pathname === ROUTE_PATHS.DICE_GAME) await dispatch(getDiceGameHighRollerTransactions(payload))
-      else if (pathname.replace(/\/[^/]+\/[^/]+\/game$/, '/:hostId/:streamId/game') === ROUTE_PATHS.ATOMIC_ROULETTE_GAME) await dispatch(getUserTopBets({ ...payload, type: 'HUGE_WIN', meetingId: meetingId }))
+      // else if (pathname.replace(/\/[^/]+\/[^/]+\/game$/, '/:hostId/:streamId/game') === ROUTE_PATHS.ATOMIC_ROULETTE_GAME) await dispatch(getUserTopBets({ ...payload, type: 'HUGE_WIN', meetingId: meetingId }))
     })()
   }, [pathname])
 

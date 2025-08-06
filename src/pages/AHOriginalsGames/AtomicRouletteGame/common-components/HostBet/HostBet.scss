@@ -1,0 +1,437 @@
+@mixin Chips {
+  background: url('../../../../../../public/assets/images/x-roulette-game/casino-chip-1k.svg');
+  background-size: 100% 100%;
+  height: 50px;
+  width: 50px;
+  min-width: 50px;
+  background-repeat: no-repeat;
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+.auto-bet-options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media screen and (max-width: 1199.98px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  @media screen and (max-width: 575.98px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0px;
+  }
+
+  .flex-basis {
+    flex-basis: 100%;
+    width: 100%;
+
+    @media screen and (max-width: 1199.98px) {
+      flex-basis: calc(50% - 10px);
+    }
+
+    @media screen and (max-width: 575.98px) {
+      flex-basis: 100%;
+    }
+  }
+
+  .btn-flex-basis {
+    width: 100%;
+
+    @media screen and (max-width: 1199.98px) {
+      flex-basis: calc(50% - 10px);
+      margin-top: 40px !important;
+    }
+
+    @media screen and (max-width: 575.98px) {
+      flex-basis: 100%;
+    }
+  }
+}
+
+.blue-bg {
+  background: var(--Card-BG-2, #020922);
+  border: 1px solid #E8EDFF0D;
+  box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+  padding: 0.5rem 1rem;
+  min-height: 58px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  input {
+    background: #0D1A4680;
+    border: 1px solid #E8EDFF0D;
+    box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+    min-width: 60px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: rgba(232, 237, 255, 0.5);
+    padding: 0.5rem;
+    height: 32px;
+    border-radius: 8px;
+    width: 60px;
+  }
+
+  .up-down-btn {
+    ul {
+      display: flex;
+      list-style: none;
+      gap: 0.5rem;
+
+      li {
+        button {
+          background-color: #0D1A46;
+          border-radius: 5px;
+          border: 0;
+          min-width: 42px;
+          height: 32px;
+
+          img {
+            width: 14px;
+          }
+        }
+      }
+    }
+  }
+
+  .reset-button {
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+
+      li {
+        button {
+          border: 0;
+          background: transparent;
+          border-radius: 5px;
+          font-weight: 500;
+          font-size: 10px;
+          line-height: 21px;
+          letter-spacing: 0%;
+          vertical-align: middle;
+          padding: 5px 11px;
+          color: #C0CEFF;
+
+          &.active {
+            background: #0D1A46;
+            color: #E8EDFF;
+          }
+        }
+      }
+    }
+  }
+}
+
+.undo-clear-icon {
+  background-color: #020922;
+  border-radius: 4px;
+  padding: 11px 1rem;
+  color: #E8EDFF;
+  font-weight: 500;
+  font-size: 0.8063rem;
+  line-height: 16.73px;
+  letter-spacing: 0px;
+  text-align: center;
+  position: relative;
+
+  @media screen and (max-width: 767.98px) {
+    font-size: 0.6875rem;
+    padding: 8px 0.4rem;
+  }
+
+  &.undo-button {
+    margin-left: 10px;
+
+    &:after {
+      position: absolute;
+      content: " ";
+      left: -10px;
+      top: 10px;
+      width: 0;
+      height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-right: 10px solid #020922;
+
+      @media screen and (max-width: 767.98px) {
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+        border-right: 7px solid #020922;
+        left: -7px;
+      }
+    }
+  }
+}
+
+.cet-time {
+  display: flex;
+  flex-grow: 1;
+  justify-content: center;
+
+  p {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #C0CEFF;
+    margin-bottom: 0;
+  }
+}
+
+.bet-section {
+  width: 235px;
+
+  @media screen and (max-width: 1199.98px) {
+    width: 100%;
+  }
+
+  .bet-section-parent {
+    @media screen and (max-width: 1199.98px) {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .manual-atomic-button {
+      @media screen and (max-width: 1199.98px) {
+        flex-basis: 100%;
+      }
+
+      .radio-buttons {
+        background: #020922;
+        border: 1px solid #E8EDFF0D;
+        box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+        border-radius: 16px;
+        padding: 0.4rem;
+        display: flex;
+        gap: 0.3rem;
+        margin-bottom: 2.5rem;
+        min-height: 48px;
+
+        @media screen and (max-width: 767.98px) {
+          margin-bottom: 1rem;
+        }
+
+        button {
+          background: transparent;
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 27px;
+          letter-spacing: 0%;
+          text-align: center;
+          vertical-align: middle;
+          color: rgba(232, 237, 255, 0.5);
+          border: transparent;
+          border-radius: 12px;
+          width: 100%;
+          justify-content: center;
+          line-height: 34px;
+
+          &.active {
+            background: rgba(0, 224, 234, 0.1);
+            border: 1px solid var(--teal, rgba(0, 224, 234, 1));
+            color: #E8EDFF;
+          }
+        }
+      }
+    }
+
+    @media screen and (max-width: 1199.98px) {
+      .chip-section {
+        flex-basis: 50%;
+      }
+
+      .bet-text {
+        flex-basis: 50%;
+      }
+    }
+
+    @media screen and (max-width: 575.98px) {
+      .chip-section {
+        flex-basis: 100%;
+      }
+
+      .bet-text {
+        flex-basis: 100%;
+      }
+    }
+  }
+
+  section {
+    .parent {
+      .d-flex {
+        gap: 20px;
+      }
+    }
+
+    .chip-section {
+      margin-bottom: 2.5rem;
+
+      @media screen and (max-width: 767.98px) {
+        margin-bottom: 1rem;
+      }
+
+      .chip-value-text {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #E8EDFF;
+
+      }
+
+      ul {
+        li {
+          @include Chips();
+          height: 40px;
+          width: 40px;
+          min-width: 40px;
+          position: relative;
+          border-radius: 50%;
+
+          &.active {
+            // border: 4px solid #fff;
+            box-shadow: 0px 0px 0px 4px #fff;
+          }
+
+          .chip-value {
+            color: #000000;
+            text-shadow: -1px 1px 6.1px #00000059;
+            z-index: 9;
+          }
+
+          .custom-shadow {
+            background: #00E0EA;
+            opacity: 0.5;
+            filter: blur(8.77500057220459px);
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            border-radius: 100%;
+            z-index: 1;
+          }
+        }
+      }
+
+      .rest-chips {
+        background-color: #001A3B;
+        border-radius: 8px;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        display: flex;
+        width: 100%;
+        z-index: 9;
+
+        button {
+          @include Chips();
+          border: 0;
+          background-color: transparent;
+        }
+      }
+
+      .arrow-up-down {
+        background-color: #003883;
+        padding: 0 14px;
+        height: 100%;
+        border-radius: 0 8px 8px 0;
+
+        svg {
+          fill: var(--white);
+        }
+      }
+    }
+
+    .bet-input {
+      label {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #E8EDFF !important;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .bet-text {
+      label {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #E8EDFF !important;
+        margin-bottom: 0.5rem;
+      }
+
+      input {
+        background-color: #020922;
+        border: 1px solid #E8EDFF0D;
+        box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+        height: 58px;
+        border-radius: 8px;
+        padding: 1rem;
+        color: #E8EDFF;
+        width: 100%;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+
+      }
+
+      .button-grp {
+        display: flex;
+        gap: 8px;
+        margin-right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        button {
+          background-color: #0D1A46;
+          font-weight: 600;
+          font-size: 14px;
+          line-height: 21px;
+          letter-spacing: 0%;
+          text-align: center;
+          vertical-align: middle;
+          color: #00E0EA;
+          border: 0;
+          border-radius: 5px;
+        }
+      }
+    }
+
+    button.bet-place {
+      background-color: #194BDC;
+      padding: 12px 20px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--white);
+      border: 0;
+      border-radius: 8px;
+    }
+  }
+}

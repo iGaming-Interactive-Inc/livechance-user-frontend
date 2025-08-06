@@ -1,0 +1,235 @@
+.undo-clear-icon svg {
+  width: 1rem;
+  margin-right: 10px;
+}
+
+.roulette-table {
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  gap: 4px;
+  grid-area: board;
+  grid-template-rows: repeat(5, 1fr);
+  grid-column: auto/span 2;
+  grid-row: auto/span 2;
+  grid-template-areas:
+    "straight_0 straight_3 straight_6 straight_9 straight_12 straight_15 straight_18 straight_21 straight_24 straight_27 straight_30 straight_33 straight_36 column_1"
+    "straight_0 straight_2 straight_5 straight_8 straight_11 straight_14 straight_17 straight_20 straight_23 straight_26 straight_29 straight_32 straight_35 column_2"
+    "straight_00 straight_1 straight_4 straight_7 straight_10 straight_13 straight_16 straight_19 straight_22 straight_25 straight_28 straight_31 straight_34 column_3"
+    ". dozen_1 dozen_1 dozen_1 dozen_1 dozen_2 dozen_2 dozen_2 dozen_2 dozen_3 dozen_3 dozen_3 dozen_3 ."
+    ". low-high_1 low-high_1 odd-even_2 odd-even_2 color_1 color_1 color_2 color_2 odd-even_1 odd-even_1 low-high_2 low-high_2 .";
+  padding: 0.5rem 0;
+  margin: auto;
+
+  @media screen and (max-width: 767px) {
+    gap: 2px;
+  }
+
+
+  .roulette-btn {
+    width: 100%;
+    min-width: 3.5ch;
+    position: relative;
+
+    @media screen and (max-width: 767px) {
+      min-width: 2.5ch;
+      min-height: 2.5ch;
+    }
+
+    height: 100%;
+    min-height: 3.5ch;
+    background-color: #14324E;
+    border: 2px solid transparent;
+    border-radius: 0.25rem;
+    -webkit-border-radius: 0.25rem;
+    -moz-border-radius: 0.25rem;
+    -ms-border-radius: 0.25rem;
+    -o-border-radius: 0.25rem;
+    padding: 0.2rem;
+    position: relative;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 20.07px;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    color: #E8EDFF;
+
+
+    &.straight-bet {
+      @media screen and (min-width: 768px) {
+        & {
+          aspect-ratio: 1/1;
+        }
+      }
+    }
+
+    &.zero-bet {
+      background-color: #239A8C;
+      border: 2px solid #239A8C;
+      border-radius: 0.25rem 0 0 0.25rem !important;
+    }
+
+    &.color-red {
+      background-color: #E14469;
+      border: 2px solid #E14469;
+    }
+
+    &.color-black {
+      background-color: #0f1f5b;
+      border: 2px solid #0f1f5b;
+      box-shadow: none;
+    }
+
+    &.winning-number {
+      box-shadow: 0px 0px 8px 0px #FFFFFF inset;
+      border: 2px solid #E8EDFF !important;
+    }
+
+    .text {
+      color: var(--whiteColor);
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      inset: 0;
+
+      @media screen and (max-width: 767.98px) {
+        font-size: 0.75rem;
+      }
+
+      @media screen and (max-width: 574.98px) {
+        font-size: 8px;
+      }
+    }
+
+    .btn-pocket .chips {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.9);
+      padding: 4px;
+    }
+
+    .chip {
+      position: absolute;
+      inset: 0;
+      justify-content: center;
+      align-items: center;
+
+      .chips-coin {
+        background-color: burlywood;
+        border-radius: 50em;
+        color: #230e2f;
+        font-size: 10px;
+        letter-spacing: -0.03rem;
+        font-weight: 600;
+        background-color: #0a174b;
+        background-repeat: no-repeat;
+        background-size: contain;
+        /* box-shadow: rgb(101 61 2) 0px 0.2em 0px 0px; */
+        min-width: 2rem;
+        max-width: 2rem;
+        width: 2rem;
+        height: 2rem;
+        line-height: 2rem;
+        overflow: hidden;
+        background-image: url("../../../../../../public/assets/images/x-roulette-game/casino-chip-1k.svg");
+
+         @media screen and (max-width: 767.98px) {
+          min-width: 1.5rem;
+          max-width: 1.5rem;
+          width: 1.5rem;
+          height: 1.5rem;
+          line-height: 1.5rem;
+          font-size: 8px;
+        }
+
+        @media screen and (max-width: 574.98px) {
+          min-width: 1.3rem;
+          max-width: 1.3rem;
+          width: 1.3rem;
+          height: 1.3rem;
+          line-height: 1.3rem;
+          font-size: 8px;
+        }
+
+      }
+
+      .chips-coin.chips-10k {
+        background-image: url("../../../../../../public/assets/images/x-roulette-game/casino-chip-10k.svg");
+      }
+
+      .chips-coin.chips-100k {
+        background-image: url("../../../../../../public/assets/images/x-roulette-game/casino-chip-100k.svg");
+      }
+    }
+
+  }
+
+  // & .selected-row-1:hover~.select-row-1,
+  // & .selected-row-1:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-row-2:hover~.select-row-2,
+  // & .selected-row-2:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-row-3:hover~.select-row-3,
+  // & .selected-row-3:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-1-12:hover~.select-1-12,
+  // & .selected-1-12:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-13-24:hover~.select-13-24,
+  // & .selected-13-24:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-25-36:hover~.select-25-36,
+  // & .selected-25-36:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-1-18:hover~.select-1-18,
+  // & .selected-1-18:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-19-36:hover~.select-19-36,
+  // & .selected-19-36:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-odd:hover~.select-odd,
+  // & .selected-odd:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-even:hover~.select-even,
+  // & .selected-even:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-red:hover~.color-red,
+  // & .selected-red:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+
+  // & .selected-black:hover~.color-black,
+  // & .selected-black:hover {
+  //   border: 2px solid var(--whiteColor);
+  // }
+}

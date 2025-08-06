@@ -87,7 +87,7 @@ function setupRoulette () {
 
   gameAssets.rouletteWheel.Ball.lineStyle(0)
   gameAssets.rouletteWheel.Ball.beginFill(0xFFFFFF, 1)
-  gameAssets.rouletteWheel.Ball.drawCircle(0, 0, 8)
+  gameAssets.rouletteWheel.Ball.drawCircle(-5, 0, 8)
   gameAssets.rouletteWheel.Ball.endFill()
   gameAssets.rouletteWheel.Ball.position.set(gameAssets.wheel.width * 0.33, 0)
   gameAssets.rouletteWheel.Ball.visible = false

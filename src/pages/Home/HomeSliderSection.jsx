@@ -91,7 +91,7 @@ const gameDefaultDetails = [
   {
     nameUrl: '/assets/images/stock-images/atomic-roulette.png',
     altGameImgUrl: '/assets/images/stock-images/girl-2.png',
-    route: ROUTE_PATHS.ATOMIC_ROULETTE,
+    route: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
     name: 'atomic_roulette'
   }
 ]
@@ -99,6 +99,7 @@ const gameDefaultDetails = [
 const HomeSilderSection = ({ allFilter = false }) => {
   const dispatch = useDispatch()
   const { allGameImages } = useSelector(state => state.gameSetting)
+  console.log('✌️allGameImages --->', allGameImages)
 
   useEffect(() => {
     (async () => {
@@ -124,6 +125,7 @@ const HomeSilderSection = ({ allFilter = false }) => {
           <Slider {...gameSlider}>
             {allGameImages?.length > 0 && [...gameDefaultDetails, ...gameDefaultDetails]?.map((gameDetail, i) => {
               const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]
+              console.log('✌️game --->', game)
 
               return (
                 <div key={game?.id} className='theme-card-wrap'>

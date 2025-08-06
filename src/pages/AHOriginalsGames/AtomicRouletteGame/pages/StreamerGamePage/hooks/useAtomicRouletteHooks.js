@@ -1,0 +1,587 @@
+import { minus, plus } from 'number-precision'
+import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useDispatch, useSelector } from 'react-redux'
+import { useToasts } from 'react-toast-notifications'
+
+import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
+import { copyToClipboard, generateString } from '../../../../../../utils/helper'
+
+import { startLoadingAssets } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/assetsLoad'
+import { pixiStartRoulette, pixiStopRoulette } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
+import { initialStateBetDetailsMap, removeWinningNumberFromBetDetailsMap, updateInitialBetWithDefault } from '../../../game-helper'
+import soundManagerHook, { playWinSound, stopStartBetSound } from '../../../game-helper/soundManagerHook'
+import { setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound } from '../../../redux/slices/atomicRouletteGame'
+import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
+import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
+import { getLiveStreamingId, getRoomId } from '../../../utils/common-functions'
+import { getDefaultBetDetailsForStreamer, setDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
+import { app } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/appPixi'
+import useAsyncState from '../../../../../../Hooks/useAsyncState'
+
+const useAtomicRouletteHooks = () => {
+  const roomID = getRoomId()
+  const dispatch = useDispatch()
+  const { addToast } = useToasts()
+  const isLoggedIn = !!getAuthToken()
+  const meetingId = getLiveStreamingId()
+  const { setVolume } = soundManagerHook()
+  const { t } = useTranslation('rouletteGames')
+
+  const defaultGameSettings = getDefaultBetDetailsForStreamer()
+  const [currentDefaultBet, setCurrentDefaultBet] = useState(defaultGameSettings?.defaultBet)
+  const [currentDefaultBetAmount, setCurrentDefaultBetAmount] = useState(defaultGameSettings?.defaultBetAmount)
+
+  let disableHalf = false
+  let disableDouble = false
+
+  // const loadPixiDiv = document.getElementById('pixi-roulette-game')
+  const loadPixiDivRef = useRef(null)
+
+  const { user, selectedWallet } = useSelector((state) => state.user)
+  const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
+  const { betLock, recentRoundResults, atomicRouletteTopWins } = useSelector((state) => state.atomicRouletteGame)
+
+  const displayResult = recentRoundResults.slice(-3).reverse()
+
+  const currentGameId = '5'
+
+  const [betDetails, setBetDetails] = useAsyncState([])
+  const [betAmount, setBetAmount] = useAsyncState('0.00')
+  const [betDetailsMap, setBetDetailsMap] = useAsyncState(initialStateBetDetailsMap)
+
+  const [, setBetAmountError] = useState('')
+  const [amountLock, setAmountLock] = useState(false)
+  const [selectedChip, setSelectedChip] = useState(1) // 1 10 100 1000
+  const [currentWallet, setCurrentWallet] = useState(null)
+  const [rouletteGameSetting, setRouletteGameSetting] = useState(null)
+  const [betDetailsUndoSequence, setBetDetailsUndoSequence] = useState([])
+  const [isPixiAssetsLoaded, setIsPixiAssetsLoaded] = useState(false)
+  const [currentClientSeed, setCurrentClientSeed] = useState('')
+  const [isGameRunning, setIsGameRunning] = useState(false)
+  const [hostWins, setHostWins] = useState({ win: false, winningAmount: 0 })
+  const [, setNewPlacedBetData] = useState(null)
+  const [autoBet, setAutoBet] = useState(false)
+  const [numberOfBets, setNumberOfBets] = useState(0)
+  const [recentRoundBets, setRecentRoundBets] = useState({ betDetails: [], betDetailsMap: {} })
+
+  const [atomicRouletteRoundStartedData, setAtomicRouletteRoundStartedData] = useState(null)
+  const [atomicRouletteRoundWaitingTimerData, setAtomicRouletteRoundWaitingTimerData] = useState()
+  const [atomicRouletteRoundResultData, setAtomicRouletteRoundResultData] = useState(null)
+  const [atomicRouletteRoundStoppedData, setAtomicRouletteRoundStoppedData] = useState(null)
+  const [atomicRouletteHostsPlacedBetsData, setAtomicRouletteHostsPlacedBetsData] = useState(null)
+  const [atomicRouletteHostStreamEndedData, setAtomicRouletteHostStreamEndedData] = useState(false)
+
+  const linkForUsers = `livechance.com/join-stream/${user?.id}/${meetingId}`
+
+  const handleCopyCode = () => {
+    const isCopySuccessful = copyToClipboard(linkForUsers)
+    if (!isCopySuccessful) return addToast(t('messages.copyNotSupported'), { appearance: 'error' })
+
+    addToast('Copied!', { appearance: 'success' })
+    return null
+  }
+
+  const {
+    atomicRouletteRoundStarted, atomicRouletteWaitingTimer,
+    atomicRouletteRoundResult, atomicRouletteRoundStopped,
+    atomicRoulettePlacedBets, atomicRouletteHostCurrentPlacedBets,
+    atomicRouletteHostPlacedBets, atomicRouletteHostStreamEnded
+  } = atomicRouletteSocketNameSpace({ meetingId: meetingId })
+
+  const handleBetAmountChange = (e) => {
+    if (setBetAmountError?.length) {
+      setBetAmountError('')
+    }
+
+    setBetAmount(e.target.value)
+  }
+
+  const handleUndoLastChip = e => {
+    const removedChip = betDetailsUndoSequence[betDetailsUndoSequence.length - 1]
+    if (removedChip) {
+      const { currentBetDetail, undoChips, undoAmount } = removedChip
+      const old = betDetailsMap[currentBetDetail]
+      setBetDetailsMap(prev => ({
+        ...prev,
+        [currentBetDetail]: {
+          chips: minus(old.chips, undoChips),
+          amount: minus(old.amount, undoAmount)
+        }
+      }))
+      setBetDetailsUndoSequence(prev => {
+        return prev.slice(0, prev.length - 1)
+      })
+
+      setBetAmountError('')
+    }
+  }
+
+  const handleClearBets = () => {
+    setBetDetailsMap(initialStateBetDetailsMap)
+    setBetDetailsUndoSequence([])
+    setBetAmountError('')
+  }
+
+  const handleRecentRoundBets = () => {
+    if (recentRoundBets?.betDetails?.length > 0) {
+      setBetDetails(recentRoundBets.betDetails)
+      setBetDetailsMap(recentRoundBets.betDetailsMap)
+    }
+  }
+
+  const onBallStoppedAfterSpin = (roundResult) => {
+    setTimeout(() => {
+      if (roundResult?.winningNumber) setNewPlacedBetData(roundResult.winningNumber)
+    }, 500)
+  }
+
+  const handleBetPlace = async (newBetDetail = null) => {
+    setRecentRoundBets({
+      betDetails: betDetails,
+      betDetailsMap: betDetailsMap
+    })
+    if (autoBet && numberOfBets > 0) {
+      setNumberOfBets(prev => prev - 1)
+    }
+    setIsGameRunning(true)
+    if (isPixiAssetsLoaded) {
+      const realBetAmount = betAmount
+
+      if (realBetAmount === 0) {
+        addToast('Please provide Bet amount', { appearance: 'error' })
+        setBetAmountError('Please provide Bet amount')
+      } else if (realBetAmount < 0) {
+        addToast('Please provide valid Bet amount', { appearance: 'error' })
+        setBetAmountError('Please provide valid Bet amount')
+      }
+      if (realBetAmount > currentWallet?.amount) {
+        addToast('Insufficient balance', { appearance: 'error' })
+        setBetAmountError('Insufficient balance')
+      } else {
+        if (realBetAmount > rouletteGameSetting?.maxBetData) {
+          addToast(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, { appearance: 'error' })
+          setBetAmountError(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`)
+        } else if (realBetAmount < rouletteGameSetting?.minBetData) {
+          addToast(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`, { appearance: 'error' })
+          setBetAmountError(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`)
+        } else {
+          const payload = {
+            betDetails: newBetDetail || betDetails,
+            clientSeed,
+            currencyId: selectedWallet?.currency?.id,
+            meetingId: roomID
+          }
+          const isAutoBet = false
+          try {
+            const res = await dispatch(hostPlacedBetAtomicRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet }))
+            return res
+          } catch (e) {
+            console.log('✌️e --->', e)
+            stopStartBetSound()
+          }
+        }
+      }
+    } else {
+      addToast('Game Assets Not Loaded! Please reload the website', { appearance: 'error' })
+    }
+  }
+
+  const handleHalfBetAmount = () => {
+    if (parseFloat(betAmount) > 0) {
+      const newBetAmount = Math.floor(parseFloat(betAmount) / 2)
+      if (newBetAmount < rouletteGameSetting?.minBetData) {
+        disableHalf = true
+      } else {
+        setBetDetailsMap(prev => {
+          const newBetDetailsMap = {}
+          for (const x in prev) {
+            newBetDetailsMap[x] = { chips: Math.floor(prev[x].chips / 2), amount: Math.floor(prev[x].amount / 2) }
+          }
+          return newBetDetailsMap
+        })
+      }
+    }
+  }
+
+  const handleDoubleBetAmount = () => {
+    if (parseFloat(betAmount) > 0) {
+      const newBetAmount = Math.floor(parseFloat(betAmount) * 2)
+      if (newBetAmount > rouletteGameSetting?.maxBetData) {
+        disableDouble = true
+      } else {
+        setBetDetailsMap(prev => {
+          const newBetDetailsMap = {}
+          for (const x in prev) {
+            newBetDetailsMap[x] = { chips: Math.floor(prev[x].chips * 2), amount: Math.floor(prev[x].amount * 2) }
+          }
+          return newBetDetailsMap
+        })
+      }
+    }
+  }
+
+  const handleTripleBetAmount = () => {
+    if (parseFloat(betAmount) > 0) {
+      const newBetAmount = Math.floor(parseFloat(betAmount) * 3)
+      if (newBetAmount > rouletteGameSetting?.maxBetData && newBetAmount < currentWallet?.amount) {
+        disableDouble = true
+      } else {
+        setBetDetailsMap(prev => {
+          const newBetDetailsMap = {}
+          for (const x in prev) {
+            newBetDetailsMap[x] = { chips: Math.floor(prev[x].chips * 3), amount: Math.floor(prev[x].amount * 3) }
+          }
+          return newBetDetailsMap
+        })
+      }
+    }
+  }
+
+  const getTopWins = () => {
+    dispatch(getRoundTopWins({ meetingId: meetingId }))
+  }
+
+  const generateRandomClientSeed = () => setCurrentClientSeed(generateString(16))
+
+  const handleChangeDefaultGameSettings = () => {
+    if (Number(defaultGameSettings?.defaultBetAmount?.value) < Number(currentWallet?.amount)) {
+      const setDefaultBets = updateInitialBetWithDefault(defaultGameSettings, betDetailsMap)
+      setBetAmount(defaultGameSettings?.defaultBetAmount?.value)
+      setBetDetailsMap(setDefaultBets)
+    }
+    setBetDetails([{
+      amount: defaultGameSettings?.defaultBetAmount?.value,
+      betNumber: defaultGameSettings?.defaultBet?.betNumber,
+      betType: defaultGameSettings?.defaultBet?.value
+    }])
+  }
+
+  const handleShowWinningNumber = (key) => {
+    setBetDetailsMap(prev => {
+      return Object.fromEntries(
+        Object.entries(prev).map(([k, v]) => [
+          k,
+          {
+            ...v,
+            winningNumber: k === key
+          }
+        ])
+      )
+    })
+  }
+
+  const handleRemoveWinningNumber = (key) => {
+    setBetDetailsMap(prev => {
+      return Object.fromEntries(
+        Object.entries(prev).map(([k, v]) => [
+          k,
+          {
+            ...v,
+            winningNumber: false
+          }
+        ])
+      )
+    })
+  }
+
+  // Functions for socket events ahndling
+  const handleRoundStarted = ({ data }) => {
+    setAtomicRouletteRoundStartedData(data)
+  }
+
+  const handleRoundStopped = ({ data }) => {
+    setAtomicRouletteRoundStoppedData(data)
+  }
+  const handleRoundWaitingTime = ({ data }) => {
+    setAtomicRouletteRoundWaitingTimerData(data)
+  }
+  const handleRoundResult = ({ data }) => {
+    setAtomicRouletteRoundResultData(data)
+    setTimeout(() => {
+      dispatch(setAtomicRouletteRoundResults(data))
+    }, 4500)
+  }
+
+  const handlePlacedBets = ({ data }) => {
+    dispatch(setCurrentRouletteRound(data?.bets))
+  }
+
+  const handleHostsPlacedBets = ({ data }) => {
+    setAtomicRouletteHostsPlacedBetsData(data)
+  }
+
+  const handleHostEndedStream = ({ data }) => {
+    if (data) {
+      setAtomicRouletteHostStreamEndedData(true)
+    }
+  }
+  // End Functions for socket events handling
+
+  // Generate Initial Client Seed
+  useEffect(() => {
+    if (currentClientSeed === '') generateRandomClientSeed()
+  }, [currentClientSeed])
+
+  useEffect(() => {
+    if (systemGameData && selectedWallet) {
+      const currentWalletData = selectedWallet
+      setCurrentWallet(currentWalletData)
+    }
+  }, [selectedWallet, systemGameData])
+
+  useEffect(() => {
+    if (systemGameData) {
+      const gamesSettings = systemGameData?.find(
+        (ele) => ele.gameId === currentGameId
+      )
+      const maxBetData = +gamesSettings?.maxBet?.[selectedWallet?.currency?.code]
+      const maxProfitData = +gamesSettings?.maxProfit?.[selectedWallet?.currency?.code]
+      const minBetData = +gamesSettings?.minBet?.[selectedWallet?.currency?.code]
+      setRouletteGameSetting({ maxBetData, maxProfitData, minBetData })
+    }
+  }, [systemGameData, selectedWallet?.currency?.code])
+
+  useEffect(() => {
+    if (isPixiAssetsLoaded && gameWiseSounds?.roulette) setVolume(gameWiseSounds.roulette)
+  }, [isPixiAssetsLoaded, gameWiseSounds])
+
+  useEffect(() => {
+    const loadPixiDiv = loadPixiDivRef.current
+    if (loadPixiDiv && !loadPixiDiv.contains(app.view)) {
+      loadPixiDiv.appendChild(app.view)
+      startLoadingAssets(setIsPixiAssetsLoaded)
+    }
+
+    return () => {
+      stopStartBetSound()
+      if (loadPixiDiv?.contains(app.view)) {
+        loadPixiDiv.removeChild(app.view)
+      }
+    }
+  }, [loadPixiDivRef.current])
+
+  useEffect(() => {
+    let _betAmount = 0
+    const _betDetails = Object.keys(betDetailsMap).map(betDetail => {
+      _betAmount = plus(_betAmount, (+betDetailsMap[betDetail].amount))
+      const lastUnderscoreIndex = betDetail.lastIndexOf('_')
+      return {
+        betType: betDetail.substring(0, lastUnderscoreIndex),
+        betNumber: betDetail.substring(lastUnderscoreIndex + 1) === '00' ? '37' : betDetail.substring(lastUnderscoreIndex + 1),
+        amount: +betDetailsMap[betDetail].amount
+      }
+    }).filter(item => item.amount > 0)
+    setBetAmount(_betAmount)
+    setBetDetails(_betDetails)
+  }, [betDetailsMap])
+
+  // This part of useEffect is responsible to check all the socket events and make the game work as expected
+  // Socket Logic Starts Here
+  useEffect(() => {
+    if (isLoggedIn) {
+      const clearRoundStarted = atomicRouletteRoundStarted(handleRoundStarted)
+      const clearRoundWaitingTimer = atomicRouletteWaitingTimer(handleRoundWaitingTime)
+      const clearRoundResult = atomicRouletteRoundResult(handleRoundResult)
+      const clearRoundStopped = atomicRouletteRoundStopped(handleRoundStopped)
+      const clearPlacedBets = atomicRoulettePlacedBets(handlePlacedBets)
+      const clearHostsPlacedBets = atomicRouletteHostPlacedBets(handleHostsPlacedBets)
+      const clearHostStreamEnded = atomicRouletteHostStreamEnded(handleHostEndedStream)
+
+      return () => {
+        clearRoundStarted()
+        clearRoundWaitingTimer()
+        clearRoundResult()
+        clearRoundStopped()
+        clearPlacedBets()
+        clearHostsPlacedBets()
+        clearHostStreamEnded()
+      }
+    }
+  }, [isLoggedIn])
+  // Socket Logic Ends Here
+
+  useEffect(() => {
+    if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
+      dispatch(setBetLockFalse())
+    }
+    // Get Top bets and top wins after every round start
+    if (atomicRouletteRoundWaitingTimerData?.seconds === 20) {
+      getTopWins()
+      dispatch(getUserTopBets({
+        limit: 10,
+        offset: 0,
+        meetingId: meetingId,
+        type: 'HUGE_WIN'
+      }))
+    }
+
+    if (atomicRouletteRoundWaitingTimerData?.betHold === true) {
+      dispatch(setBetLockTrue())
+      if (atomicRouletteRoundWaitingTimerData?.secondTenths === 0 && atomicRouletteRoundWaitingTimerData?.seconds === 0) {
+        pixiStartRoulette()
+      }
+      if (atomicRouletteRoundWaitingTimerData?.seconds === 4 &&
+        betAmount >= rouletteGameSetting?.minBetData &&
+        betAmount <= rouletteGameSetting?.maxBetData) {
+        handleBetPlace()
+        if (!autoBet) {
+          setTimeout(() => {
+            handleClearBets()
+          }, 12000)
+        }
+      }
+    }
+  }, [atomicRouletteRoundWaitingTimerData])
+
+  useEffect(() => {
+    if (atomicRouletteRoundStartedData) {
+      dispatch(setBetLockFalse())
+      setAtomicRouletteRoundStoppedData(null)
+    }
+  }, [atomicRouletteRoundStartedData])
+
+  // This use effect will be emitting socket for hosts bets
+  useEffect(() => {
+    if (betDetails?.length > 0 && atomicRouletteRoundWaitingTimerData?.betHold === false) {
+      atomicRouletteHostCurrentPlacedBets(betDetails)
+    }
+  }, [betDetails])
+
+  useEffect(() => {
+    if (atomicRouletteRoundStoppedData) {
+      if (atomicRouletteRoundResultData?.result?.winningNumber >= 0) {
+        const result = atomicRouletteRoundResultData?.result?.winningNumber
+        setTimeout(() => {
+          pixiStopRoulette(result)
+        }, 500)
+        setAtomicRouletteRoundWaitingTimerData(null)
+        setAtomicRouletteRoundStartedData(null)
+      }
+    }
+  }, [atomicRouletteRoundStopped])
+
+  useEffect(() => {
+    if (atomicRouletteHostsPlacedBetsData?.hostBets && atomicRouletteHostsPlacedBetsData?.hostBets.length > 0) {
+      const hostResult = atomicRouletteHostsPlacedBetsData?.hostBets.find(item => item.userId === user?.id)
+      if (hostResult?.winningNumber) {
+        const winningNumber = hostResult?.winningNumber
+        const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`
+
+        if (hostResult?.winningAmount) {
+          setTimeout(() => {
+            handleShowWinningNumber(key)
+            playWinSound()
+          }, 2000)
+          setHostWins({
+            win: hostResult?.winningAmount > 0,
+            winningAmount: hostResult?.winningAmount,
+            winningNumber: hostResult?.winningNumber
+          })
+          setTimeout(() => {
+            setHostWins({
+              win: false,
+              winningAmount: 0,
+              winningNumber: 0
+            })
+            handleRemoveWinningNumber(key)
+            setAtomicRouletteHostsPlacedBetsData(null)
+          }, 4000)
+        } else {
+        // This code here is responsible for displaying the winning number on the roulette board
+        // Start display Winning Number
+          // if (atomicRouletteRoundResultData?.result) {
+          const winningNumber = hostResult?.winningNumber
+          const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`
+
+          setTimeout(() => { handleShowWinningNumber(key) }, 1000)
+          setTimeout(() => {
+            handleRemoveWinningNumber(key)
+            setAtomicRouletteRoundResultData(null)
+          }, 4000)
+          // }
+        // End display Winning Number
+        }
+      }
+    }
+  }, [atomicRouletteHostsPlacedBetsData])
+
+  // This use effect sets the default states of the atomic roulette for the host
+  useEffect(() => {
+    if (defaultGameSettings && Object.values(betDetailsMap).every(bet => bet.chips === 0 && bet.amount === 0)) {
+      handleChangeDefaultGameSettings()
+    }
+  }, [betDetailsMap, currentWallet])
+
+  useEffect(() => {
+    getTopWins()
+    dispatch(getUserTopBets({
+      limit: 10,
+      offset: 0,
+      meetingId: meetingId,
+      type: 'HUGE_WIN'
+    }))
+  }, [])
+
+  useEffect(() => {
+    // if (hostWins?.winningAmount > 0) {
+    //   playWinSound()
+    // } else {
+    removeWinningNumberFromBetDetailsMap(betDetailsMap)
+    // }
+  }, [hostWins])
+
+  useEffect(() => {
+    defaultGameSettings.defaultBet = currentDefaultBet
+    defaultGameSettings.defaultBetAmount = currentDefaultBetAmount
+    setDefaultBetDetailsForStreamer(defaultGameSettings)
+    handleChangeDefaultGameSettings()
+    handleClearBets()
+  }, [currentDefaultBet, currentDefaultBetAmount])
+
+  return {
+    t,
+    betAmount,
+    setAmountLock,
+    rouletteGameSetting,
+    betDetailsMap,
+    setBetDetailsMap,
+    selectedChip,
+    amountLock,
+    setBetDetailsUndoSequence,
+    user,
+    handleClearBets,
+    handleUndoLastChip,
+    handleDoubleBetAmount,
+    handleTripleBetAmount,
+    handleHalfBetAmount,
+    disableHalf,
+    disableDouble,
+    handleBetPlace,
+    setSelectedChip,
+    betDetails,
+    selectedWallet,
+    handleBetAmountChange,
+    betLock,
+    isGameRunning,
+    displayResult,
+    hostWins,
+    atomicRouletteHostStreamEndedData,
+    setAtomicRouletteHostStreamEndedData,
+    linkForUsers,
+    handleCopyCode,
+    currentDefaultBet,
+    currentDefaultBetAmount,
+    setCurrentDefaultBet,
+    setCurrentDefaultBetAmount,
+    autoBet,
+    setAutoBet,
+    atomicRouletteTopWins,
+    numberOfBets,
+    setNumberOfBets,
+    handleRecentRoundBets,
+    loadPixiDivRef
+  }
+}
+
+export default useAtomicRouletteHooks

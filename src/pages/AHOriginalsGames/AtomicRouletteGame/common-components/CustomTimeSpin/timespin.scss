@@ -1,0 +1,28 @@
+.next-spin-time {
+  span {
+    &:nth-child(1) {
+      color: #C0CEFF;
+      font-weight: 600;
+      font-size: 0.75rem;
+      line-height: 0.9375rem;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      @media screen and (max-width: 767.98px) {
+        font-size: 0.625rem;
+      }
+    }
+
+    &:nth-child(2) {
+      color: #E8EDFF;
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.5rem;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      margin-left: -0.3125rem;
+      @media screen and (max-width: 767.98px) {
+        font-size: 1rem;
+      }
+    }
+  }
+}

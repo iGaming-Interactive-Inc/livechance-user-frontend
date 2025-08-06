@@ -1,0 +1,44 @@
+.primary {
+  background-color: #00E0EA;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.6875rem;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  color: #020922;
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+}
+
+.outline {
+  border: 1px solid #C0CEFF !important;
+  padding: 0.625rem;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.6875rem;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  background-color: transparent;
+  border-radius: 0.75rem;
+  color: #C0CEFF;
+  @media screen and (max-width: 767.98px) {
+   width: 100% !important;
+  }
+}
+
+.live {
+  border: 1px solid rgba(255, 0, 0, 0.75);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.6875rem;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  color: #E8EDFF;
+  border-radius: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background: rgba(255, 0, 0, 0.1);
+}

@@ -10,16 +10,85 @@ import { ballStoppedAtTarget } from './gameManager.js'
 // const appHeight = app.screen.height
 // const appWidth = app.screen.width
 
-const keys = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
-  19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36
-]
-const values = [100, 323, 158, 80, 140, 285, 197, 41, 255, 361, 275, 235, 60, 215, 340, 120, 305, 178, 20,
-  130, 333, 147, 10, 265, 292, 167, 90, 206, 50, 30, 245, 351, 110, 313, 188, 70, 227
-]
-const obj = {}
-
-for (let i = 0; i < keys.length; i++) {
-  obj[keys[i]] = values[i]
+// const obj = {
+//   0: 242.0,
+//   28: 251.47,
+//   9: 260.94,
+//   26: 270.42,
+//   30: 279.89,
+//   11: 289.36,
+//   7: 298.84,
+//   20: 308.31,
+//   32: 317.79,
+//   17: 327.26,
+//   5: 336.73,
+//   22: 346.21,
+//   34: 355.68,
+//   15: 5.15,
+//   3: 14.63,
+//   24: 24.1,
+//   36: 33.58,
+//   13: 43.05,
+//   1: 52.52,
+//   37: 62.0,
+//   27: 71.47,
+//   10: 80.94,
+//   25: 90.42,
+//   29: 99.89,
+//   12: 109.36,
+//   8: 118.84,
+//   19: 128.31,
+//   31: 137.79,
+//   18: 147.26,
+//   6: 156.73,
+//   21: 166.21,
+//   33: 175.68,
+//   16: 185.15,
+//   4: 194.63,
+//   23: 204.1,
+//   35: 213.58,
+//   14: 223.05,
+//   2: 232.52
+// }
+const obj = {
+  0: 242.0,
+  1: 52.52,
+  2: 232.52,
+  3: 14.63,
+  4: 194.63,
+  5: 336.73,
+  6: 156.73,
+  7: 298.84,
+  8: 118.84,
+  9: 260.94,
+  10: 80.94,
+  11: 289.36,
+  12: 109.36,
+  13: 43.05,
+  14: 223.05,
+  15: 5.15,
+  16: 185.15,
+  17: 327.26,
+  18: 147.26,
+  19: 128.31,
+  20: 308.31,
+  21: 166.21,
+  22: 346.21,
+  23: 204.1,
+  24: 24.1,
+  25: 90.42,
+  26: 270.42,
+  27: 71.47,
+  28: 251.47,
+  29: 99.89,
+  30: 279.89,
+  31: 137.79,
+  32: 317.79,
+  33: 175.68,
+  34: 355.68,
+  35: 213.58,
+  36: 33.58,
+  37: 62.0
 }
 
 let ballSpeed = settings.rouletteBallSpeed
@@ -45,17 +114,16 @@ function startGame () {
   ballSpeed = boolInstantBet ? 0 : 8
   UI.gameAssets.rouletteWheel.Ball.visible = !boolInstantBet
 }
-let newBallStoppeed
+// let newBallStoppeed
 
-function stopGame (n, onBallStoppedAfterSpin) {
+function stopGame (n) {
   boolToStop = true
   targetNumber = n
-  newBallStoppeed = onBallStoppedAfterSpin
+  // newBallStoppeed = onBallStoppedAfterSpin
   if (boolInstantBet) {
-    UI.containers.rouletteBallContainer.angle = Math.round((obj[targetNumber]) % 360)
+    UI.containers.rouletteBallContainer.angle = (obj[targetNumber]) % 360
     UI.gameAssets.rouletteWheel.Ball.x = ballMinHeight
     UI.gameAssets.rouletteWheel.Ball.visible = true
-
     BallStopped()
     // onBallStoppedAfterSpin()
   }
@@ -99,7 +167,7 @@ function setInstantBet (bool) {
 
 function BallStopped () {
   ballStoppedAtTarget()
-  newBallStoppeed()
+  // newBallStoppeed()
 }
 
 app.ticker.add((delta) => {

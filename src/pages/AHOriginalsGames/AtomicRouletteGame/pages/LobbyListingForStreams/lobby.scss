@@ -1,0 +1,299 @@
+.lobby-section {
+  background: radial-gradient(140.22% 355.56% at 143.99% -45.67%, #00354E 0%, #001B3B 59.68%, #001033 100%);
+  min-height: calc(100vh - 62px);
+
+  .game-heading {
+    font-size: 1rem;
+    line-height: normal;
+
+    sup {
+      font-size: 0.75rem;
+    }
+  }
+
+  h2.live-now {
+    color: #E8EDFF;
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.5rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+  }
+
+  .filter-section {
+    background: #02092280;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    margin-top: 1.25rem;
+
+    @media screen and (max-width: 649.98px) {
+      flex-direction: column;
+    }
+
+    .rating-filter {
+      @media screen and (max-width: 767.98px) {
+        width: 100%;
+      }
+    }
+
+    .sort {
+      @media screen and (max-width: 767.98px) {
+        width: 100%;
+      }
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.75rem;
+      line-height: 1.3125rem;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      color: #B1BAD3;
+    }
+
+    input.common-input {
+      padding-left: 3rem;
+      width: 100%;
+      border-radius: 3.125rem;
+      color: rgba(192, 206, 255, 0.7);
+      border: 1px solid rgba(0, 224, 234, 0.5);
+
+      &::placeholder {
+        color: rgba(192, 206, 255, 0.7);
+      }
+    }
+
+
+    .search-input {
+      flex-basis: 50%;
+
+      @media screen and (max-width: 649.98px) {
+        flex-basis: 100%;
+        width: 100%;
+      }
+    }
+
+    .dropdowns {
+      flex-basis: 50%;
+      justify-content: flex-end;
+
+      @media screen and (max-width: 767.98px) {
+        flex-basis: 100%;
+        width: 100%;
+      }
+
+      .custom-select {
+        .select-btn {
+          border: 1px solid #E8EDFF0D;
+          background-color: #020922;
+          min-width: 10.625rem;
+          height: 3rem;
+          border-radius: 0.75rem;
+          padding: 0 1rem;
+
+          &:hover {
+            background: #00E0EA1A;
+          }
+
+          @media screen and (max-width: 649.98px) {
+            min-width: 100%;
+          }
+        }
+      }
+    }
+  }
+
+  .live-chance-heading {
+    color: #C0CEFF;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.8rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    margin-top: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-parent {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.625rem;
+
+    @media screen and (max-width: 991.98px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media screen and (max-width: 767.98px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .card-section {
+      background: #0D1A46;
+      border-radius: 0.75rem;
+      position: relative;
+      overflow: hidden;
+
+      &:after {
+        position: absolute;
+        content: " ";
+        background-color: #00E0EA;
+        opacity: 0.2;
+        filter: blur(56.47457504272461px);
+        width: 8.75rem;
+        height: 10.75rem;
+        right: 0rem;
+        top: 0rem;
+      }
+
+      &:before {
+        position: absolute;
+        content: " ";
+        background-color: #00E0EA;
+        opacity: 0.1;
+        filter: blur(47.599998474121094px);
+        width: 9.75rem;
+        height: 9.75rem;
+        left: 1rem;
+        top: 0rem;
+      }
+
+      .card-header {
+        padding: 1.25rem 3.125rem 0 3.125rem;
+
+        @media screen and (max-width: 767.98px) {
+          padding: 1.25rem 0.5rem 0 0.5rem;
+        }
+      }
+
+      .like-count {
+        font-weight: 400;
+        font-size: 0.75rem;
+        line-height: 1.25rem;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #C0CEFF;
+
+        img {
+          margin-right: 0.3125rem;
+        }
+      }
+
+      .rating {
+        font-weight: 400;
+        font-size: 0.75rem;
+        line-height: 1.25rem;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #C0CEFF;
+
+        span {
+          background-color: #020922;
+          border-radius: 0.3125rem;
+          font-weight: 800;
+          font-size: 0.875rem;
+          line-height: 1.25rem;
+          letter-spacing: 0%;
+          text-align: center;
+          vertical-align: middle;
+          color: #C0CEFF;
+          margin-left: 0.3125rem;
+          padding: 0.3125rem 0.5625rem;
+        }
+      }
+
+      .img-parent {
+        width: 11.8125rem;
+        height: 7.375rem;
+        margin: 1rem auto;
+        background-color: #020922;
+        border-radius: 0.75rem;
+
+        .card-subtitle {
+          background-color: #0D1A46;
+          border-radius: 0.5rem;
+          font-weight: 600;
+          font-size: 0.6875rem;
+          line-height: 1.25rem;
+          letter-spacing: 0%;
+          vertical-align: middle;
+          color: #C0CEFF;
+          padding: 0.3rem 0.5rem;
+          margin-top: 0;
+          bottom: 0.5rem;
+          right: 0.5rem;
+
+          @media screen and (max-width:450px) {
+            right: -2.5rem;
+          }
+        }
+
+        img.card-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 0.75rem;
+          object-position: top;
+
+          @media screen and (max-width: 767.98px) {
+            object-fit: contain;
+          }
+
+          &.dummy-image {
+            object-fit: contain;
+
+            @media screen and (max-width: 767.98px) {
+              object-fit: cover;
+            }
+          }
+        }
+      }
+
+      .card-body {
+        background: #020922;
+        border-radius: 0 0 0.75rem 0.75rem;
+        min-height: 5.625rem;
+
+        h5.card-title {
+          font-weight: 600;
+          font-size: 0.875rem;
+          line-height: 1.5rem;
+          letter-spacing: 0%;
+          vertical-align: middle;
+          color: #C0CEFF;
+
+          .dot {
+            background-color: #FF0000;
+            height: 0.25rem;
+            width: 0.25rem;
+            border-radius: 50%;
+            margin-right: 0.3125rem;
+            display: inline-block;
+          }
+        }
+
+        .card-text {
+          font-weight: 400;
+          font-size: 0.6875rem;
+          line-height: 0.875rem;
+          letter-spacing: 0%;
+          text-align: center;
+          vertical-align: middle;
+          color: #C0CEFF;
+        }
+
+        .card-sub-text {
+          font-weight: 600;
+          font-size: 0.625rem;
+          line-height: 0.75rem;
+          letter-spacing: 0%;
+          vertical-align: middle;
+          color: rgba(0, 224, 234, 0.7);
+          bottom: 0.5rem;
+          right: 0.5rem;
+        }
+      }
+    }
+  }
+}

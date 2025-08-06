@@ -1,0 +1,45 @@
+.radio-buttons {
+  display: flex;
+  gap: 2rem;
+
+  button {
+    border: 0;
+    background: transparent;
+    color: #C0CEFF;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    padding: 0;
+    .radio-tabs {
+      border: 2px solid #00E0EA;
+      padding: 10px;
+      border-radius: 50%;
+      height: 1.5rem;
+      width: 1.5rem;
+      display: inline-block;
+    }
+
+    &.active {
+      .radio-tabs {
+        background: #00E0EA40;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        &:before {
+          position: absolute;
+          content: " ";
+          background-color: #00E0EA;
+          height: 0.625rem;
+          width: 0.625rem;
+          display: inline-block;
+          border-radius: 50%;
+        }
+      }
+    }
+  }
+}

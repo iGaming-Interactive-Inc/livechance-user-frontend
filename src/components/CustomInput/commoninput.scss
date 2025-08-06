@@ -1,0 +1,91 @@
+.common-input-wrapper {
+  label {
+    padding-bottom: 0.5rem;
+  }
+
+  // input:-internal-autofill-selected {
+  //   background-color: linear-gradient(0deg, var(--CARD-BG-1, #0D1A46), var(--CARD-BG-1, #0D1A46)),
+  //     linear-gradient(0deg, rgba(0, 224, 234, 0.05), rgba(0, 224, 234, 0.05)) !important;
+  //   border: 1px solid #C0CEFFBF;
+  //   box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+  //   outline: none;
+  // }
+
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px rgba(13, 26, 70, 1) inset !important;
+    -webkit-text-fill-color: #E8EDFF !important;
+    transition: background-color 5000s ease-in-out 0s;
+    background: linear-gradient(0deg, var(--CARD-BG-1, #0D1A46), var(--CARD-BG-1, #0D1A46)),
+      linear-gradient(0deg, rgba(0, 224, 234, 0.05), rgba(0, 224, 234, 0.05));
+    border: 1px solid #C0CEFFBF;
+    // -webkit-box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A !important;
+    // font-size: 0.875rem;
+    font-size: 16px;
+  }
+
+  input::-internal-input-suggested {
+    // font-size: 0.875rem !important;
+    font-size: 16px !important;
+  }
+
+  input {
+    background-color: #020922;
+    border: 1px solid #E8EDFF0D;
+    height: 3rem;
+    border-radius: 0.5rem;
+    padding: 0 1rem;
+    font-weight: 400;
+    // font-size: 0.875rem;
+    font-size: 16px;
+    line-height: 1.3125rem;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #E8EDFF;
+    width: 100%;
+    box-shadow: 0px 2px 4px -2px rgba(0, 0, 0, 0.1),  0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+
+    &::placeholder {
+      font-weight: 400;
+      // font-size: 0.875rem;
+      font-size: 16px;
+      line-height: 1.3125rem;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      color: rgba(232, 237, 255, 0.3);
+    }
+
+    &:focus {
+      background: linear-gradient(0deg, var(--CARD-BG-1, #0D1A46), var(--CARD-BG-1, #0D1A46)),
+        linear-gradient(0deg, rgba(0, 224, 234, 0.05), rgba(0, 224, 234, 0.05));
+      border: 1px solid #C0CEFFBF;
+      box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  .searchIcon {
+    top: 0.75rem;
+    left: 1rem;
+  }
+
+  .copyIconClass,
+  .change-button {
+    right: 1rem;
+    top: 0.75rem;
+
+    button {
+      color: #00E0EA;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 21px;
+      letter-spacing: 0%;
+      vertical-align: middle;
+
+    }
+  }
+}

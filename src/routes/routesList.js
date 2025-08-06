@@ -1,16 +1,16 @@
 import { lazy } from 'react'
-import { ROUTE_PATHS } from '../utils/constants'
+import ComingSoonPage from '../pages/ComingSoonPage'
+import favoritesGamesSection from '../pages/FavoritesGames'
+import FeedbackPage from '../pages/FeedbackPage'
+import HomeCasinoGamePlay from '../pages/Home/HomeCasinoGamePlay'
+import Partnership from '../pages/Home/Partnership'
+import KycVerification from '../pages/KycVerification'
+import MaintenancePage from '../pages/MaintenancePage'
+import PartnerPrograms from '../pages/PartnerProgram'
+import RecentlyPlayedGamesSection from '../pages/RecentlyPlayedGame'
 import SettingsSection from '../pages/SettingsSection'
 import TransactionsSection from '../pages/TransactionsSection'
-import HomeCasinoGamePlay from '../pages/Home/HomeCasinoGamePlay'
-import favoritesGamesSection from '../pages/FavoritesGames'
-import RecentlyPlayedGamesSection from '../pages/RecentlyPlayedGame'
-import KycVerification from '../pages/KycVerification'
-import Partnership from '../pages/Home/Partnership'
-import PartnerPrograms from '../pages/PartnerProgram'
-import ComingSoonPage from '../pages/ComingSoonPage'
-import MaintenancePage from '../pages/MaintenancePage'
-import FeedbackPage from '../pages/FeedbackPage'
+import { ROUTE_PATHS } from '../utils/constants'
 
 const BlackjackGame = lazy(() =>
   import('../pages/AHOriginalsGames/Blackjack/BlackjackGame')
@@ -24,15 +24,7 @@ const RouletteGameCategory = lazy(() =>
 const RouletteGame = lazy(() =>
   import('../pages/AHOriginalsGames/Roulette/RouletteGame')
 )
-const AtomicRoulette = lazy(() =>
-  import('../pages/AHOriginalsGames/Roulette/AtomicRoulette/GameDefaultFilter')
-)
-const AtomicRouletteGameListing = lazy(() =>
-  import('../pages/AHOriginalsGames/Roulette/AtomicRoulette/GameList')
-)
-const AtomicRouletteGame = lazy(() =>
-  import('../pages/AHOriginalsGames/Roulette/AtomicRoulette/Game')
-)
+
 const LandingPageContainer = lazy(() =>
   import('../pages/LandingPageContainer')
 )
@@ -77,6 +69,37 @@ const CasinoLandingPage = lazy(() => import('../pages/Casino'))
 const ResetPassword = lazy(() => import('../pages/ResetPassword'))
 const UserFeedBackPage = lazy(() => import('../pages/UserFeedBack'))
 const Rewards = lazy(() => import('../pages/Rewards'))
+
+// const AtomicRoulette = lazy(() =>
+//   import('../pages/AHOriginalsGames/Roulette/AtomicRoulette/GameDefaultFilter')
+// )
+// const AtomicRouletteGameListing = lazy(() =>
+//   import('../pages/AHOriginalsGames/Roulette/AtomicRoulette/GameList')
+// )
+// const AtomicRouletteGame = lazy(() =>
+//   import('../pages/AHOriginalsGames/Roulette/AtomicRoulette/Game')
+// )
+
+// Atomic Roulette Components import
+
+const LandingPage = lazy(() =>
+  import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/LandingPage')
+)
+const LobbyStreamsList = lazy(() =>
+  import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/LobbyListingForStreams')
+)
+const PlayerGameLobbyPage = lazy(() =>
+  import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/PlayerGameLobbyPage')
+)
+const HostLobbyGame = lazy(() =>
+  import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/StreamerGamePage')
+)
+const PlayerLobbyGame = lazy(() =>
+  import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/PlayersGamePage')
+)
+const HostLobbyPage = lazy(() =>
+  import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/StartAStream')
+)
 
 const routesList = [
   {
@@ -277,12 +300,12 @@ const routesList = [
     showFooter: true,
     isPrivate: false
   },
- 
+
   {
     path: ROUTE_PATHS.SITE_INFO,
     component: SiteInfo
   },
- 
+
   {
     path: ROUTE_PATHS.SETTINGS,
     component: SettingsSection,
@@ -327,26 +350,26 @@ const routesList = [
     showHeader: true,
     showFooter: true
   },
-  {
-    path: ROUTE_PATHS.ATOMIC_ROULETTE,
-    component: AtomicRoulette,
-    showHeader: true,
-    showFooter: true
-  },
-  {
-    path: ROUTE_PATHS.ATOMIC_ROULETTE_ROOMS_LIST,
-    component: AtomicRouletteGameListing,
-    isPrivate: true,
-    showHeader: true,
-    showFooter: true
-  },
-  {
-    path: ROUTE_PATHS.ATOMIC_ROULETTE_GAME,
-    component: AtomicRouletteGame,
-    isPrivate: true,
-    showHeader: true,
-    showFooter: true
-  },
+  // {
+  //   path: ROUTE_PATHS.ATOMIC_ROULETTE,
+  //   component: AtomicRoulette,
+  //   showHeader: true,
+  //   showFooter: true
+  // },
+  // {
+  //   path: ROUTE_PATHS.ATOMIC_ROULETTE_ROOMS_LIST,
+  //   component: AtomicRouletteGameListing,
+  //   isPrivate: true,
+  //   showHeader: true,
+  //   showFooter: true
+  // },
+  // {
+  //   path: ROUTE_PATHS.ATOMIC_ROULETTE_GAME,
+  //   component: AtomicRouletteGame,
+  //   isPrivate: true,
+  //   showHeader: true,
+  //   showFooter: true
+  // },
   {
     path: ROUTE_PATHS.KYC,
     component: KycVerification,
@@ -371,6 +394,50 @@ const routesList = [
   {
     path: ROUTE_PATHS.FEEDBACK_PAGE,
     component: FeedbackPage,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true
+  },
+
+  // Atomic Roulette Components
+  {
+    path: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
+    component: LandingPage,
+    isPrivate: false,
+    showHeader: true,
+    showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.LOBBY_STREAMS_LIST,
+    component: LobbyStreamsList,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.PLAYER_DEFAULT_LOBBY_PAGE,
+    component: PlayerGameLobbyPage,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.PLAYER_LOBBY_GAME,
+    component: PlayerLobbyGame,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.HOST_DEFAULT_SETTINGS_PAGE,
+    component: HostLobbyPage,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.HOST_LOBBY_GAME,
+    component: HostLobbyGame,
     isPrivate: true,
     showHeader: true,
     showFooter: true

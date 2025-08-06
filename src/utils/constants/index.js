@@ -129,9 +129,9 @@ const ROUTE_PATHS = {
 
   REWARDS: '/rewards',
 
-  ATOMIC_ROULETTE: '/casino/game/atomic-roulette',
-  ATOMIC_ROULETTE_ROOMS_LIST: '/casino/game/atomic-roulette/list',
-  ATOMIC_ROULETTE_GAME: '/casino/game/atomic-roulette/:hostId/:streamId/game',
+  // ATOMIC_ROULETTE: '/casino/game/atomic-roulette',
+  // ATOMIC_ROULETTE_ROOMS_LIST: '/casino/game/atomic-roulette/list',
+  // ATOMIC_ROULETTE_GAME: '/casino/game/atomic-roulette/:hostId/:streamId/game',
 
   BACCARAT: '/casino/game/baccarat',
   SLOTS: '/casino/game/video-slot',
@@ -148,7 +148,17 @@ const ROUTE_PATHS = {
     CHANGE_PASSWORD: '/profile/change-password'
   },
   FEEDBACK_PAGE: '/feedback',
-  MAINTENANCE_PAGE: '/maintenance'
+  MAINTENANCE_PAGE: '/maintenance',
+
+  // Atomic Roulette Pages
+  ATOMIC_ROULETTE_LANDING: '/casino/game/atomic-roulette',
+  LOBBY_STREAMS_LIST: '/casino/game/atomic-roulette/lobby-streams-list', // Shows listing of all the streams available
+
+  PLAYER_DEFAULT_LOBBY_PAGE: '/casino/game/atomic-roulette/join-stream/:streamerId/:streamId', // After user joins any Stream the options to show default setting of streams page
+  PLAYER_LOBBY_GAME: '/casino/game/atomic-roulette/player-lobby/:hostId/:streamId/game', // Game Page for players when they join the stream
+
+  HOST_DEFAULT_SETTINGS_PAGE: '/casino/game/atomic-roulette/host-stream-lobby/:hostId', // Page when host want to start streaming
+  HOST_LOBBY_GAME: '/casino/game/atomic-roulette/host-lobby/:hostId/:streamId/game' // Game Page for host when they start streaming
 }
 
 /* ==========================================================================

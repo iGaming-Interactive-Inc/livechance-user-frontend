@@ -1,0 +1,259 @@
+import { useEffect, useRef, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useHistory } from 'react-router-dom'
+import { useToasts } from 'react-toast-notifications'
+
+import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
+
+import { getZegoCloudToken } from '../../../../../../utils/common-services/cookie.services'
+// import { getIsHideVideo, getIsMuted } from '../../../../../utils/common-services/sessionstorage.service'
+import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteGame'
+import { hostStopPublishStream } from '../../../redux/thunk/atomicRouletteGame'
+import { getRoomId } from '../../../utils/common-functions'
+import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
+
+const useLiveStreamingHook = () => {
+  const { addToast } = useToasts()
+  const history = useHistory()
+  const dispatch = useDispatch()
+
+  const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
+  const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
+  const token = getZegoCloudToken()
+  const { user } = useSelector((state) => state.user)
+
+  const localVideoRef = useRef(null)
+  const mirrorVal = 'true'
+
+  const userID = user?.id
+  const userName = user?.userName
+  const roomID = getRoomId()
+  // const isMuted = getIsMuted()
+  // const isHideVideo = getIsHideVideo()
+  const streamData = getDefaultBetDetailsForStreamer()
+
+  const [zg, setZg] = useState(null)
+  const [isLogin, setIsLogin] = useState(false)
+  const [mute, setMute] = useState(streamData?.micOn)
+  const [hideVideo, setHideVideo] = useState(streamData?.cameraOn)
+
+  const videoCodec = localStorage.getItem('VideoCodec') === 'H.264' ? 'H264' : 'VP8'
+  const [checkSystemRequireStatus, setCheckSystemRequireStatus] = useState('')
+  const [microphoneDevicesVal, setMicrophoneDevicesVal] = useState(null)
+  const [cameraDevicesVal, setCameraDevicesVal] = useState('')
+  const [publishedStream, setPublishedStream] = useState(null)
+
+  // const [numberOfUsers, setNumberOfUsers] = useState(0)
+  // console.log('✌️numberOfUsers --->', numberOfUsers)
+
+  const enumDevices = async () => {
+    const deviceInfo = await zg.enumDevices()
+    const audioDeviceList = deviceInfo?.microphones.map((item, index) => {
+      if (!item.deviceName) item.deviceName = `microphone${index}`
+      return item
+    }) || []
+    audioDeviceList.push({ deviceID: 0, deviceName: '禁止' })
+
+    const videoDeviceList = deviceInfo?.cameras.map((item, index) => {
+      if (!item.deviceName) item.deviceName = `camera${index}`
+      return item
+    }) || []
+    videoDeviceList.push({ deviceID: 0, deviceName: '禁止' })
+    setMicrophoneDevicesVal(audioDeviceList[0]?.deviceID)
+    setCameraDevicesVal(videoDeviceList[0]?.deviceID)
+  }
+
+  // This function is checking system requirements and giving us details of all the system config of the current system
+  const checkSystemRequirements = async () => {
+    try {
+      const result = await zg.checkSystemRequirements()
+      if (
+        !result.webRTC ||
+        (!result.videoCodec.H264 && !result.videoCodec.VP8) ||
+        (!result.camera && !result.microphone)
+      ) {
+        return false
+      }
+      enumDevices()
+      return true
+    } catch (err) {
+      console.error('checkSystemRequirements', err)
+      return false
+    }
+  }
+
+  const loginRoom = async () => {
+    const x = zg.loginRoom(roomID, token, { userID: userID, userName: userName })
+    return x
+  }
+
+  const handleLogin = async () => {
+    try {
+      const x = await loginRoom(roomID, userID, userName, token)
+      setIsLogin(x)
+    } catch (err) {
+      if (err.errorCode === 1102018) {
+        addToast('Your streaming tokens are expired please login again', { appearance: 'error' })
+      }
+      setIsLogin(false)
+    }
+  }
+
+  const createZegoExpressEngineOption = () => {
+    const zg = new ZegoExpressEngine(appID, server)
+    window.zg = zg
+    setZg(zg)
+  }
+
+  const checkIfSystemIsFit = async () => {
+    if (!zg) {
+      console.log('✌️zg First connect the engine --->', zg)
+    }
+    const result = await checkSystemRequirements()
+    if (result) {
+      console.log('✌️result --->', result)
+      setCheckSystemRequireStatus('SUCCESS')
+      enumDevices()
+    } else {
+      setCheckSystemRequireStatus('ERROR')
+    }
+  }
+
+  const startPublishingStream = async (streamId, config) => {
+    try {
+      const localStream = await zg.createZegoStream(config)
+      zg.startPublishingStream(streamId, localStream, { videoCodec: videoCodec })
+      localStream.playVideo(localVideoRef.current, {
+        mirror: true,
+        objectFit: 'cover'
+      })
+      setPublishedStream(localStream)
+      localVideoRef.current.play()
+      return true
+    } catch (err) {
+      console.log('✌️err --->', err)
+      return false
+    }
+  }
+
+  const handleStartPublishingStream = async () => {
+    const stream = await startPublishingStream(roomID, {
+      camera: {
+        video: { input: cameraDevicesVal },
+        audio: { input: microphoneDevicesVal }
+      }
+    })
+    return stream
+  }
+
+  const handleStopStreaming = async () => {
+    const stopPublishingStream = zg.stopPublishingStream(roomID)
+    await zg.logoutRoom(roomID)
+    dispatch(hostStopPublishStream({ meetingId: roomID }))
+    dispatch(resetRouletteRoundDetails())
+    history.push(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)
+    if (streamData?.saveSetupForNextTime) {
+      removeDefaultBetDetailsForStreamer()
+    }
+    return stopPublishingStream
+  }
+
+  const handleMute = async () => {
+    setMute(prev => !prev)
+    if (!mute) {
+      await publishedStream?.startCaptureMicrophone()
+    } else {
+      await publishedStream?.stopCaptureAudio()
+    }
+    zg.updatePublishingStream(publishedStream)
+  }
+
+  const handleHideVideo = async () => {
+    setHideVideo(prev => !prev)
+    if (!hideVideo) {
+      await publishedStream?.startCaptureCamera()
+    } else {
+      await publishedStream?.stopCaptureVideo()
+    }
+    zg.updatePublishingStream(publishedStream)
+  }
+
+  useEffect(() => {
+    createZegoExpressEngineOption()
+    return () => {
+      dispatch(resetRouletteRoundDetails())
+      dispatch(hostStopPublishStream({ meetingId: roomID }))
+    }
+  }, [])
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      // zg.on('roomOnlineUserCountUpdate', (roomID, count) => {
+      //   setNumberOfUsers(count)
+      // })
+    }, 5000)
+    return () => clearInterval(interval)
+  }, [zg])
+
+  useEffect(() => {
+    if (zg) {
+      checkIfSystemIsFit()
+    }
+  }, [zg])
+
+  useEffect(() => {
+    if (checkSystemRequireStatus) {
+      handleLogin()
+    }
+  }, [checkSystemRequireStatus])
+
+  useEffect(() => {
+    if (isLogin) {
+      handleStartPublishingStream()
+    }
+  }, [isLogin])
+
+  // useEffect(() => {
+  //   const handleBeforeUnload = () => {
+  //     handleStopStreaming()
+  //   }
+
+  //   window.addEventListener('beforeunload', handleBeforeUnload)
+
+  //   return () => {
+  //     window.removeEventListener('beforeunload', handleBeforeUnload)
+  //   }
+  // }, [])
+
+  useEffect(async () => {
+    if (publishedStream) {
+      setMute(streamData?.micOn)
+      setHideVideo(streamData?.cameraOn)
+      if (streamData?.micOn) {
+        await publishedStream?.startCaptureMicrophone()
+      } else {
+        await publishedStream?.stopCaptureAudio()
+      }
+
+      if (streamData?.cameraOn) {
+        await publishedStream?.startCaptureCamera()
+      } else {
+        await publishedStream?.stopCaptureVideo()
+      }
+      zg.updatePublishingStream(publishedStream)
+    }
+  }, [publishedStream])
+
+  return {
+    localVideoRef,
+    mirrorVal,
+    handleStopStreaming,
+    // numberOfUsers,
+    mute,
+    hideVideo,
+    handleMute,
+    handleHideVideo
+  }
+}
+
+export default useLiveStreamingHook

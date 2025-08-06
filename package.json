@@ -52,6 +52,7 @@
     "react-toast-notifications": "^2.4.4",
     "react-unity-webgl": "^7.0.9",
     "react-use": "^17.4.0",
+    "react-webcam": "^7.2.0",
     "sass": "^1.89.2",
     "scss": "^0.2.4",
     "slick-carousel": "^1.8.1",

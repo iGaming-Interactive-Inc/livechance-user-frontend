@@ -1,0 +1,451 @@
+import { useEffect, useRef } from 'react'
+import 'slick-carousel/slick/slick-theme.css'
+import 'slick-carousel/slick/slick.css'
+
+import '../../common-components/HostBet/HostBet.scss'
+import '../StreamerGamePage/hostGame.scss'
+import ChatArea from './components/ChatArea'
+import LiveStreamingWindow from './components/LiveStreamingWindow'
+import useAtomicRouletteGameHooks from './hooks/useAtomicRouletteGameHooks'
+
+import CommonModal from '../../../../../components/CommonModal'
+import { CommonButton } from '../../../../../components/CustomButton'
+import CustomSelect from '../../../../../components/CustomSelect'
+import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
+import HostBet from '../../common-components/HostBet'
+import { useUtcTime } from '../../game-helper/useUtcTime'
+import { checkRouletteNumberColor } from '../../utils/common-functions'
+import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
+import FairnessModal from './components/FairnessModal'
+
+const PlayersGamePage = (props) => {
+  const {
+    selectedWallet,
+    betAmount,
+    handleBetAmountChange,
+    handleHalfBetAmount,
+    handleDoubleBetAmount,
+    handleTripleBetAmount,
+    disableHalf,
+    disableDouble,
+    betLock,
+    setAmountLock,
+    rouletteGameSetting,
+    betDetailsMap,
+    setBetDetailsMap,
+    selectedChip,
+    amountLock,
+    setBetDetailsUndoSequence,
+    user,
+    handleClearBets,
+    handleUndoLastChip,
+    hostWins,
+    isGameRunning,
+    setSelectedChip,
+    activeTab,
+    setActiveTab,
+    displayResult,
+    currentDefaultBet,
+    currentDefaultBetAmount,
+    setCurrentDefaultBet,
+    setCurrentDefaultBetAmount,
+    linkForUsers,
+    handleCopyCode,
+    autoBet,
+    setAutoBet,
+    // timeLeft,
+    toggleSlider,
+    handleLikeDislike,
+    likeDislike,
+    muted,
+    atomicRouletteHostEndedStreamData,
+    handleGoToGamesLobbyPage,
+    showFairnessModal,
+    setShowFairnessModal,
+    redirectToLobbyPageTimer,
+    atomicRouletteTopWins,
+    playerWins,
+    mp4Setting,
+    setVolume,
+    gameVolume,
+    setGameVolume,
+    numberOfBets,
+    setNumberOfBets,
+    handleRecentRoundBets
+  } = useAtomicRouletteGameHooks()
+  const time = useUtcTime()
+
+  const utcSeconds = time.getUTCSeconds()
+  const utcMilliseconds = time.getUTCMilliseconds()
+  const nextTarget = utcSeconds < 30 ? 30 : 60
+
+  const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
+  const timeLeft = Math.ceil(msLeft / 1000)
+
+  const shouldShowWheel = useRef(false)
+
+  console.log('.current --->', shouldShowWheel.current)
+  useEffect(() => {
+    if (timeLeft === 25) {
+      shouldShowWheel.current = true
+    }
+  }, [timeLeft])
+
+  return (
+    <>
+      <section className='bg-color'>
+        <div className='wrapper'>
+          <div className='parent'>
+            <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
+              <div className='leftSection position-relative'>
+                <div className={`leftSection-bg position-relative ${hostWins?.win ? 'border-glow' : ''}`}>
+                  {/* Host on camera */}
+                  <LiveStreamingWindow
+                    playerWins={playerWins}
+                    mp4Setting={mp4Setting}
+                    gameVolume={gameVolume}
+                  />
+                </div>
+                <div className='top-section position-absolute'>
+                  <div className='d-flex justify-content-between w-100 h-100'>
+                    <div className={`d-flex align-items-center gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content' }}>
+                      <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
+                        {muted ? (<img src='/assets/images/sound.svg' alt='info icon' />) : (<img src='/assets/images/no-sound.svg' alt='info icon' />)}
+                      </button>
+
+                      {muted &&
+                        <input
+                          type='range'
+                          min='0'
+                          max='1'
+                          step='0.01'
+                          value={gameVolume}
+                          onChange={(e) => {
+                            setVolume(parseFloat(e?.target?.value))
+                            setGameVolume(parseFloat(e?.target?.value))
+                          }}
+                          style={{
+                            background: `linear-gradient(to right, #00E0EA 0%,
+                            #00E0EA ${gameVolume * 100}%, rgba(0, 224, 234, 0.2) ${gameVolume > 0.50 ? gameVolume * 100 : 0}%, rgba(0, 224, 234, 0.2) 100%)`
+                          }}
+                        />}
+                    </div>
+                    <div className='endstream d-flex flex-column align-items-end'>
+                      <ul className='p-0 m-0 history-detail list-unstyled'>
+                        {displayResult?.map((item, index) => (
+                          <li key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)}>
+                            {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                          </li>
+                        )
+                        )}
+                      </ul>
+                    </div>
+                  </div>
+                  <ChatArea />
+                </div>
+              </div>
+
+              {/* Winnings Section */}
+              <div className='rightSection d-none d-lg-block'>
+                <h3 className='mb-3'>
+                  <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+                  Lobby Wins
+                </h3>
+                <ul className=' list-unstyled p-0 mb-4'>
+                  {atomicRouletteTopWins?.rows && atomicRouletteTopWins?.rows?.map((bet) => (
+                    <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                      <span>
+                        {bet?.user?.userName}
+                      </span>
+                      <span className='table-coin'>
+                        <img src='/assets/images/coin-1.svg' alt='live-wins' className='me-3' style={{ width: '20px' }} />
+                        {bet?.winningAmount ? bet?.winningAmount : 0}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <div className='parent'>
+            <div className='d-flex gap-3 position-relative flex-column flex-xl-row'>
+              <div className='w-100'>
+                <div className='d-flex'>
+                  <div className={`roulette-game-bg ${betLock && shouldShowWheel.current ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
+                    <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0'>
+                      <div className={`${betLock && shouldShowWheel.current ? 'roulette-show' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center roulette-pixi-box d-lg-grid mx-auto`}>
+                        <div id='pixi-roulette-game' className='roulette-pixi-container ratio ratio-1x1' />
+                      </div>
+                    </div>
+                  </div>
+                  <div className='w-100 position-relative'>
+                    <AtomicRouletteTable
+                      isReadOnly={false}
+                      isGameRunning={isGameRunning}
+                      betAmount={betAmount}
+                      setAmountLock={setAmountLock}
+                      rouletteGameSetting={rouletteGameSetting}
+                      betDetailsMap={betDetailsMap}
+                      setBetDetailsMap={setBetDetailsMap}
+                      selectedChip={selectedChip}
+                      amountLock={amountLock}
+                      setBetDetailsUndoSequence={setBetDetailsUndoSequence}
+                      auth={!!user}
+                      handleClearBets={handleClearBets} s
+                      handleUndoLastChip={handleUndoLastChip}
+                      handleRecentRoundBets={handleRecentRoundBets}
+                      betLock={betLock}
+                      timeLeft={timeLeft}
+                    />
+                  </div>
+                </div>
+                <div className='d-lg-none mt-3'>
+                  <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
+                    {/* Chips management system */}
+                    <div className='bet-section'>
+                      <HostBet
+                        isGameRunning={isGameRunning}
+                        betLock={betLock}
+                        rouletteGameSetting={rouletteGameSetting}
+                        setSelectedChip={setSelectedChip}
+                        selectedChip={selectedChip}
+                        betAmount={betAmount}
+                        handleHalfBetAmount={handleHalfBetAmount}
+                        disableHalf={disableHalf}
+                        handleDoubleBetAmount={handleDoubleBetAmount}
+                        handleTripleBetAmount={handleTripleBetAmount}
+                        disableDouble={disableDouble}
+                        selectedWallet={selectedWallet}
+                        handleBetAmountChange={handleBetAmountChange}
+                        autoBet={autoBet}
+                        setAutoBet={setAutoBet}
+                        numberOfBets={numberOfBets}
+                        setNumberOfBets={setNumberOfBets}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3'>
+                  <div>
+                    <p className='content'>
+                      Game Setting
+                    </p>
+                    <div className='d-flex align-items-center gap-3 gap-lg-5 mb-3'>
+                      <label>
+                        Default Bet
+                      </label>
+                      <div className='default-select'>
+                        <CustomSelect
+                          value={currentDefaultBet?.label}
+                          options={DEFAULT_BETS_OPTIONS}
+                          placeholder='Select Default Bet'
+                          defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
+                          onChange={(e) => {
+                            setCurrentDefaultBet(e)
+                          }}
+                          disabled={betLock}
+                        />
+                      </div>
+                    </div>
+
+                    <div className='d-flex align-items-center gap-3 gap-lg-5'>
+                      <label>
+                        Default Amount
+                      </label>
+                      <div className='default-select'>
+                        <CustomSelect
+                          value={currentDefaultBetAmount?.label}
+                          options={DEFAULT_BETS_AMOUNT_OPTIONS}
+                          placeholder='Select Default Bet amount'
+                          defaultIcon='true'
+                          defaultValue={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
+                          onChange={(e) => {
+                            setCurrentDefaultBetAmount(e)
+                          }}
+                          disabled={betLock}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div>
+                      <p className='content'>
+                        Lobby link
+                      </p>
+                      <div className='copy-section'>
+                        {linkForUsers}
+                        <span>
+                          <img
+                            src='/assets/images/copy-icon.svg'
+                            alt='copy-icon'
+                            onClick={handleCopyCode}
+                          />
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className='function-btn'>
+                      <ul className=' list-unstyled d-flex text-light gap-1'>
+                        <li className='d-flex gap-3'>
+                          <button
+                            className={`${likeDislike === true && likeDislike !== null ? 'active' : ''} like `}
+                            onClick={() => handleLikeDislike(likeDislike === true ? null : true)}
+                          >
+                            <img src='/assets/images/like.svg' alt='like' />
+                            Like
+                          </button>
+                        </li>
+
+                        <li className='d-flex gap-3'>
+                          <button
+                            className={`${likeDislike === false && likeDislike !== null ? 'active' : ''}  dislike`}
+                            onClick={() => handleLikeDislike(likeDislike === false ? null : false)}
+                          >
+                            <img src='/assets/images/dislike.svg' alt='dislike' />
+                            Dislike
+                          </button>
+
+                        </li>
+
+                        <li className='d-flex gap-3'>
+                          <button className='report'>
+                            <img src='/assets/images/report.svg' alt='report' />
+                            Report
+                          </button>
+                        </li>
+
+                        <li className='d-flex gap-3'>
+                          <button className='fairness' onClick={() => setShowFairnessModal(true)}>
+                            <img src='/assets/images/fairness.svg' alt='fairness' />
+                            Fairness
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className='rightSection d-lg-none'>
+                <h3 className='mb-3'>
+                  <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+                  Lobby Wins
+                </h3>
+                <ul className=' list-unstyled p-0 mb-4'>
+                  {atomicRouletteTopWins?.rows && atomicRouletteTopWins?.rows?.map((bet) => (
+                    <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                      <span>
+                        {bet?.user?.userName}
+                      </span>
+                      <span className='table-coin'>
+                        <img src='/assets/images/coin-1.svg' alt='live-wins' className='me-3' style={{ width: '20px' }} />
+                        {bet?.winningAmount ? bet?.winningAmount : 0}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className='d-none d-lg-block'>
+                <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
+                  {/* Chips management system */}
+                  <div className='bet-section'>
+                    <HostBet
+                      isGameRunning={isGameRunning}
+                      betLock={betLock}
+                      rouletteGameSetting={rouletteGameSetting}
+                      setSelectedChip={setSelectedChip}
+                      selectedChip={selectedChip}
+                      betAmount={betAmount}
+                      handleHalfBetAmount={handleHalfBetAmount}
+                      disableHalf={disableHalf}
+                      handleDoubleBetAmount={handleDoubleBetAmount}
+                      handleTripleBetAmount={handleTripleBetAmount}
+                      disableDouble={disableDouble}
+                      selectedWallet={selectedWallet}
+                      handleBetAmountChange={handleBetAmountChange}
+                      autoBet={autoBet}
+                      setAutoBet={setAutoBet}
+                      numberOfBets={numberOfBets}
+                      setNumberOfBets={setNumberOfBets}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* End stream modal */}
+            {atomicRouletteHostEndedStreamData && (
+
+              <CommonModal
+                show={atomicRouletteHostEndedStreamData}
+                onClose={() => atomicRouletteHostEndedStreamData(false)}
+                title={<img src='/assets/images/logo/logo-1.svg' alt='logo' />}
+                footer
+              >
+                <div className='modal-content-body'>
+                  <span className='heading'>
+                    Host left ?
+                  </span>
+                  <h3>
+                    Live stream has ended.
+                  </h3>
+                  <p className='context'>
+                    Redirecting to lobby list in:
+                  </p>
+                  <div>
+                    <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                    <span className='time'>
+                      {`${redirectToLobbyPageTimer} Sec`}
+                    </span>
+                  </div>
+                </div>
+                <CommonButton
+                  label='Play more (random lobby)'
+                  variant='primary'
+                  className='mb-3 mt-3 w-100 border-0'
+                  onClick={() => handleGoToGamesLobbyPage()}
+                />
+
+                <CommonButton
+                  label='Back to lobby list'
+                  variant='outline'
+                  onClick={() => handleGoToGamesLobbyPage()}
+                />
+              </CommonModal>
+            )}
+
+            {/* Fairness Modal */}
+            {showFairnessModal && (
+              <FairnessModal
+                showFairnessModal={showFairnessModal}
+                setShowFairnessModal={setShowFairnessModal}
+                activeTab={activeTab}
+                setActiveTab={setActiveTab}
+                isGameRunning={isGameRunning}
+                betAmount={betAmount}
+                setAmountLock={setAmountLock}
+                rouletteGameSetting={rouletteGameSetting}
+                betDetailsMap={betDetailsMap}
+                setBetDetailsMap={setBetDetailsMap}
+                selectedChip={selectedChip}
+                amountLock={amountLock}
+                setBetDetailsUndoSequence={setBetDetailsUndoSequence}
+                user={user}
+                handleClearBets={handleClearBets}
+                handleUndoLastChip={handleUndoLastChip}
+                betLock={betLock}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+
+  )
+}
+
+export default PlayersGamePage

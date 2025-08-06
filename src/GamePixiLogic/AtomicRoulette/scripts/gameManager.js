@@ -1,4 +1,4 @@
-import { playResultSound, stopStartBetSound } from '../../../pages/AHOriginalsGames/Roulette/AtomicRoulette/Game/hooks/soundManagerHook.js'
+import { stopStartBetSound } from '../../../pages/AHOriginalsGames/AtomicRouletteGame/game-helper/soundManagerHook.js'
 import {
   startGame,
   stopGame,
@@ -25,8 +25,8 @@ export function start () {
   startGame()
 }
 
-export function stop (x, onBallStoppedAfterSpin) {
-  stopGame(x, onBallStoppedAfterSpin)
+export function stop (x) {
+  stopGame(x)
 }
 // toggleInstantBet(true)
 export function toggleInstantBet (bool) {
@@ -39,7 +39,7 @@ export function toggleAnimation (bool) {
 
 export function ballStoppedAtTarget () {
   stopStartBetSound()
-  playResultSound()
+  // playResultSound()
   console.log('Ball Stopped')
 }
 
