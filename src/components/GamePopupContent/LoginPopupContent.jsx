@@ -1,16 +1,20 @@
-import React, { useCallback, useState, useEffect, useRef } from 'react'
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { yupResolver } from '@hookform/resolvers/yup'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import * as yup from 'yup'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { LOADER } from '../../utils/constants'
+import { checkIfLocationInGeoFence } from '../../utils/radar-functions/radarGeoFencing'
 import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
-import { LOADER } from '../../utils/constants'
+import { useToasts } from 'react-toast-notifications'
 
 const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC }) => {
   const { t } = useTranslation('home')
+  const { addToast } = useToasts()
+
   const userNameOrEmailRef = useRef(null) // Create a ref for the input field
   const [showPassword, setShowPassword] = useState(false)
 
@@ -79,9 +83,17 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
       )
     }
   }, [setValue])
-
+  const handleLocationCheckBeforeLogin = () => {
+    if (checkIfLocationInGeoFence().isAllowed === false) {
+      addToast('Login is not allowed in this location', { appearance: 'warning' })
+      console.log('Location not allowed for login')
+      return
+    }
+    handleLoginSubmit()
+  }
   return (
-    <form onSubmit={handleSubmit(handleLoginSubmit)}>
+    // <form onSubmit={handleSubmit(handleLoginSubmit)}>
+    <form onSubmit={handleSubmit(handleLocationCheckBeforeLogin)}>
       <div className='row justify-content-center'>
         <div className='disabled'>
           <div className='col-sm-12'>
