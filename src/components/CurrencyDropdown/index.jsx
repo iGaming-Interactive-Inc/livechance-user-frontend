@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 // import { useToasts } from 'react-toast-notifications'
 import currencyList from '../../utils/currency.json'
@@ -9,21 +9,21 @@ import './CurrencyDropdown.scss'
 // import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
+import { getAmountByCurrencyCode } from '../../utils/common-functions'
+import { CURRENCY_CODE } from '../../utils/constants'
 
 const CurrencyDropdown = (props) => {
   // const { handleSelectWallet } = props
   // const { addToast } = useToasts()
   // const dispatch = useDispatch()
   // const { t } = useTranslation('home')
-  const { user, selectedWallet } = useSelector((state) => state.user)
+  const { user } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   // const { ref } = useComponentVisible(false)
   const allCurencyObj = {}
   const updatedCurrencyList = {}
   // const { addToast } = useToasts()
-  console.log(selectedWallet, '--------')
-  const filteredWallet = useMemo(() => user?.wallets?.filter((info) => info?.primary === true), [user?.wallets])
-  console.log(filteredWallet, '--------')
+  // const filteredWallet = useMemo(() => user?.wallets?.filter((info) => info?.primary === true), [user?.wallets])
   if (allCurrencies && allCurrencies && allCurrencies.length > 0) {
     allCurrencies.forEach(element => {
       allCurencyObj[element.code.toLowerCase()] = element.id
@@ -73,6 +73,10 @@ const CurrencyDropdown = (props) => {
   }, [])
 
   const [activeIndex, setActiveIndex] = useState(0)
+  const handleWalletChange = (index) => {
+    setActiveIndex(index)
+    console.log('====Selected wallet index:', index)
+  }
 
   return (
     <>
@@ -81,18 +85,18 @@ const CurrencyDropdown = (props) => {
           <ul className=' list-unstyled d-flex m-0 p-0'>
             <li
               className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
-              onClick={() => setActiveIndex(0)}
+              onClick={() => handleWalletChange(0)}
             >
-              540.00
+              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC) : 0.00}
               <div className='icon-bg'>
                 <ChipsIcon />
               </div>
             </li>
             <li
               className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
-              onClick={() => setActiveIndex(1)}
+              onClick={() => handleWalletChange(1)}
             >
-              851.70
+              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC) : 0.00}
               <div className='icon-bg2'>
                 <NoteIcon />
               </div>

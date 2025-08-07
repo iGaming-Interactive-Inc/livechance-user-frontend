@@ -52,13 +52,6 @@ export const DEFAULT_BETS_AMOUNT_OPTIONS = [
   { id: uuidv4(), value: '25', label: '25' }
 ]
 
-export const DEFAULT_LANGUAGE_OPTIONS = [
-  { id: uuidv4(), value: 'en', label: 'English' },
-  { id: uuidv4(), value: 'es', label: 'Spanish' },
-  { id: uuidv4(), value: 'fr', label: 'French' },
-  { id: uuidv4(), value: 'it', label: 'Italian' },
-  { id: uuidv4(), value: 'pt', label: 'Portuguese' }
-]
 export const userItems = [
   {
     image: 'https://randomuser.me/api/portraits/men/32.jpg',

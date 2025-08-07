@@ -26,9 +26,8 @@ import {
 } from '../../icons'
 import { setShowSideNav } from '../../redux-store/redux-slices/settings'
 import { getItem, setItem } from '../../utils/common-services/localstorage.services'
-import { ROUTE_PATHS } from '../../utils/constants'
+import { DEFAULT_LANGUAGE_OPTIONS, ROUTE_PATHS } from '../../utils/constants'
 
-import { DEFAULT_LANGUAGE_OPTIONS } from '../../pages/AHOriginalsGames/Roulette/AtomicRoulette/Game/constants'
 import HomeFilterSection from '../../pages/Home/HomeFilterSection'
 import { setSelectedCasinoGameType } from '../../redux-store/redux-slices/Games/casinoGame'
 import { getAuthToken } from '../../utils/common-services/cookie.services'

@@ -1,3 +1,4 @@
+import { v4 as uuidv4 } from 'uuid'
 
 /* ==========================================================================
   LANGUAGES
@@ -314,3 +315,17 @@ export const BONUS_TYPES = Object.freeze({
 })
 
 export const DEFAULT_PRECISION = 2
+
+export const DEFAULT_LANGUAGE_OPTIONS = [
+  { id: uuidv4(), value: 'en', label: 'English' },
+  { id: uuidv4(), value: 'es', label: 'Spanish' },
+  { id: uuidv4(), value: 'fr', label: 'French' },
+  { id: uuidv4(), value: 'it', label: 'Italian' },
+  { id: uuidv4(), value: 'pt', label: 'Portuguese' }
+]
+
+export const CURRENCY_CODE = Object.freeze({
+  USD: 'USD',
+  SC: 'SC',
+  GC: 'GC'
+})

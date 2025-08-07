@@ -99,7 +99,6 @@ const gameDefaultDetails = [
 const HomeSilderSection = ({ allFilter = false }) => {
   const dispatch = useDispatch()
   const { allGameImages } = useSelector(state => state.gameSetting)
-  console.log('✌️allGameImages --->', allGameImages)
 
   useEffect(() => {
     (async () => {
@@ -125,7 +124,6 @@ const HomeSilderSection = ({ allFilter = false }) => {
           <Slider {...gameSlider}>
             {allGameImages?.length > 0 && [...gameDefaultDetails, ...gameDefaultDetails]?.map((gameDetail, i) => {
               const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]
-              console.log('✌️game --->', game)
 
               return (
                 <div key={game?.id} className='theme-card-wrap'>

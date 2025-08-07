@@ -38,3 +38,8 @@ export const getHostId = () => {
   }
   return null
 }
+
+export const getAmountByCurrencyCode = (wallets, currencyCode) => {
+  const wallet = wallets.find(w => w.currency.code === currencyCode)
+  return wallet ? wallet.amount : 0
+}

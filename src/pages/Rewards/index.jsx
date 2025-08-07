@@ -25,8 +25,12 @@ export default function Rewards () {
   const dispatch = useDispatch()
   // const { t } = useTranslation()
   // const [showAllRanksModal, setShowAllRanksModal] = useState(false)
+
+  // eslint-disable-next-line
   const [cashbackBonus, setCashbackBonus] = useState({})
+  // eslint-disable-next-line
   const [referralBonus, setReferralBonus] = useState({})
+
   const { totalRewards, splittedBonus, accumulatedBonus, allBonus } = useSelector(state => state.bonus) // allBonus, allRanksDetails
   const { user, referralState } = useSelector((state) => state.user)
   // const [showRewardDetails, setShowRewardsDetails] = useState(false)
@@ -35,10 +39,6 @@ export default function Rewards () {
   const SLIDES_TO_SHOW_IN_TAB = 3
   const SLIDES_TO_SHOW_IN_MOBILE = 2
   const BONUS_DATE_OFFSET = 7
-
-  console.log('✌️cashbackBonus --->', cashbackBonus)
-  console.log('✌️referralBonus --->', referralBonus)
-  console.log('totalRewards', totalRewards, accumulatedBonus)
 
   // const claimUserBonus = bonusInfo => {
   //   // setClaimedBonus(bonusInfo.bonusId)
