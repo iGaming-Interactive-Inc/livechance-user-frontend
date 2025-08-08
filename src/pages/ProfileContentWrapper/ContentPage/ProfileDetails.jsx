@@ -1,23 +1,24 @@
-import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useToasts } from 'react-toast-notifications'
-import ErrorMessage from '../../../components/ErrorMessage'
-import { moment } from '../../../config/moment'
+import { useTranslation } from 'react-i18next'
+
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import { useDispatch } from 'react-redux'
+import { useToast } from '../../../components/CustomAddToast'
+import ErrorMessage from '../../../components/ErrorMessage'
+import { moment } from '../../../config/moment'
 import {
-  updateUserInformation,
+  deactivateFirstTime2faAuthentication,
   generateQRCode,
   updatePhone,
-  deactivateFirstTime2faAuthentication
+  updateUserInformation
 } from '../../../redux-store/redux/thunk/Users/User'
 
 const ProfileDetails = ({ user, setShowPopup, setShowQrCodePopup }) => {
   const { t } = useTranslation('profile')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const [showDOB, setShowDOB] = useState(false)
 
   const [phoneNumber, setPhoneNumber] = useState(null)
@@ -81,11 +82,11 @@ const ProfileDetails = ({ user, setShowPopup, setShowQrCodePopup }) => {
             )
           )
         } catch (e) {
-          return addToast(e.message, { appearance: 'error' })
+          return addToast({ message: e.message, appearance: 'error' })
         }
       }
     } else {
-      addToast(t('profile.noNewChanges'), { appearance: 'error' })
+      addToast({ message: t('profile.noNewChanges'), appearance: 'error' })
     }
   }
 

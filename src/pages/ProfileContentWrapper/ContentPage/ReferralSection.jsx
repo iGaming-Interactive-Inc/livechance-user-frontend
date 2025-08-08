@@ -1,19 +1,19 @@
-import React from 'react'
 import { useSelector } from 'react-redux'
-import { useToasts } from 'react-toast-notifications'
+
 import { useTranslation } from 'react-i18next'
+import { useToast } from '../../../components/CustomAddToast'
 import { copyToClipboard } from '../../../utils/helper'
 
 const ReferralSection = () => {
   const { user, activeReferralBonus } = useSelector((state) => state.user)
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { t } = useTranslation('transaction')
 
   const handleCopyCode = (e) => {
     const isCopySuccessfull = copyToClipboard(user?.referralCode)
-    if (!isCopySuccessfull) return addToast(t('deposit.copyNotSupported'), { appearance: 'error' })
+    if (!isCopySuccessfull) return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' })
 
-    addToast(t('deposit.copied'), { appearance: 'success' })
+    addToast({ message: t('deposit.copied'), appearance: 'success' })
     return null
   }
   return (

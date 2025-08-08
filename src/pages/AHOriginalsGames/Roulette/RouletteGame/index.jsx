@@ -1,43 +1,44 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useLocation, useHistory } from 'react-router-dom'
-import { useToasts } from 'react-toast-notifications'
+import { useHistory, useLocation } from 'react-router-dom'
+
 import { Howl } from 'howler'
+import { minus, plus } from 'number-precision'
 import { useTranslation } from 'react-i18next'
 import Slider from 'react-slick'
 import { usePrevious } from 'react-use'
+import 'slick-carousel/slick/slick-theme.css'
+import 'slick-carousel/slick/slick.css'
 import { v4 as uuid } from 'uuid'
-import { plus, minus } from 'number-precision'
+import { app } from '../../../../GamePixiLogic/Roulette/scripts/appPixi'
+import { startLoadingAssets } from '../../../../GamePixiLogic/Roulette/scripts/assetsLoad'
+import { toggleAnimation, toggleInstantBet } from '../../../../GamePixiLogic/Roulette/scripts/gameManager'
+import useAsyncState from '../../../../Hooks/useAsyncState'
+import AboutCurrentGame from '../../../../components/AboutCurrentGame'
+import { useToast } from '../../../../components/CustomAddToast'
+import GamePopup from '../../../../components/GamePopup'
+import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
+import GameRuleContent from '../../../../components/GamePopupContent/GameRuleContent'
+import WonderGirlSection from '../../../../components/WonderGirlSection'
+import { settings } from '../../../../helpers/slidersSettings'
+import { AnimationIcon, BoltIcon, ClearIcon, GameIcon, GraphIcon, LeftArrowIcon, MaximizeIcon, MinimizeIcon, RightArrowIcon, SettingIcon, StarFillIcon, StarIcon, UndoIcon, VolumeIcon } from '../../../../icons'
+import { appendMyBetsRoulette, resetNetProfitLoss, setRouletteRoundEnd } from '../../../../redux-store/redux-slices/Games/rouletteGame'
+import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
+import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
+import { userLogin } from '../../../../redux-store/redux/thunk/Auth/Auth'
+import { getMyBetsRoulette, placedBetRouletteGame } from '../../../../redux-store/redux/thunk/Games/rouletteGame'
+import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../../../redux-store/redux/thunk/game'
+import { getAuthToken } from '../../../../utils/common-services/cookie.services'
+import { openErrorToaster } from '../../../../utils/common-services/toaster.services'
 import {
   DEFAULT_GAME_ID,
   ROUTE_PATHS
 } from '../../../../utils/constants'
-import { getMyBetsRoulette, placedBetRouletteGame } from '../../../../redux-store/redux/thunk/Games/rouletteGame'
-import './roulette.scss'
+import { generateString, handleLiveStatsVisibilityChange, increaseByPercent, showChipsInFormat } from '../../../../utils/helper'
+import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import RouletteTable from './components/RouletteTable/index'
 import { initialStateBetDetailsMap, rouletteNumberColor } from './game-helpers/index'
-import { app } from '../../../../GamePixiLogic/Roulette/scripts/appPixi'
-import { openErrorToaster } from '../../../../utils/common-services/toaster.services'
-import { userLogin } from '../../../../redux-store/redux/thunk/Auth/Auth'
-import { startLoadingAssets } from '../../../../GamePixiLogic/Roulette/scripts/assetsLoad'
-import { AnimationIcon, BoltIcon, ClearIcon, GameIcon, GraphIcon, LeftArrowIcon, MaximizeIcon, MinimizeIcon, RightArrowIcon, SettingIcon, StarFillIcon, StarIcon, UndoIcon, VolumeIcon } from '../../../../icons'
-import { settings } from '../../../../helpers/slidersSettings'
-import 'slick-carousel/slick/slick.css'
-import 'slick-carousel/slick/slick-theme.css'
-import { appendMyBetsRoulette, resetNetProfitLoss, setRouletteRoundEnd } from '../../../../redux-store/redux-slices/Games/rouletteGame'
-import { generateString, increaseByPercent, handleLiveStatsVisibilityChange, showChipsInFormat } from '../../../../utils/helper'
-import { toggleAnimation, toggleInstantBet } from '../../../../GamePixiLogic/Roulette/scripts/gameManager'
-import GamePopup from '../../../../components/GamePopup'
-import GameRuleContent from '../../../../components/GamePopupContent/GameRuleContent'
-import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
-import { getAuthToken } from '../../../../utils/common-services/cookie.services'
-import useAsyncState from '../../../../Hooks/useAsyncState'
-import AboutCurrentGame from '../../../../components/AboutCurrentGame'
-import HighlightedBetsSection from '../../../HighlightedBetsSection'
-import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
-import WonderGirlSection from '../../../../components/WonderGirlSection'
-import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
-import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../../../redux-store/redux/thunk/game'
+import './roulette.scss'
 
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
@@ -92,7 +93,7 @@ const RouletteGame = (props) => {
   const { search } = useLocation()
   const { t } = useTranslation('rouletteGame')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const token = !!getAuthToken()
 
   const operatorId = new URLSearchParams(search).get('operator')
@@ -358,14 +359,14 @@ const RouletteGame = (props) => {
               setAutoBetStart(0)
               setIsGameRunning(false)
               dispatch(resetNetProfitLoss())
-              addToast('Stop On Profit Hit', { appearance: 'success' })
+              addToast({ message: 'Stop On Profit Hit', appearance: 'success' })
             } else if (autoBetPlaced && +autoBetConditions?.stopOnLoss && netProfitLoss < 0 && (netProfitLoss * -1) >= +autoBetConditions?.stopOnLoss) {
               setAutoBetCounter(0)
               setAutoBetPlaced(false)
               setAutoBetStart(0)
               setIsGameRunning(false)
               dispatch(resetNetProfitLoss())
-              addToast('Stop On Loss Hit', { appearance: 'success' })
+              addToast({ message: 'Stop On Loss Hit', appearance: 'success' })
             } else {
               if (autoBetCounter - 1 >= 0 || autoBetStart) handleBetPlace(newBetDetail)
               if (!autoBetStart) setAutoBetCounter((prevCount) => prevCount - 1)
@@ -500,21 +501,21 @@ const RouletteGame = (props) => {
       const realBetAmount = betAmount
 
       if (realBetAmount === 0) {
-        addToast('Please provide Bet amount', { appearance: 'error' })
+        addToast({ message: 'Please provide Bet amount', appearance: 'error' })
         setBetAmountError('Please provide Bet amount')
       } else if (realBetAmount < 0) {
-        addToast('Please provide valid Bet amount', { appearance: 'error' })
+        addToast({ message: 'Please provide valid Bet amount', appearance: 'error' })
         setBetAmountError('Please provide valid Bet amount')
       }
       if (realBetAmount > currentWallet?.amount) {
-        addToast('Insufficient balance', { appearance: 'error' })
+        addToast({ message: 'Insufficient balance', appearance: 'error' })
         setBetAmountError('Insufficient balance')
       } else {
         if (realBetAmount > rouletteGameSetting?.maxBetData) {
-          addToast(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, { appearance: 'error' })
+          addToast({ message: `Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, appearance: 'error' })
           setBetAmountError(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`)
         } else if (realBetAmount < rouletteGameSetting?.minBetData) {
-          addToast(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`, { appearance: 'error' })
+          addToast({ message: `Min bet amount of ${rouletteGameSetting?.minBetData} reached`, appearance: 'error' })
           setBetAmountError(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`)
         } else {
           const payload = {
@@ -527,7 +528,7 @@ const RouletteGame = (props) => {
             const res = await dispatch(placedBetRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet, startBetAudio }))
             if (res?.payload?.result) {
               setIsGameRunning(true)
-              if (autoBetStart && autoBetStart === MAX_AUTO_BET_LIMIT_WITHOUT_INPUT - 1) addToast(`Auto Bet Stopped, Due to Limit ${MAX_AUTO_BET_LIMIT_WITHOUT_INPUT} Achieved`, { appearance: 'error' })
+              if (autoBetStart && autoBetStart === MAX_AUTO_BET_LIMIT_WITHOUT_INPUT - 1) addToast({ message: `Auto Bet Stopped, Due to Limit ${MAX_AUTO_BET_LIMIT_WITHOUT_INPUT} Achieved`, appearance: 'error' })
             }
           } catch (e) {
             startBetAudio.stop()
@@ -541,18 +542,18 @@ const RouletteGame = (props) => {
 
   const handleAutoBetPlace = async () => {
     if (betAmount > currentWallet?.amount) {
-      addToast('Insufficient balance', { appearance: 'error' })
+      addToast({ message: 'Insufficient balance', appearance: 'error' })
       setBetAmountError(t('inSufficientBalanceWarning'))
     } else {
       // const currentCurrency = userInfo.wallet?.currency.toUpperCase()
       if (betAmount > rouletteGameSetting?.maxBetData) {
-        addToast(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, { appearance: 'error' })
+        addToast({ message: `Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, appearance: 'error' })
         setBetAmountError(
           `${t('maxBetAmount')} ${rouletteGameSetting?.maxBetData
           } ${t('limit')}`
         )
       } else if (betAmount < rouletteGameSetting?.minBetData) {
-        addToast(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`, { appearance: 'error' })
+        addToast({ message: `Min bet amount of ${rouletteGameSetting?.minBetData} reached`, appearance: 'error' })
         setBetAmountError(
           `${t('minBetAmount')} ${rouletteGameSetting?.minBetData?.toFixed(
             8
@@ -601,7 +602,7 @@ const RouletteGame = (props) => {
     setIsGameRunning(false)
     setAutoBetStart(0)
     setBetAmountError('')
-    addToast('Auto Bet Stopped', { appearance: 'success' })
+    addToast({ message: 'Auto Bet Stopped', appearance: 'success' })
   }
 
   const handleToggleInstantBet = useCallback(() => {

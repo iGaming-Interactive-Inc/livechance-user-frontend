@@ -1,16 +1,16 @@
-import React from 'react'
 import { useTranslation } from 'react-i18next'
-import { useToasts } from 'react-toast-notifications'
+
 import { useDispatch, useSelector } from 'react-redux'
-import { forgetPassword } from '../../redux-store/redux/thunk/Auth/Auth'
+import { useToast } from '../../components/CustomAddToast'
 import GamePopup from '../../components/GamePopup'
 import ForgetPasswordContent from '../../components/GamePopupContent/ForgetPasswordContent'
+import { forgetPassword } from '../../redux-store/redux/thunk/Auth/Auth'
 import { closeBootStrapModal } from '../../utils/helper'
 
 const ForgetPassword = () => {
   const { t } = useTranslation('forgetPassword')
 
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { loading } = useSelector(state => state.user)
 
   const dispatch = useDispatch()
@@ -24,7 +24,7 @@ const ForgetPassword = () => {
     if (userNameOrEmail) {
       dispatch(forgetPassword({ userNameOrEmail, addToast, onForgetPasswordSuccess }))
     } else {
-      addToast(t('resetPassword.wentWrong'), { appearance: 'error' })
+      addToast({ message: t('resetPassword.wentWrong'), appearance: 'error' })
     }
   }
 

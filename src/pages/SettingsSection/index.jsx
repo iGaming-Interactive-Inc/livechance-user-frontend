@@ -1,25 +1,26 @@
-import './settings.scss'
-import React, { useCallback, useState } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
-  faEye,
-  faCopy
+  faCopy,
+  faEye
 } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { useCallback, useState } from 'react'
+import './settings.scss'
 
-import * as yup from 'yup'
-import { useDispatch } from 'react-redux'
+import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { yupResolver } from '@hookform/resolvers/yup'
-import { useToasts } from 'react-toast-notifications'
+import { useDispatch } from 'react-redux'
+import * as yup from 'yup'
+
+import { useToast } from '../../components/CustomAddToast'
 import ErrorMessage from '../../components/ErrorMessage'
-import { changeUserPassword } from '../../redux-store/redux/thunk/Users/User'
 import { SettingMenuIcon } from '../../icons'
+import { changeUserPassword } from '../../redux-store/redux/thunk/Users/User'
 
 const SettingsSection = () => {
   const { t } = useTranslation('home')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const [showPassword, setShowPassword] = useState(false)
 
   const changePasswordSchema = yup.object().shape({

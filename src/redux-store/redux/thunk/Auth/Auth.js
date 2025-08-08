@@ -57,7 +57,7 @@ export const usersignUp = createAsyncThunk('user/signUp', async ({ userDetails, 
   try {
     const res = await signUpService(userDetails)
     thunkApi.dispatch(setLoader(false))
-    addToast('Email Verification Link Sent.', { appearance: 'success' })
+    addToast({ message: 'Email Verification Link Sent.', appearance: 'success' })
     closeBootStrapModal('#registerModal')
     window.$('#verificationLinkSent').modal('show')
 
@@ -73,7 +73,7 @@ export const usersignUp = createAsyncThunk('user/signUp', async ({ userDetails, 
     return res
   } catch (error) {
     thunkApi.dispatch(setLoader(false))
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -85,7 +85,7 @@ export const userLogout = createAsyncThunk('user/logout', async ({ history, addT
   try {
     const res = await logoutService()
     signOut()
-    addToast('User Logout Successfully', { appearance: 'success' })
+    addToast({ message: 'User Logout Successfully', appearance: 'success' })
     // if (ethereumClient) {
     //   ethereumClient.disconnect()
     // }
@@ -95,7 +95,7 @@ export const userLogout = createAsyncThunk('user/logout', async ({ history, addT
     history.push(ROUTE_PATHS.HOME)
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -107,11 +107,11 @@ export const updatePassword = createAsyncThunk('update/password', async ({ oldPa
   try {
     const res = await updatePasswordService({ oldPassword, newPassword })
     thunkApi.dispatch(setLoader(false))
-    addToast('Password has been changed successfully', { appearance: 'success' })
+    addToast({ message: 'Password has been changed successfully', appearance: 'success' })
     return res
   } catch (error) {
     thunkApi.dispatch(setLoader(false))
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -121,12 +121,12 @@ export const forgetPassword = createAsyncThunk('forget/password', async ({ userN
     thunkApi.dispatch(setLoader(true))
     const res = await forgetPasswordService({ userNameOrEmail })
     thunkApi.dispatch(setLoader(false))
-    addToast('Token has been sent to your Email, please verify', { appearance: 'success' })
+    addToast({ message: 'Token has been sent to your Email, please verify', appearance: 'success' })
     onForgetPasswordSuccess()
     return res
   } catch (error) {
     thunkApi.dispatch(setLoader(false))
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -135,13 +135,13 @@ export const VerifyPasswordToken = createAsyncThunk('verifyforget/password', asy
   try {
     const res = await forgetVerifyPasswordService(params)
     thunkApi.dispatch(setLoader(false))
-    addToast('Password has been changed', { appearance: 'success' })
+    addToast({ message: 'Password has been changed', appearance: 'success' })
     // thunkApi.dispatch(setShowLoginPopup(true))
     onResetPasswordSuccess()
     return res
   } catch (error) {
     thunkApi.dispatch(setLoader(false))
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -149,14 +149,14 @@ export const VerifyPasswordToken = createAsyncThunk('verifyforget/password', asy
 export const verifyEmail = createAsyncThunk('verifyforget/password', async ({ param, addToast, history }, thunkApi) => {
   try {
     const res = await verifyEmailService(param)
-    addToast('Email has been verified', { appearance: 'success' })
+    addToast({ message: 'Email has been verified', appearance: 'success' })
     signIn({
       token: res?.accessToken
     })
     // history.push('/')
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -164,11 +164,11 @@ export const verifyEmail = createAsyncThunk('verifyforget/password', async ({ pa
 export const updateUserEmail = createAsyncThunk('user/record-user-detail', async ({ param, addToast, reset }, thunkApi) => {
   try {
     const res = await recordUserDetails(param)
-    addToast('Early admission done.', { appearance: 'success' })
+    addToast({ message: 'Early admission done.', appearance: 'success' })
     reset()
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })

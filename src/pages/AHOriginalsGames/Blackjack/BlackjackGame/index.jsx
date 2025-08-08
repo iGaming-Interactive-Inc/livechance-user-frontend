@@ -1,29 +1,30 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import './blackjack.scss'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useToasts } from 'react-toast-notifications'
+import './blackjack.scss'
+
 import { useTranslation } from 'react-i18next'
 import { useDeepCompareEffect, useLocalStorage } from 'react-use'
-import { AnimationIcon, BoltIcon, DoubleIcon, FireIcon, GameIcon, GraphIcon, HitIcon, MaximizeIcon, MinimizeIcon, SettingIcon, SplitIcon, StandIcon, StarFillIcon, StarIcon, VolumeIcon } from '../../../../icons'
-import BlackJackContainer from './BlackjackContainer'
-import { doubleBetBlackjackGame, getMyBlackJackTransactions, hitBetBlackjackGame, placeInsuranceBlackjackGame, placedBetBlackjackGame, splitBetBlackjackGame, standBetBlackjackGame, unfinishedBetBlackjackGame, updateCurrentStatusBlackjackGame } from '../../../../redux-store/redux/thunk/Games/blackjack'
-import { Hit, Stand, addTextToCardTotal, highlight, lateEntryCall, resetGame, showCard, split, start, toggleAnimation, toggleInstantBet, removeHighlight, splitServing, setVolume } from '../../../../GamePixiLogic/Blackjack/scripts/gameManager'
-import { CARD_DECK_MAPPING } from './constant'
-import { delay, generateString, getCardPoints, handleLiveStatsVisibilityChange } from '../../../../utils/helper'
-import { getAuthToken } from '../../../../utils/common-services/cookie.services'
-import HighlightedBetsSection from '../../../HighlightedBetsSection'
-import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
-import GamePopup from '../../../../components/GamePopup'
-import EnableMaxBet from '../../../../components/GamePopupContent/EnableMaxBet'
-import GameRuleContent from '../../../../components/GamePopupContent/BlackjackGameRuleContent'
-import HotKeysContent from '../../../../components/GamePopupContent/HotKeysContent'
-import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
-import { resetUnfinishedBet, setUpdateMyBet } from '../../../../redux-store/redux-slices/Games/blackjack'
 import AboutCurrentGame from '../../../../components/AboutCurrentGame'
+import { useToast } from '../../../../components/CustomAddToast'
+import GamePopup from '../../../../components/GamePopup'
+import GameRuleContent from '../../../../components/GamePopupContent/BlackjackGameRuleContent'
+import EnableMaxBet from '../../../../components/GamePopupContent/EnableMaxBet'
+import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
+import HotKeysContent from '../../../../components/GamePopupContent/HotKeysContent'
 import WonderGirlSection from '../../../../components/WonderGirlSection'
+import { Hit, Stand, addTextToCardTotal, highlight, lateEntryCall, removeHighlight, resetGame, setVolume, showCard, split, splitServing, start, toggleAnimation, toggleInstantBet } from '../../../../GamePixiLogic/Blackjack/scripts/gameManager'
+import { AnimationIcon, BoltIcon, DoubleIcon, FireIcon, GameIcon, GraphIcon, HitIcon, MaximizeIcon, MinimizeIcon, SettingIcon, SplitIcon, StandIcon, StarFillIcon, StarIcon, VolumeIcon } from '../../../../icons'
+import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
+import { resetUnfinishedBet, setUpdateMyBet } from '../../../../redux-store/redux-slices/Games/blackjack'
 import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
 import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../../../redux-store/redux/thunk/game'
+import { doubleBetBlackjackGame, getMyBlackJackTransactions, hitBetBlackjackGame, placeInsuranceBlackjackGame, placedBetBlackjackGame, splitBetBlackjackGame, standBetBlackjackGame, unfinishedBetBlackjackGame, updateCurrentStatusBlackjackGame } from '../../../../redux-store/redux/thunk/Games/blackjack'
+import { getAuthToken } from '../../../../utils/common-services/cookie.services'
 import { DEFAULT_GAME_ID } from '../../../../utils/constants'
+import { delay, generateString, getCardPoints, handleLiveStatsVisibilityChange } from '../../../../utils/helper'
+import HighlightedBetsSection from '../../../HighlightedBetsSection'
+import BlackJackContainer from './BlackjackContainer'
+import { CARD_DECK_MAPPING } from './constant'
 
 const cardPointsText = (aceCardPoint, cardPoint) => aceCardPoint === cardPoint ? `${cardPoint}` : `${aceCardPoint}, ${cardPoint}`
 const defaultLateDeck = { dealer: [], player: [], splitLeft: [], splitRight: [] }
@@ -33,7 +34,7 @@ const BlackjackGame = () => {
   const { t } = useTranslation('blackJackGame')
   const dispatch = useDispatch()
   // const history = useHistory()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const token = !!getAuthToken()
 
   const [betAmount, setBetAmount] = useState('0.00000000') // for bet amount

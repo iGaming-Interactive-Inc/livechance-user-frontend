@@ -6,15 +6,16 @@ import { useDispatch, useSelector } from 'react-redux'
 import * as yup from 'yup'
 import ErrorMessage from '../../components/ErrorMessage'
 import Loader from '../../components/Loader'
-import { LOADER } from '../../utils/constants'
 import { createPartner } from '../../redux-store/redux/thunk/Users/User'
-import { useToasts } from 'react-toast-notifications'
+import { LOADER } from '../../utils/constants'
+
+import { useToast } from '../../components/CustomAddToast'
 
 const PartnerProgramForm = ({ selectedTab, currentTab }) => {
   const dispatch = useDispatch()
   const { loading } = useSelector((state) => state.user)
   const { t } = useTranslation('partnerProgram')
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   useEffect(() => {
     // Add the class to the body when the component mounts

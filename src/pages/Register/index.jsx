@@ -1,13 +1,14 @@
-import React, { useCallback } from 'react'
+import { useCallback } from 'react'
 // import { useTranslation } from 'react-i18next'
-import { useToasts } from 'react-toast-notifications'
-import { useHistory } from 'react-router-dom'
+
 import { useDispatch, useSelector } from 'react-redux'
+import { useHistory } from 'react-router-dom'
 import { useLocation } from 'react-use'
-import { usersignUp } from '../../redux-store/redux/thunk/Auth/Auth'
-import { setLoader } from '../../redux-store/redux-slices/Users/user'
+import { useToast } from '../../components/CustomAddToast'
 import GamePopup from '../../components/GamePopup'
 import RegisterPopupContent from '../../components/GamePopupContent/RegisterPopupContent'
+import { setLoader } from '../../redux-store/redux-slices/Users/user'
+import { usersignUp } from '../../redux-store/redux/thunk/Auth/Auth'
 import { closeBootStrapModal } from '../../utils/helper'
 import './register.scss'
 
@@ -20,7 +21,7 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
   const { loading } = useSelector(state => state.user)
   const { siteInfo } = useSelector(state => state.gameSetting)
 
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   const handleRegisterSubmit = useCallback(async (userDetails, reset) => {
     console.log('✌️userDetails --->', userDetails)
@@ -41,7 +42,7 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
       )
     } catch (e) {
       console.log('✌️e --->', e)
-      addToast(e.message, { appearance: 'error' })
+      addToast({ message: e.message, appearance: 'error' })
     }
   }, [affiliateCode, addToast])
 

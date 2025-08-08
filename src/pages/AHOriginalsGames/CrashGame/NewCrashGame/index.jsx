@@ -1,37 +1,38 @@
-import React, { useState, lazy, useEffect, useRef, useMemo, useCallback, memo } from 'react'
-import currencyList from '../../../../utils/currency.json'
+import { lazy, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useHistory } from 'react-router-dom'
-import { useToasts } from 'react-toast-notifications'
-import { useDeepCompareEffect, useLocalStorage } from 'react-use'
-import { useSelector, useDispatch } from 'react-redux'
-import { useTranslation } from 'react-i18next'
+import currencyList from '../../../../utils/currency.json'
+
 import { Howl } from 'howler'
-import { isMobile } from 'react-device-detect'
 import Tooltip from 'rc-tooltip'
-import ErrorMessage from '../../../../components/ErrorMessage'
-import { setRedirectToAfterLogin } from '../../../../redux-store/redux-slices/Users/user'
-import loginState from '../../../../utils/userSession'
-import { BET_RESULT, DEFAULT_GAME_ID, MAX_BET_COUNT, MAX_INCREASED_BY_PERCENTAGE, MIN_PAYOUT, ROUTE_PATHS } from '../../../../utils/constants/index'
-import { cancelCrashBet, escapeCrashBet, getAllRoundHistory, placedBetCrashGame } from '../../../../redux-store/redux/thunk/Games/crashGame'
-import { blockInvalidChar, blockInvalidCharWithDecimal, cryptoToFiat } from '../../../../utils/helper'
-import { setPlacedCrashBetId, setRoundBetResult } from '../../../../redux-store/redux-slices/Games/crashGame'
-import GameSettingsFooter from '../../../GameSettingFooter'
-import { assetsLoaded, startLoadingAssets } from '../../../../GamePixiLogic/CrashGame/scripts/assetsLoad'
-import { setShowSideNav } from '../../../../redux-store/redux-slices/settings'
-import { createCashout } from '../../../../GamePixiLogic/CrashGame/scripts/gameManager'
 import 'rc-tooltip/assets/bootstrap_white.css'
-import './crashGame.scss'
-import CrashGamePlacedBets from '../CrashGamePlacedBets'
-import { setLiveStatsData } from '../../../../redux-store/redux-slices/games'
-import GamePopup from '../../../../components/GamePopup'
-import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
-import HighlightedBetsSection from '../../../HighlightedBetsSection'
+import { isMobile } from 'react-device-detect'
+import { useTranslation } from 'react-i18next'
+import { useDispatch, useSelector } from 'react-redux'
+import { useDeepCompareEffect, useLocalStorage } from 'react-use'
 import AboutCurrentGame from '../../../../components/AboutCurrentGame'
-import useAsyncState from '../../../../Hooks/useAsyncState'
+import { useToast } from '../../../../components/CustomAddToast'
+import ErrorMessage from '../../../../components/ErrorMessage'
+import GamePopup from '../../../../components/GamePopup'
 import EnableMaxBet from '../../../../components/GamePopupContent/EnableMaxBet'
-import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
-import useCrashGameSocketNameSpace from './socket/useCrashGameSocketNameSpace'
+import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
 import GameRuleContent from '../../../../components/GamePopupContent/GameRuleContent'
+import { assetsLoaded, startLoadingAssets } from '../../../../GamePixiLogic/CrashGame/scripts/assetsLoad'
+import { createCashout } from '../../../../GamePixiLogic/CrashGame/scripts/gameManager'
+import useAsyncState from '../../../../Hooks/useAsyncState'
+import { setLiveStatsData } from '../../../../redux-store/redux-slices/games'
+import { setPlacedCrashBetId, setRoundBetResult } from '../../../../redux-store/redux-slices/Games/crashGame'
+import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
+import { setShowSideNav } from '../../../../redux-store/redux-slices/settings'
+import { setRedirectToAfterLogin } from '../../../../redux-store/redux-slices/Users/user'
+import { cancelCrashBet, escapeCrashBet, getAllRoundHistory, placedBetCrashGame } from '../../../../redux-store/redux/thunk/Games/crashGame'
+import { BET_RESULT, DEFAULT_GAME_ID, MAX_BET_COUNT, MAX_INCREASED_BY_PERCENTAGE, MIN_PAYOUT, ROUTE_PATHS } from '../../../../utils/constants/index'
+import { blockInvalidChar, blockInvalidCharWithDecimal, cryptoToFiat } from '../../../../utils/helper'
+import loginState from '../../../../utils/userSession'
+import GameSettingsFooter from '../../../GameSettingFooter'
+import HighlightedBetsSection from '../../../HighlightedBetsSection'
+import CrashGamePlacedBets from '../CrashGamePlacedBets'
+import './crashGame.scss'
+import useCrashGameSocketNameSpace from './socket/useCrashGameSocketNameSpace'
 
 // const CrashGameAllBets = lazy(() => import('../AllBets/index'))
 const CrashGameResultSection = lazy(() => import('../CrashGameResultSection'))
@@ -57,7 +58,7 @@ const CrashGame = () => {
   } = useCrashGameSocketNameSpace()
   const history = useHistory()
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { t } = useTranslation('crashGame')
   const isDemoGame = !!window?.location?.pathname?.match('/demo')
 
@@ -368,7 +369,7 @@ const CrashGame = () => {
     try {
       dispatch(cancelCrashBet({ addToast }))
     } catch (e) {
-      addToast(e.message, { appearance: 'error' })
+      addToast({ message: e.message, appearance: 'error' })
     }
   }
 
@@ -376,7 +377,7 @@ const CrashGame = () => {
     try {
       dispatch(escapeCrashBet({ addToast }))
     } catch (e) {
-      addToast(e.message, { appearance: 'error' })
+      addToast({ message: e.message, appearance: 'error' })
     }
   }
 
@@ -435,7 +436,7 @@ const CrashGame = () => {
   //       dispatch(setDemoTargetPayout(Number(targetPayout)))
   //       const updatedDemoWallet = demoWallet - Number(realBetAmount)
   //       dispatch(setDemoWallet(updatedDemoWallet))
-  //       addToast(('Bet Placed  successfully'), { appearance: 'success' })
+  //       addToast({message: ('Bet Placed  successfully'), appearance: 'success' })
   //       setPlaceBetInAdvance(false)
   //     }
   //   }
@@ -446,7 +447,7 @@ const CrashGame = () => {
       setBetPlaceDisabled(false)
       setRollOverCount(0)
       setAutoBetStart(0)
-      addToast(t('messages.placeBetWarning'), { appearance: 'error' })
+      addToast({ message: t('messages.placeBetWarning'), appearance: 'error' })
       return
     }
     const realBetAmount = betAmount
@@ -486,7 +487,7 @@ const CrashGame = () => {
             dispatch(placedBetCrashGame({ payload, addToast }))
             if (rollOverCount !== 0) setAutoBetCounter(prevCount => prevCount + 1)
           } catch (e) {
-            addToast(e.message, { appearance: 'error' })
+            addToast({ message: e.message, appearance: 'error' })
             setBetPlaceDisabled(false)
             setRollOverCount(0)
             setIsBetAmountIncreased(false)
@@ -525,7 +526,7 @@ const CrashGame = () => {
           if (autoBetStart) setAutoBetStart(prev => prev + 1)
           dispatch(placedBetCrashGame({ payload, addToast }))
         } catch (e) {
-          addToast(e.message, { appearance: 'error' })
+          addToast({ message: e.message, appearance: 'error' })
           setBetPlaceDisabled(false)
           setRollOverCount(0)
           setAutoBetCounter(0)
@@ -626,7 +627,7 @@ const CrashGame = () => {
     setAutoBetStopAmountOnProfit(0)
     setAutoBetStopAmountOnLoss(0)
     autoBetProfitRef.current = 0
-    addToast(t('messages.autoBetFinish'), { appearance: 'success' })
+    addToast({ message: t('messages.autoBetFinish'), appearance: 'success' })
   }
 
   let currencyListMapObj = {}

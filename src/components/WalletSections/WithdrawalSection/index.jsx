@@ -1,17 +1,18 @@
-import React, { memo, useEffect, useState } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faAngleDown
 } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { yupResolver } from '@hookform/resolvers/yup'
-import * as yup from 'yup'
+import { memo, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useDispatch } from 'react-redux'
-import { useToasts } from 'react-toast-notifications'
-import ErrorMessage from '../../ErrorMessage'
+import * as yup from 'yup'
+
 import { withdrawRequest } from '../../../redux-store/redux/thunk/Users/User'
-import Loader from '../../Loader'
 import { LOADER } from '../../../utils/constants'
+import { useToast } from '../../CustomAddToast'
+import ErrorMessage from '../../ErrorMessage'
+import Loader from '../../Loader'
 import { CryptoNetworkList, CryptoWalletNetworks } from '../constant'
 
 const WithdrawSection = ({
@@ -20,7 +21,7 @@ const WithdrawSection = ({
   selectedNetwork
 }) => {
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   const [withdrawLoading, setWithdrawLoading] = useState(false)
   const [currencyValue, setCurrencyValue] = useState(null)

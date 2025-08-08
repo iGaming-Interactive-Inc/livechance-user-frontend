@@ -1,20 +1,21 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import './feedback.scss'
 // import './style.css'
 
-import { useDispatch, useSelector } from 'react-redux'
-import { useForm } from 'react-hook-form'
-import * as yup from 'yup'
-import { yupResolver } from '@hookform/resolvers/yup'
-import { useTranslation } from 'react-i18next'
-import ErrorMessage from '../../components/ErrorMessage'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faStar as solidStar } from '@fortawesome/free-solid-svg-icons'
 import { faStar as regularStar } from '@fortawesome/free-regular-svg-icons'
+import { faStar as solidStar } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { yupResolver } from '@hookform/resolvers/yup'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { useDispatch, useSelector } from 'react-redux'
+import * as yup from 'yup'
+import ErrorMessage from '../../components/ErrorMessage'
 import Loader from '../../components/Loader'
-import { LOADER } from '../../utils/constants'
 import { userFeedBack } from '../../redux-store/redux/thunk/Users/User'
-import { useToasts } from 'react-toast-notifications'
+import { LOADER } from '../../utils/constants'
+
+import { useToast } from '../../components/CustomAddToast'
 
 const UserFeedBackPage = () => {
   const dispatch = useDispatch()
@@ -22,7 +23,7 @@ const UserFeedBackPage = () => {
   const [rating, setRating] = useState(0)
   const [hover, setHover] = useState(0)
   const { t } = useTranslation('feedback')
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   useEffect(() => {
     // Add the class to the body when the component mounts

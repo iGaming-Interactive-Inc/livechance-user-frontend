@@ -1,14 +1,16 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
-import { useToasts } from 'react-toast-notifications'
-import { loginWithOtp } from '../../redux-store/redux/thunk/Users/User'
+
+import { useToast } from '../../components/CustomAddToast'
 import { setLoader, showLoginOtpHandle } from '../../redux-store/redux-slices/Users/user'
+import { loginWithOtp } from '../../redux-store/redux/thunk/Users/User'
+
 const LoginOtpPopUp = ({ showPopup, handleClose }) => {
   const { loginData } = useSelector(state => state.authSlice)
   const [enterCode, setEnterCode] = useState(null)
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { t } = useTranslation()
 
   return (

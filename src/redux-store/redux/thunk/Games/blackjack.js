@@ -5,10 +5,10 @@ export const placedBetBlackjackGame = createAsyncThunk('blackjack-game/place-bet
   try {
     const res = await blackJackGamePlaceBet(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    addToast(('Bet Placed Successfully'), { appearance: 'success' })
+    addToast({ message: ('Bet Placed Successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -17,10 +17,10 @@ export const hitBetBlackjackGame = createAsyncThunk('blackjack-game/hit-bet-blac
   try {
     const res = await blackJackGameHitBet(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -29,10 +29,10 @@ export const standBetBlackjackGame = createAsyncThunk('blackjack-game/stand-bet-
   try {
     const res = await blackJackGameStandBet(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -41,10 +41,10 @@ export const splitBetBlackjackGame = createAsyncThunk('blackjack-game/split-bet-
   try {
     const res = await blackJackGameSplitBet(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -53,10 +53,10 @@ export const doubleBetBlackjackGame = createAsyncThunk('blackjack-game/double-be
   try {
     const res = await blackJackGameDoubleBet(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -65,10 +65,10 @@ export const betListBlackjackGame = createAsyncThunk('blackjack-game/double-bet-
   try {
     const res = await getBlackJackGameBetHistory(params)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -77,10 +77,10 @@ export const unfinishedBetBlackjackGame = createAsyncThunk('blackjack-game/unfin
   try {
     const res = await blackJackUnfinishedBet()
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -89,10 +89,10 @@ export const placeInsuranceBlackjackGame = createAsyncThunk('blackjack-game/plac
   try {
     const res = await blackJackPlaceInsuranceBet(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -101,10 +101,10 @@ export const updateCurrentStatusBlackjackGame = createAsyncThunk('blackjack-game
   try {
     const res = await blackJackUpdateCurrentHandStatus(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -113,10 +113,10 @@ export const checkFairnessBlackjackGame = createAsyncThunk('blackjack-game/check
   try {
     const res = await blackJackCheckFairness(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })

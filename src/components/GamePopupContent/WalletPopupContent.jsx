@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useState } from 'react'
 import { useSelector } from 'react-redux'
 // import { useHistory } from 'react-router-dom'
-// import { useToasts } from 'react-toast-notifications'
+
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 // import { ROUTE_PATHS } from '../../utils/constants'
 import { cryptoToFiat } from '../../utils/helper'
@@ -31,7 +31,7 @@ const convertReducer = (state, action) => {
 
 const WalletPopupContent = ({ setWalletPopup }) => {
   // const history = useHistory()
-  // const { addToast } = useToasts()
+  // const { addToast } = useToast()
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const { user, selectedWallet } = useSelector((state) => state.user)
   // const primaryCurrency = useMemo(() => allCurrencies?.find((currency) => currency?.primary)?.code || 'USD', [allCurrencies])
@@ -101,7 +101,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
   // }
 
   // const statusHandler = () => {
-  //   addToast('KYC must be completed', { appearance: 'error' })
+  //   addToast({message: 'KYC must be completed', appearance: 'error' })
   //   history.push(ROUTE_PATHS.KYC)
   //   setWalletPopup(true)
   // }

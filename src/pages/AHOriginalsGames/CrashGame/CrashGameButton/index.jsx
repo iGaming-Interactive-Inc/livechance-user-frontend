@@ -1,5 +1,5 @@
 import React, { useState, memo, useEffect } from 'react'
-// import { useToasts } from 'react-toast-notifications'
+
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 // import { setDemoBetAmount, setDemoBetPlaced, setDemoTargetPayout } from '../../redux-store/redux-slices/Games/demoCrashGame'
@@ -95,7 +95,7 @@ const CrashGameButton = props => {
       //   handleDemoBetPlace()
       //   setShowCancelBet(true)
       //   // Warning message for user signin
-      //   // addToast(t('messages.placeBetWarning'), { appearance: 'warning' })
+      //   // addToast({message: t('messages.placeBetWarning'), appearance: 'warning' })
       // }
       if (!gameTimerRunning) {
         setPlaceBetInAdvance(true)
@@ -129,7 +129,7 @@ const CrashGameButton = props => {
   //     dispatch(setDemoTargetPayout(0))
   //     setDisableInput(false)
   //     setShowCancelBet(false)
-  //     addToast(('Bet cancelled  successfully'), { appearance: 'success' })
+  //     addToast({message: ('Bet cancelled  successfully'), appearance: 'success' })
   //   }
   //   if (isDemoGame && placeBetInAdvance) {
   //     setPlaceBetInAdvance(false)
@@ -151,7 +151,7 @@ const CrashGameButton = props => {
   //   dispatch(setDemoBetAmount(0))
   //   dispatch(setDemoTargetPayout(0))
   //   createCashout(demoMultiplier)
-  //   addToast(('Player escaped  successfully'), { appearance: 'success' })
+  //   addToast({message: ('Player escaped  successfully'), appearance: 'success' })
   // }
 
   useEffect(() => {

@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import 'react-phone-input-2/lib/style.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { MIN_WITHDRAW_AMOUNT } from '../../../utils/constants'
 import WithdrawCard from '../../../components/WithdrawCard'
 import { getWithdrawRequest } from '../../../redux-store/redux/thunk/Users/User'
-import { useToasts } from 'react-toast-notifications'
+import { MIN_WITHDRAW_AMOUNT } from '../../../utils/constants'
+
 import { useTranslation } from 'react-i18next'
+import { useToast } from '../../../components/CustomAddToast'
 
 const WithdrawSection = () => {
   const { user } = useSelector((state) => state.user)
@@ -16,12 +17,12 @@ const WithdrawSection = () => {
   const [withdrawRequestData, setWithdrawRequestData] = useState(null)
   const { t } = useTranslation('transaction')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   useEffect(() => {
     // Refetch user and history data after withdraw placed
     if (withdrawRequestData?.status === 'pending') {
-      addToast(t('withdraw.withdrawPending'), { appearance: 'success' })
+      addToast({ message: t('withdraw.withdrawPending'), appearance: 'success' })
       setWithdrawAmount('')
       setWithdrawAddress('')
     }
@@ -41,19 +42,19 @@ const WithdrawSection = () => {
               // dispatch(setLoader(true))
               dispatch(getWithdrawRequest({ params, addToast, setWithdrawRequestData }))
             } catch (e) {
-              addToast(e.message, { appearance: 'error' })
+              addToast({ message: e.message, appearance: 'error' })
             }
           } else {
-            addToast(t('withdraw.minAmount', { min: MIN_WITHDRAW_AMOUNT }), { appearance: 'error' })
+            addToast({ message: t('withdraw.minAmount', { min: MIN_WITHDRAW_AMOUNT }), appearance: 'error' })
           }
         } else {
-          addToast(t('withdraw.noBalance'), { appearance: 'error' })
+          addToast({ message: t('withdraw.noBalance'), appearance: 'error' })
         }
       } else {
-        addToast(t('withdraw.enterFields'), { appearance: 'error' })
+        addToast({ message: t('withdraw.enterFields'), appearance: 'error' })
       }
     } else {
-      addToast(t('withdraw.selectWallet'), { appearance: 'error' })
+      addToast({ message: t('withdraw.selectWallet'), appearance: 'error' })
     }
   }
 

@@ -1,16 +1,17 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useToasts } from 'react-toast-notifications'
+
 import { sortBy } from 'lodash'
 import { useDispatch, useSelector } from 'react-redux'
-import currencyList from '../../utils/currency.json'
-import { PAGINATION_LIMIT_FOR_ALL_BETS, TAB_SELECTION, BET_RESULT, LOADER } from '../../utils/constants'
-import { getUserPlacedBets } from '../../redux-store/redux/thunk/Users/User'
-import CrashGamePlacedBets from '../CrashGamePlacedBets'
-import { setTransactions } from '../../redux-store/redux-slices/Users/user'
-import { setCurrentRoundId, setPlacedBetsData } from '../../redux-store/redux-slices/Games/crashGame'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
+import { useToast } from '../../../components/CustomAddToast'
 import Loader from '../../components/Loader'
+import { setCurrentRoundId, setPlacedBetsData } from '../../redux-store/redux-slices/Games/crashGame'
+import { setTransactions } from '../../redux-store/redux-slices/Users/user'
+import { getUserPlacedBets } from '../../redux-store/redux/thunk/Users/User'
+import { getAuthToken } from '../../utils/common-services/cookie.services'
+import { BET_RESULT, LOADER, PAGINATION_LIMIT_FOR_ALL_BETS, TAB_SELECTION } from '../../utils/constants'
+import currencyList from '../../utils/currency.json'
+import CrashGamePlacedBets from '../CrashGamePlacedBets'
 
 const CrashGameAllBets = (props) => {
   const { t } = useTranslation('transaction')
@@ -25,7 +26,7 @@ const CrashGameAllBets = (props) => {
   const { transactions, user, transactionLoading, currentRoundId } = useSelector((state) => state.user)
   const { diceBetHistory } = useSelector((state) => state?.diceGame)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   const fetchAllBetsData = (offset) => {
     dispatch(getUserPlacedBets({

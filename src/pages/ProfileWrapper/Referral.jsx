@@ -1,13 +1,14 @@
-import React, { memo, useEffect } from 'react'
+import { memo, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { copyToClipboard } from '../../utils/helper'
-import { useToasts } from 'react-toast-notifications'
+
 import { useTranslation } from 'react-i18next'
+import { useToast } from '../../components/CustomAddToast'
 import { generateReferralCode } from '../../redux-store/redux/thunk/Users/User'
 
 function Referral (props) {
   const { user } = useSelector((state) => state.user)
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { t } = useTranslation('transaction')
   const dispatch = useDispatch()
   useEffect(() => {
@@ -19,9 +20,9 @@ function Referral (props) {
 
   const handleCopyCode = (e) => {
     const isCopySuccessfull = copyToClipboard(`${window.location.origin}/signUp?referral=${user?.referralCode}`)
-    if (!isCopySuccessfull) return addToast(t('deposit.copyNotSupported'), { appearance: 'error' })
+    if (!isCopySuccessfull) return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' })
 
-    addToast(t('deposit.copied'), { appearance: 'success' })
+    addToast({ message: t('deposit.copied'), appearance: 'success' })
     return null
   }
 

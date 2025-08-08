@@ -1,24 +1,25 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import 'react-phone-input-2/lib/style.css'
 import { useDispatch, useSelector } from 'react-redux'
 import currencyList from '../../../utils/currency.json'
-import { useToasts } from 'react-toast-notifications'
+
 import QRCode from 'qrcode.react'
-import { copyToClipboard } from '../../../utils/helper'
 import { useTranslation } from 'react-i18next'
+import { useToast } from '../../../components/CustomAddToast'
 import { generateWalletAddress } from '../../../redux-store/redux/thunk/Users/User'
+import { copyToClipboard } from '../../../utils/helper'
 
 const DepositSection = () => {
   const { user, selectedWallet } = useSelector(state => state.user)
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const dispatch = useDispatch()
   const { t } = useTranslation('transaction')
 
   const handleCopyCode = e => {
     const isCopySuccessfull = copyToClipboard(e)
-    if (!isCopySuccessfull) { return addToast(t('deposit.copyNotSupported'), { appearance: 'error' }) }
+    if (!isCopySuccessfull) { return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' }) }
 
-    addToast(t('deposit.copied'), { appearance: 'success' })
+    addToast({ message: t('deposit.copied'), appearance: 'success' })
     return null
   }
 

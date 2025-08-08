@@ -1,20 +1,21 @@
-import React, { useEffect } from 'react'
+import { yupResolver } from '@hookform/resolvers/yup'
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
-import { yupResolver } from '@hookform/resolvers/yup'
-import { useToasts } from 'react-toast-notifications'
+
 import { useDispatch, useSelector } from 'react-redux'
 // import { useLocation, useHistory } from 'react-router-dom'
+import { useToast } from '../../../components/CustomAddToast'
 import ErrorMessage from '../../../components/ErrorMessage'
-import { depositAmountRequest } from '../../../redux-store/redux/thunk/Users/User'
 import Loader from '../../../components/Loader'
-import { LOADER } from '../../../utils/constants'
 import { setDepositData } from '../../../redux-store/redux-slices/walletSlice'
+import { depositAmountRequest } from '../../../redux-store/redux/thunk/Users/User'
+import { LOADER } from '../../../utils/constants'
 
 export const Deposit = ({ setShowWalletPopup }) => {
   const dispatch = useDispatch()
   const { depositData, loading } = useSelector(state => state.wallet)
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const schema = yup.object().shape({
     amount: yup.number()
       .typeError('Amount is required')

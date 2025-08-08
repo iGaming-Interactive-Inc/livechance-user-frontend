@@ -1,18 +1,19 @@
-import React, { memo, useEffect, useState } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { useDispatch, useSelector } from 'react-redux'
-import QRCode from 'qrcode.react'
 import {
   faAngleDown,
   // faUpload,
   faCopy
 } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import QRCode from 'qrcode.react'
+import { memo, useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { generateWalletAddress } from '../../../redux-store/redux/thunk/Users/User'
 import { copyToClipboard } from '../../../utils/helper'
-import { useToasts } from 'react-toast-notifications'
+
 import { useTranslation } from 'react-i18next'
-import Loader from '../../Loader'
 import { LOADER } from '../../../utils/constants'
+import { useToast } from '../../CustomAddToast'
+import Loader from '../../Loader'
 import { CryptoNetworkList, CryptoWalletNetworks } from '../constant'
 
 const DepositSection = ({
@@ -30,7 +31,7 @@ const DepositSection = ({
 }) => {
   const { user } = useSelector((state) => state.user)
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { t } = useTranslation('transaction')
   const [addressLoading, setAddressLoading] = useState(false)
   const [cryptoNetworkAddress, setCryptoNetworkAddress] = useState(null)
@@ -53,19 +54,19 @@ const DepositSection = ({
   const handleCopyCode = (value) => {
     const isCopySuccessfull = copyToClipboard(value)
     if (!isCopySuccessfull) {
-      return addToast(t('deposit.copyNotSupported'), { appearance: 'error' })
+      return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' })
     }
 
-    addToast(t('deposit.copied'), { appearance: 'success' })
+    addToast({ message: t('deposit.copied'), appearance: 'success' })
     return null
   }
 
   const generateAddress = async (wallet, currentNetwork) => {
     // if (conversionState?.fiatAmount < 10) {
-    //   return addToast('Minimum deposit amount is $10!!!', { appearance: 'error' })
+    //   return addToast({message: 'Minimum deposit amount is $10!!!', appearance: 'error' })
     // }
     if (selectedWallet?.amount < conversionState?.fiatAmount) {
-      return addToast('Insufficient Balance!!!', { appearance: 'error' })
+      return addToast({ message: 'Insufficient Balance!!!', appearance: 'error' })
     }
     if (!currentNetwork?.walletAddress) {
       setAddressLoading(true)

@@ -1,36 +1,37 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Howl } from 'howler'
-import { useSelector, useDispatch } from 'react-redux'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { useLocalStorage, usePrevious } from 'react-use'
-import { useToasts } from 'react-toast-notifications'
-import { useTranslation } from 'react-i18next'
-import Tooltip from 'rc-tooltip'
 
+import Tooltip from 'rc-tooltip'
+import { useTranslation } from 'react-i18next'
+
+import 'rc-tooltip/assets/bootstrap_white.css'
+import AboutCurrentGame from '../../../components/AboutCurrentGame'
+import { useToast } from '../../../components/CustomAddToast'
+import GamePopup from '../../../components/GamePopup'
+import EnableMaxBet from '../../../components/GamePopupContent/EnableMaxBet'
+import FairnessContent from '../../../components/GamePopupContent/FairnessContent'
+import GameRuleContent from '../../../components/GamePopupContent/GameRuleContent'
+import { resetDiceGameResult, setDiceBetHistory, setDiceLossCount, setDiceWinsCount, setProfit, setWagered } from '../../../redux-store/redux-slices/Games/diceGame'
 import { setGameWiseSounds, setIsDemoGame, setNewSeed } from '../../../redux-store/redux-slices/gameSetting'
+import { setShowSideNav } from '../../../redux-store/redux-slices/settings'
+import { setDiceStrategyResultArray, setLoseStreakCount, setResetShouldDo, setShouldDo, setStrategyBetCount, setStrategyLoseCount, setStrategyWinCount, setWinStreakCount } from '../../../redux-store/redux-slices/strategy'
 import {
   diceGamePlacedBet,
   getAllCustomFavouriteGames,
   getDiceGameBetRecord
 } from '../../../redux-store/redux/thunk/Games/diceGame'
-import DiceGameResultSection from './DiceGameResultSection'
-import { resetDiceGameResult, setDiceBetHistory, setDiceLossCount, setDiceWinsCount, setProfit, setWagered } from '../../../redux-store/redux-slices/Games/diceGame'
-import 'rc-tooltip/assets/bootstrap_white.css'
-import { BET_RESULT, BET_MODES, DEFAULT_GAME_ID } from '../../../utils/constants'
-import './DiceGame.scss'
 import { getAuthToken } from '../../../utils/common-services/cookie.services'
-import { BetSidebar } from './components/BetSidebar/BetSidebar'
-import GameSettingsFooter from '../../GameSettingFooter'
-import BetConditionModal, { BET_TYPE, CONDITIONS } from './components/BetSidebar/BetConditionModal/BetConditionModal'
-import { setDiceStrategyResultArray, setLoseStreakCount, setResetShouldDo, setShouldDo, setStrategyBetCount, setStrategyLoseCount, setStrategyWinCount, setWinStreakCount } from '../../../redux-store/redux-slices/strategy'
-import { setShowSideNav } from '../../../redux-store/redux-slices/settings'
-import AboutCurrentGame from '../../../components/AboutCurrentGame'
-import HighlightedBetsSection from '../../HighlightedBetsSection'
-import GamePopup from '../../../components/GamePopup'
-import FairnessContent from '../../../components/GamePopupContent/FairnessContent'
-import DiceSlider from './components/DiceSlider'
-import EnableMaxBet from '../../../components/GamePopupContent/EnableMaxBet'
+import { BET_MODES, BET_RESULT, DEFAULT_GAME_ID } from '../../../utils/constants'
 import { delayWithId } from '../../../utils/helper'
-import GameRuleContent from '../../../components/GamePopupContent/GameRuleContent'
+import GameSettingsFooter from '../../GameSettingFooter'
+import HighlightedBetsSection from '../../HighlightedBetsSection'
+import BetConditionModal, { BET_TYPE, CONDITIONS } from './components/BetSidebar/BetConditionModal/BetConditionModal'
+import { BetSidebar } from './components/BetSidebar/BetSidebar'
+import DiceSlider from './components/DiceSlider'
+import './DiceGame.scss'
+import DiceGameResultSection from './DiceGameResultSection'
 // import { delay } from '../../utils/helper'
 
 function debounce (func, wait) {
@@ -53,7 +54,7 @@ const gameName = 'dice'
 
 const DiceGame = () => {
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { t } = useTranslation('diceGame')
   const isDemoGame = !!window?.location?.pathname?.match('/demo')
   const isLoggedIn = getAuthToken()
@@ -620,7 +621,7 @@ const DiceGame = () => {
     if (isDemoGame) {
       const demoWalletBalance = parseFloat(demoWallet)
       if (betAmount > demoWalletBalance) {
-        addToast(t('messages.noBalance'), { appearance: 'error' })
+        addToast({ message: t('messages.noBalance'), appearance: 'error' })
         return
       }
     }
@@ -648,7 +649,7 @@ const DiceGame = () => {
 
   const handleAutoBet = () => {
     setIsGameRunning(true)
-    addToast(t('messages.autoBetStart'), { appearance: 'success' })
+    addToast({ message: t('messages.autoBetStart'), appearance: 'success' })
     setAutoBetStarted(true)
     // betCount && setBetCount((prev) => --prev)
     if (betCount >= 0) setAutoBetStart(prev => prev + 1)
@@ -657,7 +658,7 @@ const DiceGame = () => {
 
   const handleCancelAutoBet = () => {
     setIsGameRunning(false)
-    addToast(t('messages.autoBetEnd'), { appearance: 'success' })
+    addToast({ message: t('messages.autoBetEnd'), appearance: 'success' })
     clearTimeout(timeoutId)
     setTimeoutId(null)
     setAutoBetStarted(false)
@@ -835,7 +836,7 @@ const DiceGame = () => {
     if (autoBetStarted && betCount === 0) {
       setTimeoutId(null)
       clearTimeout(timeoutId)
-      addToast(t('messages.autoBetEnd'), { appearance: 'success' })
+      addToast({ message: t('messages.autoBetEnd'), appearance: 'success' })
       setAutoBetStarted(false)
       setIsGameRunning(false)
       autoBetProfitRef.current = 0

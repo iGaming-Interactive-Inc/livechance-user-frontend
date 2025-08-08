@@ -1,19 +1,20 @@
-import React, { useEffect, useState } from 'react'
-import { useToasts } from 'react-toast-notifications'
+import { useEffect, useState } from 'react'
+
+import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
+import { useToast } from '../../../../../components/CustomAddToast'
+import { moment } from '../../../../../config/moment'
+import { CloseXIcon } from '../../../../../icons'
 import { setShowCrashGameHistoryModal } from '../../../../../redux-store/redux-slices/Games/crashGame'
+import { setRoundData } from '../../../../../redux-store/redux-slices/Users/user'
 import { getAllRoundHistory } from '../../../../../redux-store/redux/thunk/Games/crashGame'
 import { getAuthToken } from '../../../../../utils/common-services/cookie.services'
-import { setRoundData } from '../../../../../redux-store/redux-slices/Users/user'
 import './AllRoundHistoryModal.scss'
-import { useTranslation } from 'react-i18next'
-import { CloseXIcon } from '../../../../../icons'
-import { moment } from '../../../../../config/moment'
 
 const AllRoundHistory = (props) => {
   const { t } = useTranslation('crashGame')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const [offset, setOffset] = useState(0)
   const isLoggedIn = getAuthToken()
   const LIMIT = 10

@@ -1,31 +1,32 @@
-import React, { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import moment from 'moment'
+import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useToasts } from 'react-toast-notifications'
+import { useDispatch, useSelector } from 'react-redux'
+
 import { capitalize } from 'lodash'
-import { copyToClipboard } from '../../../../utils/helper'
-import { setRoundData } from '../../../../redux-store/redux-slices/Users/user'
-import { getAllbetOfOneRound } from '../../../../redux-store/redux/thunk/Games/crashGame'
-import './RoundHistoryModal.scss'
+import { useToast } from '../../../../components/CustomAddToast'
 import { CloseXIcon } from '../../../../icons'
 import { setSelectedRoundHashForFairness } from '../../../../redux-store/redux-slices/Games/crashGame'
+import { setRoundData } from '../../../../redux-store/redux-slices/Users/user'
+import { getAllbetOfOneRound } from '../../../../redux-store/redux/thunk/Games/crashGame'
+import { copyToClipboard } from '../../../../utils/helper'
+import './RoundHistoryModal.scss'
 
 const RoundHistory = () => {
   // const [showFairModal, setShowFairModal] = useState(false)
   const { t } = useTranslation('crashGame')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { roundData } = useSelector(state => state.user)
   const { allBetsOneRound } = useSelector(state => state.crashGame)
 
-  // const { addToast } = useToasts()
+  // const { addToast } = useToast()
 
   const handleCopyCode = (value) => {
     const isCopySuccessfull = copyToClipboard(value)
-    if (!isCopySuccessfull) return addToast(t('messages.copyNotSupported'), { appearance: 'error' })
+    if (!isCopySuccessfull) return addToast({ message: t('messages.copyNotSupported'), appearance: 'error' })
 
-    addToast(t('messages.copied'), { appearance: 'success' })
+    addToast({ message: t('messages.copied'), appearance: 'success' })
     return null
   }
   const handleClose = () => {

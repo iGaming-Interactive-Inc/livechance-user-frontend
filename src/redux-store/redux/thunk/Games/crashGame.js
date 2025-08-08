@@ -6,10 +6,10 @@ export const placedBetCrashGame = createAsyncThunk('crash-game/place-bet-crash-g
   try {
     const res = await placeBetCrashGameService(payload)
     thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    addToast(('Bet Placed  successfully'), { appearance: 'success' })
+    addToast({ message: ('Bet Placed  successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -17,10 +17,10 @@ export const placedBetCrashGame = createAsyncThunk('crash-game/place-bet-crash-g
 export const escapeCrashBet = createAsyncThunk('crash-game/player-escape-crashGame', async ({ addToast }, thunkApi) => {
   try {
     const res = await escapeCrashBetService()
-    addToast(('Player escaped  successfully'), { appearance: 'success' })
+    addToast({ message: ('Player escaped  successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -28,10 +28,10 @@ export const escapeCrashBet = createAsyncThunk('crash-game/player-escape-crashGa
 export const cancelCrashBet = createAsyncThunk('crash-game/cancel-bet-crash-game', async ({ addToast }, thunkApi) => {
   try {
     const res = await cancelCrashBetService()
-    addToast(('Bet cancelled  successfully'), { appearance: 'success' })
+    addToast({ message: ('Bet cancelled  successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -41,7 +41,7 @@ export const getAllBetData = createAsyncThunk('crash-game/get-crash-game-bets-da
     const res = await getAllBetDataService()
     return res
   } catch (error) {
-    // addToast(error[0].description, { appearance: 'error' })
+    // addToast({message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -51,7 +51,7 @@ export const getTotalWinningAmount = createAsyncThunk('crash-game/get-winning-am
     const res = await getTotalWinningAmountService()
     return res
   } catch (error) {
-    // addToast(error[0].description, { appearance: 'error' })
+    // addToast({message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -62,7 +62,7 @@ export const getAllRoundHistory = createAsyncThunk('crash-game/get-crash-game-hi
     return res
   } catch (error) {
     console.log('error', error)
-    // addToast(error[0].description, { appearance: 'error' })
+    // addToast({message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -73,7 +73,7 @@ export const getCrashGameRoundDetails = createAsyncThunk('crash-game/get-crash-g
 
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -83,7 +83,7 @@ export const getMyBets = createAsyncThunk('crash-game/myBets', async (_, thunkAp
     const res = await getMyBetsService()
     return res
   } catch (error) {
-    // addToast(error[0].description, { appearance: 'error' })
+    // addToast({message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -92,10 +92,10 @@ export const checkFairnessCrashGame = createAsyncThunk('crash-game/check-fairnes
   try {
     const res = await CrashCheckFairness(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -104,10 +104,10 @@ export const getAllbetOfOneRound = createAsyncThunk('crash-game/get-all-bets-of-
   try {
     const res = await allRoundPlacedBets({ params })
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })

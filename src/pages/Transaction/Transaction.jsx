@@ -1,15 +1,16 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useToasts } from 'react-toast-notifications'
-import TransactionHistory from '../../components/TransactionHistory'
-import currencyList from '../../utils/currency.json'
-import Pagination from '../../components/Pagination'
-import { LOADER, PAGINATION_LIMIT } from '../../utils/constants'
-import { momentConvertInTime } from '../../utils/helper'
-import { getUserPlacedBets, getUserTransactions } from '../../redux-store/redux/thunk/Users/User'
+
 import { useDispatch, useSelector } from 'react-redux'
-import { setTransactions } from '../../redux-store/redux-slices/Users/user'
+import { useToast } from '../../components/CustomAddToast'
 import Loader from '../../components/Loader'
+import Pagination from '../../components/Pagination'
+import TransactionHistory from '../../components/TransactionHistory'
+import { setTransactions } from '../../redux-store/redux-slices/Users/user'
+import { getUserPlacedBets, getUserTransactions } from '../../redux-store/redux/thunk/Users/User'
+import { LOADER, PAGINATION_LIMIT } from '../../utils/constants'
+import currencyList from '../../utils/currency.json'
+import { momentConvertInTime } from '../../utils/helper'
 
 const Transaction = () => {
   const { t } = useTranslation('transaction')
@@ -21,7 +22,7 @@ const Transaction = () => {
   const [showNextBtn, setShowNextBtn] = useState(true)
   const { transactions, user, transactionLoading } = useSelector((state) => state.user)
 
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   useEffect(async () => {
     dispatch(getUserTransactions({
@@ -177,7 +178,7 @@ const Transaction = () => {
         break
       }
 
-      default: addToast(t('wentWrong'), { appearance: 'error' })
+      default: addToast({ message: t('wentWrong'), appearance: 'error' })
     }
   }
 

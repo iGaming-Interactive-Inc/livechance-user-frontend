@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory, useLocation } from 'react-router-dom'
-import { useToasts } from 'react-toast-notifications'
+
 import { v4 as uuid } from 'uuid'
 
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
@@ -24,6 +24,7 @@ import { app } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/appP
 import { startLoadingAssets } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/assetsLoad'
 import { pixiStartRoulette, pixiStopRoulette } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
 
+import { useToast } from '../../../../../../components/CustomAddToast'
 import useAsyncState from '../../../../../../Hooks/useAsyncState'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 
@@ -45,7 +46,7 @@ const useAtomicRouletteGameHooks = () => {
   const { search } = useLocation()
   const { t } = useTranslation('rouletteGame')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
   const history = useHistory()
   let disableHalf = true
@@ -369,14 +370,14 @@ const useAtomicRouletteGameHooks = () => {
               setAutoBetStart(0)
               setIsGameRunning(false)
               dispatch(resetNetProfitLoss())
-              addToast('Stop On Profit Hit', { appearance: 'success' })
+              addToast({ message: 'Stop On Profit Hit', appearance: 'success' })
             } else if (autoBetPlaced && +autoBetConditions?.stopOnLoss && netProfitLoss < 0 && (netProfitLoss * -1) >= +autoBetConditions?.stopOnLoss) {
               setAutoBetCounter(0)
               setAutoBetPlaced(false)
               setAutoBetStart(0)
               setIsGameRunning(false)
               dispatch(resetNetProfitLoss())
-              addToast('Stop On Loss Hit', { appearance: 'success' })
+              addToast({ message: 'Stop On Loss Hit', appearance: 'success' })
             } else {
               if (autoBetCounter - 1 >= 0 || autoBetStart) handleBetPlace(newBetDetail)
               if (!autoBetStart) setAutoBetCounter((prevCount) => prevCount - 1)
@@ -530,21 +531,21 @@ const useAtomicRouletteGameHooks = () => {
       const realBetAmount = betAmount
 
       if (realBetAmount === 0) {
-        addToast('Please provide Bet amount', { appearance: 'error' })
+        addToast({ message: 'Please provide Bet amount', appearance: 'error' })
         setBetAmountError('Please provide Bet amount')
       } else if (realBetAmount < 0) {
-        addToast('Please provide valid Bet amount', { appearance: 'error' })
+        addToast({ message: 'Please provide valid Bet amount', appearance: 'error' })
         setBetAmountError('Please provide valid Bet amount')
       }
       if (realBetAmount > currentWallet?.amount) {
-        addToast('Insufficient balance', { appearance: 'error' })
+        addToast({ message: 'Insufficient balance', appearance: 'error' })
         setBetAmountError('Insufficient balance')
       } else {
         if (realBetAmount > rouletteGameSetting?.maxBetData) {
-          addToast(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, { appearance: 'error' })
+          addToast({ message: `Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, appearance: 'error' })
           setBetAmountError(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`)
         } else if (realBetAmount < rouletteGameSetting?.minBetData) {
-          addToast(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`, { appearance: 'error' })
+          addToast({ message: `Min bet amount of ${rouletteGameSetting?.minBetData} reached`, appearance: 'error' })
           setBetAmountError(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`)
         } else {
           const payload = {
@@ -559,7 +560,7 @@ const useAtomicRouletteGameHooks = () => {
             const res = await dispatch(placedBetAtomicRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet }))
             if (res?.payload?.result) {
               setIsGameRunning(true)
-              if (autoBetStart && autoBetStart === MAX_AUTO_BET_LIMIT_WITHOUT_INPUT - 1) addToast(`Auto Bet Stopped, Due to Limit ${MAX_AUTO_BET_LIMIT_WITHOUT_INPUT} Achieved`, { appearance: 'error' })
+              if (autoBetStart && autoBetStart === MAX_AUTO_BET_LIMIT_WITHOUT_INPUT - 1) addToast({ message: `Auto Bet Stopped, Due to Limit ${MAX_AUTO_BET_LIMIT_WITHOUT_INPUT} Achieved`, appearance: 'error' })
             }
           } catch (e) {
             stopStartBetSound()
@@ -567,7 +568,7 @@ const useAtomicRouletteGameHooks = () => {
         }
       }
     } else {
-      addToast('Game Assets Not Loaded! Please reload the website', { appearance: 'error' })
+      addToast({ message: 'Game Assets Not Loaded! Please reload the website', appearance: 'error' })
     }
   }
 
@@ -591,9 +592,9 @@ const useAtomicRouletteGameHooks = () => {
 
   const handleCopyCode = () => {
     const isCopySuccessful = copyToClipboard(linkForUsers)
-    if (!isCopySuccessful) return addToast(t('messages.copyNotSupported'), { appearance: 'error' })
+    if (!isCopySuccessful) return addToast({ message: t('messages.copyNotSupported'), appearance: 'error' })
 
-    addToast('Copied!', { appearance: 'success' })
+    addToast({ message: 'Copied!', appearance: 'success' })
     return null
   }
 

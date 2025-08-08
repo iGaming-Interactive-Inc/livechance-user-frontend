@@ -9,11 +9,12 @@ import { LOADER } from '../../utils/constants'
 import { checkIfLocationInGeoFence } from '../../utils/radar-functions/radarGeoFencing'
 import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
-import { useToasts } from 'react-toast-notifications'
+
+import { useToast } from '../CustomAddToast'
 
 const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC }) => {
   const { t } = useTranslation('home')
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   const userNameOrEmailRef = useRef(null) // Create a ref for the input field
   const [showPassword, setShowPassword] = useState(false)
@@ -88,7 +89,7 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
     try {
       const isAllowed = await checkIfLocationInGeoFence()
       if (!isAllowed) {
-        addToast('Login is not allowed in this location', { appearance: 'warning' })
+        addToast({ message: 'Login is not allowed in this location', appearance: 'warning' })
         console.log('Location not allowed for login')
         return
       }
@@ -97,7 +98,7 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
       handleLoginSubmit(formData)
     } catch (error) {
       console.error('Error during location check:', error)
-      addToast('Unable to verify your location. Try again later.', { appearance: 'error' })
+      addToast({ message: 'Unable to verify your location. Try again later.', appearance: 'error' })
     }
   }
   return (

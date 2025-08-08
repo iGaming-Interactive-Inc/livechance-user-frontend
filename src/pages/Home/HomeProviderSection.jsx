@@ -13,7 +13,7 @@ import SearchPopup from '../../components/SearchPopup'
 
 const HomeProviderSection = () => {
   const dispatch = useDispatch()
-  // const { addToast } = useToasts()
+  // const { addToast } = useToast()
   // const [games, setGames] = useState([])
   const { showSearchPopup } = useSelector(state => state?.settings)
   const { providers } = useSelector(state => state.casinoGame)

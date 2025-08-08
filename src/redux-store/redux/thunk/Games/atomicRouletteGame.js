@@ -44,9 +44,9 @@ export const placedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette-gam
       const res = await placeBetAtomicRouletteGameService(payload)
       if (res?.winningNumber !== undefined) {
         // updateUserBalanceOnWallet(thunkApi, payload)
-        if (isAutoBet) addToast('Auto Bet Started', { appearance: 'success' })
+        if (isAutoBet) addToast({ message: 'Auto Bet Started', appearance: 'success' })
         setTimeout(() => {
-          addToast('Bet Place Successfully', { appearance: 'success' })
+          addToast({ message: 'Bet Place Successfully', appearance: 'success' })
         }, 4000)
         await delay(1000)
         generateRandomClientSeed()
@@ -56,7 +56,7 @@ export const placedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette-gam
       return { ...res, game: { id: '5', name: 'atomic-roulette' } }
     } catch (error) {
       pixiResetRoulette()
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0].description)
     }
   }
@@ -87,10 +87,10 @@ export const sendHostTip = createAsyncThunk('host/send-tip',
   async ({ payload, addToast }, thunkApi) => {
     try {
       const res = await sendHostTipService(payload)
-      addToast('Tip Sent Successfully', { appearance: 'success' })
+      addToast({ message: 'Tip Sent Successfully', appearance: 'success' })
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0].description)
     }
   }

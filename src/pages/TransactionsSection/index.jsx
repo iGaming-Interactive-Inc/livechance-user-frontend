@@ -1,18 +1,19 @@
-import React, { useEffect, useReducer, useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import './transaction.scss'
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 // import {
 //   faFlagCheckered
 // } from '@fortawesome/free-solid-svg-icons'
 import { useDispatch, useSelector } from 'react-redux'
-import { useToasts } from 'react-toast-notifications'
+
+import moment from 'moment'
+import { useToast } from '../../components/CustomAddToast'
+import Loader from '../../components/Loader'
+import Pagination from '../../components/Pagination'
+import { TransactionIcon2 } from '../../icons'
 import { getBonusTransactions, getUserTransactions } from '../../redux-store/redux/thunk/Users/User'
 import { LOADER, PAGINATION_LIMIT } from '../../utils/constants'
-import Pagination from '../../components/Pagination'
-import moment from 'moment'
-import Loader from '../../components/Loader'
 import RolloverDetails from './rolloverDetails'
-import { TransactionIcon2 } from '../../icons'
 
 const TRANSACTION_TYPE_TABS = Object.freeze({
   DEPOSIT: Symbol('deposit'),
@@ -57,7 +58,7 @@ const TransactionsSection = () => {
   const { transactions, transactionLoading, bonusTransactions } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
 
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const handleTabAndModeChange = (tabType, modeType) => {
     currentTabInfoDispatch({ type: 'SET_CURRENT_TAB', value: { tabType, modeType } })
     if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'bonus') {

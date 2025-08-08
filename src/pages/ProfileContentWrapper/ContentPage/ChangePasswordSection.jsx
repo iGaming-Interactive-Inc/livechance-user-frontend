@@ -1,17 +1,18 @@
-import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useToasts } from 'react-toast-notifications'
-import ErrorMessage from '../../../components/ErrorMessage'
+import { useTranslation } from 'react-i18next'
+
 import 'react-phone-input-2/lib/style.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { updatePassword } from '../../../redux-store/redux/thunk/Auth/Auth'
+import { useToast } from '../../../components/CustomAddToast'
+import ErrorMessage from '../../../components/ErrorMessage'
 import { setLoader } from '../../../redux-store/redux-slices/Users/user'
+import { updatePassword } from '../../../redux-store/redux/thunk/Auth/Auth'
 
 const ChangePasswordSection = () => {
   const { t } = useTranslation('profile')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { loading } = useSelector((state) => state.user)
   const [oldPassword, setOldPassword] = useState(false)
   const [newPassword, setnewPassword] = useState(false)
@@ -44,10 +45,10 @@ const ChangePasswordSection = () => {
       dispatch(setLoader(true))
       dispatch(updatePassword({ newPassword: passwordData.changePasswordNew, oldPassword: passwordData.changePasswordOld, addToast }))
       // await changePassword({ variables: { newPassword: passwordData.changePasswordNew, oldPassword: passwordData.changePasswordOld } })
-      // addToast(t('profile.messages.changePassword'), { appearance: 'success' })
+      // addToast({message: t('profile.messages.changePassword'), appearance: 'success' })
       resetChangepassword()
     } catch (e) {
-      addToast(e.message, { appearance: 'error' })
+      addToast({ message: e.message, appearance: 'error' })
     }
   }
   return (

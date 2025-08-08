@@ -1,5 +1,3 @@
-import React from 'react'
-
 const iconClassMap = {
   success: '/assets/images/success.svg',
   error: '/assets/images/error.svg',
@@ -9,29 +7,25 @@ const iconClassMap = {
 
 const CustomAddToast = ({
   message,
-  iconType = 'success', // Bootstrap icon type
+  appearance, // 'success', 'error', 'warning', 'badRequest'
   SubMessage,
-  customIconUrl = 'success' // If provided, overrides iconType
+  onClose // Callback when the toast is closed
 }) => {
   return (
     <div
       className='custom-toast show'
       role='alert'
+      id=''
     >
       <div className='d-flex'>
         <div className='d-flex align-items-start'>
-          {customIconUrl
-            ? (
-              <img
-                src={`${iconClassMap[customIconUrl]}`}
-                alt='icon'
-                className='me-2'
-                style={{ width: '32px', height: '32px' }}
-              />
-              )
-            : (
-              <i className={`bi ${iconClassMap[iconType]} me-2 fs-5`} />
-              )}
+          {/* Displaying the icon based on the appearance type */}
+          <img
+            src={`${iconClassMap[appearance]}`}
+            alt='icon'
+            className='me-2'
+            style={{ width: '32px', height: '32px' }}
+          />
           <div>
             <div className='main-message'>{message}</div>
             {SubMessage && <div className='sub-message'>{SubMessage}</div>}
@@ -42,6 +36,7 @@ const CustomAddToast = ({
           className='ms-auto close-modal'
           data-bs-dismiss='toast'
           aria-label='Close'
+          onClick={onClose} // Trigger the onClose callback when the close button is clicked
         >
           <img src='/assets/images/close.svg' alt='close icon' />
         </button>

@@ -2,13 +2,15 @@ import { minus, plus } from 'number-precision'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
-import { useToasts } from 'react-toast-notifications'
 
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 import { copyToClipboard, generateString } from '../../../../../../utils/helper'
 
+import { app } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/appPixi'
 import { startLoadingAssets } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/assetsLoad'
 import { pixiStartRoulette, pixiStopRoulette } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
+import useAsyncState from '../../../../../../Hooks/useAsyncState'
+import { useToast } from '../../../../../../components/CustomAddToast'
 import { initialStateBetDetailsMap, removeWinningNumberFromBetDetailsMap, updateInitialBetWithDefault } from '../../../game-helper'
 import soundManagerHook, { playWinSound, stopStartBetSound } from '../../../game-helper/soundManagerHook'
 import { setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound } from '../../../redux/slices/atomicRouletteGame'
@@ -16,13 +18,11 @@ import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { getLiveStreamingId, getRoomId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, setDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
-import { app } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/appPixi'
-import useAsyncState from '../../../../../../Hooks/useAsyncState'
 
 const useAtomicRouletteHooks = () => {
   const roomID = getRoomId()
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
   const meetingId = getLiveStreamingId()
   const { setVolume } = soundManagerHook()
@@ -76,9 +76,9 @@ const useAtomicRouletteHooks = () => {
 
   const handleCopyCode = () => {
     const isCopySuccessful = copyToClipboard(linkForUsers)
-    if (!isCopySuccessful) return addToast(t('messages.copyNotSupported'), { appearance: 'error' })
+    if (!isCopySuccessful) return addToast({ message: t('messages.copyNotSupported'), appearance: 'error' })
 
-    addToast('Copied!', { appearance: 'success' })
+    addToast({ message: 'Copied!', appearance: 'success' })
     return null
   }
 
@@ -149,21 +149,21 @@ const useAtomicRouletteHooks = () => {
       const realBetAmount = betAmount
 
       if (realBetAmount === 0) {
-        addToast('Please provide Bet amount', { appearance: 'error' })
+        addToast({ message: 'Please provide Bet amount', appearance: 'error' })
         setBetAmountError('Please provide Bet amount')
       } else if (realBetAmount < 0) {
-        addToast('Please provide valid Bet amount', { appearance: 'error' })
+        addToast({ message: 'Please provide valid Bet amount', appearance: 'error' })
         setBetAmountError('Please provide valid Bet amount')
       }
       if (realBetAmount > currentWallet?.amount) {
-        addToast('Insufficient balance', { appearance: 'error' })
+        addToast({ message: 'Insufficient balance', appearance: 'error' })
         setBetAmountError('Insufficient balance')
       } else {
         if (realBetAmount > rouletteGameSetting?.maxBetData) {
-          addToast(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, { appearance: 'error' })
+          addToast({ message: `Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`, appearance: 'error' })
           setBetAmountError(`Max bet amount of ${rouletteGameSetting?.maxBetData} limit exceeded`)
         } else if (realBetAmount < rouletteGameSetting?.minBetData) {
-          addToast(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`, { appearance: 'error' })
+          addToast({ message: `Min bet amount of ${rouletteGameSetting?.minBetData} reached`, appearance: 'error' })
           setBetAmountError(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`)
         } else {
           const payload = {
@@ -183,7 +183,7 @@ const useAtomicRouletteHooks = () => {
         }
       }
     } else {
-      addToast('Game Assets Not Loaded! Please reload the website', { appearance: 'error' })
+      addToast({ message: 'Game Assets Not Loaded! Please reload the website', appearance: 'error' })
     }
   }
 

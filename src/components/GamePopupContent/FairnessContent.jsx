@@ -67,9 +67,9 @@ const FairnessContent = ({ currentClientSeed, setCurrentClientSeed, lastMyBet, n
 
   const handleCopyCode = (value) => {
     const isCopySuccessful = copyToClipboard(value)
-    if (!isCopySuccessful) return addToast(t('fairnessContent.messages.copyNotSupported'), { appearance: 'error' })
+    if (!isCopySuccessful) return addToast({ message: t('fairnessContent.messages.copyNotSupported'), appearance: 'error' })
 
-    addToast(t('fairnessContent.messages.copied'), { appearance: 'success' })
+    addToast({ message: t('fairnessContent.messages.copied'), appearance: 'success' })
     return null
   }
 

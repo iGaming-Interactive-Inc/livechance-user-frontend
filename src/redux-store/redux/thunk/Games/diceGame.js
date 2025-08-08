@@ -13,7 +13,7 @@ export const getDiceGameBetRecord = createAsyncThunk(
       const res = await getDiceGameBetHistory({ limit, offset: 0 })
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0]?.description)
     }
   }
@@ -65,7 +65,7 @@ export const diceGamePlacedBet = createAsyncThunk(
 
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0]?.description)
     }
   }
@@ -79,7 +79,7 @@ export const addCustomFav = createAsyncThunk(
       thunkApi.dispatch(setCustomFavGames({ ...customfavorites, rows: [...customfavorites.rows, { customGameId }] }))
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0]?.description)
     }
   }
@@ -93,7 +93,7 @@ export const removeCustomFav = createAsyncThunk(
       thunkApi.dispatch(setCustomFavGames({ ...customfavorites, rows: [...customfavorites?.rows?.filter(game => game?.customGameId !== customGameId)] }))
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0]?.description)
     }
   }
@@ -128,10 +128,10 @@ export const checkFairnessDiceGame = createAsyncThunk('dice-game/check-fairness'
     console.log('payload', payload)
     const res = await diceCheckFairness(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })

@@ -1,11 +1,12 @@
-import React, { useState } from 'react'
-import { useToasts } from 'react-toast-notifications'
+import { useState } from 'react'
+
 import { useTranslation } from 'react-i18next'
-import ErrorMessage from '../ErrorMessage'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateProfilePic } from '../../redux-store/redux/thunk/Users/User'
-import Loader from '../Loader'
 import { LOADER } from '../../utils/constants'
+import { useToast } from '../CustomAddToast'
+import ErrorMessage from '../ErrorMessage'
+import Loader from '../Loader'
 
 const format = ['png', 'jpeg', 'jpg']
 const ProfilePicUpload = ({ handleClose }) => {
@@ -15,7 +16,7 @@ const ProfilePicUpload = ({ handleClose }) => {
   const [selectedFile, setSelectedFile] = useState('')
   const [error, setError] = useState('')
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { t } = useTranslation('profile')
 
   const fileChangedHandler = event => {
@@ -46,10 +47,10 @@ const ProfilePicUpload = ({ handleClose }) => {
         try {
           dispatch(updateProfilePic({ data, addToast, onCloseBtnClick }))
         } catch (e) {
-          addToast(e.message, { appearance: 'error' })
+          addToast({ message: e.message, appearance: 'error' })
         }
       } else {
-        addToast('Please select image.', { appearance: 'error' })
+        addToast({ message: 'Please select image.', appearance: 'error' })
       }
     }
   }

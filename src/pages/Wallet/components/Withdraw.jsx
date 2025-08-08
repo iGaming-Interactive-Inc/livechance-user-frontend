@@ -1,14 +1,14 @@
-import React from 'react'
+import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
-import { yupResolver } from '@hookform/resolvers/yup'
 import ErrorMessage from '../../../components/ErrorMessage'
-import { useToasts } from 'react-toast-notifications'
+
 import { useDispatch } from 'react-redux'
+import { useToast } from '../../../components/CustomAddToast'
 import { withdrawRequest } from '../../../redux-store/redux/thunk/Users/User'
 
 export const Withdraw = ({ setShowWalletPopup }) => {
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const dispatch = useDispatch()
 
   const schema = yup.object().shape({

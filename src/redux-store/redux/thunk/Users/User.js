@@ -51,7 +51,7 @@ export const getMetaUserRecord = createAsyncThunk(
         token: res.accessToken
       })
       thunkApi.dispatch(setShowLoginPopup(false))
-      addToast('Login successfully', { appearance: 'success' })
+      addToast({ message: 'Login successfully', appearance: 'success' })
       thunkApi.dispatch(fetchUserInformation())
       return res
     } catch (error) {
@@ -68,7 +68,7 @@ export const verifyMetaAccountSignature = createAsyncThunk(
       signIn({
         token: res.accessToken
       })
-      // addToast('Login succesfully', { appearance: 'success' })
+      // addToast({message: 'Login succesfully', appearance: 'success' })
       thunkApi.dispatch(fetchUserInformation())
       return res
     } catch (error) {
@@ -85,11 +85,11 @@ export const loginWithOtp = createAsyncThunk(
         token: res.accessToken
       })
       thunkApi.dispatch(showLoginOtpHandle(false))
-      addToast('Login successfully', { appearance: 'success' })
+      addToast({ message: 'Login successfully', appearance: 'success' })
       thunkApi.dispatch(fetchUserInformation())
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       thunkApi.dispatch(setLoader(false))
       return thunkApi.rejectWithValue(error[0].description)
@@ -105,13 +105,13 @@ export const updateUserInformation = createAsyncThunk(
   async ({ params, addToast }, thunkApi) => {
     try {
       const res = await updateUserInfoService(params, addToast)
-      addToast('Profile updated', { appearance: 'success' })
+      addToast({ message: 'Profile updated', appearance: 'success' })
       thunkApi.dispatch(fetchUserInformation())
 
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -124,13 +124,13 @@ export const updateProfilePic = createAsyncThunk(
   async ({ data, addToast, onCloseBtnClick }, thunkApi) => {
     try {
       const res = await uploadProfilePhotoService(data, addToast)
-      addToast('Profile updated', { appearance: 'success' })
+      addToast({ message: 'Profile updated', appearance: 'success' })
       onCloseBtnClick()
       // thunkApi.dispatch(fetchUserInformation())
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -144,11 +144,11 @@ export const updatePhone = createAsyncThunk(
     try {
       const res = await updatePhoneNumber(params, addToast)
       thunkApi.dispatch(fetchUserInformation())
-      // addToast('Phone number updated', { appearance: 'success' })
+      // addToast({message: 'Phone number updated', appearance: 'success' })
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -161,13 +161,13 @@ export const firstTime2faAuthentication = createAsyncThunk(
   async ({ token, addToast, handleClose }, thunkApi) => {
     try {
       const res = await firstTime2faAuthenticateToken(token)
-      addToast('Otp verified', { appearance: 'success' })
+      addToast({ message: 'Otp verified', appearance: 'success' })
       thunkApi.dispatch(fetchUserInformation())
       handleClose(false)
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -180,12 +180,12 @@ export const deactivateFirstTime2faAuthentication = createAsyncThunk(
   async ({ addToast }, thunkApi) => {
     try {
       const res = await deactivate2faAuthenticateTokenService()
-      addToast('2FA Authentication deactivated', { appearance: 'success' })
+      addToast({ message: '2FA Authentication deactivated', appearance: 'success' })
       thunkApi.dispatch(fetchUserInformation())
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -202,7 +202,7 @@ export const generateQRCode = createAsyncThunk(
       // onSuccess()
       return res
     } catch (error) {
-      // addToast(error[0].description, { appearance: 'error' })
+      // addToast({message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -218,7 +218,7 @@ export const getWithdrawRequest = createAsyncThunk(
       setWithdrawRequestData(res)
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -234,7 +234,7 @@ export const getUserTransactions = createAsyncThunk(
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -249,7 +249,7 @@ export const getBonusTransactions = createAsyncThunk(
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -266,7 +266,7 @@ export const generateWalletAddress = createAsyncThunk(
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -283,7 +283,7 @@ export const generateReferralCode = createAsyncThunk(
       // onSuccess()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
 
       // onError()
       return thunkApi.rejectWithValue(error[0].description)
@@ -295,7 +295,7 @@ export const getActiveJoiningBonus = createAsyncThunk('bonus/get-active-joining-
     const res = await getActiveJoiningBonusService()
     return res
   } catch (error) {
-    // addToast(error[0].description, { appearance: 'error' })
+    // addToast({message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -305,7 +305,7 @@ export const getActiveReferralBonus = createAsyncThunk('bonus/get-active-referra
     const res = await getActiveReferralBonusService()
     return res
   } catch (error) {
-    // addToast(error[0].description, { appearance: 'error' })
+    // addToast({message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -351,7 +351,7 @@ export const getUserPlacedBets = createAsyncThunk(
       }
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0].description)
     }
   })
@@ -361,10 +361,10 @@ export const depositAmountRequest = createAsyncThunk(
   async ({ values, addToast }, thunkApi) => {
     try {
       const res = await depositRequest(values)
-      // addToast('Deposit success', { appearance: 'success' })
+      // addToast({message: 'Deposit success', appearance: 'success' })
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0].description)
     }
   }
@@ -375,11 +375,11 @@ export const withdrawRequest = createAsyncThunk(
   async ({ values, reset, addToast }, thunkApi) => {
     try {
       const res = await withdrawAmountRequest(values)
-      addToast('Withdraw request sent to Admin, Please wait for approval!,', { appearance: 'success' })
+      addToast({ message: 'Withdraw request sent to Admin, Please wait for approval!,', appearance: 'success' })
       reset()
       return res
     } catch (error) {
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       reset()
       return thunkApi.rejectWithValue(error[0].description)
     }
@@ -398,10 +398,10 @@ export const generateServerSeed = createAsyncThunk('user/generate-server-seed', 
 export const changeUserPassword = createAsyncThunk('user/change-password', async ({ payload, addToast }, thunkApi) => {
   try {
     const res = await changeUserPasswordService(payload)
-    addToast('Password Changed successfully!,', { appearance: 'success' })
+    addToast({ message: 'Password Changed successfully!,', appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -409,10 +409,10 @@ export const changeUserPassword = createAsyncThunk('user/change-password', async
 export const userFeedBack = createAsyncThunk('user/feed-back', async ({ payload, addToast }, thunkApi) => {
   try {
     const res = await getUserFeedBack(payload)
-    addToast('Feedback Submitted successfully!,', { appearance: 'success' })
+    addToast({ message: 'Feedback Submitted successfully!,', appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -420,10 +420,10 @@ export const userFeedBack = createAsyncThunk('user/feed-back', async ({ payload,
 export const createPartner = createAsyncThunk('user/partner-program', async ({ payload, addToast }, thunkApi) => {
   try {
     const res = await createUserPartner(payload)
-    addToast('Details Submitted successfully!,', { appearance: 'success' })
+    addToast({ message: 'Details Submitted successfully!,', appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -431,10 +431,10 @@ export const createPartner = createAsyncThunk('user/partner-program', async ({ p
 export const togglePrimaryWallet = createAsyncThunk('user/toggle-primary-wallet', async ({ payload, addToast }, thunkApi) => {
   try {
     const res = await togglePrimaryWalletService(payload)
-    addToast('Primary wallet changed successfully!', { appearance: 'success' })
+    addToast({ message: 'Primary wallet changed successfully!', appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })

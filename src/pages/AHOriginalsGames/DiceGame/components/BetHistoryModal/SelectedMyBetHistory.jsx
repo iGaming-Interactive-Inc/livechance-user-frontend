@@ -1,17 +1,18 @@
-import React, { useEffect, useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import moment from 'moment'
+import React, { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useToasts } from 'react-toast-notifications'
-import './SelectedMyBetHistory.scss'
+import { useDispatch, useSelector } from 'react-redux'
+
+import { useToast } from '../../../../../components/CustomAddToast'
 import { CloseXIcon } from '../../../../../icons'
 import { setSelectedBetDetailForFairness, setShowDiceSelectBetHistory } from '../../../../../redux-store/redux-slices/Games/diceGame'
 import { copyToClipboard } from '../../../../../utils/helper'
+import './SelectedMyBetHistory.scss'
 
 const SelectedMyBetHistory = () => {
   // const [showFairModal, setShowFairModal] = useState(false)
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   const { showDiceSelectBetHistory } = useSelector(state => state.diceGame)
   const { systemGameData } = useSelector((state) => state?.gameSetting)
@@ -19,7 +20,7 @@ const SelectedMyBetHistory = () => {
 
   const { betAmount, clientSeed, createdAt, id, number, rollOver, serverSeed, winningAmount, winningNumber, result } = showDiceSelectBetHistory || {}
 
-  // const { addToast } = useToasts()
+  // const { addToast } = useToast()
   const diceGameSettings = useMemo(() => {
     return systemGameData?.filter(gameData => gameData?.id === '2')?.[0]
   }, [systemGameData])
@@ -50,9 +51,9 @@ const SelectedMyBetHistory = () => {
 
   const handleCopyCode = (value) => {
     const isCopySuccessfull = copyToClipboard(value)
-    if (!isCopySuccessfull) return addToast(t('selectBetHistoryPopup.messages.copyNotSupported'), { appearance: 'error' })
+    if (!isCopySuccessfull) return addToast({ message: t('selectBetHistoryPopup.messages.copyNotSupported'), appearance: 'error' })
 
-    addToast(t('selectBetHistoryPopup.messages.copied'), { appearance: 'success' })
+    addToast({ message: t('selectBetHistoryPopup.messages.copied'), appearance: 'success' })
     return null
   }
   const handleClose = () => {

@@ -2,7 +2,7 @@ import React, { lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { NavLink, useHistory, useLocation, withRouter } from 'react-router-dom'
-import { useToasts } from 'react-toast-notifications'
+
 import { BellSolidIcon, BetListIcon, KycMenuIcon, LogOutIcon, MyProfileMenuIcon, RightArrowIcon, SettingMenuIcon, TransactionMenuIcon, UserIcon, WhiteSearch } from '../../icons'
 import AllRoundHistory from '../../pages/AHOriginalsGames/CrashGame/CrashGameResultSection/AllRoundHistoryModal'
 import RoundHistoryModal from '../../pages/AHOriginalsGames/CrashGame/CrashGameResultSection/RoundHistoryModel'
@@ -45,6 +45,7 @@ import SearchPopup from '../SearchPopup'
 import './header.scss'
 // import { invert } from 'lodash'
 import Bonus from '../Bonus'
+import { useToast } from '../CustomAddToast'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
 
@@ -66,7 +67,7 @@ const Header = (props) => {
   const [statisticPopup, setStatisticPopup] = useState(false)
   const [bonusPopup, setBonusPopup] = useState(false)
 
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const history = useHistory()
   const { search } = useLocation()
   const affiliateCode = new URLSearchParams(search).get('affiliateCode')
@@ -116,7 +117,7 @@ const Header = (props) => {
         dispatch(fetchUserInformation())
         dispatch(getAllFavoriteGames({ data: { offset: 0, limit: 20 } }))
       } catch (e) {
-        addToast(e.message, { appearance: 'error' })
+        addToast({ message: e.message, appearance: 'error' })
       }
     }
   }, [token])
@@ -212,7 +213,12 @@ const Header = (props) => {
     dispatch(setShowNotification(!showNotification))
   }, [showNotification])
 
-  // addToast("Hello World", { appearance: 'error' })
+  // useEffect(() => {
+  //   addToast({ message: 'Hello error!', appearance: 'error' })
+  //   addToast({ message: 'Hello success!', appearance: 'success' })
+  //   addToast({ message: 'Hello warning!', appearance: 'warning' })
+  //   addToast({ message: 'Hello bad request!', appearance: 'badRequest' })
+  // }, [])
 
   return (
     <>

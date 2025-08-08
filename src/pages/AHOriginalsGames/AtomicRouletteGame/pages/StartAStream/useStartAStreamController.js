@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { useToasts } from 'react-toast-notifications'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
+import { useToast } from '../../../../../components/CustomAddToast'
 import { addStreamPoster, fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } from '../../utils/constants'
 import { setDefaultBetDetailsForStreamer } from '../../utils/sessionStorage'
@@ -14,7 +14,7 @@ const useStartAStreamController = () => {
   const history = useHistory()
   const dispatch = useDispatch()
   const meetingId = generateStreamId()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   const { user } = useSelector((state) => state.user)
   const { hostAllRoundDetails, defaultGameDetails: defaultBetDetailsOfStreamer } = useSelector((state) => state.atomicRouletteGame)
@@ -255,7 +255,7 @@ const useStartAStreamController = () => {
 
   useEffect(() => {
     if (fileError) {
-      addToast('Please upload a image file ', { appearance: 'error' })
+      addToast({ message: 'Please upload a image file ', appearance: 'error' })
     }
   }, [fileError])
 

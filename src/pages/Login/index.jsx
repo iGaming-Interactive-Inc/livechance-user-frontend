@@ -1,14 +1,15 @@
-import React, { useCallback } from 'react'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useToasts } from 'react-toast-notifications'
-import { setLoader, showLoginOtpHandle } from '../../redux-store/redux-slices/Users/user'
+
 import { useDispatch, useSelector } from 'react-redux'
-import { userLogin } from '../../redux-store/redux/thunk/Auth/Auth'
-import { useLocation, useHistory } from 'react-router-dom'
-import { setShowLoginPopup, setShowsignUpPopup } from '../../redux-store/redux-slices/gameSetting'
-import { ROUTE_PATHS } from '../../utils/constants'
+import { useHistory, useLocation } from 'react-router-dom'
+import { useToast } from '../../components/CustomAddToast'
 import GamePopup from '../../components/GamePopup'
 import LoginPopupContent from '../../components/GamePopupContent/LoginPopupContent'
+import { setShowLoginPopup, setShowsignUpPopup } from '../../redux-store/redux-slices/gameSetting'
+import { setLoader, showLoginOtpHandle } from '../../redux-store/redux-slices/Users/user'
+import { userLogin } from '../../redux-store/redux/thunk/Auth/Auth'
+import { ROUTE_PATHS } from '../../utils/constants'
 import { closeBootStrapModal } from '../../utils/helper'
 import './login.scss'
 
@@ -20,7 +21,7 @@ const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
   const location = useLocation()
   const history = useHistory()
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   const onLoginSuccess = () => {
     if (location.pathname === ROUTE_PATHS.DICE_GAME_DEMO) {
@@ -28,7 +29,7 @@ const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
     }
     dispatch(setShowLoginPopup(false))
     closeBootStrapModal('#loginModal')
-    addToast(t('signin.successfullyLoggedIn'), { appearance: 'success' })
+    addToast({ message: t('signin.successfullyLoggedIn'), appearance: 'success' })
   }
   const OnLoginError = (error) => {
     dispatch(setLoader(false))
@@ -36,7 +37,7 @@ const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
       handleLogInPopClose()
       dispatch(showLoginOtpHandle(true))
     }
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
   }
   const handleLoginSubmit = useCallback(async loginDetails => {
     dispatch(setLoader(true))

@@ -1,22 +1,23 @@
-import './home.scss'
-import 'slick-carousel/slick/slick.css'
-import 'slick-carousel/slick/slick-theme.css'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useHistory, useLocation, useParams } from 'react-router-dom'
-import { useToasts } from 'react-toast-notifications'
+import 'slick-carousel/slick/slick-theme.css'
+import 'slick-carousel/slick/slick.css'
+import './home.scss'
+
+import { useToast } from '../../components/CustomAddToast'
+import { verifyEmail } from '../../redux-store/redux/thunk/Auth/Auth'
+import { ROUTE_PATHS } from '../../utils/constants'
 import HighlightedBetsSection from '../HighlightedBetsSection'
 import HomeBannerSection from './HomeBannerSection'
-import HomeFilterSection from './HomeFilterSection'
-import { verifyEmail } from '../../redux-store/redux/thunk/Auth/Auth'
 import { GameFilter } from './homeFilterList'
+import HomeFilterSection from './HomeFilterSection'
 import HomeTabContentSection from './HomeTabContentSection'
-import { ROUTE_PATHS } from '../../utils/constants'
 
 function Home (props) {
   const { child: Child } = props
 
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const dispatch = useDispatch()
   const history = useHistory()
   const { pathname } = useLocation()
@@ -41,7 +42,7 @@ function Home (props) {
         dispatch(verifyEmail({ param, addToast, history }))
         history.push(ROUTE_PATHS.HOME)
       } catch (e) {
-        addToast(e.message, { appearance: 'error' })
+        addToast({ message: e.message, appearance: 'error' })
       }
     }
   }, [pathname])

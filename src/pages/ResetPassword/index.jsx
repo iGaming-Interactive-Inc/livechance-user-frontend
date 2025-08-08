@@ -1,22 +1,22 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useParams, useHistory } from 'react-router-dom'
+import { useHistory, useParams } from 'react-router-dom'
 
-import { useToasts } from 'react-toast-notifications'
 import { useDispatch, useSelector } from 'react-redux'
-import { VerifyPasswordToken } from '../../redux-store/redux/thunk/Auth/Auth'
+import { useToast } from '../../components/CustomAddToast'
 import GamePopup from '../../components/GamePopup'
 import ResetPasswordContent from '../../components/GamePopupContent/ResetPasswordContent'
-import { closeBootStrapModal } from '../../utils/helper'
-import { ROUTE_PATHS } from '../../utils/constants'
 import { setLoader } from '../../redux-store/redux-slices/Users/user'
+import { VerifyPasswordToken } from '../../redux-store/redux/thunk/Auth/Auth'
+import { ROUTE_PATHS } from '../../utils/constants'
+import { closeBootStrapModal } from '../../utils/helper'
 
 const resetPasswordModalId = 'resetPassword'
 
 const ResetPassword = () => {
   const { t } = useTranslation('forgetPassword')
   const { userId, resetToken } = useParams()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const history = useHistory()
   const { loading } = useSelector(state => state.user)
 
@@ -34,7 +34,7 @@ const ResetPassword = () => {
       const params = { id: userId, token: resetToken, password: password }
       dispatch(VerifyPasswordToken({ params, addToast, onResetPasswordSuccess }))
     } else {
-      addToast(t('resetPassword.wentWrong'), { appearance: 'error' })
+      addToast({ message: t('resetPassword.wentWrong'), appearance: 'error' })
     }
   }
 

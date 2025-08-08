@@ -1,16 +1,17 @@
-import React, { useEffect, useState } from 'react'
-import { useToasts } from 'react-toast-notifications'
-import { useDispatch, useSelector } from 'react-redux'
+import { useEffect, useState } from 'react'
+
 import moment from 'moment'
+import { useDispatch, useSelector } from 'react-redux'
+import { useToast } from '../../../../../components/CustomAddToast'
 import { setShowCrashGameHistoryModal } from '../../../../../redux-store/redux-slices/Games/crashGame'
+import { setRoundData } from '../../../../../redux-store/redux-slices/Users/user'
 import { getAllRoundHistory } from '../../../../../redux-store/redux/thunk/Games/crashGame'
 import { getAuthToken } from '../../../../../utils/common-services/cookie.services'
-import { setRoundData } from '../../../../../redux-store/redux-slices/Users/user'
 import './GameHistoryModal.scss'
 
 const CrashGameHistoryModal = () => {
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const [offset, setOffset] = useState(10)
   const isLoggedIn = getAuthToken()
   const LIMIT = 10

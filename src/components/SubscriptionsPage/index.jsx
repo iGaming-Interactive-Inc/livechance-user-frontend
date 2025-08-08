@@ -1,18 +1,19 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import './SubscriptionsPage.scss'
-import { useToasts } from 'react-toast-notifications'
-import { useDispatch } from 'react-redux'
-import { setShowLandingPage } from '../../redux-store/redux-slices/settings'
-import { delay } from '../../utils/helper'
-import { useForm } from 'react-hook-form'
-import * as yup from 'yup'
+
 import { yupResolver } from '@hookform/resolvers/yup'
+import { useForm } from 'react-hook-form'
+import { useDispatch } from 'react-redux'
+import * as yup from 'yup'
+import { setShowLandingPage } from '../../redux-store/redux-slices/settings'
 import { updateUserEmail } from '../../redux-store/redux/thunk/Auth/Auth'
+import { delay } from '../../utils/helper'
+import { useToast } from '../CustomAddToast'
 import ErrorMessage from '../ErrorMessage'
 
 const SubscriptionsPage = () => {
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const [showAnimatedThings, setShowAnimatedThings] = useState(false)
   const [showRegisterBtn, setShowRegisterBtn] = useState(false)
 

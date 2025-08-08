@@ -1,21 +1,22 @@
-import React, { Suspense, useEffect } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faCheckCircle,
   faExclamationTriangle
 } from '@fortawesome/free-solid-svg-icons'
-import { useToasts } from 'react-toast-notifications'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { Suspense, useEffect } from 'react'
+
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router-dom'
-import Loader from '../Loader'
-import { verifyEmail } from '../../redux-store/redux/thunk/Auth/Auth'
 import { useDispatch, useSelector } from 'react-redux'
+import { useParams } from 'react-router-dom'
+import { verifyEmail } from '../../redux-store/redux/thunk/Auth/Auth'
+import { useToast } from '../CustomAddToast'
+import Loader from '../Loader'
 
 const VerifyEmail = () => {
   const { t } = useTranslation('home')
   const { userId, verificationToken } = useParams()
   const { loading, emailVerificationError } = useSelector(state => state.user)
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
 
   const dispatch = useDispatch()
   useEffect(async () => {
@@ -24,7 +25,7 @@ const VerifyEmail = () => {
         const param = { id: Number(userId), token: verificationToken }
         dispatch(verifyEmail({ param, addToast }))
       } catch (e) {
-        addToast(e.message, { appearance: 'error' })
+        addToast({ message: e.message, appearance: 'error' })
       }
     }
   }, [])

@@ -1,12 +1,14 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
-import { useToasts } from 'react-toast-notifications'
+
 import { firstTime2faAuthentication } from '../../redux-store/redux/thunk/Users/User'
+import { useToast } from '../../components/CustomAddToast'
+
 const QrCode = ({ handleClose, qrCodeURl }) => {
   const [enterCode, setEnterCode] = useState(null)
   const dispatch = useDispatch()
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const { t } = useTranslation('profile')
   return (
     <>

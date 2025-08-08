@@ -10,7 +10,7 @@ import { ROUTE_PATHS } from '../../utils/constants'
 import { useDispatch, useSelector } from 'react-redux'
 import { getGameImages } from '../../redux-store/redux/thunk/gameSetting'
 import ImageLazyLoad from '../../components/ImageLazyLoad'
-// import { useToasts } from 'react-toast-notifications'
+
 import { FireIcon } from '../../icons'
 import { capitalize } from 'lodash'
 

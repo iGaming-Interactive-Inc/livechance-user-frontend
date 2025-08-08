@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import { useToasts } from 'react-toast-notifications'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
 import { getZegoCloudToken } from '../../../../../../utils/common-services/cookie.services'
 // import { getIsHideVideo, getIsMuted } from '../../../../../utils/common-services/sessionstorage.service'
+import { useToast } from '../../../../../../components/CustomAddToast'
 import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteGame'
 import { hostStopPublishStream } from '../../../redux/thunk/atomicRouletteGame'
 import { getRoomId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
 const useLiveStreamingHook = () => {
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const history = useHistory()
   const dispatch = useDispatch()
 
@@ -93,7 +93,7 @@ const useLiveStreamingHook = () => {
       setIsLogin(x)
     } catch (err) {
       if (err.errorCode === 1102018) {
-        addToast('Your streaming tokens are expired please login again', { appearance: 'error' })
+        addToast({ message: 'Your streaming tokens are expired please login again', appearance: 'error' })
       }
       setIsLogin(false)
     }

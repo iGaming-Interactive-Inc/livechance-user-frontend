@@ -44,8 +44,8 @@ export const placedBetRouletteGame = createAsyncThunk('roulette-game/place-bet',
       const res = await placeBetRouletteGameService(payload)
       if (res?.winningNumber !== undefined) {
         updateUserBalanceOnWallet(thunkApi, payload)
-        if (isAutoBet) addToast('Auto Bet Started', { appearance: 'success' })
-        addToast('Bet Place Successfully', { appearance: 'success' })
+        if (isAutoBet) addToast({ message: 'Auto Bet Started', appearance: 'success' })
+        addToast({ message: 'Bet Place Successfully', appearance: 'success' })
         startBetAudio.play()
         pixiStartRoulette()
         await delay(1000)
@@ -57,7 +57,7 @@ export const placedBetRouletteGame = createAsyncThunk('roulette-game/place-bet',
       return { ...res, game: { id: '4', name: 'roulette' } }
     } catch (error) {
       pixiResetRoulette()
-      addToast(error[0].description, { appearance: 'error' })
+      addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0].description)
     }
   }
@@ -100,10 +100,10 @@ export const checkFairnessRouletteGame = createAsyncThunk('roulette-game/check-f
   try {
     const res = await rouletteCheckFairness(payload)
     // thunkApi.dispatch(setPlacedCrashBetId(res?.id))
-    // addToast(('Bet Placed successfully'), { appearance: 'success' })
+    // addToast({message: ('Bet Placed successfully'), appearance: 'success' })
     return res
   } catch (error) {
-    addToast(error[0].description, { appearance: 'error' })
+    addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })

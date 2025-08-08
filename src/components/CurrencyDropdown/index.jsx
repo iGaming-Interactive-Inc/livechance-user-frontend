@@ -1,21 +1,22 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-// import { useToasts } from 'react-toast-notifications'
+
 import currencyList from '../../utils/currency.json'
-import { useToasts } from 'react-toast-notifications'
+
 // import { updateCurrencySetting } from '../../redux-store/redux/thunk/gameSetting'
 // import { useTranslation } from 'react-i18next'
 import './CurrencyDropdown.scss'
 // import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
+import { togglePrimaryWallet } from '../../redux-store/redux/thunk/Users/User'
 import { getAmountByCurrencyCode } from '../../utils/common-functions'
 import { CURRENCY_CODE } from '../../utils/constants'
-import { togglePrimaryWallet } from '../../redux-store/redux/thunk/Users/User'
+import { useToast } from '../CustomAddToast'
 
 const CurrencyDropdown = (props) => {
   // const { handleSelectWallet } = props
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const dispatch = useDispatch()
   // const { t } = useTranslation('home')
   const { user } = useSelector((state) => state.user)
@@ -23,7 +24,7 @@ const CurrencyDropdown = (props) => {
   // const { ref } = useComponentVisible(false)
   const allCurencyObj = {}
   const updatedCurrencyList = {}
-  // const { addToast } = useToasts()
+  // const { addToast } = useToast()
   const filteredWallet = useMemo(() => user?.wallets?.filter((info) => info?.primary === true), [user?.wallets])
   if (allCurrencies && allCurrencies && allCurrencies.length > 0) {
     allCurrencies.forEach(element => {
@@ -47,7 +48,7 @@ const CurrencyDropdown = (props) => {
   //   //     }
   //   //     dispatch(updateCurrencySetting({ params }))
   //   //   } catch (e) {
-  //   //     addToast(e.message, { appearance: 'error' })
+  //   //     addToast({message: e.message, appearance: 'error' })
   //   //   }
   //   // }
   // }

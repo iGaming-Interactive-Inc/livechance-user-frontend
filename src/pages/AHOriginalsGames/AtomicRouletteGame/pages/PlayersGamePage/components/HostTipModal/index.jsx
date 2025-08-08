@@ -1,13 +1,13 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useToasts } from 'react-toast-notifications'
 
-import { sendHostTip } from '../../../../../redux-store/redux/thunk/Games/atomicRouletteGame'
+import { useToast } from '../../../../../../../components/CustomAddToast'
 import { TickIcon } from '../../../../../icons'
+import { sendHostTip } from '../../../../../redux-store/redux/thunk/Games/atomicRouletteGame'
 import { getHostId, getLiveStreamingId } from '../../../../utils/common-functions'
 
 const HostTipModal = ({ closeHostBoard, hostBoard }) => {
-  const { addToast } = useToasts()
+  const { addToast } = useToast()
   const dispatch = useDispatch()
   const [tipAmount, setTipAmount] = useState(1)
   const [tipSuccessMsg, setTipSuccessMsg] = useState(false)
@@ -42,7 +42,7 @@ const HostTipModal = ({ closeHostBoard, hostBoard }) => {
         closeHostBoard()
       }, 2000)
     } else {
-      addToast('Please provide tip amount', { appearance: 'error' })
+      addToast({ message: 'Please provide tip amount', appearance: 'error' })
     }
   }
   return (
