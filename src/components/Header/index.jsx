@@ -213,21 +213,33 @@ const Header = (props) => {
     dispatch(setShowNotification(!showNotification))
   }, [showNotification])
 
+  useEffect(() => {
+    addToast({ message: 'Hello error!', appearance: 'error' })
+    addToast({ message: 'Hello success!', appearance: 'success' })
+    addToast({ message: 'Hello warning!', appearance: 'warning' })
+    addToast({ message: 'Hello bad request!', appearance: 'badRequest' })
+  }, [])
+
   // useEffect(() => {
-  //   addToast({ message: 'Hello error!', appearance: 'error' })
-  //   addToast({ message: 'Hello success!', appearance: 'success' })
-  //   addToast({ message: 'Hello warning!', appearance: 'warning' })
-  //   addToast({ message: 'Hello bad request!', appearance: 'badRequest' })
+  //   const toasts = [
+  //     { message: 'Hello error!', appearance: 'error' },
+  //     { message: 'Hello success!', appearance: 'success' },
+  //     { message: 'Hello warning!', appearance: 'warning' },
+  //     { message: 'Hello bad request!', appearance: 'badRequest' }
+  //   ]
+
+  //   let index = 0
+  //   const intervalId = setInterval(() => {
+  //     addToast(toasts[index])
+  //     index = (index + 1) % toasts.length // loop back to the start of the array
+  //   }, 1000) // 1000ms = 1s
+
+  //   return () => clearInterval(intervalId) // clean up the interval when the component unmounts
   // }, [])
 
   return (
     <>
       {/* NEW HEADER DESIGN START */}
-      {/* <CustomAddToast
-        message="Operation Successful"
-        SubMessage="Data saved successfully"
-        customIconUrl="success"
-      /> */}
 
       <header className={`sticky-top d-flex  ${!!showLandingPage && 'd-none'} justify-content-between align-items-center`}>
         <div className='d-flex justify-content-between align-items-center w-100 h-100'>

@@ -12,11 +12,7 @@ const CustomAddToast = ({
   onClose // Callback when the toast is closed
 }) => {
   return (
-    <div
-      className='custom-toast show'
-      role='alert'
-      id=''
-    >
+    <div className='custom-toast show' role='alert'>
       <div className='d-flex'>
         <div className='d-flex align-items-start'>
           {/* Displaying the icon based on the appearance type */}

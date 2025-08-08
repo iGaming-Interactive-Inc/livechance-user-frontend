@@ -1,8 +1,7 @@
 import { Suspense, useEffect, useState } from 'react'
 import { Provider } from 'react-redux'
 import 'react-responsive-carousel/lib/styles/carousel.min.css'
-// import { ToastProvider } from 'react-toast-notifications'
-import { CustomToastProvider } from './components/CustomAddToast'
+import { CustomToastWrapper } from './components/CustomAddToast'
 import ErrorBoundary from './components/ErrorBoundary'
 import Loader from './components/Loader'
 import store from './redux-store/store'
@@ -85,9 +84,7 @@ const App = () => {
   }
 
   return (
-    // <ToastProvider>
-    //   <ToastWrapper />
-    <CustomToastProvider autoDismiss delay={4000}>
+    <CustomToastWrapper autoDismiss={false} delay={4000}>
       <Suspense fallback={<Loader />}>
         <Provider store={store}>
           <ErrorBoundary>
@@ -95,8 +92,7 @@ const App = () => {
           </ErrorBoundary>
         </Provider>
       </Suspense>
-    </CustomToastProvider>
-    // </ToastProvider>
+    </CustomToastWrapper>
   )
 }
 

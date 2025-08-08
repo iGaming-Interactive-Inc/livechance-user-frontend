@@ -6,10 +6,14 @@ import CustomAddToast from './CustomAddToast'
 const ReactCustomToaster = createContext()
 export const useToast = () => useContext(ReactCustomToaster)
 
-export const CustomToastProvider = ({ children, autoDismiss = true, delay = 5000 }) => {
+export const CustomToastWrapper = ({ children, autoDismiss = true, delay = 5000, maxToasts = 3 }) => {
   const [toasts, setToasts] = useState([])
   // Generate unique IDs for each toast
   const generateId = () => `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+
+  const removeToast = useCallback((id) => {
+    setToasts(prev => prev.filter(toast => toast.id !== id))
+  }, [])
 
   const addToast = useCallback((toastData) => {
     const id = generateId()
@@ -19,24 +23,24 @@ export const CustomToastProvider = ({ children, autoDismiss = true, delay = 5000
       autoDismiss: toastData.autoDismiss ?? autoDismiss,
       delay: toastData.delay ?? delay
     }
-    setToasts(prev => [...prev, toast])
+
+    setToasts(prev => {
+      const updated = [toast, ...prev] // new toast on top
+      return updated.length > maxToasts ? updated.slice(0, maxToasts) : updated
+    })
 
     if (toast.autoDismiss) {
       setTimeout(() => {
-        setToasts(prev => prev.filter(t => t.id !== id))
+        removeToast(id)
       }, toast.delay)
     }
-  }, [autoDismiss, delay])
-
-  const removeToast = useCallback((id) => {
-    setToasts(prev => prev.filter(toast => toast.id !== id))
-  }, [])
+  }, [autoDismiss, delay, maxToasts, removeToast])
 
   return (
     <ReactCustomToaster.Provider value={{ addToast }}>
       {children}
       {createPortal(
-        <div className='toast-container position-fixed top-0 end-0 p-3' style={{ zIndex: 9999 }}>
+        <div className='toast-container position-fixed top-0 end-0 p-3 d-flex flex-column gap-2' style={{ zIndex: 10000 }}>
           {toasts.map(toast => (
             <CustomAddToast key={toast.id} {...toast} onClose={() => removeToast(toast.id)} />
           ))}
