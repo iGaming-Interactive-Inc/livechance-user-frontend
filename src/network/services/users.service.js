@@ -167,3 +167,10 @@ export const createUserPartner = (data) => {
     loader: LOADER_HANDLER_TYPES.submit
   })
 }
+
+export const togglePrimaryWalletService = (data) => {
+  return axiosInstance(METHOD_TYPES.put, 'user/toggle-coin', data, {
+    server: microServices.USER,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}

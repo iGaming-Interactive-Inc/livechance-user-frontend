@@ -20,7 +20,8 @@ import {
   changeUserPasswordService,
   getUserFeedBack,
   createUserPartner,
-  getBonusTransactionsService
+  getBonusTransactionsService,
+  togglePrimaryWalletService
 } from '../../../../network/services/users.service'
 // import setUserData from '../../user'
 import { getMetaUser, loginWithOtpService, verifyMetaSignature } from '../../../../network/services/auth.service'
@@ -420,6 +421,17 @@ export const createPartner = createAsyncThunk('user/partner-program', async ({ p
   try {
     const res = await createUserPartner(payload)
     addToast('Details Submitted successfully!,', { appearance: 'success' })
+    return res
+  } catch (error) {
+    addToast(error[0].description, { appearance: 'error' })
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const togglePrimaryWallet = createAsyncThunk('user/toggle-primary-wallet', async ({ payload, addToast }, thunkApi) => {
+  try {
+    const res = await togglePrimaryWalletService(payload)
+    addToast('Primary wallet changed successfully!', { appearance: 'success' })
     return res
   } catch (error) {
     addToast(error[0].description, { appearance: 'error' })

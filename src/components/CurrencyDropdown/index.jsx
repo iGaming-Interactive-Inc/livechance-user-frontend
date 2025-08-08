@@ -1,8 +1,8 @@
-import React, { useRef, useState } from 'react'
-import { useSelector } from 'react-redux'
+import React, { useMemo, useRef, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 // import { useToasts } from 'react-toast-notifications'
 import currencyList from '../../utils/currency.json'
-// import { useToasts } from 'react-toast-notifications'
+import { useToasts } from 'react-toast-notifications'
 // import { updateCurrencySetting } from '../../redux-store/redux/thunk/gameSetting'
 // import { useTranslation } from 'react-i18next'
 import './CurrencyDropdown.scss'
@@ -11,11 +11,12 @@ import 'rc-tooltip/assets/bootstrap_white.css'
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 import { getAmountByCurrencyCode } from '../../utils/common-functions'
 import { CURRENCY_CODE } from '../../utils/constants'
+import { togglePrimaryWallet } from '../../redux-store/redux/thunk/Users/User'
 
 const CurrencyDropdown = (props) => {
   // const { handleSelectWallet } = props
-  // const { addToast } = useToasts()
-  // const dispatch = useDispatch()
+  const { addToast } = useToasts()
+  const dispatch = useDispatch()
   // const { t } = useTranslation('home')
   const { user } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
@@ -23,7 +24,7 @@ const CurrencyDropdown = (props) => {
   const allCurencyObj = {}
   const updatedCurrencyList = {}
   // const { addToast } = useToasts()
-  // const filteredWallet = useMemo(() => user?.wallets?.filter((info) => info?.primary === true), [user?.wallets])
+  const filteredWallet = useMemo(() => user?.wallets?.filter((info) => info?.primary === true), [user?.wallets])
   if (allCurrencies && allCurrencies && allCurrencies.length > 0) {
     allCurrencies.forEach(element => {
       allCurencyObj[element.code.toLowerCase()] = element.id
@@ -75,7 +76,8 @@ const CurrencyDropdown = (props) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const handleWalletChange = (index) => {
     setActiveIndex(index)
-    console.log('====Selected wallet index:', index)
+    const payload = { walletId: filteredWallet[0]?.walletId }
+    dispatch(togglePrimaryWallet({ payload, addToast }))
   }
 
   return (
