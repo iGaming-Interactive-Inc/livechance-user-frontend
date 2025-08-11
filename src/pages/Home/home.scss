@@ -670,10 +670,15 @@
       align-items: center;
       gap: .6875rem;
       text-decoration: none;
-      padding-right: 4.5rem;
 
       svg {
         width: 10px;
+        height: 15px;
+        transform: rotate(-90deg);
+
+        path {
+          fill: #00E0EA;
+        }
       }
     }
   }
@@ -785,6 +790,10 @@
   .casino-game {
     margin-bottom: 1.65rem;
     position: relative;
+
+    .slick-arrow {
+      display: none !important;
+    }
 
     @media screen and (max-width:767.98px) {
       margin-bottom: 0;
@@ -1040,7 +1049,7 @@
 
     @media screen and (max-width: 767.98px) {
       text-align: center;
-       padding-left: 0;
+      padding-left: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1111,6 +1120,7 @@
 
       &.mobile-image {
         display: none;
+
         @media screen and (max-width: 767.98px) {
           display: block;
         }
@@ -1119,6 +1129,109 @@
       &.desktop-image {
         @media screen and (max-width: 767.98px) {
           display: none;
+        }
+      }
+    }
+  }
+}
+
+.pagination-section {
+  margin-top: 1rem;
+
+  p {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    color: rgba(192, 206, 255, 1);
+    padding-left: 1rem;
+  }
+
+  ul {
+    border: 1px solid rgba(208, 220, 238, 0.25);
+    border-radius: 5px;
+
+    li {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      span.page-link {
+        min-width: 48px;
+        height: 32px;
+        padding: 0;
+        text-align: center;
+        border: 0;
+        color: #E8EDFF !important;
+        background-color: #021E36 !important;
+      }
+
+      &.page-item {
+        &.active {
+          .page-link {
+            background-color: #00E0EA;
+            border-color: #00E0EA !important;
+            color: #000000 !important;
+          }
+        }
+
+        &.disabled {
+
+          button {
+            background-color: #021E36;
+
+            &.page-link {
+              border-color: rgba(208, 220, 238, 0.25) !important;
+              color: #000000 !important;
+
+              &.prev-Icon {
+                svg {
+                  opacity: 0.25;
+                }
+              }
+
+              &.next-Icon {
+                svg {
+                  opacity: 0.25;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      button {
+        min-width: 48px;
+        height: 32px;
+
+        &.page-link {
+          background-color: #021E36;
+          font-family: Poppins;
+          font-weight: 700;
+          font-style: Bold;
+          font-size: 13px;
+          leading-trim: NONE;
+          line-height: 100%;
+          letter-spacing: 0%;
+          color: #E8EDFF !important;
+          border-color: rgba(208, 220, 238, 0.5) !important;
+          border: 0;
+
+          &.prev-Icon {
+            svg {
+              transform: rotate(90deg);
+            }
+          }
+
+          &.next-Icon {
+            svg {
+              transform: rotate(-90deg);
+            }
+          }
+
+          &:focus {
+            box-shadow: none;
+          }
+
         }
       }
     }

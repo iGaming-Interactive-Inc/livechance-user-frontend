@@ -78,7 +78,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
     /**
      * Alert if clicked on outside of element
      */
-    function handleClickOutside (event) {
+    function handleClickOutside(event) {
       if (sliderRef.current && !sliderRef.current.contains(event.target) && isAsideOpen) {
         console.log('Hello')
         setIsAsideOpen(false)
@@ -131,6 +131,24 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   </span>
                   <span className='text fw-light'>Collapse Menu</span>
                 </a>
+              </div>
+
+              <div className='level-section d-flex'>
+                <div className='level-img d-flex justify-content-center align-items-center position-relative'>
+                  <img src="assets/images/level.png" alt='level img' />
+                  <span className='position-absolute inset-0 d-flex justify-content-center align-items-center'>
+                    2
+                  </span>
+                </div>
+                <div className='user-info'>
+                  <div className='d-flex justify-content-between'>
+                    <span>Mattyaction</span>
+                    <span>Level 2</span>
+                  </div>
+                  <div className='progress'>
+                    <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: "25%" }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
+                  </div>
+                </div>
               </div>
 
               <div className='sidebar-menu d-sm-none'>
@@ -187,7 +205,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                 </NavLink>
               </div>
 
-              <div className='sub-list'>
+              <div className='sub-list custom-game-list'>
                 {/* Slot Games */}
                 <NavLink to={ROUTE_PATHS.SLOTS} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.SLOTS)}>
                   <span className='icon'>
@@ -261,6 +279,9 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   </span>
                   <span className='text'>{t('sideNavBar.casinoTabsList.baccarat')}</span>
                 </NavLink>
+                <p className='vertical-text'>
+                  Originals
+                </p>
               </div>
 
               <div className='sub-list'>

@@ -5,6 +5,7 @@ import { HighlightedBetsTabs, NumberOfRecordList } from './constant'
 import BetsTable from '../../components/BetsTable'
 import { getCustomGameHighRollerTransactions, getCustomGameTransactions, getMyCustomGameTransactions } from '../../redux-store/redux/thunk/game'
 import { useTranslation } from 'react-i18next'
+import Pagination from '../Pagination/Pagination'
 
 const HighlightedBetsSection = () => {
   const dispatch = useDispatch()
@@ -54,6 +55,11 @@ const HighlightedBetsSection = () => {
     }
   }, [selectedTab, customGameTransactions, myCustomGameTransactions, customGameHighRollerTransactions])
 
+
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 50;
+
   return (
     <section className='bets-table-section'>
       <div className=''>
@@ -95,6 +101,19 @@ const HighlightedBetsSection = () => {
               <BetsTable key={tab.id} selectedtab={selectedTab} currentTab={tab.id} betsToShow={betsToShow?.bets || []} betLoading={betLoading} />
             )
             )}
+          </div>
+          <div className='d-flex justify-content-between align-items-center pagination-section'>
+            <p className='m-0'>
+              Showing 10 out of 124 bets
+            </p>
+            <div>
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+                pageGroupSize={3} // Show 10 pages at a time
+              />
+            </div>
           </div>
         </div>
       </div>
