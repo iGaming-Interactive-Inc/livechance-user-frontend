@@ -213,12 +213,12 @@ const Header = (props) => {
     dispatch(setShowNotification(!showNotification))
   }, [showNotification])
 
-  useEffect(() => {
-    addToast({ message: 'Hello error!', appearance: 'error' })
-    addToast({ message: 'Hello success!', appearance: 'success' })
-    addToast({ message: 'Hello warning!', appearance: 'warning' })
-    addToast({ message: 'Hello bad request!', appearance: 'badRequest' })
-  }, [])
+  // useEffect(() => {
+  //   addToast({ message: 'Hello error!', appearance: 'error' })
+  //   addToast({ message: 'Hello success!', appearance: 'success' })
+  //   addToast({ message: 'Hello warning!', appearance: 'warning' })
+  //   addToast({ message: 'Hello bad request!', appearance: 'badRequest' })
+  // }, [])
 
   // useEffect(() => {
   //   const toasts = [

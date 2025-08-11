@@ -84,7 +84,7 @@ const App = () => {
   }
 
   return (
-    <CustomToastWrapper autoDismiss={false} delay={4000}>
+    <CustomToastWrapper autoDismiss delay={4000}>
       <Suspense fallback={<Loader />}>
         <Provider store={store}>
           <ErrorBoundary>

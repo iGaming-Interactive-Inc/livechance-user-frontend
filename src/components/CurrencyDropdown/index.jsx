@@ -26,6 +26,7 @@ const CurrencyDropdown = (props) => {
   const updatedCurrencyList = {}
   // const { addToast } = useToast()
   const filteredWallet = useMemo(() => user?.wallets?.filter((info) => info?.primary === true), [user?.wallets])
+  console.log('✌️filteredWallet --->', filteredWallet)
   if (allCurrencies && allCurrencies && allCurrencies.length > 0) {
     allCurrencies.forEach(element => {
       allCurencyObj[element.code.toLowerCase()] = element.id
@@ -77,7 +78,7 @@ const CurrencyDropdown = (props) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const handleWalletChange = (index) => {
     setActiveIndex(index)
-    const payload = { walletId: filteredWallet[0]?.walletId }
+    const payload = { walletId: filteredWallet[0]?.id }
     dispatch(togglePrimaryWallet({ payload, addToast }))
   }
 
