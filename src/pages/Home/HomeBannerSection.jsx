@@ -1,6 +1,6 @@
 import React, { memo } from 'react'
-import EmblaSlider from "../../pages/EmblaSlider/EmblaSlider";
-import "../../pages/EmblaSlider/emblaStyle.scss";
+import EmblaSlider from '../../pages/EmblaSlider/EmblaSlider'
+import '../../pages/EmblaSlider/emblaStyle.scss'
 
 const HomeBannerSection = () => {
   return (

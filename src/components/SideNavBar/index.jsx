@@ -78,7 +78,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
     /**
      * Alert if clicked on outside of element
      */
-    function handleClickOutside(event) {
+    function handleClickOutside (event) {
       if (sliderRef.current && !sliderRef.current.contains(event.target) && isAsideOpen) {
         console.log('Hello')
         setIsAsideOpen(false)
@@ -117,7 +117,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
       <div className={`sidebar 
         ${isToggled ? 'sidebar-open-bg' : 'sidebar-close-bg'}
          ${!isAsideOpen ? 'mob-sidebar-open-bg' : 'mob-sidebar-close-bg'}`}
-        >
+      >
         <aside ref={sliderRef}>
           <div className='sidenav-warp'>
             <div className='sidenav-list'>
@@ -132,7 +132,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
 
               <div className='level-section d-flex'>
                 <div className='level-img d-flex justify-content-center align-items-center position-relative'>
-                  <img src="assets/images/level.png" alt='level img' />
+                  <img src='assets/images/level.png' alt='level img' />
                   <span className='position-absolute inset-0 d-flex justify-content-center align-items-center'>
                     2
                   </span>
@@ -143,7 +143,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                     <span>Level 2</span>
                   </div>
                   <div className='progress'>
-                    <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: "25%" }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
+                    <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: '25%' }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
                   </div>
                 </div>
               </div>

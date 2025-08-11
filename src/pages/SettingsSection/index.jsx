@@ -193,7 +193,7 @@ const SettingsSection = () => {
                                     name='newPassword'
                                     maxLength={50}
                                     autoComplete='off'
-                                      placeholder='Choose your new password'
+                                    placeholder='Choose your new password'
                                     {...register('newPassword')}
                                   />
                                   <span className='addon addon-right cursor-pointer'>
@@ -268,7 +268,7 @@ const SettingsSection = () => {
                               </div>
                               <div className='barcode-text d-flex justify-content-between'>
                                 <p className='mb-0'>
-                                  Copy above code or scan with authenticator app  
+                                  Copy above code or scan with authenticator app
                                 </p>
                                 <div>
                                   <img src='/assets/images/arrow.svg' alt='arrow icon' />

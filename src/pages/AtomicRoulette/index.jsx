@@ -4,7 +4,6 @@ import { useUtcTime } from '../AHOriginalsGames/AtomicRouletteGame/game-helper/u
 import BannerList from '../BannerList'
 
 const AtomicRoulette = () => {
-
   const time = useUtcTime()
 
   const utcSeconds = time.getUTCSeconds()

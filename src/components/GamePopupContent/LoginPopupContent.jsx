@@ -87,12 +87,12 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
 
   const handleLocationCheckBeforeLogin = async (formData) => {
     try {
-      // const isAllowed = await checkIfLocationInGeoFence()
-      // if (!isAllowed) {
-      //   addToast({ message: 'Login is not allowed in this location', appearance: 'warning' })
-      //   console.log('Location not allowed for login')
-      //   return
-      // }
+      const isAllowed = await checkIfLocationInGeoFence()
+      if (!isAllowed) {
+        addToast({ message: 'Login is not allowed in this location', appearance: 'warning' })
+        console.log('Location not allowed for login')
+        return
+      }
 
       // If location is allowed, proceed to submit
       handleLoginSubmit(formData)

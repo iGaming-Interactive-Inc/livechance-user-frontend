@@ -21,39 +21,39 @@
   margin: 0 auto;
 }
 
-@media (min-width: 576px) {
-  .custom-wrapper {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-}
+// @media (min-width: 576px) {
+//   .custom-wrapper {
+//     max-width: 100%;
+//     margin: 0 auto;
+//     padding: 0 1rem;
+//   }
+// }
 
-@media (min-width: 768px) {
-  .custom-wrapper {
-    max-width: 720px;
-    padding: 0 1rem;
-  }
-}
+// @media (min-width: 768px) {
+//   .custom-wrapper {
+//     max-width: 720px;
+//     padding: 0 1rem;
+//   }
+// }
 
-@media (min-width: 992px) {
-  .custom-wrapper {
-    max-width: 960px;
-    padding: 0 1rem;
-  }
-}
+// @media (min-width: 992px) {
+//   .custom-wrapper {
+//     max-width: 960px;
+//     padding: 0 1rem;
+//   }
+// }
 
-@media (min-width: 1200px) {
-  .custom-wrapper {
-    max-width: 1140px;
-  }
-}
+// @media (min-width: 1200px) {
+//   .custom-wrapper {
+//     max-width: 1140px;
+//   }
+// }
 
-@media (min-width: 1400px) {
-  .custom-wrapper {
-    max-width: 1200px;
-  }
-}
+// @media (min-width: 1400px) {
+//   .custom-wrapper {
+//     max-width: 1200px;
+//   }
+// }
 
 .page-container {
   width: calc(100% - 14.375rem);
@@ -1787,6 +1787,24 @@ select {
             line-height: 21px;
             color: rgba(177, 186, 211, 1);
             margin-bottom: 0;
+            color: rgba(177, 186, 211, 1);
+          }
+
+          .fa-text-1 {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 21px;
+            color: rgba(232, 237, 255, 1);
+            padding: 0.75rem 0;
+            margin-bottom: 0;
+          }
+
+          .fa-text-2 {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 21px;
+            color: rgba(177, 186, 211, 1);
+            margin-bottom: 0;
           }
         }
 
@@ -1882,6 +1900,14 @@ select {
             background-color: rgba(177, 186, 211, 1);
           }
         }
+      }
+
+      .input-label {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        vertical-align: middle;
+        color: rgba(177, 186, 211, 1);
       }
 
       .input-label {

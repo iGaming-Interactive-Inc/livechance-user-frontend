@@ -55,10 +55,8 @@ const HighlightedBetsSection = () => {
     }
   }, [selectedTab, customGameTransactions, myCustomGameTransactions, customGameHighRollerTransactions])
 
-
-
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 50;
+  const [currentPage, setCurrentPage] = useState(1)
+  const totalPages = 50
 
   return (
     <section className='bets-table-section'>
