@@ -1,0 +1,78 @@
+.embla {
+    max-width: 100%;
+    margin: auto;
+}
+
+.embla__viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+.embla__container {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+}
+
+.embla__slide {
+    position: relative;
+    min-width: calc(100% / 3 - 1rem);
+    // padding: 10px;
+}
+
+.embla__slide__inner {
+    background: rgba(2, 9, 34, 1);
+    border-radius: 10px;
+    padding: 18px 12px;
+    height: 100%;
+    justify-content: space-between;
+    align-items: center;
+
+    .promo-card {
+        max-width: 200px;
+        min-width: 200px;
+        .promo-category {
+            background-color: rgba(0, 224, 234, 1);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 24px;
+            letter-spacing: 0%;
+            text-align: center;
+            color: rgba(2, 9, 34, 1);
+            border-radius: 5px;
+            padding: 5px 15px;
+        }
+
+        .promo-heading {
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 24px;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 0;
+            padding: 0.7rem 0;
+        }
+
+        .promo-description {
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 16px;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 0;
+        }
+
+        .learn-more {
+            border: 1px solid rgba(0, 224, 234, 1);
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 24px;
+            letter-spacing: 0%;
+            text-align: center;
+            border-radius: 5px;
+            background-color: transparent;
+            color: rgba(0, 224, 234, 1);
+            margin-top: 0.8rem;
+            min-width: 135px;
+            padding: 3px 0;
+        }
+    }
+}

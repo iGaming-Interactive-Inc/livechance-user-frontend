@@ -19,6 +19,7 @@
     "crypto-js": "^4.2.0",
     "dotenv": "^16.0.1",
     "easytimer.js": "^4.6.0",
+    "embla-carousel-react": "^8.6.0",
     "highcharts": "^9.2.2",
     "howler": "^2.2.3",
     "i18next": "^20.3.2",

@@ -85,4 +85,4 @@ const Pagination = ({ currentPage, totalPages, onPageChange, pageGroupSize = 10 
     );
 };
 
-export default Pagination;
+export default Pagination; 
