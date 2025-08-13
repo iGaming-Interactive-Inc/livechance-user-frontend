@@ -1669,6 +1669,12 @@ select {
         }
       }
 
+      .transaction-table {
+        .content-box {
+          max-width: 100%;
+        }
+      }
+
       .tabs-content-box {
         background-color: var(--Card-BG-2, rgb(2, 9, 34));
         padding: 1rem 0 0;
