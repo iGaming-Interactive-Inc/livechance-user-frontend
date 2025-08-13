@@ -1,32 +1,29 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import currencyList from '../../utils/currency.json'
 
-// import { updateCurrencySetting } from '../../redux-store/redux/thunk/gameSetting'
-// import { useTranslation } from 'react-i18next'
 import './CurrencyDropdown.scss'
-// import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
-import { togglePrimaryWallet } from '../../redux-store/redux/thunk/Users/User'
-import { getAmountByCurrencyCode } from '../../utils/common-functions'
+import { fetchUserInformation, togglePrimaryWallet } from '../../redux-store/redux/thunk/Users/User'
+import { getAmountByCurrencyCode, getWalletById } from '../../utils/common-functions'
 import { CURRENCY_CODE } from '../../utils/constants'
 import { useToast } from '../CustomAddToast'
+import { getAllCurrency } from '../../redux-store/redux/thunk/gameSetting'
+import { setSelectedWallet } from '../../redux-store/redux-slices/Users/user'
 
 const CurrencyDropdown = (props) => {
-  // const { handleSelectWallet } = props
   const { addToast } = useToast()
   const dispatch = useDispatch()
-  // const { t } = useTranslation('home')
+
   const { user } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
-  // const { ref } = useComponentVisible(false)
   const allCurencyObj = {}
   const updatedCurrencyList = {}
-  // const { addToast } = useToast()
-  const filteredWallet = useMemo(() => user?.wallets?.filter((info) => info?.primary === true), [user?.wallets])
-  console.log('✌️filteredWallet --->', filteredWallet)
+
+  const [activeIndex, setActiveIndex] = useState(0)
+
   if (allCurrencies && allCurrencies && allCurrencies.length > 0) {
     allCurrencies.forEach(element => {
       allCurencyObj[element.code.toLowerCase()] = element.id
@@ -38,28 +35,7 @@ const CurrencyDropdown = (props) => {
     })
   }
 
-  // const customHandleSelectWallet = async (wallet) => {
-  //   console.log('✌️wallet --->', wallet)
-  //   // setIsComponentVisible(false)
-  //   // handleSelectWallet(wallet)
-  //   // if (wallet?.id) {
-  //   //   try {
-  //   //     const params = {
-  //   //       walletId: wallet?.id
-  //   //     }
-  //   //     dispatch(updateCurrencySetting({ params }))
-  //   //   } catch (e) {
-  //   //     addToast({message: e.message, appearance: 'error' })
-  //   //   }
-  //   // }
-  // }
-
-  // const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef(null) // Ref for the dropdown container
-
-  // const toggleDropdown = () => {
-  //   setIsDropdownOpen(!isDropdownOpen)
-  // }
 
   // Close the dropdown if the user clicks outside of it
   const handleClickOutside = (event) => {
@@ -75,11 +51,16 @@ const CurrencyDropdown = (props) => {
     }
   }, [])
 
-  const [activeIndex, setActiveIndex] = useState(0)
-  const handleWalletChange = (index) => {
-    setActiveIndex(index)
-    const payload = { walletId: filteredWallet[0]?.id }
-    dispatch(togglePrimaryWallet({ payload, addToast }))
+  const handleWalletChange = async (index) => {
+    setActiveIndex(index - 1)
+    const payload = { walletId: index }
+    const result = await dispatch(togglePrimaryWallet({ payload, addToast }))
+    if (togglePrimaryWallet.fulfilled.match(result)) {
+      dispatch(getAllCurrency())
+      dispatch(fetchUserInformation())
+      const newWallet = getWalletById(user?.wallets, index)
+      dispatch(setSelectedWallet(newWallet))
+    }
   }
 
   return (
@@ -89,7 +70,7 @@ const CurrencyDropdown = (props) => {
           <ul className=' list-unstyled d-flex m-0 p-0'>
             <li
               className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
-              onClick={() => handleWalletChange(0)}
+              onClick={() => handleWalletChange(1)}
             >
               {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC) : 0.00}
               <div className='icon-bg'>
@@ -98,7 +79,7 @@ const CurrencyDropdown = (props) => {
             </li>
             <li
               className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
-              onClick={() => handleWalletChange(1)}
+              onClick={() => handleWalletChange(2)}
             >
               {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC) : 0.00}
               <div className='icon-bg2'>

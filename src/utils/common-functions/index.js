@@ -43,3 +43,7 @@ export const getAmountByCurrencyCode = (wallets, currencyCode) => {
   const wallet = wallets.find(w => w.currency.code === currencyCode)
   return wallet ? wallet.amount : 0
 }
+
+export const getWalletById = (wallets, id) => {
+  return wallets.find(wallet => String(wallet.id) === String(id)) || null
+}
