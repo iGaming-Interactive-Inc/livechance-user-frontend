@@ -110,17 +110,14 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
     }
   }, [windowHeight, windowWidth])
 
-  // sidebar toggle class
-  // const [isToggled, setIsToggled] = useState(false)
-  // const toggleClass = () => {
-  //   setIsToggled(!isToggled)
-  // }
-
   return (
     <>
       {/* <Header /> */}
       {/* NEW SIDEBAR DESIGN START */}
-      <div className={`sidebar ${isToggled ? 'sidebar-open-bg' : 'sidebar-close-bg'}`}>
+      <div className={`sidebar 
+        ${isToggled ? 'sidebar-open-bg' : 'sidebar-close-bg'}
+         ${!isAsideOpen ? 'mob-sidebar-open-bg' : 'mob-sidebar-close-bg'}`}
+        >
         <aside ref={sliderRef}>
           <div className='sidenav-warp'>
             <div className='sidenav-list'>

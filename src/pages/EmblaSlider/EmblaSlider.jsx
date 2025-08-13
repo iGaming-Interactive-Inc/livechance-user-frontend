@@ -15,7 +15,7 @@ const promoCards = [
         category: "Blue Chips",
         title: "Earn Free Blue Chips",
         description: "Earn free Blue Chips daily.",
-        image: "/assets/images/banner/banner.png",// replace with actual image path
+        image: "/assets/images/banner/banner2.png",// replace with actual image path
         buttonText: "Learn More",
         className: "red-chip",
     },
@@ -59,8 +59,7 @@ const EmblaSlider = () => {
                                     <img
                                         src={card.image}
                                         alt={card.title}
-                                        className="img-fluid my-3"
-                                        style={{ maxHeight: "80px" }}
+                                        className="img-fluid"                                       
                                     />
                                 </div>
                             </div>

@@ -56,14 +56,12 @@
 }
 
 .page-container {
-  width: calc(100% - 230px);
-  transition: all 300ms ease-in-out;
-  -webkit-transition: all 300ms ease-in-out;
-  -moz-transition: all 300ms ease-in-out;
-  -ms-transition: all 300ms ease-in-out;
-  -o-transition: all 300ms ease-in-out;
+  width: calc(100% - 14.375rem);
+  &.sidebar-close {
+    width: calc(100% - 4.5rem);
+  }
 
-  @media screen and (max-width: 767.98px) {
+  @media screen and (max-width: 1024px) {
     width: 100%;
   }
 
@@ -1804,13 +1802,15 @@ select {
             background-color: rgba(2, 9, 34, 1);
             padding: 1rem 5rem;
             margin-bottom: 1rem;
+
             p {
               font-weight: 500;
               font-size: 12px;
               line-height: 16px;
               text-align: center;
-              color: rgba(232, 237, 255, 1);              
+              color: rgba(232, 237, 255, 1);
             }
+
             .qr-code-img-box {
               width: 124px;
             }

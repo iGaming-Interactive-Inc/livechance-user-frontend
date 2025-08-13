@@ -1032,9 +1032,13 @@
 }
 
 .atomic-roulette {
-  background-color: var(--headerBg);
+  // background-color: var(--headerBg);
   border-radius: var(--borderRadius12);
   overflow: hidden;
+  background-image: url('../../../public/assets/images/second-banner.png');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
 
   @media screen and (max-width: 767.98px) {
     flex-direction: column;
@@ -1043,60 +1047,58 @@
     padding: 1rem;
   }
 
+  .atomic-img {
+    margin-top: 10px;
+  }
+
   .atomic-content {
-    padding-left: 4.25rem;
+    padding: 10px 15px 10px 35px;
     z-index: 1;
+    width: 100%;
 
-    @media screen and (max-width: 767.98px) {
-      text-align: center;
-      padding-left: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-    }
-
-    h2 {
+    p.live-text {
       font-weight: 600;
-      font-size: 24px;
-      line-height: 48px;
+      font-size: 30px;
       letter-spacing: 0%;
       color: #F50303;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-
-      @media screen and (max-width: 767.98px) {
-        font-size: 20px;
-      }
-
-      span {
-        color: #D9EEFD;
-
-        sup {
-          font-weight: 300;
-          font-size: 20px;
-          line-height: 20px;
-
-          @media screen and (max-width: 767.98px) {
-            font-size: 16px;
-          }
-        }
-      }
-
+      margin-bottom: 0;
     }
 
-    p {
-      font-weight: 500;
-      font-size: 14px;
-      line-height: 24px;
-      color: #D9EEFD;
-      padding-bottom: 1.75rem;
+    .banner-timer-section {
+      background-color: rgba(0, 40, 59, 0.9);
+      padding: 0 .8125rem;
+      border-radius: 5px;
+
+      span {
+        font-family: Montserrat;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 23.25px;
+        vertical-align: middle;
+        color: rgba(217, 238, 253, 1);
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    p.atomic-text {
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0%;
+      color: rgba(217, 238, 253, 1);
+      margin-bottom: 0;
 
       @media screen and (max-width: 767.98px) {
         max-width: 298px;
       }
+    }
+
+    .live-player-text {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 24px;
+      vertical-align: middle;
+      color: rgba(217, 238, 253, 1);
+      padding: .75rem 0;
     }
 
     .live-btn {
@@ -1109,26 +1111,27 @@
       border-radius: var(--borderRadius8);
       color: var(--white);
     }
-  }
 
-  .atomic-img {
-    max-width: 815px;
-    z-index: 1;
+    .bottom-text {
+      margin-top: 0.8rem;
 
-    img {
-      width: 100%;
+      p {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 24px;
+        text-align: center;
+        vertical-align: middle;
+        color: rgba(217, 238, 253, 1);
+        margin-bottom: 0;
 
-      &.mobile-image {
-        display: none;
+        span {
+          padding: 0.2rem 0;
 
-        @media screen and (max-width: 767.98px) {
-          display: block;
-        }
-      }
-
-      &.desktop-image {
-        @media screen and (max-width: 767.98px) {
-          display: none;
+          &:nth-child(1) {
+            padding-right: 0.5rem;
+            margin-right: 0.5rem;
+            border-right: 1px solid #fff
+          }
         }
       }
     }

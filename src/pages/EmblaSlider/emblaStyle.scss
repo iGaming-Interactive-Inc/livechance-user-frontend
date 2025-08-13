@@ -17,7 +17,10 @@
 .embla__slide {
     position: relative;
     min-width: calc(100% / 3 - 1rem);
-    // padding: 10px;
+
+    @media screen and (max-width: 575px) {
+        min-width: calc(100% / 2 - 0.5rem);
+    }
 }
 
 .embla__slide__inner {
@@ -27,10 +30,64 @@
     height: 100%;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    img {
+        z-index: 9;
+        position: relative;
+        max-width: 10.375rem;
+        min-width: 10.375rem;
+
+        @media screen and (max-width: 575px) {
+            max-width: 4rem;
+            min-width: 4rem;
+        }
+    }
+
+    &.green-chip,
+    &.red-chip,
+    &.live-chip {
+        &::after {
+            content: "";
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            right: -60%;
+            top: 30%;
+            border-radius: 100%;
+            filter: blur(100px);
+        }
+    }
+
+    &.green-chip {
+        &::after {
+            background-color: rgba(0, 224, 234, 1);
+        }
+    }
+
+    &.red-chip {
+        &::after {
+            background-color: #27DB00;
+        }
+    }
+
+    &.live-chip {
+        &::after {
+            background-color: #E1303F;
+        }
+    }
 
     .promo-card {
         max-width: 200px;
         min-width: 200px;
+        z-index: 1;
+
+        @media screen and (max-width: 575px) {
+            max-width: inherit;
+            min-width: inherit;
+        }
+
         .promo-category {
             background-color: rgba(0, 224, 234, 1);
             font-weight: 500;
@@ -41,6 +98,10 @@
             color: rgba(2, 9, 34, 1);
             border-radius: 5px;
             padding: 5px 15px;
+
+            @media screen and (max-width: 575px) {
+                font-size: 9px;
+            }
         }
 
         .promo-heading {
@@ -50,6 +111,10 @@
             color: rgba(255, 255, 255, 1);
             margin-bottom: 0;
             padding: 0.7rem 0;
+
+            @media screen and (max-width: 575px) {
+                font-size: 14px;
+            }
         }
 
         .promo-description {
@@ -58,6 +123,10 @@
             line-height: 16px;
             color: rgba(255, 255, 255, 1);
             margin-bottom: 0;
+
+            @media screen and (max-width: 575px) {
+                font-size: 7px;
+            }
         }
 
         .learn-more {
@@ -73,6 +142,11 @@
             margin-top: 0.8rem;
             min-width: 135px;
             padding: 3px 0;
+
+            @media screen and (max-width: 575px) {
+                font-size: 8px;
+                min-width: 88px;
+            }
         }
     }
 }
