@@ -24,21 +24,6 @@ export const getPayloadFromToken = (token) => {
   }
 }
 
-export const getLiveStreamingId = () => {
-  const pathParts = window.location.pathname.split('/')
-  if (pathParts) {
-    return pathParts[5]
-  }
-  return null
-}
-export const getHostId = () => {
-  const pathParts = window.location.pathname.split('/')
-  if (pathParts) {
-    return pathParts[4]
-  }
-  return null
-}
-
 export const getAmountByCurrencyCode = (wallets, currencyCode) => {
   const wallet = wallets.find(w => w.currency.code === currencyCode)
   return wallet ? wallet.amount : 0

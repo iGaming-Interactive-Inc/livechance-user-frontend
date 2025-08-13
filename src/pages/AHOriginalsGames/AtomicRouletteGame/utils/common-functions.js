@@ -3,14 +3,14 @@ import { BLUE_NUMBERS, RED_NUMBERS } from './constants'
 export const getLiveStreamingId = () => {
   const pathParts = window.location.pathname.split('/')
   if (pathParts) {
-    return pathParts[3]
+    return pathParts[6]
   }
   return null
 }
 export const getHostId = () => {
   const pathParts = window.location.pathname.split('/')
   if (pathParts) {
-    return pathParts[2]
+    return pathParts[5]
   }
   return null
 }
@@ -34,7 +34,7 @@ export const getHostId = () => {
 export const getRoomId = () => {
   const pathParts = window.location.pathname.split('/')
   if (pathParts) {
-    return pathParts[3]
+    return pathParts[5]
   }
   return null
 }
