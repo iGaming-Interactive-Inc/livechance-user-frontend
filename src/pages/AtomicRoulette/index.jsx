@@ -34,7 +34,7 @@ const AtomicRoulette = () => {
           </p>
         </div>
         <p className='m-0 live-player-text'>
-          Live Player Auto-Roulette synced to the <br />Atomic Clock.
+          Live Player Auto-Roulette synced to the Atomic Clock.
         </p>
         <button className='common-btn w-100 border-0 mb-2 cursor-pointer'>
           Play Now
@@ -43,7 +43,7 @@ const AtomicRoulette = () => {
           <LiveIcon /> Go Live
         </button>
 
-        <div className='bottom-text'>
+        <div className='banner-bottom-text d-none'>
           <p>
             <span>
               Play with Live Hosts
@@ -57,6 +57,18 @@ const AtomicRoulette = () => {
 
       <div className='atomic-img'>
         <img src='/assets/images/new-atomic-process.png' alt='atomic process' className='desktop-image' />
+        <img src='/assets/images/mob-new-atomic-process.png' alt='atomic process' className='mob-image' />
+      </div>
+
+      <div className='banner-bottom-text d-sm-none mx-auto'>
+        <p>
+          <span>
+            Play with Live Hosts
+          </span>
+          <span>
+            Host your own games
+          </span>
+        </p>
       </div>
 
       <div>

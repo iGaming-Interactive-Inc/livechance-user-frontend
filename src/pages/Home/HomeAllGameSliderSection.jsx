@@ -48,14 +48,16 @@ const gameSlider = {
       breakpoint: 767,
       settings: {
         slidesToShow: 4,
-        slidesToScroll: 4
+        slidesToScroll: 4,
+        rows: 2
       }
     },
     {
       breakpoint: 575,
       settings: {
         slidesToShow: 3,
-        slidesToScroll: 3
+        slidesToScroll: 3,
+        rows: 2
       }
     }
   ]

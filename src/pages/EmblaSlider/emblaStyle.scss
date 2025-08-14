@@ -16,7 +16,8 @@
 
 .embla__slide {
     position: relative;
-    min-width: calc(100% / 3 - 1rem);
+    min-width: 23.625rem;
+    width: calc(100% / 3 - 1rem);
 
     @media screen and (max-width: 575px) {
         min-width: calc(100% / 2 - 0.5rem);
@@ -38,10 +39,13 @@
         position: relative;
         max-width: 10.375rem;
         min-width: 10.375rem;
+        max-height: 10.375rem;
+        object-fit: contain;
 
         @media screen and (max-width: 575px) {
             max-width: 4rem;
             min-width: 4rem;
+             max-height: 4rem;
         }
     }
 

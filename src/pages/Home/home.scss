@@ -650,6 +650,10 @@
   .game-heading {
     margin-bottom: 1rem;
 
+    @media screen and (max-width: 767.98px) {
+      margin-top: 2rem;
+    }
+
     .section-icon-title {
       text-align: left;
       font-weight: 600;
@@ -679,6 +683,7 @@
         path {
           fill: #00E0EA;
         }
+
         height: 15px;
         transform: rotate(-90deg);
 
@@ -1051,20 +1056,45 @@
   background-repeat: no-repeat;
 
   @media screen and (max-width: 767.98px) {
-    flex-direction: column;
-    gap: 2rem;
+    gap: 1rem;
     position: relative;
     padding: 1rem;
+    flex-wrap: wrap;
+    background-image: url('../../../public/assets/images/mob-second-banner.png');
   }
 
   .atomic-img {
     margin-top: 10px;
+    .desktop-image {
+      @media screen and (max-width: 767.98px){
+        display: none;
+      }
+    }
+    .mob-image {
+      display: none;
+      @media screen and (max-width: 767.98px){
+        display: block;
+      }
+    }
+
+    @media screen and (max-width: 767.98px) {
+      flex-basis: 50%;
+
+      img {
+        width: 100%;
+      }
+    }
   }
 
   .atomic-content {
     padding: 10px 15px 10px 35px;
     z-index: 1;
     width: 100%;
+
+    @media screen and (max-width: 767.98px) {
+      padding: 0;
+      flex-basis: 45%;
+    }
 
     p.live-text {
       font-weight: 600;
@@ -1074,19 +1104,24 @@
       margin-bottom: 0;
 
       @media screen and (max-width: 767.98px) {
-        text-align: center;
         padding-left: 0;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        align-items: center;
+        align-items: flex-start;
         width: 100%;
+        font-size: 22px;
       }
     }
+
     .banner-timer-section {
       background-color: rgba(0, 40, 59, 0.9);
       padding: 0 .8125rem;
       border-radius: 5px;
+
+      @media screen and (max-width: 767.98px) {
+        display: none;
+      }
 
       span {
         font-family: Montserrat;
@@ -1108,6 +1143,7 @@
 
       @media screen and (max-width: 767.98px) {
         max-width: 298px;
+        font-size: 24px;
       }
     }
 
@@ -1118,6 +1154,10 @@
       vertical-align: middle;
       color: rgba(217, 238, 253, 1);
       padding: .75rem 0;
+
+      @media screen and (max-width: 767.98px) {
+        font-size: 12px;
+      }
     }
 
     .live-btn {
@@ -1130,31 +1170,30 @@
       border-radius: var(--borderRadius8);
       color: var(--white);
     }
+  }
+}
 
-    .bottom-text {
-      margin-top: 0.8rem;
+.banner-bottom-text {
+  margin-top: 0.8rem;
 
-      p {
-        font-weight: 500;
-        font-size: 14px;
-        line-height: 24px;
-        text-align: center;
-        vertical-align: middle;
-        color: rgba(217, 238, 253, 1);
-        margin-bottom: 0;
+  p {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 24px;
+    text-align: center;
+    vertical-align: middle;
+    color: rgba(217, 238, 253, 1);
+    margin-bottom: 0;
 
-        span {
-          padding: 0.2rem 0;
+    span {
+      padding: 0.2rem 0;
 
-          &:nth-child(1) {
-            padding-right: 0.5rem;
-            margin-right: 0.5rem;
-            border-right: 1px solid #fff
-          }
-        }
+      &:nth-child(1) {
+        padding-right: 0.5rem;
+        margin-right: 0.5rem;
+        border-right: 1px solid #fff
       }
     }
-
   }
 }
 
