@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import currencyList from '../../utils/currency.json'
@@ -17,7 +17,7 @@ const CurrencyDropdown = (props) => {
   const { addToast } = useToast()
   const dispatch = useDispatch()
 
-  const { user } = useSelector((state) => state.user)
+  const { user, selectedWallet } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const allCurencyObj = {}
   const updatedCurrencyList = {}
@@ -35,21 +35,14 @@ const CurrencyDropdown = (props) => {
     })
   }
 
-  const dropdownRef = useRef(null) // Ref for the dropdown container
+  // const dropdownRef = useRef(null) // Ref for the dropdown container
 
   // Close the dropdown if the user clicks outside of it
-  const handleClickOutside = (event) => {
-    if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-      // setIsDropdownOpen(false)
-    }
-  }
-
-  React.useEffect(() => {
-    document.addEventListener('click', handleClickOutside)
-    return () => {
-      document.removeEventListener('click', handleClickOutside)
-    }
-  }, [])
+  // const handleClickOutside = (event) => {
+  //   if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+  //     // setIsDropdownOpen(false)
+  //   }
+  // }
 
   const handleWalletChange = async (index) => {
     setActiveIndex(index - 1)
@@ -63,6 +56,19 @@ const CurrencyDropdown = (props) => {
     }
   }
 
+  // useEffect(() => {
+  //   document.addEventListener('click', handleClickOutside)
+  //   return () => {
+  //     document.removeEventListener('click', handleClickOutside)
+  //   }
+  // }, [])
+
+  useEffect(() => {
+    if (selectedWallet && selectedWallet.id) {
+      setActiveIndex(selectedWallet.id - 1)
+    }
+  }, [selectedWallet, user?.wallets, user?.wallets?.length, user])
+
   return (
     <>
       <section className='me-2 me-sm-4'>
@@ -72,7 +78,7 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(1)}
             >
-              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC) : 0.00}
+              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(4) : 0.00}
               <div className='icon-bg'>
                 <ChipsIcon />
               </div>
@@ -81,7 +87,7 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(2)}
             >
-              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC) : 0.00}
+              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(4) : 0.00}
               <div className='icon-bg2'>
                 <NoteIcon />
               </div>
