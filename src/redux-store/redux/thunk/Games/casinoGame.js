@@ -2,8 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import {
   getAllCasinoCategories,
   getAllCasinoGames,
-  getCasinoProvidersService,
-  launchCasinoGameService
+  getCasinoProvidersService
 } from '../../../../network/services/casino.service'
 
 export const getAllCasinoGameFromProvider = createAsyncThunk(
@@ -48,18 +47,6 @@ export const getAllCasinoCategory = createAsyncThunk(
   async (params, thunkApi) => {
     try {
       const res = await getAllCasinoCategories(params)
-      return res
-    } catch (error) {
-      return thunkApi.rejectWithValue(error[0].description)
-    }
-  }
-)
-
-export const launchCasinoGame = createAsyncThunk(
-  'st8/launch',
-  async ({ payload }, thunkApi) => {
-    try {
-      const res = await launchCasinoGameService(payload)
       return res
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)

@@ -4,30 +4,73 @@ import { useParams } from 'react-router-dom'
 import Loader from '../../components/Loader'
 import { MaximizeIcon, MinimizeIcon, StarFillIcon, StarIcon } from '../../icons'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { getSelectedCasinoGame, launchCasinoGame } from '../../redux-store/redux/thunk/Games/casinoGame'
+import { getSelectedCasinoGame } from '../../redux-store/redux/thunk/Games/casinoGame'
 import './home.scss'
 import { addFavoriteGame, removeFavoriteGame } from '../../redux-store/redux/thunk/game'
 import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
+import { ROUTE_PATHS } from '../../utils/constants'
 
 const HomeCasinoGamePlay = () => {
   const [iframeLoading, setIframeLoading] = useState(true)
   const [isTheatreMode, setIsTheatreMode] = useState(false)
   const [isDemoMode, setIsDemoMode] = useState(false)
+  const [gameUrl, setGameUrl] = useState('')
 
   const dispatch = useDispatch()
-  const isLoggedIn = getAuthToken()
+  const token = getAuthToken()
   const { gameId, gameCode } = useParams()
 
-  const { casinoLaunchData, selectedCasinoGame } = useSelector(state => state.casinoGame)
-  const { game_url: gameUrl } = casinoLaunchData?.launchData || {}
-  const isGameFav = selectedCasinoGame?.isFavorite ?? casinoLaunchData?.isFavorite
+  const { selectedCasinoGame } = useSelector(state => state.casinoGame)
+  const isGameFav = selectedCasinoGame?.isFavorite ?? false
   const { hasDemo } = selectedCasinoGame || {}
 
+  // Generate game URL using environment variables
+  const generateGameUrl = (isDemo) => {
+    // Get configuration from environment variables
+    const siteId = process.env.REACT_APP_VEGAS_SITE_ID
+    const gameLaunchBaseUrl = process.env.REACT_APP_VEGAS_GAME_LAUNCH_BASE_URL
+
+    if (!siteId || !gameLaunchBaseUrl) {
+      console.error('❌ Vegas configuration not found in environment variables')
+      setIframeLoading(false)
+      return
+    }
+
+    // Get platform automatically
+    const userAgent = navigator.userAgent.toLowerCase()
+    const platform = /mobile|android|iphone|ipad|phone/i.test(userAgent) ? 'mobile' : 'desktop'
+
+    // Get amount type based on demo mode
+    const amountType = isDemo ? 'demo' : 'real'
+
+    try {
+      // Build URL manually to avoid encoding
+      const queryParams = [
+        `game_config_id=${gameId}`,
+        `site_id=${siteId}`,
+        `token=${token}`,
+        `language=en`,
+        `platform=${platform}`,
+        `amount_type=${amountType}`,
+        `lobby_url=${process.env.REACT_APP_APP_USER_FRONTEND_URL}${ROUTE_PATHS.CASINO}`
+      ].join('&')
+      const url = `${gameLaunchBaseUrl}/?${queryParams}`
+      console.log({ url })
+      setGameUrl(url)
+      setIframeLoading(false)
+    } catch (error) {
+      console.error('❌ Failed to generate game URL:', error)
+      setIframeLoading(false)
+    }
+  }
+
   useEffect(() => {
-    if (!isLoggedIn && hasDemo) setIsDemoMode(true)
-    if (isLoggedIn || (!isLoggedIn && hasDemo)) handleLaunchCasino(!isLoggedIn && hasDemo)
-  }, [isLoggedIn, hasDemo])
+    if (!token && hasDemo) setIsDemoMode(true)
+    if (token || (!token && hasDemo)) {
+      generateGameUrl(!token && hasDemo)
+    }
+  }, [token, hasDemo, gameId])
 
   useEffect(() => {
     (async () => {
@@ -37,22 +80,6 @@ const HomeCasinoGamePlay = () => {
       }
     })()
   }, [selectedCasinoGame])
-
-  const handleLaunchCasino = (isDemo) => {
-    // const { gameCode, hasDemo } = gameData
-    const payload = {
-      currency: 'USD',
-      gameCode,
-      country: 'IN',
-      lang: 'eng',
-      device: 'DESKTOP',
-      // funMode: !!hasDemo,
-      funMode: isDemo,
-      jurisdiction: 'CW',
-      betLimits: 'medium'
-    }
-    dispatch(launchCasinoGame({ payload }))
-  }
 
   const handleIframeLoad = () => {
     setIframeLoading(false)
@@ -81,8 +108,9 @@ const HomeCasinoGamePlay = () => {
 
   const handleDemoModeChange = () => {
     setIsDemoMode(prev => !prev)
-    handleLaunchCasino(!isDemoMode)
+    generateGameUrl(!isDemoMode)
   }
+
 
   return (
     <section className='custom-wrapper'>
@@ -108,9 +136,9 @@ const HomeCasinoGamePlay = () => {
               <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title='fav' onClick={favoriteGameHandler}>
                 {isGameFav ? <StarFillIcon /> : <StarIcon />}
               </button>
-              <div class='form-check form-switch'>
-                <input class='form-check-input' type='checkbox' role='switch' id='flexSwitchCheckDefault' disabled={!hasDemo} value={isDemoMode} onChange={handleDemoModeChange} />
-                <label class='form-check-label' for='flexSwitchCheckDefault'>{!isDemoMode ? 'Demo Mode' : 'Game Mode'}</label>
+              <div className='form-check form-switch'>
+                <input className='form-check-input' type='checkbox' role='switch' id='flexSwitchCheckDefault' disabled={!hasDemo} value={isDemoMode} onChange={handleDemoModeChange} />
+                <label className='form-check-label' htmlFor='flexSwitchCheckDefault'>{!isDemoMode ? 'Demo Mode' : 'Game Mode'}</label>
               </div>
             </div>
 

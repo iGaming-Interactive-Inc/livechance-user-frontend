@@ -14,7 +14,7 @@ import LoginOtpPopUp from '../../pages/QrCode/OtpPopup'
 import Register from '../../pages/Register'
 import Wallet from '../../pages/Wallet'
 import { setAppendNewAllBets } from '../../redux-store/redux-slices/games'
-import { resetCasinoLaunchData } from '../../redux-store/redux-slices/Games/casinoGame'
+import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import {
   setAffilateCode,
   setShowLoginPopup,
@@ -88,7 +88,6 @@ const Header = (props) => {
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { systemGameData, allCurrencies, showsignUpPopup, showLoginPopup } = useSelector((state) => state.gameSetting)
   const { showSideBetList, showSearchPopup, showNotification } = useSelector(state => state?.settings)
-  const { casinoLaunchData } = useSelector(state => state.casinoGame)
 
   const listenBlackjackGameAllBets = useCurrentGameAllBetsSocket('/blackJack-game')
   const listenRouletteGameAllBet = useCurrentGameAllBetsSocket('/roulette-game')
@@ -202,8 +201,8 @@ const Header = (props) => {
   }
 
   const handleLogoClick = useCallback(() => {
-    if (casinoLaunchData) dispatch(resetCasinoLaunchData())
-  }, [casinoLaunchData])
+    // Logo click handler - no casino launch data to reset
+  }, [])
 
   const handleSideBetListToggle = useCallback(() => {
     dispatch(setShowSideBetList(!showSideBetList))

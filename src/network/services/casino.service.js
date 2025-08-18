@@ -22,10 +22,3 @@ export const getAllCasinoCategories = (params) => {
     params
   })
 }
-
-export const launchCasinoGameService = (data) => {
-  return axiosInstanceService(METHOD_TYPES.post, 'st8/launch', data, {
-    server: microServices.USER_URL
-    // headers: { 'demo-game': isDemoGame }
-  })
-}

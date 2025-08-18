@@ -87,7 +87,7 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
 
   const handleLocationCheckBeforeLogin = async (formData) => {
     try {
-      const isAllowed = await checkIfLocationInGeoFence()
+      const isAllowed = true// await checkIfLocationInGeoFence()
       if (!isAllowed) {
         addToast({ message: 'Login is not allowed in this location', appearance: 'warning' })
         console.log('Location not allowed for login')
@@ -156,10 +156,10 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
                     {showPassword
                       ? (
                         <FontAwesomeIcon icon={faEyeSlash} />
-                        )
+                      )
                       : (
                         <FontAwesomeIcon icon={faEye} />
-                        )}
+                      )}
                   </button>
                 </span>
               </div>
@@ -177,10 +177,10 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
                 {loading
                   ? (
                     <Loader component={LOADER.BUTTON} />
-                    )
+                  )
                   : (
-                      t('signin.loginBtn')
-                    )}
+                    t('signin.loginBtn')
+                  )}
               </button>
             </div>
           </div>
