@@ -91,7 +91,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
             return (
               <div key={item.gameCategory} className='casino-game'>
                 {/* <h3 style={{ color: '#ffffff' }}>{item.gameCategory}</h3> */}
-                <div className='d-flex justify-content-center align-items-center game-heading'>
+                <div className='d-flex justify-content-start align-items-center game-heading'>
                   <h1 className='section-title section-icon-title'>
                     <span className='icon'>
                       <SlotIcon />

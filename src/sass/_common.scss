@@ -66,14 +66,16 @@
   }
 
   .game-border {
-    border: 2px solid var(--headerBg);
-    border-radius: 6px;
+    border: 2px solid rgba(0, 224, 234, 1);
+    border-radius: 1rem;
+    overflow: hidden;
   }
 
   .game-section {
     .footer-controllers-box {
       background-color: var(--headerBg);
       border-radius: 0 0 6px 6px;
+      justify-content: space-between;
     }
   }
 
@@ -188,7 +190,7 @@ body {
               content: "";
               width: 1px;
               height: calc(100% - 1rem);
-              border-left: 1px solid var(--mainDarkColor);
+              border-left: 1px solid rgba(179, 186, 195, 1);
               position: absolute;
               top: 50%;
               right: 0;
@@ -203,6 +205,7 @@ body {
           .text {
             font-size: 0.875rem;
             font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
           }
 
           &:not(:disabled):hover,
@@ -491,8 +494,8 @@ select {
     }
 
     &:checked {
-      background-color: var(--secondaryColor);
-      border-color: var(--secondaryColor);
+      background-color: #00CDD9;
+      border-color: #00CDD9;
     }
   }
 
@@ -1969,11 +1972,11 @@ select {
 
     .game-controllers-box {
       width: 100%;
-      max-width: 315px;
+      max-width: 375px;
       min-width: 15rem;
       height: auto;
-      background-color: var(--mainColor);
-      padding: .9rem;
+      background-color: rgba(2, 9, 34, 1);
+      padding: 1.875rem;
 
       .form-box {
         width: 100%;

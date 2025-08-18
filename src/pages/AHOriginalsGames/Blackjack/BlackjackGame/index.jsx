@@ -690,7 +690,7 @@ const BlackjackGame = () => {
   return (
     <main className='main-section'>
       <section className='game-section blackjack-section'>
-        <div className={`${!isTheatreMode ? 'wrapper' : ''}`}>
+        <div className={`${!isTheatreMode ? 'custom-wrapper' : ''}`}>
           <div className='game-border'>
             <div className='game-wrap overflow-visible'>
               <div className='game-controllers-box pb-4'>
@@ -723,33 +723,33 @@ const BlackjackGame = () => {
                               <div className='col-6'>
                                 <button type='button' className='btn primary-btn w-100' disabled={!gameOn || onDealing} onClick={handleHitBet}>
                                   <span className='text'>{t('buttons.hit')}</span>
-                                  <span className='icon'>
+                                  {/* <span className='icon'>
                                     <HitIcon />
-                                  </span>
+                                  </span> */}
                                 </button>
                               </div>
                               <div className='col-6'>
                                 <button type='button' className='btn primary-btn w-100' disabled={!gameOn || onDealing} onClick={handleStandBet}>
                                   <span className='text'>{t('buttons.stand')}</span>
-                                  <span className='icon'>
+                                  {/* <span className='icon'>
                                     <StandIcon />
-                                  </span>
+                                  </span> */}
                                 </button>
                               </div>
                               <div className='col-6'>
                                 <button type='button' className='btn primary-btn w-100' disabled={!gameOn || !currentStateOfGame?.canSplit || advanceGame || !!currentStateOfSplitedGame?.splitBets?.length || onDealing || isInsurenceEnable} onClick={handleSplitBet}>
                                   <span className='text'>{t('buttons.split')}</span>
-                                  <span className='icon'>
+                                  {/* <span className='icon'>
                                     <SplitIcon />
-                                  </span>
+                                  </span> */}
                                 </button>
                               </div>
                               <div className='col-6'>
                                 <button type='button' className='btn primary-btn w-100' disabled={!gameOn || !currentStateOfGame?.canDouble || advanceGame || !!currentStateOfSplitedGame?.splitBets?.length || onDealing || isInsurenceEnable} onClick={handleDoubleBet}>
                                   <span className='text'>{t('buttons.double')}</span>
-                                  <span className='icon'>
+                                  {/* <span className='icon'>
                                     <DoubleIcon />
-                                  </span>
+                                  </span> */}
                                 </button>
                               </div>
                             </>
