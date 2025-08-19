@@ -50,7 +50,7 @@ const HomeCasinoGamePlay = () => {
         `game_config_id=${gameId}`,
         `site_id=${siteId}`,
         `token=${token}`,
-        `language=en`,
+        'language=en',
         `platform=${platform}`,
         `amount_type=${amountType}`,
         `lobby_url=${process.env.REACT_APP_APP_USER_FRONTEND_URL}${ROUTE_PATHS.CASINO}`
@@ -110,7 +110,6 @@ const HomeCasinoGamePlay = () => {
     setIsDemoMode(prev => !prev)
     generateGameUrl(!isDemoMode)
   }
-
 
   return (
     <section className='custom-wrapper'>

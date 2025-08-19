@@ -206,7 +206,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                 {/* Slot Games */}
                 <NavLink to={ROUTE_PATHS.SLOTS} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.SLOTS)}>
                   <span className='icon'>
-                    <SlotIcon className='slot-icon'/>
+                    <SlotIcon className='slot-icon' />
                   </span>
                   <span className='text'>{t('sideNavBar.casinoTabsList.slots')}</span>
                 </NavLink>

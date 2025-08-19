@@ -14,7 +14,7 @@ import LoginOtpPopUp from '../../pages/QrCode/OtpPopup'
 import Register from '../../pages/Register'
 import Wallet from '../../pages/Wallet'
 import { setAppendNewAllBets } from '../../redux-store/redux-slices/games'
-import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
+// import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import {
   setAffilateCode,
   setShowLoginPopup,
