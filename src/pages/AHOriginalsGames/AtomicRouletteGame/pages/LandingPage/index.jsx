@@ -79,7 +79,8 @@ const LandingPage = () => {
 
         <div className='w-100 go-live'>
           <button
-            className='bg-transparent' onClick={() => {
+            className='bg-transparent'
+            onClick={() => {
               if (isAuthenticated) history.push(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)
               else history.push(ROUTE_PATHS.ATOMIC_ROULETTE_LANDING)
             }}

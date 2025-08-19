@@ -195,5 +195,17 @@
     "comingSoon": "Coming Soon",
     "menu": "Menu"
   },
-  "liveStats": "Live Stats"
+  "liveStats": "Live Stats",
+  "atomicRoulette": {
+    "Atomic Roulette": "Atomic Roulette",
+    "Live": "LIVE",
+    "Live now": "Live now",
+    "Live Player Auto-Roulette synced to the Atomic Clock.": "Live Player Auto-Roulette synced to the Atomic Clock.",
+    "Play Now": "Play Now",
+    "Go Live": "Go Live",
+    "Atomic Roulette Banner": "Atomic Roulette Banner",
+    "Play with Live Hosts": "Play with Live Hosts",
+    "Host your own games": "Host your own games",
+    "Rating": "Rating"
+  }
 }

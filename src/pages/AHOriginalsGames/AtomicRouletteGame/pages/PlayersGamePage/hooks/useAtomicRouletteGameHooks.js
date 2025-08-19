@@ -17,7 +17,7 @@ import { MAX_AUTO_BET_LIMIT_WITHOUT_INPUT } from '../../../utils/constants'
 import { getDefaultBetDetailsForPlayers, getMp4Setting, setDefaultBetDetailsForPlayers } from '../../../utils/sessionStorage'
 
 import { userLogin } from '../../../../../../redux-store/redux/thunk/Auth/Auth'
-import { resetNetProfitLoss, resetRouletteRoundDetails, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame'
+import { resetNetProfitLoss, resetRouletteRoundDetails, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
 import { checkIfUserLikedStream, getRoundTopWins, getUserTopBets, likeDislikeStream, placedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 
 import { app } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/appPixi'

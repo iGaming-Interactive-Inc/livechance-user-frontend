@@ -5,7 +5,7 @@ import { HeaderSearchIcon } from '../../icons'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { setShowSearchPopup } from '../../redux-store/redux-slices/settings'
-import AtomicRoulette from '../AtomicRoulette'
+import AtomicRoulette from './AtomicRouletteBanner'
 
 const HomeFilterSection = (selectedFilter, setSelectedFilter, show) => {
   const dispatch = useDispatch()
