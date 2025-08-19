@@ -134,9 +134,11 @@ import { ReactComponent as WalletIcon } from './wallet.svg'
 import { ReactComponent as ToastWarningIcon } from './warning-icn.svg'
 import { ReactComponent as WhiteSearch } from './white-search.svg'
 import { ReactComponent as WidthdrawSuccessicn } from './WidthdrawSuccessicn.svg'
+import { ReactComponent as leftSlotIcon } from './leftSlot.svg'
+import { ReactComponent as submitFeedbackIcon } from './feedbackIcon.svg'
 
 export {
-  AgeGroupIcon, AllGamesIcon,
+  AgeGroupIcon, AllGamesIcon, leftSlotIcon, submitFeedbackIcon,
   AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
   ArrowLeftIcon,
   ArrowRightIcon,

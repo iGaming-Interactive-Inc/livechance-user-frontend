@@ -1,8 +1,10 @@
 .feedback-wrapper {
-    padding: 1.25rem 2rem;
+    padding: 2rem;
+    width: 75%;
 
-    @media screen and (max-width:1399px) {
-        padding: 0.5rem 1rem;
+    @media screen and (max-width:1440px) {
+        padding: 2rem;
+        width: 100%;
     }
 
     @media screen and (max-width:991px) {

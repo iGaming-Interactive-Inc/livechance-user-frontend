@@ -173,6 +173,68 @@
         color: rgba(217, 238, 253, 1);
         text-decoration: none;
         padding: 0.5rem;
+
+        &.active {
+          span.icon {
+            position: relative;
+
+            svg {
+              path {
+                fill: #00CDD9;
+              }
+
+              &.slot-icon {
+
+                path:nth-child(1),
+                path:nth-child(2) {
+                  fill: #00CDD9;
+                }
+
+                path {
+                  fill: rgb(10, 21, 60);
+                }
+              }
+            }
+
+            &:after {
+              content: "";
+              position: absolute;
+              height: 16px;
+              width: 16px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              background-color: #00B7C4;
+              filter: blur(5px);
+              border-radius: 100%;
+              left: 2px;
+              right: 0;
+              transform: translateY(-50%);
+              top: 50%;
+            }
+          }
+        }
+
+        span.icon {
+          svg {
+            path {
+              fill: rgba(217, 238, 253, 1);
+            }
+
+            &.slot-icon {
+
+              path:nth-child(1),
+              path:nth-child(2) {
+                fill: rgba(217, 238, 253, 1);
+              }
+
+              path {
+                fill: rgb(10, 21, 60);
+              }
+            }
+          }
+
+        }
       }
     }
   }

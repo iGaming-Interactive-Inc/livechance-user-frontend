@@ -36,7 +36,7 @@ const CommonPopup = (props) => {
 
           <button
             type='button'
-            className='btn-close esc-btn'
+            className='btn-close esc-btn button-close'
           >
             ESC
           </button>
@@ -51,7 +51,7 @@ const CommonPopup = (props) => {
             >
               <button
                 type='button'
-                className='btn-close'
+                className='btn-close  button-close'
                 onClick={modalCloseHandler}
               >
                 <CloseIcon />

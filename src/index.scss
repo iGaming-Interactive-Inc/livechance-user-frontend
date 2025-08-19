@@ -644,7 +644,10 @@ body.home-wrap-styles {
     letter-spacing: 0%;
     vertical-align: middle;
     color: var(--Gray-White, #E8EDFF);
+  }
 
+  .button-close {
+    display: none;
   }
 
   .search-dilog {
@@ -757,12 +760,57 @@ body.home-wrap-styles {
                 font-size: 14px;
                 vertical-align: middle;
                 color: rgba(192, 206, 255, 1);
-                text-align: left;
+                text-align: center;
               }
             }
           }
         }
       }
+    }
+  }
+}
+
+.affiliate-section {
+  padding: 2rem;
+
+  .affiliate-form {
+    max-width: 45%;
+  }
+
+  .submitted-section {
+    width: 370px;
+    margin: 0 auto;
+
+    .icon {
+      svg {
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    h3 {
+      font-family: Montserrat;
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 32px;
+      leading-trim: NONE;
+      line-height: 36px;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      color: hsla(205, 92%, 92%, 1);
+      padding: 1.5rem 0
+    }
+
+    p {
+      font-family: Montserrat;
+      font-weight: 400;
+      font-style: Regular;
+      font-size: 16px;
+      leading-trim: NONE;
+      line-height: 24px;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      color: var(--Light-blue, hsla(227, 100%, 88%, 1));
     }
   }
 }

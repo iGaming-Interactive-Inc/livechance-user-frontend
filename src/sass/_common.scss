@@ -468,8 +468,8 @@ select {
 }
 
 .form-label {
-  color: var(--lightColor);
-  font-size: 0.875rem;
+  color: hsla(224, 28%, 76%, 1);
+  font-size: 0.75rem;
   display: flex;
   align-items: center;
   margin-bottom: 0.25rem;
@@ -1818,6 +1818,11 @@ select {
             box-shadow: 0px 2px 4px -2px rgba(0, 0, 0, 0.1), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
             border-radius: 8px;
             background-clip: border-box;
+            color:hsla(227, 100%, 95%, 1);
+            &:focus{
+              box-shadow: 0px 2px 4px -2px hsla(0, 0%, 0%, 0.1), 0px 4px 6px -1px hsla(0, 0%, 0%, 0.1);
+              border-color: hsla(183, 100%, 46%, 0.75);              
+            }
           }
 
           .barcode-text {
@@ -1900,7 +1905,10 @@ select {
             line-height: 27px;
             text-align: center;
             color: rgba(2, 9, 34, 1);
-            background-color: rgba(177, 186, 211, 1);
+            background-color: rgba(0, 224, 234, 1);
+            &.disabled{
+              opacity: 0.3;
+            }
           }
         }
       }

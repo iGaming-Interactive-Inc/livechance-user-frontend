@@ -6,7 +6,7 @@ const FeedbackPage = () => {
   return (
     <main className='main-section'>
       <div className='feedback-wrapper'>
-        <div className='container'>
+        <div className=''>
           <div className='row'>
             <div className='col-lg-6'>
               <div className='feedback-form-wrapper'>

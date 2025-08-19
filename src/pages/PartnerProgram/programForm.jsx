@@ -89,7 +89,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
               <div className='mb-3'>
                 <label className='form-label'>
                   {t('formFields.firstName')}
-                  <span className='text-danger'>*</span>
+                  <span className=''>*</span>
                 </label>
                 <div className='input-group'>
                   <input
@@ -113,7 +113,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
               <div className='mb-3'>
                 <label className='form-label'>
                   {t('formFields.lastName')}
-                  <span className='text-danger'>*</span>
+                  <span className=''>*</span>
                 </label>
                 <div className='input-group'>
                   <input
@@ -136,7 +136,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
             <div className='col-12 col-sm-6'>
               <div className='mb-3'>
                 <label className='form-label'>
-                  {t('formFields.email')} <span className='text-danger'>*</span>
+                  {t('formFields.email')} <span className=''>*</span>
                 </label>
                 <div className='input-group'>
                   <input
@@ -160,7 +160,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
             <div className='col-12 col-sm-6'>
               <div className='mb-3'>
                 <label className='form-label'>
-                  {t('formFields.company')} <span className='text-danger'>*</span>
+                  {t('formFields.company')} <span className=''>*</span>
                 </label>
                 <div className='input-group'>
                   <input
@@ -183,7 +183,7 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
             <div className='col-sm-12'>
               <div className='mb-3'>
                 <label className='form-label'>
-                  {t('formFields.comment')} <span className='text-danger'>*</span>
+                  Message <span className=''>*</span>
                 </label>
                 <div className='input-group'>
                   <textarea
@@ -206,10 +206,10 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
 
             <div className='btn-box mt-2 w-100 d-flex justify-content-center mb-3 mb-lg-0'>
               <button
-                className='w-100 btn secondary-btn-color d-flex justify-content-center'
+                className='w-100  common-btn d-flex justify-content-center'
                 type='submit'
               >
-                {loading ? <Loader component={LOADER.BUTTON} /> : 'Submit Form'}
+                {loading ? <Loader component={LOADER.BUTTON} /> : 'Send message'}
               </button>
             </div>
           </div>
