@@ -56,16 +56,9 @@ const CurrencyDropdown = (props) => {
     }
   }
 
-  // useEffect(() => {
-  //   document.addEventListener('click', handleClickOutside)
-  //   return () => {
-  //     document.removeEventListener('click', handleClickOutside)
-  //   }
-  // }, [])
-
   useEffect(() => {
-    if (selectedWallet && selectedWallet.id) {
-      setActiveIndex(selectedWallet.id - 1)
+    if (selectedWallet && selectedWallet?.currency?.id) {
+      setActiveIndex(selectedWallet?.currency?.id - 1)
     }
   }, [selectedWallet, user?.wallets, user?.wallets?.length, user])
 
