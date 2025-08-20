@@ -631,6 +631,10 @@ body.home-wrap-styles {
   }
 }
 
+.toast-container {
+  pointer-events: all !important;
+}
+
 
 #search_modal {
   background-color: rgba(2, 9, 34, 0.8) !important;
