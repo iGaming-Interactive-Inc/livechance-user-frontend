@@ -8,6 +8,8 @@ import { getAuthToken } from '../utils/common-services/cookie.services'
 import PrivateRoute from './HOC/PrivateRoutes/index'
 import PublicRoutes from './HOC/PublicRoutes/index'
 import routes from './routesList'
+import NotificationSideBar from '../pages/NotificationSideBar'
+import SideBetHistory from '../pages/SideBetHistory'
 
 const NotFoundComponent = lazy(() => import('../components/404'))
 
@@ -39,7 +41,8 @@ const RouteRenderer = (route, showLandingPage) => {
 }
 
 const Wrapper = ({ showLandingPage }) => {
-  const { showSideBetList } = useSelector(state => state?.settings)
+  const { showSideBetList, showSideNav, showNotification } = useSelector(state => state?.settings)
+
   // const { liveStatsData } = useSelector(state => state.games)
   // const { t } = useTranslation('home')
   const location = useLocation()
@@ -75,8 +78,8 @@ const Wrapper = ({ showLandingPage }) => {
             <Route component={() => <NotFoundComponent />} />
           </Switch>
         </div>
-        {/* {!showLandingPage && !showSideNav && showSideBetList && (<SideBetHistory />)}
-      {!showLandingPage && !showSideBetList && showNotification && (<NotificationSideBar />)} */}
+        {!showLandingPage && !showSideNav && showSideBetList && (<SideBetHistory />)}
+        {!showLandingPage && !showSideBetList && showNotification && (<NotificationSideBar />)}
         {/* LIVE STATS MODAL START */}
         {/* <DraggablePopup id='liveStatsModal' title={t('liveStats')} onClose={() => handleLiveStatsVisibilityChange(false)}>
         <LiveStatsContent liveStatsData={liveStatsData} resetLiveStats={resetLiveStats} />
