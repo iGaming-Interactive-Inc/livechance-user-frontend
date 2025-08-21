@@ -34,7 +34,7 @@
 
         h4 {
           font-size: 1rem;
-          color: var(--black);
+          color: var(--black) !important;
           background-color: var(--buttonBg);
           padding: .625rem .9375rem;
           border-radius: var(--borderRadius8);

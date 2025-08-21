@@ -143,13 +143,12 @@
 }
 
 .chips-coin {
-  background-color: burlywood;
+  background-color: transparent;
   border-radius: 50em;
   color: #230e2f;
   font-size: 10px;
-  letter-spacing: -0.03rem;
   font-weight: 600;
-  background-color: #0a174b;
+  /* background-color: #0a174b; */
   background-repeat: no-repeat;
   background-size: contain;
   /* box-shadow: rgb(101 61 2) 0px 0.2em 0px 0px; */
@@ -159,7 +158,7 @@
   height: 2rem;
   line-height: 2rem;
   overflow: hidden;
-  background-image: url("/public/assets/images/x-roulette-game/casino-chip-1k.svg");
+  background-image: url("/public/assets/images/chipcoin.png");
 
   @media screen and (max-width: 1370.99px) {
     min-width: 1.5rem;
@@ -178,13 +177,13 @@
   }
 }
 
-.chips-coin.chips-10k {
+/* .chips-coin.chips-10k {
   background-image: url("/public/assets/images/x-roulette-game/casino-chip-10k.svg");
 }
 
 .chips-coin.chips-100k {
   background-image: url("/public/assets/images/x-roulette-game/casino-chip-100k.svg");
-}
+} */
 
 @media screen and (min-width: 767px) {
   .roulette-game-bg {
@@ -237,9 +236,18 @@
 } */
 .coins-sider .slick-prev,
 .coins-sider .slick-next {
-  background: #05317a;
+  background: var(--buttonBg);
   height: 100%;
   width: 30px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+
+    .cls-1 {
+      fill: #000;
+    }
+  }
 }
 
 .coins-sider .slick-prev::before,

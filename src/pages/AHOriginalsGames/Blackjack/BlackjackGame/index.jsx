@@ -697,7 +697,7 @@ const BlackjackGame = () => {
                 <div className='form-box'>
                   <div className='row main-row g-xl-3 g-2'>
                     <div className='col-sm-12 main-column'>
-                      <label className='form-label'>{t('input.amount')}</label>
+                      <label className='form-label game-input-heading'>{t('input.amount')}</label>
                       <div className='input-group'>
                         <input type='number' className='form-control input-coin' style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }} value={betAmount} onChange={handleBetAmountChange} disabled={gameOn} />
                         <span className={`addon addon-right addon-double cursor-pointer ${isMaxBtnEnable ? 'addon-max' : ''}`}>
@@ -775,11 +775,11 @@ const BlackjackGame = () => {
                     </div>
                     <div className='col-sm-12 main-column'>
                       {token
-                        ? <button type='button' className='w-100 common-btn' onClick={handlePlaceBet} disabled={!isGameUILoaded || gameOn || showInsurence || onDealing}>{t('buttons.play')}</button>
-                        : <button type='button' className='w-100 common-btn' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.play')}</button>}
+                        ? <button type='button' className='w-100 common-btn game-play-button' onClick={handlePlaceBet} disabled={!isGameUILoaded || gameOn || showInsurence || onDealing}>{t('buttons.play')}</button>
+                        : <button type='button' className='w-100 common-btn game-play-button' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.play')}</button>}
                     </div>
                   </div>
-                  <WonderGirlSection altImg='/assets/images/stock-images/blackjack-girl-img.png' />
+                  {/* <WonderGirlSection altImg='/assets/images/stock-images/blackjack-girl-img.png' /> */}
                 </div>
               </div>
               <div className='game-box'>

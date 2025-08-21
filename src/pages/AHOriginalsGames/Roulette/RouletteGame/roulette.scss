@@ -197,62 +197,62 @@ body {
             }
           }
 
-          & .selected-row-1:hover ~ .select-row-1,
+          & .selected-row-1:hover~.select-row-1,
           & .selected-row-1:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-row-2:hover ~ .select-row-2,
+          & .selected-row-2:hover~.select-row-2,
           & .selected-row-2:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-row-3:hover ~ .select-row-3,
+          & .selected-row-3:hover~.select-row-3,
           & .selected-row-3:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-1-12:hover ~ .select-1-12,
+          & .selected-1-12:hover~.select-1-12,
           & .selected-1-12:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-13-24:hover ~ .select-13-24,
+          & .selected-13-24:hover~.select-13-24,
           & .selected-13-24:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-25-36:hover ~ .select-25-36,
+          & .selected-25-36:hover~.select-25-36,
           & .selected-25-36:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-1-18:hover ~ .select-1-18,
+          & .selected-1-18:hover~.select-1-18,
           & .selected-1-18:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-19-36:hover ~ .select-19-36,
+          & .selected-19-36:hover~.select-19-36,
           & .selected-19-36:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-odd:hover ~ .select-odd,
+          & .selected-odd:hover~.select-odd,
           & .selected-odd:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-even:hover ~ .select-even,
+          & .selected-even:hover~.select-even,
           & .selected-even:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-red:hover ~ .color-red,
+          & .selected-red:hover~.color-red,
           & .selected-red:hover {
             border: 2px solid var(--white);
           }
 
-          & .selected-black:hover ~ .color-black,
+          & .selected-black:hover~.color-black,
           & .selected-black:hover {
             border: 2px solid var(--white);
           }
@@ -303,18 +303,48 @@ body {
           }
         }
       }
+
+      .input-group {
+        background-color: rgb(2, 24, 56);
+        border: 1px solid rgb(114, 171, 244);
+        padding: 0.25rem;
+        min-height: 53px;
+
+        input {
+          height: 2.6875rem !important;
+          background-color: rgb(0, 224, 234) !important;
+          padding: 0.375rem 0.5rem;
+          border: 0;
+          color: rgb(2, 9, 34);
+          font-size: 18px;
+          font-weight: 500;
+          border-radius: 8px 0 0 8px !important;
+        }
+
+        .addon .input-btn {
+          background-color: rgb(2, 24, 56) !important;
+        }
+      }
+
+      .input-group-text {
+        &.roulet-tab {
+          button {
+            background-color: rgb(0, 224, 234) !important;
+            border: 0;
+            border-radius: 5px;
+            color: #000;
+            &[disabled] {
+              opacity: 0.5;
+            }
+          }
+        }
+      }
     }
 
     // OVERWRITE DESIGN CHANGES
     .container {
       .game-wrap {
         .game-controllers-box {
-          background-color: #002c55;
-
-          @media screen and (min-width: 767px) {
-            background-color: #0a1a34;
-          }
-
           .coins-sider {
             button {
               &:disabled {

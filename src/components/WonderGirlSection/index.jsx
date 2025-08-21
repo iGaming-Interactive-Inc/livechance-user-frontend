@@ -65,7 +65,7 @@ const WonderGirlSection = ({ altImg }) => {
   return (
     <div className='img-box d-flex align-items-center justify-content-center' onClick={() => setShowLogo(prev => !prev)} style={{ cursor: 'pointer' }}>
       <>
-        {
+        {/* {
           !isShowLogo &&
             <>
               {wonderGirls?.length > 0
@@ -89,7 +89,7 @@ const WonderGirlSection = ({ altImg }) => {
                   )}
 
             </>
-        }
+        } */}
 
         <div className={`${isShowLogo ? 'd-block' : 'd-none'}`}>
           <ImageLazyLoad

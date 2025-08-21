@@ -357,6 +357,9 @@ body.home-wrap-styles {
   color: var(--headerBg);
   border: 0;
   padding: 7px 10px;
+  &.game-play-button {
+    height: 68px;
+  }
 }
 
 .promo-code {
@@ -817,4 +820,10 @@ body.home-wrap-styles {
       color: var(--Light-blue, hsla(227, 100%, 88%, 1));
     }
   }
+}
+
+.game-input-heading {
+  font-size: 16px;
+  font-weight: 500;
+  color: #ccc;
 }
