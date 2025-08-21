@@ -22,6 +22,7 @@ const HomeCasinoGamePlay = () => {
   const { gameId, gameCode } = useParams()
 
   const { selectedCasinoGame } = useSelector(state => state.casinoGame)
+  const { selectedWallet } = useSelector(state => state?.user || {})
   const isGameFav = selectedCasinoGame?.isFavorite ?? false
   const { hasDemo } = selectedCasinoGame || {}
 
@@ -32,7 +33,6 @@ const HomeCasinoGamePlay = () => {
     const gameLaunchBaseUrl = process.env.REACT_APP_VEGAS_GAME_LAUNCH_BASE_URL
 
     if (!siteId || !gameLaunchBaseUrl) {
-      console.error('❌ Vegas configuration not found in environment variables')
       setIframeLoading(false)
       return
     }
@@ -41,8 +41,21 @@ const HomeCasinoGamePlay = () => {
     const userAgent = navigator.userAgent.toLowerCase()
     const platform = /mobile|android|iphone|ipad|phone/i.test(userAgent) ? 'mobile' : 'desktop'
 
+    let coinType
+    switch (selectedWallet?.currency?.code) {
+      case 'SC':
+        coinType = 'sweepcoins'
+        break
+      case 'GC':
+        coinType = 'goldcoins'
+        break
+      default:
+        coinType = ''
+        break
+    }
+
     // Get amount type based on demo mode
-    const amountType = isDemo ? 'demo' : 'real'
+    const amountType = isDemo ? 'demo' : coinType
 
     try {
       // Build URL manually to avoid encoding
@@ -67,10 +80,10 @@ const HomeCasinoGamePlay = () => {
 
   useEffect(() => {
     if (!token && hasDemo) setIsDemoMode(true)
-    if (token || (!token && hasDemo)) {
+    if ((token && selectedWallet?.currency?.code) || (!token && hasDemo)) {
       generateGameUrl(!token && hasDemo)
     }
-  }, [token, hasDemo, gameId])
+  }, [token, hasDemo, gameId, selectedWallet?.currency?.code])
 
   useEffect(() => {
     (async () => {
