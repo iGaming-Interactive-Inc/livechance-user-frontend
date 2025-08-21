@@ -79,45 +79,6 @@ const PartnerPrograms = () => {
             )
         }
 
-        {/* //   <section>
-          //     <div className='submitted-section'>
-          //       <div className='text-center icon'>
-          //         <GraphUpIcn />
-          //       </div>
-          //       <div>
-          //         <h3>
-          //           Form submitted successfully.
-          //         </h3>
-          //         <p>
-          //           Thank you for you submission. We will review your information and get back to you shortly.
-          //         </p>
-          //         <button className='border-0 common-btn w-100'>
-          //           Back to homepage
-          //         </button>
-          //       </div>
-          //     </div>
-
-          //     <div className='submitted-section'>
-          //       <div className='text-center icon'>
-          //         <GraphUpIcn />
-          //       </div>
-          //       <div>
-          //         <h3>
-          //           Feedback submitted successfully.
-          //         </h3>
-          //         <p>
-          //           Your feedback matters. Thanks for helping us in making LiveChance the best online casino for everyone.
-          //         </p>
-          //         <button className='border-0 common-btn w-100'>
-          //           Back to homepage
-          //         </button>
-          //       </div>
-          //     </div>
-          //   </section>
-          //   )}
-                // } */}
-
-        {/* {affiliate && (/ */}
         {
           !formSubmitted &&
             <div className='tab-content affiliate-form'>
