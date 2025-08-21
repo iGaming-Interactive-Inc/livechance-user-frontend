@@ -704,7 +704,8 @@ const RouletteGame = (props) => {
                             <label className='form-label game-input-heading'>
                               {t('labels.chip')} 1.00
                               <img
-                                src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`}
+                                // src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`}
+                                src="/assets/images/chipcoin.png"
                                 className='img-fluid mx-1'
                                 alt='Icon'
                                 style={{ width: '18px', height: '18px' }}
@@ -724,7 +725,7 @@ const RouletteGame = (props) => {
                               <input
                                 type='number'
                                 className='form-control input-coin'
-                                style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
+                                style={{ '--input-coin-img': `url('/assets/images/chipcoin.png')` }}
                                 disabled
                                 placeholder='0.00'
                                 value={betAmount}
@@ -777,7 +778,7 @@ const RouletteGame = (props) => {
                             <label className='form-label game-input-heading'>
                               {t('labels.chip')} 1.00
                               <img
-                                src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`}
+                                src="/assets/images/chipcoin.png"
                                 className='img-fluid mx-1'
                                 alt='Icon'
                                 style={{ width: '18px', height: '18px' }}
