@@ -24,7 +24,7 @@ const Partnership = () => {
                 Simple and easy setup.
               </p>
 
-              <NavLink to={`/user/become-partner/partner/${PartnerProgramsTabs[0].path}`} className='btn secondary-btn-color'>
+              <NavLink to={`/user/become-partner/${PartnerProgramsTabs[1].path}`} className='btn secondary-btn-color' onClick={() => {}}>
                 Submit Form
               </NavLink>
             </div>
@@ -36,7 +36,7 @@ const Partnership = () => {
                 Simple and easy setup.
               </p>
 
-              <NavLink to={`/user/become-partner/partner/${PartnerProgramsTabs[1].path}`} className='btn secondary-btn-color'>
+              <NavLink to={`/user/become-partner/${PartnerProgramsTabs[0].path}`} className='btn secondary-btn-color'>
                 Submit Form
               </NavLink>
             </div>

@@ -105,7 +105,7 @@ const ROUTE_PATHS = {
   LIVE_SUPPORT: '/live-support',
   PROMOTION: '/promotion',
   SPONSORSHIP: '/sponsorship',
-  PARTNER_TYPE: '/user/become-partner/partner/:id',
+  PARTNER_TYPE: '/user/become-partner/:id',
   CRASH_GAME: '/casino/game/crash-game',
   DICE_GAME: '/casino/game/dice-game',
   DICE_GAME_DEMO: '/dice-game/demo',

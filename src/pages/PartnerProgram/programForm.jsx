@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
+
 import * as yup from 'yup'
 import ErrorMessage from '../../components/ErrorMessage'
 import Loader from '../../components/Loader'
@@ -11,8 +12,9 @@ import { LOADER } from '../../utils/constants'
 
 import { useToast } from '../../components/CustomAddToast'
 
-const PartnerProgramForm = ({ selectedTab, currentTab }) => {
+const PartnerProgramForm = ({ selectedTab, currentTab, setFormSubmitted }) => {
   const dispatch = useDispatch()
+
   const { loading } = useSelector((state) => state.user)
   const { t } = useTranslation('partnerProgram')
   const { addToast } = useToast()
@@ -79,9 +81,12 @@ const PartnerProgramForm = ({ selectedTab, currentTab }) => {
         className={`mt-3 tab-pane fade show ${selectedTab === currentTab ? 'active' : ''
           }`}
       >
+
         <form
-          onSubmit={handleSubmit((data) =>
+          onSubmit={handleSubmit((data) => {
+            setFormSubmitted(true)
             handleProgramSelection(data, selectedTab)
+          }
           )}
         >
           <div className='row justify-content-center'>
