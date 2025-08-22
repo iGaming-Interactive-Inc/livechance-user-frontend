@@ -87,7 +87,7 @@ const StartAStream = () => {
   return (
     <>
       <section className='lobby-setup-section'>
-        <div className='wrapper'>
+        <div className='roulette-wrapper'>
           <div className='d-flex align-content-center justify-content-between'>
             <div>
               <p className='mb-0 roulette-text'>

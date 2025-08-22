@@ -5,9 +5,10 @@
 
 .select-btn {
     width: 100%;
-    color: var(--white);
+    color: #E8EDFF;
     font-size: 15px;
-    background-color: #1F3477;
+    background-color: #0A153C;
+    border: 1px solid rgba(232, 237, 255, 0.05);
     border-radius: 8px;
     border: none;
     padding: 7px 12px;
@@ -23,11 +24,11 @@
     position: absolute;
     left: 0;
     width: 100%;
-    max-height: 150px;
+    min-height: 150px;
     overflow-y: auto;
     border-radius: 4px;
-    background-color: #1F3477 !important;
-    color: var(--white);
+    background-color: rgba(2, 9, 34, 1) !important;
+    color: rgba(232, 237, 255, 1);
     font-size: 0.875rem;
     font-weight: 400;
     z-index: 1000;
@@ -35,6 +36,8 @@
     list-style: none;
     padding: 0 !important;
     font-size: 18px;
+    border: 1px solid rgba(232, 237, 255, 0.05);
+    border-radius: 8px;
 }
 
 .arrow {
@@ -58,15 +61,15 @@
     cursor: pointer;
     transition: background-color 0.2s;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .select-option:hover {
-    background-color: var(--secondaryButtonColor);
-    color: var(--blackColor);
+    background-color: rgba(0, 224, 234, 0.1);
+    color: rgba(232, 237, 255, 1);
 }
 
 .select-option.selected {
-    background-color: var(--secondaryButtonColor);
-    color: var(--blackColor);
+    background-color: rgba(0, 224, 234, 0.1);
+    color: rgba(232, 237, 255, 1);
 }

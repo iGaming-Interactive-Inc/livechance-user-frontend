@@ -2,6 +2,11 @@ video {
   border-radius: 0.5rem;
 }
 
+.roulette-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
 .table-coin {
   img {
     filter: drop-shadow(0px 0px 11px #00E0EA);
@@ -108,9 +113,7 @@ video {
   }
 
   .default-select {
-    @media screen and (max-width: 767.98px) {
-      width: 100%;
-    }
+    width: 100%;
   }
 
   .custom-select {
@@ -126,6 +129,7 @@ video {
       min-width: 13.75rem;
       min-height: 3rem;
       border-radius: 0.5rem;
+      justify-content: space-between;
 
       @media screen and (max-width: 767.98px) {
         min-width: 100%;
@@ -165,11 +169,13 @@ video {
     li {
       @media screen and (max-width: 576.98px) {
         width: 100%;
+
         button {
           width: 100%;
           justify-content: center;
         }
       }
+
       button {
         background-color: #020922;
         border-radius: 0.3125rem;
@@ -245,10 +251,11 @@ video {
       z-index: 11;
     }
   }
+
   .show-mobile-roulette-delay {
-     @media screen and (max-width: 767.98px) {
-       display: none;
-     }
+    @media screen and (max-width: 767.98px) {
+      display: none;
+    }
   }
 
   @keyframes fadeDelay {
@@ -412,7 +419,8 @@ video {
             padding-left: 1rem;
             width: 100%;
             padding-right: 4rem;
-            color: rgb(244 247 247);;
+            color: rgb(244 247 247);
+            ;
 
             &::placeholder {
               font-size: 0.6875rem;

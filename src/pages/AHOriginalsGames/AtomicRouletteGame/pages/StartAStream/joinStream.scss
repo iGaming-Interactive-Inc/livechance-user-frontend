@@ -3,6 +3,15 @@ textarea::placeholder {
   color: rgba(232, 237, 255, 0.5) !important
 }
 
+.error-message {
+  font-size: 12px;
+}
+
+.roulette-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
 .roulette-text {
   font-weight: 600;
   font-size: 14px;
@@ -124,6 +133,7 @@ textarea::placeholder {
         color: #E8EDFF;
         font-weight: 500;
         font-size: 1rem;
+        justify-content: space-between;
       }
 
       .default-section {

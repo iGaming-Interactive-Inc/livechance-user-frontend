@@ -41,20 +41,20 @@ const LobbyListingForStreams = () => {
     }))
     removeMp4Setting()
   }
-  , [])
+    , [])
 
   useEffect(() => {
     dispatch(fetchZegoCloudToken())
   }
-  , [])
+    , [])
 
   return (
     <section className='lobby-section'>
-      <div className='wrapper'>
-        <div className='d-flex justify-content-between align-content-self pt-4'>
+      <div className='roulette-wrapper'>
+        <div className='d-flex justify-content-between align-content-self pt-4 pb-4'>
           <div>
-            <div class='d-flex game-heading gap-2 pt-0 pb-1'>
-              <span>LIVE</span><p class='p-0 m-0'>Atomic Roulette<sup>BETA</sup></p>
+            <div class='d-flex game-heading gap-2 pt-0 pb-2'>
+              <p class='p-0 m-0'>Atomic Roulette</p>
             </div>
 
             <h2 className='live-now p-0 m-0 '>
@@ -114,54 +114,54 @@ const LobbyListingForStreams = () => {
         </div>
 
         {atomicRouletteRunningRounds?.data?.liveChanceSpecial && atomicRouletteRunningRounds?.data?.liveChanceSpecial.length > 0 &&
-       (
-         <>
-           <div>
-             <h2 className='live-chance-heading'>
-               <img src='/assets/images/lobby-icon-1.svg' alt='Livechance specials' />
-               Livechance specials
-             </h2>
-           </div>
-           <div className=' d-grid card-parent'>
-             {atomicRouletteRunningRounds?.data?.liveChanceSpecial && atomicRouletteRunningRounds?.data?.liveChanceSpecial.map((item, index) => {
-               return (
-                 <div key={index} className='card-section' onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}>
-                   <div className='card-header d-flex justify-content-between align-items-center'>
-                     <span className='like-count'>
-                       <img src='/assets/images/like.svg' alt='number of likes' />
-                       {item?.likeCount ? item?.likeCount : 0}
-                     </span>
-                     <span className='rating'>
-                       Rating: <span>{item.rating?.ratings}</span>
-                     </span>
-                   </div>
+          (
+            <>
+              <div>
+                <h2 className='live-chance-heading'>
+                  <img src='/assets/images/lobby-icon-1.svg' alt='Livechance specials' />
+                  Livechance specials
+                </h2>
+              </div>
+              <div className=' d-grid card-parent'>
+                {atomicRouletteRunningRounds?.data?.liveChanceSpecial && atomicRouletteRunningRounds?.data?.liveChanceSpecial.map((item, index) => {
+                  return (
+                    <div key={index} className='card-section' onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}>
+                      <div className='card-header d-flex justify-content-between align-items-center'>
+                        <span className='like-count'>
+                          <img src='/assets/images/like.svg' alt='number of likes' />
+                          {item?.likeCount ? item?.likeCount : 0}
+                        </span>
+                        <span className='rating'>
+                          Rating: <span>{item.rating?.ratings}</span>
+                        </span>
+                      </div>
 
-                   <div className=''>
-                     <div className='img-parent position-relative text-center'>
-                       <img
-                         src={item.image || '/assets/images/glow-roulette.svg'}
-                         alt={item?.user?.userName}
-                         className={`card-img ${item.image ? 'img-present' : 'dummy-image'}`}
-                       />
-                       <h6 className=' position-absolute card-subtitle'>{item?.user?.userName}</h6>
-                     </div>
-                     <div className='card-body text-center'>
-                       <h5 className='card-title mb-0'>
-                         <span className='dot' />
-                         {item?.name}
-                       </h5>
-                       <p className='card-sub-text mb-0'>
-                         (23) players in lobby
-                       </p>
-                       <p className='card-text'>{item?.description}</p>
-                     </div>
-                   </div>
-                 </div>
-               )
-             })}
-           </div>
-         </>
-       )}
+                      <div className=''>
+                        <div className='img-parent position-relative text-center'>
+                          <img
+                            src={item.image || '/assets/images/glow-roulette.svg'}
+                            alt={item?.user?.userName}
+                            className={`card-img ${item.image ? 'img-present' : 'dummy-image'}`}
+                          />
+                          <h6 className=' position-absolute card-subtitle'>{item?.user?.userName}</h6>
+                        </div>
+                        <div className='card-body text-center'>
+                          <h5 className='card-title mb-0'>
+                            <span className='dot' />
+                            {item?.name}
+                          </h5>
+                          <p className='card-sub-text mb-0'>
+                            (23) players in lobby
+                          </p>
+                          <p className='card-text'>{item?.description}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </>
+          )}
         <div>
           <h2 className='live-chance-heading'>
             <img src='/assets/images/lobby-icon-2.svg' alt='Lobby list' />

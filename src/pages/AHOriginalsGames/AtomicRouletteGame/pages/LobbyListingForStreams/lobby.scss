@@ -2,12 +2,25 @@
   background: radial-gradient(140.22% 355.56% at 143.99% -45.67%, #00354E 0%, #001B3B 59.68%, #001033 100%);
   min-height: calc(100vh - 62px);
 
+  .roulette-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
   .game-heading {
     font-size: 1rem;
     line-height: normal;
 
-    sup {
-      font-size: 0.75rem;
+    p {
+      font-family: Montserrat;
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 14px;
+      leading-trim: NONE;
+      line-height: 24px;
+      letter-spacing: 0%;
+      vertical-align: middle;
+      color: #00E0EA;
     }
   }
 
@@ -21,12 +34,11 @@
   }
 
   .filter-section {
-    background: #02092280;
+    background: rgba(2, 9, 34, 1);
     padding: 1rem;
     border-radius: 0.75rem;
     display: flex;
     align-items: center;
-    margin-top: 1.25rem;
 
     @media screen and (max-width: 649.98px) {
       flex-direction: column;
@@ -86,12 +98,14 @@
 
       .custom-select {
         .select-btn {
-          border: 1px solid #E8EDFF0D;
-          background-color: #020922;
+          border: 1px solid rgba(232, 237, 255, 0.05);
+          background-color: rgba(10, 21, 60, 1);
+          box-shadow: 0px 2px 4px -2px rgba(0, 0, 0, 0.1), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
           min-width: 10.625rem;
           height: 3rem;
           border-radius: 0.75rem;
           padding: 0 1rem;
+          justify-content: space-between;
 
           &:hover {
             background: #00E0EA1A;

@@ -93,7 +93,7 @@ const StreamerGamePage = () => {
 
   return (
     <section className='bg-color'>
-      <div className='wrapper'>
+      <div className='roulette-wrapper'>
         <div className='parent'>
           <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
             <div className='leftSection position-relative'>
@@ -254,7 +254,7 @@ const StreamerGamePage = () => {
                   </div>
                 </div>
               </div>
-              <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3'>
+              <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between'>
                 <div>
                   <p className='content'>
                     Game Setting
