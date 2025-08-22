@@ -19,7 +19,6 @@ import { useToast } from '../../../../components/CustomAddToast'
 import GamePopup from '../../../../components/GamePopup'
 import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
 import GameRuleContent from '../../../../components/GamePopupContent/GameRuleContent'
-import WonderGirlSection from '../../../../components/WonderGirlSection'
 import { settings } from '../../../../helpers/slidersSettings'
 import { AnimationIcon, BoltIcon, ClearIcon, GameIcon, GraphIcon, LeftArrowIcon, MaximizeIcon, MinimizeIcon, RightArrowIcon, SettingIcon, StarFillIcon, StarIcon, UndoIcon, VolumeIcon } from '../../../../icons'
 import { appendMyBetsRoulette, resetNetProfitLoss, setRouletteRoundEnd } from '../../../../redux-store/redux-slices/Games/rouletteGame'
@@ -560,38 +559,38 @@ const RouletteGame = (props) => {
           )} ${t('notAchieved')}`
         )
       } else
-        if (autoBetCounter >= 0) {
-          setAutoBetPlaced(true)
-          if (autoBetCounter === 0) setAutoBetStart(prev => prev + 1)
-          try {
-            const payload = {
-              betDetails,
-              clientSeed,
-              currencyId: selectedWallet?.currency?.id
-            }
-            const isAutoBet = true
-            const res = await dispatch(placedBetRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet, startBetAudio }))
-            if (res?.payload?.result && autoBetCounter !== 0) setAutoBetCounter(prev => prev - 1)
-            if (res?.payload?.result) {
-              setIsGameRunning(true)
-              //   const { winningAmount, betAmount } = res?.payload || {}
-              //   const netGain = parseFloat(winningAmount) - parseFloat(betAmount)
-              //   console.log('netGain', winningAmount, betAmount, netGain)
-              //   setCurrentRoundWinLoss(prev => {
-              //     const currentWinLoss = {...prev}
-              //     if (netGain > 0) currentWinLoss.win += netGain
-              //     else currentWinLoss.loss += (netGain * -1)
-              //     return currentWinLoss
-              //   })
-            }
-          } catch (e) {
-            startBetAudio.stop()
-            setAutoBetCounter(0)
-            setAutoBetPlaced(false)
-            setAutoBetStart(0)
-            setIsGameRunning(false)
+      if (autoBetCounter >= 0) {
+        setAutoBetPlaced(true)
+        if (autoBetCounter === 0) setAutoBetStart(prev => prev + 1)
+        try {
+          const payload = {
+            betDetails,
+            clientSeed,
+            currencyId: selectedWallet?.currency?.id
           }
+          const isAutoBet = true
+          const res = await dispatch(placedBetRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet, startBetAudio }))
+          if (res?.payload?.result && autoBetCounter !== 0) setAutoBetCounter(prev => prev - 1)
+          if (res?.payload?.result) {
+            setIsGameRunning(true)
+            //   const { winningAmount, betAmount } = res?.payload || {}
+            //   const netGain = parseFloat(winningAmount) - parseFloat(betAmount)
+            //   console.log('netGain', winningAmount, betAmount, netGain)
+            //   setCurrentRoundWinLoss(prev => {
+            //     const currentWinLoss = {...prev}
+            //     if (netGain > 0) currentWinLoss.win += netGain
+            //     else currentWinLoss.loss += (netGain * -1)
+            //     return currentWinLoss
+            //   })
+          }
+        } catch (e) {
+          startBetAudio.stop()
+          setAutoBetCounter(0)
+          setAutoBetPlaced(false)
+          setAutoBetStart(0)
+          setIsGameRunning(false)
         }
+      }
       // }
     }
   }
@@ -683,335 +682,333 @@ const RouletteGame = (props) => {
     <>
       <main className='main-section'>
         <section className='game-section roulette-section'>
-          <div className="custom-wrapper">
-            <div className='game-border'>
-              <div className='game-wrap'>
-                <div className='game-controllers-box'>
-                  <div className='form-box d-flex flex-column-reverse flex-lg-column'>
-                    <ul className='nav nav-pills nav-fill w-100 mt-3 mb-lg-3' id='pills-tab' role='tablist'>
-                      <li className='nav-item' role='presentation'>
-                        <button className='nav-link active' disabled={isGameRunning} id='pills-manual-tab' data-bs-toggle='pill' data-bs-target='#pills-manual' type='button' role='tab' aria-controls='pills-manual' aria-selected='true' onClick={() => handleTabChange(false)}>{t('tabs.manual')}</button>
-                      </li>
-                      <li className='nav-item' role='presentation'>
-                        <button className='nav-link' disabled={isGameRunning} id='pills-auto-tab' data-bs-toggle='pill' data-bs-target='#pills-auto' type='button' role='tab' aria-controls='pills-auto' aria-selected='false' onClick={() => handleTabChange(true)}>{t('tabs.auto')}</button>
-                      </li>
-                    </ul>
+          <div className={`container ${!isTheatreMode ? 'shrink-container' : ''}`}>
+            <div className='game-wrap'>
+              <div className='game-controllers-box'>
+                <div className='form-box d-flex flex-column-reverse flex-lg-column'>
+                  <ul className='nav nav-pills nav-fill w-100 mt-3 mb-lg-3' id='pills-tab' role='tablist'>
+                    <li className='nav-item' role='presentation'>
+                      <button className='nav-link active' disabled={isGameRunning} id='pills-manual-tab' data-bs-toggle='pill' data-bs-target='#pills-manual' type='button' role='tab' aria-controls='pills-manual' aria-selected='true' onClick={() => handleTabChange(false)}>{t('tabs.manual')}</button>
+                    </li>
+                    <li className='nav-item' role='presentation'>
+                      <button className='nav-link' disabled={isGameRunning} id='pills-auto-tab' data-bs-toggle='pill' data-bs-target='#pills-auto' type='button' role='tab' aria-controls='pills-auto' aria-selected='false' onClick={() => handleTabChange(true)}>{t('tabs.auto')}</button>
+                    </li>
+                  </ul>
 
-                    <div className='tab-content' id='pills-tabContent'>
-                      <div className='tab-pane fade show active' id='pills-manual' role='tabpanel' aria-labelledby='pills-manual-tab'>
-                        <div className='row main-row g-xl-3 g-2'>
-                          <div className='col-sm-12 main-column order-1 order-lg-1'>
-                            <label className='form-label game-input-heading'>
-                              {t('labels.chip')} 1.00
-                              <img
-                                // src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`}
-                                src="/assets/images/chipcoin.png"
-                                className='img-fluid mx-1'
-                                alt='Icon'
-                                style={{ width: '18px', height: '18px' }}
-                              />
-                            </label>
-                            <div className='scroll-wrapper'>
-                              <div className='scroll-content coins-sider py-1 py-md-0 rounded'>
-                                <Slider {...coinsSettings}>
-                                  {chipElement}
-                                </Slider>
-                              </div>
+                  <div className='tab-content' id='pills-tabContent'>
+                    <div className='tab-pane fade show active' id='pills-manual' role='tabpanel' aria-labelledby='pills-manual-tab'>
+                      <div className='row main-row g-xl-3 g-2'>
+                        <div className='col-sm-12 main-column order-1 order-lg-1'>
+                          <label className='form-label'>
+                            {t('labels.chip')} 1.00
+                            <img
+                              src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`}
+                              className='img-fluid mx-1'
+                              alt='Icon'
+                              style={{ width: '18px', height: '18px' }}
+                            />
+                          </label>
+                          <div className='scroll-wrapper'>
+                            <div className='scroll-content coins-sider py-1 py-md-0 rounded'>
+                              <Slider {...coinsSettings}>
+                                {chipElement}
+                              </Slider>
                             </div>
-                          </div>
-                          <div className='col-sm-12 main-column order-2 order-lg-1'>
-                            <label className='form-label game-input-heading'>{t('labels.amount')}</label>
-                            <div className='input-group'>
-                              <input
-                                type='number'
-                                className='form-control input-coin'
-                                style={{ '--input-coin-img': `url('/assets/images/chipcoin.png')` }}
-                                disabled
-                                placeholder='0.00'
-                                value={betAmount}
-                                onChange={handleBetAmountChange}
-                              />
-                              {/* <span className='icon' style={{ right: '6.9rem' }}>
-                              <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
-                            </span> */}
-                              <span className='addon addon-right addon-double cursor-pointer'>
-                                <button
-                                  type='button'
-                                  className='input-btn'
-                                  onClick={handleHalfBetAmount}
-                                // disabled={disableHalf}
-                                >
-                                  <span className='text'>{t('inputs.half')}</span>
-                                </button>
-                                <button
-                                  type='button'
-                                  className='input-btn'
-                                  onClick={handleDoubleBetAmount}
-                                // disabled={disableDouble}
-                                >
-                                  <span className='text'>{t('inputs.double')}</span>
-                                </button>
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className='col-sm-12 main-column order-1 order-lg-2'>
-                            {token
-                              ? (
-                                <button
-                                  disabled={betLock || !betAmount}
-                                  className='w-100 common-btn game-play-button'
-                                  onClick={() => handleBetPlace(betDetails)}
-                                >
-                                  {t('labels.play')}
-                                </button>
-                              )
-                              : <button type='button' className='w-100 common-btn game-play-button' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('labels.play')}</button>}
                           </div>
                         </div>
-                        <WonderGirlSection altImg='/assets/images/stock-images/roulette-girl-img.png' />
+                        <div className='col-sm-12 main-column order-2 order-lg-1'>
+                          <label className='form-label'>{t('labels.amount')}</label>
+                          <div className='input-group'>
+                            <input
+                              type='number'
+                              className='form-control input-coin'
+                              style={{ '--input-coin-img': 'url(\'/assets/images/chipcoin.png\')' }}
+                              disabled
+                              placeholder='0.00'
+                              value={betAmount}
+                              onChange={handleBetAmountChange}
+                            />
+                            {/* <span className='icon' style={{ right: '6.9rem' }}>
+                              <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
+                            </span> */}
+                            <span className='addon addon-right addon-double cursor-pointer'>
+                              <button
+                                type='button'
+                                className='input-btn'
+                                onClick={handleHalfBetAmount}
+                              // disabled={disableHalf}
+                              >
+                                <span className='text'>{t('inputs.half')}</span>
+                              </button>
+                              <button
+                                type='button'
+                                className='input-btn'
+                                onClick={handleDoubleBetAmount}
+                              // disabled={disableDouble}
+                              >
+                                <span className='text'>{t('inputs.double')}</span>
+                              </button>
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className='col-sm-12 main-column order-1 order-lg-2'>
+                          {token
+                            ? (
+                              <button
+                                disabled={betLock || !betAmount}
+                                className='btn optional-btn-color w-100 play-btn'
+                                onClick={() => handleBetPlace(betDetails)}
+                              >
+                                {t('labels.play')}
+                              </button>
+                              )
+                            : <button type='button' className='btn optional-btn-color w-100 play-btn' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('labels.play')}</button>}
+                        </div>
                       </div>
+                      {/* <WonderGirlSection altImg='/assets/images/stock-images/roulette-girl-img.png' /> */}
+                    </div>
 
-                      <div className='tab-pane fade' id='pills-auto' role='tabpanel' aria-labelledby='pills-auto-tab'>
-                        <div className='row main-row g-xl-3 g-2'>
-                          <div className='col-sm-12 main-column order-2 order-lg-1'>
-                            <label className='form-label game-input-heading'>
-                              {t('labels.chip')} 1.00
-                              <img
-                                src="/assets/images/chipcoin.png"
-                                className='img-fluid mx-1'
-                                alt='Icon'
-                                style={{ width: '18px', height: '18px' }}
-                              />
+                    <div className='tab-pane fade' id='pills-auto' role='tabpanel' aria-labelledby='pills-auto-tab'>
+                      <div className='row main-row g-xl-3 g-2'>
+                        <div className='col-sm-12 main-column order-2 order-lg-1'>
+                          <label className='form-label'>
+                            {t('labels.chip')} 1.00
+                            <img
+                              src='/assets/images/chipcoin.png'
+                              className='img-fluid mx-1'
+                              alt='Icon'
+                              style={{ width: '18px', height: '18px' }}
+                            />
+                          </label>
+                          <div className='scroll-wrapper'>
+
+                            <div className='scroll-content coins-sider py-0 rounded'>
+                              <Slider {...coinsSettings}>
+                                {chipElement}
+                              </Slider>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className='col-sm-12 main-column order-2 order-lg-1'>
+                          <label className='form-label'>{t('labels.amount')}</label>
+                          <div className='input-group'>
+                            <input
+                              type='number'
+                              className='form-control input-coin'
+                              style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
+                              disabled
+                              placeholder='0.00'
+                              value={betAmount}
+                              onChange={handleBetAmountChange}
+                            />
+                            {/* <span className='icon mr-1' style={{ right: '6.9rem' }}>
+                              <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
+                            </span> */}
+                            <span className='addon addon-right addon-double cursor-pointer'>
+                              <button
+                                type='button'
+                                className='input-btn'
+                                onClick={handleHalfBetAmount}
+                                disabled={disableHalf}
+                              >
+                                <span className='text'>{t('inputs.half')}</span>
+                              </button>
+                              <button
+                                type='button'
+                                className='input-btn'
+                                onClick={handleDoubleBetAmount}
+                                disabled={disableDouble}
+                              >
+                                <span className='text'>{t('inputs.double')}</span>
+                              </button>
+                            </span>
+                          </div>
+
+                        </div>
+                        <div className='col-sm-12 main-column order-2 order-lg-1'>
+                          <label className='form-label'>{t('inputs.noOfBets')}</label>
+                          <div className='input-group'>
+                            <input
+                              type='number'
+                              disabled={autoBetPlaced}
+                              className='form-control icon-inside-right'
+                              value={autoBetCounter}
+                              onChange={(e) => setAutoBetCounter(e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className='col-sm-12 main-column order-2 order-lg-1'>
+                          <label className='form-label'>{t('labels.onWin')}</label>
+                          <div className='input-group'>
+                            <label className='input-group-text py-0 pe-0 ps-1' id='basic-addon01'>
+                              <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onWinEnable ? '' : 'active'}`} disabled={!autoBetIncrementConditions?.onWinEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onWin')}>{t('labels.reset')}</button>
+                              <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onWinEnable ? 'active' : ''}`} disabled={autoBetIncrementConditions?.onWinEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onWin')}>{t('labels.increaseBy')}</button>
+                              <input type='number' className='form-control pe-4' placeholder='0' aria-label='Username' aria-describedby='basic-addon01' value={autoBetConditions?.onWin} onChange={(e) => handleAutoBetConditionChange(e, 'onWin')} disabled={!autoBetIncrementConditions?.onWinEnable} />
+                              <span className='icon' style={{ right: '-0.25rem' }}>%</span>
                             </label>
-                            <div className='scroll-wrapper'>
-
-                              <div className='scroll-content coins-sider py-0 rounded'>
-                                <Slider {...coinsSettings}>
-                                  {chipElement}
-                                </Slider>
-                              </div>
-                            </div>
                           </div>
-
-                          <div className='col-sm-12 main-column order-2 order-lg-1'>
-                            <label className='form-label game-input-heading'>{t('labels.amount')}</label>
-                            <div className='input-group'>
-                              <input
-                                type='number'
-                                className='form-control input-coin'
-                                style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
-                                disabled
-                                placeholder='0.00'
-                                value={betAmount}
-                                onChange={handleBetAmountChange}
-                              />
-                              {/* <span className='icon mr-1' style={{ right: '6.9rem' }}>
+                        </div>
+                        <div className='col-sm-12 main-column order-2 order-lg-1'>
+                          <label className='form-label'>{t('labels.onLoss')}</label>
+                          <div className='input-group'>
+                            <label className='input-group-text py-0 pe-0 ps-1' id='basic-addon02'>
+                              <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onLossEnable ? '' : 'active'}`} disabled={!autoBetIncrementConditions?.onLossEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onLoss')}>{t('labels.reset')}</button>
+                              <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onLossEnable ? 'active' : ''}`} disabled={autoBetIncrementConditions?.onLossEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onLoss')}>{t('labels.increaseBy')}</button>
+                              <input type='number' className='form-control pe-4' placeholder='0' aria-label='Username' aria-describedby='basic-addon02' value={autoBetConditions?.onLoss} onChange={(e) => handleAutoBetConditionChange(e, 'onLoss')} disabled={!autoBetIncrementConditions?.onLossEnable} />
+                              <span className='icon' style={{ right: '-0.25rem' }}>%</span>
+                            </label>
+                          </div>
+                        </div>
+                        <div className='col-sm-12 main-column order-2 order-lg-1'>
+                          <div className='d-flex justify-content-between'>
+                            <label className='form-label'>{t('labels.stopOnProfit')}</label>
+                            {/* <label className='form-label'><small>$0.00</small></label> */}
+                          </div>
+                          <div className='input-group'>
+                            <input type='number' className='form-control input-coin' style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }} value={autoBetConditions?.stopOnProfit} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnProfit')} />
+                            {/* <span className='icon' style={{ right: '0.75rem' }}>
                               <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
                             </span> */}
-                              <span className='addon addon-right addon-double cursor-pointer'>
-                                <button
-                                  type='button'
-                                  className='input-btn'
-                                  onClick={handleHalfBetAmount}
-                                  disabled={disableHalf}
-                                >
-                                  <span className='text'>{t('inputs.half')}</span>
-                                </button>
-                                <button
-                                  type='button'
-                                  className='input-btn'
-                                  onClick={handleDoubleBetAmount}
-                                  disabled={disableDouble}
-                                >
-                                  <span className='text'>{t('inputs.double')}</span>
-                                </button>
-                              </span>
-                            </div>
-
                           </div>
-                          <div className='col-sm-12 main-column order-2 order-lg-1'>
-                            <label className='form-label game-input-heading'>{t('inputs.noOfBets')}</label>
-                            <div className='input-group'>
-                              <input
-                                type='number'
-                                disabled={autoBetPlaced}
-                                className='form-control icon-inside-right'
-                                value={autoBetCounter}
-                                onChange={(e) => setAutoBetCounter(e.target.value)}
-                              />
-                            </div>
+                        </div>
+                        <div className='col-sm-12 main-column order-2 order-lg-1'>
+                          <div className='d-flex justify-content-between'>
+                            <label className='form-label'>{t('labels.stopOnLoss')}</label>
+                            {/* <label className='form-label'><small>$0.00</small></label> */}
                           </div>
-                          <div className='col-sm-12 main-column order-2 order-lg-1'>
-                            <label className='form-label game-input-heading'>{t('labels.onWin')}</label>
-                            <div className='input-group'>
-                              <label className='input-group-text py-0 pe-0 ps-1 roulet-tab' id='basic-addon01'>
-                                <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onWinEnable ? '' : 'active'}`} disabled={!autoBetIncrementConditions?.onWinEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onWin')}>{t('labels.reset')}</button>
-                                <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onWinEnable ? 'active' : ''}`} disabled={autoBetIncrementConditions?.onWinEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onWin')}>{t('labels.increaseBy')}</button>
-                                <input type='number' className='form-control pe-4' placeholder='0' aria-label='Username' aria-describedby='basic-addon01' value={autoBetConditions?.onWin} onChange={(e) => handleAutoBetConditionChange(e, 'onWin')} disabled={!autoBetIncrementConditions?.onWinEnable} />
-                                <span className='icon' style={{ right: '-0.25rem' }}>%</span>
-                              </label>
-                            </div>
-                          </div>
-                          <div className='col-sm-12 main-column order-2 order-lg-1'>
-                            <label className='form-label game-input-heading'>{t('labels.onLoss')}</label>
-                            <div className='input-group'>
-                              <label className='input-group-text py-0 pe-0 ps-1 roulet-tab' id='basic-addon02'>
-                                <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onLossEnable ? '' : 'active'}`} disabled={!autoBetIncrementConditions?.onLossEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onLoss')}>{t('labels.reset')}</button>
-                                <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onLossEnable ? 'active' : ''}`} disabled={autoBetIncrementConditions?.onLossEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onLoss')}>{t('labels.increaseBy')}</button>
-                                <input type='number' className='form-control pe-4' placeholder='0' aria-label='Username' aria-describedby='basic-addon02' value={autoBetConditions?.onLoss} onChange={(e) => handleAutoBetConditionChange(e, 'onLoss')} disabled={!autoBetIncrementConditions?.onLossEnable} />
-                                <span className='icon' style={{ right: '-0.25rem' }}>%</span>
-                              </label>
-                            </div>
-                          </div>
-                          <div className='col-sm-12 main-column order-2 order-lg-1'>
-                            <div className='d-flex justify-content-between'>
-                              <label className='form-label game-input-heading'>{t('labels.stopOnProfit')}</label>
-                              {/* <label className='form-label'><small>$0.00</small></label> */}
-                            </div>
-                            <div className='input-group'>
-                              <input type='number' className='form-control input-coin' style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }} value={autoBetConditions?.stopOnProfit} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnProfit')} />
-                              {/* <span className='icon' style={{ right: '0.75rem' }}>
+                          <div className='input-group'>
+                            <input type='number' className='form-control input-coin' style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }} value={autoBetConditions?.stopOnLoss} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnLoss')} />
+                            {/* <span className='icon' style={{ right: '0.75rem' }}>
                               <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
                             </span> */}
-                            </div>
                           </div>
-                          <div className='col-sm-12 main-column order-2 order-lg-1'>
-                            <div className='d-flex justify-content-between'>
-                              <label className='form-label game-input-heading'>{t('labels.stopOnLoss')}</label>
-                              {/* <label className='form-label'><small>$0.00</small></label> */}
-                            </div>
-                            <div className='input-group'>
-                              <input type='number' className='form-control input-coin' style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }} value={autoBetConditions?.stopOnLoss} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnLoss')} />
-                              {/* <span className='icon' style={{ right: '0.75rem' }}>
-                              <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
-                            </span> */}
-                            </div>
-                          </div>
-                          <div className='col-sm-12 main-column order-1 order-lg-2'>
-                            {token
-                              ? autoBetPlaced
+                        </div>
+                        <div className='col-sm-12 main-column order-1 order-lg-2'>
+                          {token
+                            ? autoBetPlaced
                                 ? (
                                   <button
-                                    className='w-100 common-btn game-play-button'
+                                    className='btn optional-btn-color w-100 play-btn'
                                     onClick={cancelAutoBetHandler}
                                   >
                                     {t('labels.stopAutoBet')}
                                     {/* Cancel ({autoBetCounter} Bet(s)) */}
                                   </button>
-                                )
+                                  )
                                 : (
                                   <button
                                     disabled={betLock || !betAmount}
-                                    className='w-100 common-btn game-play-button'
+                                    className='btn optional-btn-color w-100 play-btn'
                                     onClick={handleAutoBetPlace}
                                   >
                                     {t('labels.startAutoBet')}
                                   </button>
-                                )
-                              : <button type='button' className='w-100 common-btn game-play-button' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('labels.play')}</button>}
-                          </div>
+                                  )
+                            : <button type='button' className='btn optional-btn-color w-100 play-btn' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('labels.play')}</button>}
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-
-                <div className='game-box'>
-                  <div className='row mx-0 gx-0 h-100'>
-                    <div className='col-auto col-md-12 roulette-game-bg'>
-                      <div className='row align-items-center h-100 mx-0 gx-0 gx-lg-0'>
-                        <div className='col-12 col-md text-center order-lg-2 order-xl-1'>
-                          <div className={`roullete-result-box mx-auto ${showWin ? rouletteNumberColor(placedBetData?.winningNumber) : ''}`}>
-                            {showWin ? placedBetData?.winningNumber : ''}
-                          </div>
-                        </div>
-                        <div className={`${betLock ? 'roulette-show' : ''} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center roulette-pixi-box d-lg-grid mx-auto`}>
-                          <div id='pixi-roulette-game' className='roulette-pixi-container ratio ratio-1x1' />
-                        </div>
-                        <div className='col-12 col-md text-center order-lg-2 order-xl-3'>
-                          <div className='text-center align-self-md-center roulette-result-store d-block d-lg-flex d-xl-block flex-wrap justify-content-center d-lg-block'>
-                            {
-                              recentWinning.length > 0 && recentWinning?.map(bet => (
-                                <div key={bet.id} className={`${rouletteNumberColor(bet?.winningNumber)} roulette-result-store-item mx-auto rounded-circle`}>
-                                  {bet.winningNumber}
-                                </div>
-                              ))
-                            }
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className='col col-md-12'>
-                      <RouletteTable
-                        isReadOnly={false}
-                        betAmount={betAmount}
-                        setAmountLock={setAmountLock}
-                        rouletteGameSetting={rouletteGameSetting}
-                        betDetailsMap={betDetailsMap}
-                        setBetDetailsMap={setBetDetailsMap}
-                        selectedChip={selectedChip}
-                        amountLock={amountLock}
-                        setBetDetailsUndoSequence={setBetDetailsUndoSequence}
-                        auth={!!user}
-                        autoBet={autoBet}
-                      />
-                    </div>
-                  </div>
-                  <div className='roulette-btn-box'>
-                    <button type='button' className='btn text-btn' disabled={betDetailsUndoSequence.length === 0} onClick={handleUndoLastChip}>
-                      <UndoIcon />
-                      <span className='text fw-bold mt-2 ms-1'>{t('labels.undo')}</span>
-                    </button>
-                    <button type='button' className='btn text-btn' onClick={handleClearBets}>
-                      <span className='text fw-bold mt-1 me-1'>{t('labels.clear')}</span>
-                      <ClearIcon />
-                    </button>
                   </div>
                 </div>
               </div>
 
-              <div className='footer-controllers-box'>
-                <div className='grp-btn-box'>
-                  <div className='dropdown'>
-                    <button type='button' className='btn text-btn' id='settingButton' data-bs-toggle='dropdown' aria-expanded='false' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.setting')}>
-                      <SettingIcon />
-                    </button>
-                    <ul className='dropdown-menu' aria-labelledby='settingButton'>
-                      <li>
-                        <div className='dropdown-item py-2 d-flex'>
-                          <VolumeIcon />
-                          <input
-                            type='range'
-                            className='volume-bar align-self-center'
-                            min={0}
-                            max={1}
-                            step={0.1}
-                            value={`${gameWiseSounds.roulette}`}
-                            onChange={(e) => {
-                              onGameVolumeChange(e?.target?.value)
-                              // Howler.volume(e?.target?.value)
-                            }}
-                          />
+              <div className='game-box'>
+                <div className='row mx-0 gx-0 h-100'>
+                  <div className='col-auto col-md-12 roulette-game-bg'>
+                    <div className='row align-items-center h-100 mx-0 gx-0 gx-lg-0'>
+                      <div className='col-12 col-md text-center order-lg-2 order-xl-1'>
+                        <div className={`roullete-result-box mx-auto ${showWin ? rouletteNumberColor(placedBetData?.winningNumber) : ''}`}>
+                          {showWin ? placedBetData?.winningNumber : ''}
                         </div>
-                      </li>
-                      <li>
-                        <a onClick={handleToggleInstantBet} className={`dropdown-item ${isInstantBetEnable ? 'active' : ''}`}>
-                          <span className='icon'>
-                            <BoltIcon />
-                          </span>
-                          <span className='text'>{t('gameFooter.settingMenuList.instantBet')}</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a onClick={handleToggleAnimation} className={`dropdown-item ${isAnimationEnable ? 'active' : ''}`}>
-                          <span className='icon'>
-                            <AnimationIcon />
-                          </span>
-                          <span className='text'>{t('gameFooter.settingMenuList.animation')}</span>
-                        </a>
-                      </li>
-                      {/* <li>
+                      </div>
+                      <div className={`${betLock ? 'roulette-show' : ''} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center roulette-pixi-box d-lg-grid mx-auto`}>
+                        <div id='pixi-roulette-game' className='roulette-pixi-container ratio ratio-1x1' />
+                      </div>
+                      <div className='col-12 col-md text-center order-lg-2 order-xl-3'>
+                        <div className='text-center align-self-md-center roulette-result-store d-block d-lg-flex d-xl-block flex-wrap justify-content-center d-lg-block'>
+                          {
+                            recentWinning.length > 0 && recentWinning?.map(bet => (
+                              <div key={bet.id} className={`${rouletteNumberColor(bet?.winningNumber)} roulette-result-store-item mx-auto rounded-circle`}>
+                                {bet.winningNumber}
+                              </div>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className='col col-md-12'>
+                    <RouletteTable
+                      isReadOnly={false}
+                      betAmount={betAmount}
+                      setAmountLock={setAmountLock}
+                      rouletteGameSetting={rouletteGameSetting}
+                      betDetailsMap={betDetailsMap}
+                      setBetDetailsMap={setBetDetailsMap}
+                      selectedChip={selectedChip}
+                      amountLock={amountLock}
+                      setBetDetailsUndoSequence={setBetDetailsUndoSequence}
+                      auth={!!user}
+                      autoBet={autoBet}
+                    />
+                  </div>
+                </div>
+                <div className='roulette-btn-box'>
+                  <button type='button' className='btn text-btn' disabled={betDetailsUndoSequence.length === 0} onClick={handleUndoLastChip}>
+                    <UndoIcon />
+                    <span className='text fw-bold mt-2 ms-1'>{t('labels.undo')}</span>
+                  </button>
+                  <button type='button' className='btn text-btn' onClick={handleClearBets}>
+                    <span className='text fw-bold mt-1 me-1'>{t('labels.clear')}</span>
+                    <ClearIcon />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className='footer-controllers-box'>
+              <div className='grp-btn-box'>
+                <div className='dropdown'>
+                  <button type='button' className='btn text-btn' id='settingButton' data-bs-toggle='dropdown' aria-expanded='false' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.setting')}>
+                    <SettingIcon />
+                  </button>
+                  <ul className='dropdown-menu' aria-labelledby='settingButton'>
+                    <li>
+                      <div className='dropdown-item py-2 d-flex'>
+                        <VolumeIcon />
+                        <input
+                          type='range'
+                          className='volume-bar align-self-center'
+                          min={0}
+                          max={1}
+                          step={0.1}
+                          value={`${gameWiseSounds.roulette}`}
+                          onChange={(e) => {
+                            onGameVolumeChange(e?.target?.value)
+                            // Howler.volume(e?.target?.value)
+                          }}
+                        />
+                      </div>
+                    </li>
+                    <li>
+                      <a onClick={handleToggleInstantBet} className={`dropdown-item ${isInstantBetEnable ? 'active' : ''}`}>
+                        <span className='icon'>
+                          <BoltIcon />
+                        </span>
+                        <span className='text'>{t('gameFooter.settingMenuList.instantBet')}</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a onClick={handleToggleAnimation} className={`dropdown-item ${isAnimationEnable ? 'active' : ''}`}>
+                        <span className='icon'>
+                          <AnimationIcon />
+                        </span>
+                        <span className='text'>{t('gameFooter.settingMenuList.animation')}</span>
+                      </a>
+                    </li>
+                    {/* <li>
                       <a className='dropdown-item' data-bs-toggle='modal' data-bs-target='#maxBetModal'>
                         <span className='icon'>
                           <FireIcon />
@@ -1019,15 +1016,15 @@ const RouletteGame = (props) => {
                         <span className='text'>Max Bet</span>
                       </a>
                     </li> */}
-                      <li>
-                        <a href='#' className='dropdown-item' data-bs-toggle='modal' data-bs-target='#gameInfoModal'>
-                          <span className='icon'>
-                            <GameIcon />
-                          </span>
-                          <span className='text'>{t('gameFooter.settingMenuList.gameInfo')}</span>
-                        </a>
-                      </li>
-                      {/* <li>
+                    <li>
+                      <a href='#' className='dropdown-item' data-bs-toggle='modal' data-bs-target='#gameInfoModal'>
+                        <span className='icon'>
+                          <GameIcon />
+                        </span>
+                        <span className='text'>{t('gameFooter.settingMenuList.gameInfo')}</span>
+                      </a>
+                    </li>
+                    {/* <li>
                       <a href='#' className='dropdown-item' data-bs-toggle='modal' data-bs-target='#hotkeysModal'>
                         <span className='icon'>
                           <KeyboardIcon />
@@ -1035,33 +1032,32 @@ const RouletteGame = (props) => {
                         <span className='text'>Hotkeys</span>
                       </a>
                     </li> */}
-                    </ul>
-                  </div>
-                  <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.theater')}>
-                    {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
-                  </button>
-                  <button
-                    type='button'
-                    className='btn text-btn'
-                    data-bs-toggle='modal'
-                    data-bs-target='#liveStatsModal'
-                    data-placement='top'
-                    data-toggle='tooltip'
-                    title={t('gameFooter.titles.liveStats')}
-                    onClick={() => handleLiveStatsVisibilityChange(true)}
-                  >
-                    <GraphIcon />
-                  </button>
-                  <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.favs')} onClick={favoriteGameHandler}>
-                    {isCurrentGameFav ? <StarFillIcon /> : <StarIcon />}
-                  </button>
+                  </ul>
                 </div>
-                <div className='logo-box'>
-                  <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
-                </div>
-                <div className='btn-box'>
-                  <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.fairness')}</button>
-                </div>
+                <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.theater')}>
+                  {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
+                </button>
+                <button
+                  type='button'
+                  className='btn text-btn'
+                  data-bs-toggle='modal'
+                  data-bs-target='#liveStatsModal'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title={t('gameFooter.titles.liveStats')}
+                  onClick={() => handleLiveStatsVisibilityChange(true)}
+                >
+                  <GraphIcon />
+                </button>
+                <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.favs')} onClick={favoriteGameHandler}>
+                  {isCurrentGameFav ? <StarFillIcon /> : <StarIcon />}
+                </button>
+              </div>
+              <div className='logo-box'>
+                <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
+              </div>
+              <div className='btn-box'>
+                <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.fairness')}</button>
               </div>
             </div>
             <AboutCurrentGame currentGame='Roulette' />

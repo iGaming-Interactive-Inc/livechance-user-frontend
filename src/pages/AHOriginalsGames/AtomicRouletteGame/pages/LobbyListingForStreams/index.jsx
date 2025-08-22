@@ -41,12 +41,12 @@ const LobbyListingForStreams = () => {
     }))
     removeMp4Setting()
   }
-    , [])
+  , [])
 
   useEffect(() => {
     dispatch(fetchZegoCloudToken())
   }
-    , [])
+  , [])
 
   return (
     <section className='lobby-section'>

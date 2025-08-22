@@ -1,13 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { removeStrategy, setInitialStrategies, setSelectedStrategy, setStrategyId, setStrategyMode } from '../../../../../redux-store/redux-slices/strategy'
 import { BET_MODES } from '../../../../../utils/constants'
-import CreateStrategy from './CreateStrategyModal'
-import './BetSidebar.scss'
-import UserDisclaimer from './UsageDisclaimer/UserDisclaimer'
-import WonderGirlSection from '../../../../../components/WonderGirlSection'
 import { DEFAULT_DICE_GAME_STRATEGIES } from '../../DiceGameConstants'
+import './BetSidebar.scss'
+import CreateStrategy from './CreateStrategyModal'
+import UserDisclaimer from './UsageDisclaimer/UserDisclaimer'
 
 export const BetSidebar = (props) => {
   const {
@@ -139,7 +138,7 @@ export const BetSidebar = (props) => {
                     setUserDisclaimerModal(state => ({ ...state, show: true }))
                   }}
                   disabled={isGameRunning}
-                ><img src='/assets/images/dice/new/strategy-icon.png' alt='Strategy' width='15' className='align-text-bottom' />
+                ><img src='/assets/images/dice/strategy-icon.png' alt='Strategy' width='15' className='align-text-bottom' />
                 </button>
               </li>
             </ul>
@@ -265,7 +264,7 @@ export const BetSidebar = (props) => {
                   </div>
                   <div className='col-xl-12 order-2 order-lg-3'>
                     {/* <img src='/assets/images/dice/dice-sidebar-img.png' alt='Img' className='img-fluid' /> */}
-                    <WonderGirlSection altImg='/assets/images/dice/dice-sidebar-img.png' />
+                    {/* <WonderGirlSection altImg='/assets/images/dice/dice-sidebar-img.png' /> */}
                   </div>
 
                 </div>

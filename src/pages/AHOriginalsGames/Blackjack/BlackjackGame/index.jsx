@@ -11,7 +11,6 @@ import GameRuleContent from '../../../../components/GamePopupContent/BlackjackGa
 import EnableMaxBet from '../../../../components/GamePopupContent/EnableMaxBet'
 import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
 import HotKeysContent from '../../../../components/GamePopupContent/HotKeysContent'
-import WonderGirlSection from '../../../../components/WonderGirlSection'
 import { Hit, Stand, addTextToCardTotal, highlight, lateEntryCall, removeHighlight, resetGame, setVolume, showCard, split, splitServing, start, toggleAnimation, toggleInstantBet } from '../../../../GamePixiLogic/Blackjack/scripts/gameManager'
 import { AnimationIcon, BoltIcon, FireIcon, GameIcon, GraphIcon, MaximizeIcon, MinimizeIcon, SettingIcon, StarFillIcon, StarIcon, VolumeIcon } from '../../../../icons'
 import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'

@@ -577,7 +577,10 @@ select {
   }
 
   &.optional-btn-color {
-    background-color: var(--primaryColor);
+    // background-color: var(--primaryColor);
+    background-color: var(--buttonBg);
+    color: #000;
+
 
     &:hover {
       background-color: var(--primaryColor);
