@@ -35,7 +35,7 @@ const useAtomicRouletteHooks = () => {
   let disableHalf = false
   let disableDouble = false
 
-  // const loadPixiDiv = document.getElementById('pixi-roulette-game')
+  // const loadPixiDiv = document.getElementById('pixi-atomic-roulette-game')
   const loadPixiDivRef = useRef(null)
 
   const { user, selectedWallet } = useSelector((state) => state.user)
@@ -452,6 +452,7 @@ const useAtomicRouletteHooks = () => {
     if (atomicRouletteRoundStoppedData) {
       if (atomicRouletteRoundResultData?.result?.winningNumber >= 0) {
         const result = atomicRouletteRoundResultData?.result?.winningNumber
+        console.log('✌️result --->', result)
         setTimeout(() => {
           pixiStopRoulette(result)
         }, 500)

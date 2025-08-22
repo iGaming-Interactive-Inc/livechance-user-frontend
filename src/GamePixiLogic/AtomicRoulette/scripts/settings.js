@@ -1,4 +1,4 @@
-const basePath = '/pixiGameAssets/roulette/assets/'
+const basePath = '/pixiGameAssets/atomicRoulette/assets/'
 
 export const path = {
   imagePath: basePath + 'images/',

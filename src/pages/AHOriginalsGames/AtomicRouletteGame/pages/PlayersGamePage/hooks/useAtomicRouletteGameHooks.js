@@ -129,7 +129,7 @@ const useAtomicRouletteGameHooks = () => {
   } = atomicRouletteSocketNameSpace({ meetingId: meetingId })
   const { setVolume } = soundManagerHook()
 
-  const loadPixiDiv = document.getElementById('pixi-roulette-game')
+  const loadPixiDiv = document.getElementById('pixi-atomic-roulette-game')
   const generateRandomClientSeed = () => setCurrentClientSeed(generateString(16))
 
   const currentGameId = '5'
