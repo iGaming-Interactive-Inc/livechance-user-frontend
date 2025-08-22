@@ -3,7 +3,7 @@ import { divide, minus, plus } from 'number-precision'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
-import { useHistory, useLocation } from 'react-router-dom'
+import { useHistory } from 'react-router-dom'
 
 import { v4 as uuid } from 'uuid'
 
@@ -16,7 +16,6 @@ import { getHostId, getLiveStreamingId } from '../../../utils/common-functions'
 import { MAX_AUTO_BET_LIMIT_WITHOUT_INPUT } from '../../../utils/constants'
 import { getDefaultBetDetailsForPlayers, getMp4Setting, setDefaultBetDetailsForPlayers } from '../../../utils/sessionStorage'
 
-import { userLogin } from '../../../../../../redux-store/redux/thunk/Auth/Auth'
 import { resetNetProfitLoss, resetRouletteRoundDetails, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
 import { checkIfUserLikedStream, getRoundTopWins, getUserTopBets, likeDislikeStream, placedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 
@@ -43,7 +42,6 @@ const initialAutoBetConditions = {
 const useAtomicRouletteGameHooks = () => {
   // const timer = new EasyTimer()
 
-  const { search } = useLocation()
   const { t } = useTranslation('rouletteGame')
   const dispatch = useDispatch()
   const { addToast } = useToast()
@@ -59,10 +57,6 @@ const useAtomicRouletteGameHooks = () => {
 
   const [currentDefaultBet, setCurrentDefaultBet] = useState(defaultGameSettings?.defaultBet)
   const [currentDefaultBetAmount, setCurrentDefaultBetAmount] = useState(defaultGameSettings?.defaultBetAmount)
-
-  const operatorId = new URLSearchParams(search).get('operator')
-  const playerToken = new URLSearchParams(search).get('token')
-  const currencyCode = new URLSearchParams(search).get('currency')
 
   const { selectedWallet, user } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
@@ -200,18 +194,6 @@ const useAtomicRouletteGameHooks = () => {
     dispatch(getRoundTopWins({ meetingId: meetingId }))
   }
 
-  const handleLoginUser = () => {
-    const params = {
-      payload: {
-        operatorId,
-        operatorUserToken: playerToken,
-        currencyCode
-      },
-      history
-    }
-    dispatch(userLogin(params))
-  }
-
   const onBallStoppedAfterSpin = (roundResult) => {
     setTimeout(() => {
       if (roundResult?.winningNumber) setNewPlacedBetData(roundResult.winningNumber)
@@ -292,14 +274,6 @@ const useAtomicRouletteGameHooks = () => {
   //     playPlaceChipSound()
   //   }
   // }, [betAmount])
-
-  useEffect(() => {
-    if (playerToken && currencyCode && operatorId) {
-      handleLoginUser()
-    } else {
-      history.push(ROUTE_PATHS.ATOMIC_ROULETTE_LANDING)
-    }
-  }, [playerToken, currencyCode, operatorId])
 
   useEffect(() => {
     if (systemGameData && selectedWallet) {
