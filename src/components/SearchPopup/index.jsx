@@ -96,6 +96,7 @@ const SearchPopup = ({ providerId }) => {
                     type='button'
                     className='esc-btn d-flex align-items-center border-0 bg-transparent'
                     style={{ opacity: '1' }}
+                    onClick={modalCloseHandler}
                   >
                     <span>ESC</span>
                     <img src='assets/images/close.svg' alt='icon close' />

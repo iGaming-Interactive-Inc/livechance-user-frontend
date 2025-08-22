@@ -74,16 +74,18 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
   const handleSelectLanguageChange = (selectedOption) => {
     console.log(selectedOption)
   }
+
+  const handleClickOutside = (event) => {
+    if (sliderRef.current && !sliderRef.current.contains(event.target) && isAsideOpen) {
+      console.log('Hello')
+      setIsAsideOpen(true)
+    }
+  }
+
   useEffect(() => {
     /**
      * Alert if clicked on outside of element
-     */
-    function handleClickOutside (event) {
-      if (sliderRef.current && !sliderRef.current.contains(event.target) && isAsideOpen) {
-        console.log('Hello')
-        setIsAsideOpen(false)
-      }
-    }
+    */
     // Bind the event listener
     document.addEventListener('mousedown', handleClickOutside)
     return () => {
@@ -114,7 +116,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
     <>
       {/* <Header /> */}
       {/* NEW SIDEBAR DESIGN START */}
-      <div className={`sidebar 
+      <div className={`sidebar
         ${isToggled ? 'sidebar-open-bg' : 'sidebar-close-bg'}
          ${!isAsideOpen ? 'mob-sidebar-open-bg' : 'mob-sidebar-close-bg'}`}
       >
@@ -254,7 +256,6 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   data-placement='top'
                   data-toggle='atomic_roulette'
                   title='Atomic-Roulette'
-                  onClick={() => setIsAsideOpen(false)}
                 >
                   <span className='icon'>
                     <AtomicRouletteIcon />
@@ -382,10 +383,10 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
           <li className='nav-item flex-0 text-center'>
             <span className='cursor-pointer' onClick={() => setIsAsideOpen(!isAsideOpen)}>
               <span className='icon'>
-                {isAsideOpen ? <CloseXIcon /> : <MenuIcon />}
+                {isAsideOpen ? <MenuIcon /> : <CloseXIcon />}
               </span>
               <span className='text text-uppercase text-white'>
-                {isAsideOpen ? 'Close' : 'MENU'}
+                {isAsideOpen ? 'MENU' : 'CLOSE'}
               </span>
             </span>
           </li>

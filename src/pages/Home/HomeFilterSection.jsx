@@ -1,11 +1,10 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { getAllCasinoCategory } from '../../redux-store/redux/thunk/Games/casinoGame'
-import { HeaderSearchIcon } from '../../icons'
-import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
+import 'slick-carousel/slick/slick.css'
+import { HeaderSearchIcon } from '../../icons'
 import { setShowSearchPopup } from '../../redux-store/redux-slices/settings'
-import AtomicRoulette from './AtomicRouletteBanner'
+import { getAllCasinoCategory } from '../../redux-store/redux/thunk/Games/casinoGame'
 
 const HomeFilterSection = (selectedFilter, setSelectedFilter, show) => {
   const dispatch = useDispatch()
@@ -28,8 +27,6 @@ const HomeFilterSection = (selectedFilter, setSelectedFilter, show) => {
           </div>
         </button>
       </div>
-
-      <AtomicRoulette />
 
     </section>
   )

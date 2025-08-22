@@ -13,6 +13,7 @@ import HomeBannerSection from './HomeBannerSection'
 import { GameFilter } from './homeFilterList'
 import HomeFilterSection from './HomeFilterSection'
 import HomeTabContentSection from './HomeTabContentSection'
+import AtomicRouletteBanner from './AtomicRouletteBanner'
 
 function Home (props) {
   const { child: Child } = props
@@ -53,8 +54,13 @@ function Home (props) {
           <>
             {/* Home Banner Section */}
             <HomeBannerSection />
+
             {/* Home Filter Section */}
             <HomeFilterSection selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
+
+            {/* Atomic Roulette Banner */}
+            <AtomicRouletteBanner />
+
             {/* Home Silder Section */}
             <HomeTabContentSection selectedFilter={selectedFilter} />
             {/* All bets, My Bets and High roller */}
