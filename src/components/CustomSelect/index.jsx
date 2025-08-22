@@ -64,7 +64,7 @@ const CustomSelect = ({ options, placeholder, onChange, icon, className }) => {
   return (
     <div className='custom-select w-100' ref={dropdownRef}>
       <button
-        className={`select-btn d-flex align-items-center ${className}`}
+        className={`select-btn d-flex align-items-center justify-content-between ${className}`}
         onClick={() => setIsOpen((prev) => !prev)}
         ref={buttonRef}
       >

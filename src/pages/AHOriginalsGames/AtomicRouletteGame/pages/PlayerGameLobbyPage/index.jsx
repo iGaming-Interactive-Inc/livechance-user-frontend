@@ -195,7 +195,7 @@ const PlayerGameLobbyPage = () => {
               />
             </div>
 
-            <div className='check-box stream-check-box'>
+            <div className='stream-check-box'>
               <label
                 className='label-container'
                 htmlFor='agreementId'
