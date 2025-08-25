@@ -24,8 +24,6 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
   const { addToast } = useToast()
 
   const handleRegisterSubmit = useCallback(async (userDetails, reset) => {
-    console.log('✌️userDetails --->', userDetails)
-    console.log('✌️affiliateCode --->', affiliateCode)
     if (affiliateCode) {
       userDetails.affiliatedBy = affiliateCode
     }
@@ -41,7 +39,7 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
         })
       )
     } catch (e) {
-      console.log('✌️e --->', e)
+      console.log('❌error --->', e)
       addToast({ message: e.message, appearance: 'error' })
     }
   }, [affiliateCode, addToast])

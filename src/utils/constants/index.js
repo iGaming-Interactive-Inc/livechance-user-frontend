@@ -329,3 +329,5 @@ export const CURRENCY_CODE = Object.freeze({
   SC: 'SC',
   GC: 'GC'
 })
+
+export const CURRENT_SELECTED_CURRENCY = 'current-selected-currency'

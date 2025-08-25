@@ -13,6 +13,8 @@ import rouletteGameEn from './games/rouletteGames.json'
 import backendMsgEn from './backendMsg.json'
 import feedbackEn from './feedbackForm.json'
 import partnerProgramEn from './partnerProgram.json'
+import atomicRouletteEn from './games/atomicRoulette.json'
+
 const translationsEN = {
   home: homeEn,
   profile: ProfileEn,
@@ -28,7 +30,8 @@ const translationsEN = {
   rouletteGame: rouletteGameEn,
   backendMsg: backendMsgEn,
   feedback: feedbackEn,
-  partnerProgram: partnerProgramEn
+  partnerProgram: partnerProgramEn,
+  atomicRoulette: atomicRouletteEn
 }
 
 export default translationsEN

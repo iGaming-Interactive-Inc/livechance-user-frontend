@@ -1,17 +1,18 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import currencyList from '../../utils/currency.json'
 
-import './CurrencyDropdown.scss'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
+import { setSelectedWallet } from '../../redux-store/redux-slices/Users/user'
+import { getAllCurrency } from '../../redux-store/redux/thunk/gameSetting'
 import { fetchUserInformation, togglePrimaryWallet } from '../../redux-store/redux/thunk/Users/User'
 import { getAmountByCurrencyCode, getWalletById } from '../../utils/common-functions'
+import { setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import { CURRENCY_CODE } from '../../utils/constants'
 import { useToast } from '../CustomAddToast'
-import { getAllCurrency } from '../../redux-store/redux/thunk/gameSetting'
-import { setSelectedWallet } from '../../redux-store/redux-slices/Users/user'
+import './CurrencyDropdown.scss'
 
 const CurrencyDropdown = (props) => {
   const { addToast } = useToast()
@@ -52,6 +53,7 @@ const CurrencyDropdown = (props) => {
       dispatch(getAllCurrency())
       dispatch(fetchUserInformation())
       const newWallet = getWalletById(user?.wallets, index)
+      setCurrentSelectedCurrency(index)
       dispatch(setSelectedWallet(newWallet))
     }
   }
@@ -71,7 +73,7 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(1)}
             >
-              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(4) : 0.00}
+              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2) : 0.00}
               <div className='icon-bg'>
                 <ChipsIcon />
               </div>
@@ -80,7 +82,7 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(2)}
             >
-              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(4) : 0.00}
+              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2) : 0.00}
               <div className='icon-bg2'>
                 <NoteIcon />
               </div>

@@ -131,7 +131,7 @@ const useLiveStreamingHook = () => {
       localVideoRef.current.play()
       return true
     } catch (err) {
-      console.log('✌️err --->', err)
+      console.log('❌ error --->', err)
       return false
     }
   }

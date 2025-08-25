@@ -82,7 +82,7 @@ export const CommonInput = ({
             <div
               className={`position-absolute ${searchClass}`}
             >
-              <img src='/assets/images/search-icon.svg' alt='pwd icon' />
+              <img src='/assets/images/search-icon.svg' alt='search icon' />
             </div>
           )
         }

@@ -58,7 +58,7 @@ const BlackjackGameCategory = () => {
                       <div type='button' onClick={() => goToPlayGamePage(game)} data-bs-toggle={isLoggedIn || (!isLoggedIn && game?.hasDemo) ? '' : 'modal'} data-bs-target={isLoggedIn || (!isLoggedIn && game?.hasDemo) ? '' : '#loginModal'} className='img-box'>
                         <ImageLazyLoad
                           src={game?.image}
-                          placeholderImg='/assets/images/casino/customgame-bg.jpeg'
+                          placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                           className='img-fluid'
                           alt='Img'
                         />
@@ -72,7 +72,7 @@ const BlackjackGameCategory = () => {
                 // <div className='casino-game' type='button' key={game.id} onClick={() => goToPlayGamePage(game)} data-bs-toggle={isLoggedIn || (!isLoggedIn && game?.hasDemo) ? '' : 'modal'} data-bs-target={isLoggedIn || (!isLoggedIn && game?.hasDemo) ? '' : '#loginModal'}>
                 //   <ImageLazyLoad
                 //     src={game?.image}
-                //     placeholderImg='/assets/images/casino/customgame-bg.jpeg'
+                //     placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                 //   />
                 //   <div className='live-player' />
                 //   <div className='card-overlay'>

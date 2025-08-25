@@ -13,20 +13,20 @@ const limit = 20
 const customGamesPage = {
   crash: {
     path: ROUTE_PATHS.CRASH_GAME,
-    imgUrl: '/assets/images/stock-images/crash-img.png'
+    imgUrl: '/assets/images/stock-images/CrashGame.png'
   },
   blackjack: {
     path: ROUTE_PATHS.BLACKJACK_GAME,
-    imgUrl: '/assets/images/stock-images/blackjack-img.png'
+    imgUrl: '/assets/images/stock-images/BlackjackGame.png'
 
   },
   roulette: {
     path: ROUTE_PATHS.ROULETTE,
-    imgUrl: '/assets/images/stock-images/roulette-img.png'
+    imgUrl: '/assets/images/stock-images/RouletteGame.png'
   },
   dice: {
     path: ROUTE_PATHS.DICE_GAME,
-    imgUrl: '/assets/images/stock-images/dice-img.png'
+    imgUrl: '/assets/images/stock-images/DiceGame.png'
   },
   atomicRoulette: {
     path: ROUTE_PATHS.ATOMIC_ROULETTE,
@@ -98,15 +98,15 @@ const RecentlyPlayedGamesSection = () => {
                             <div className='casino-img-wrap'>
                               <div className='position-relative'>
                                 <ImageLazyLoad
-                                  style={{ objectFit: 'contain', height: '20%' }}
+                                  style={{ objectFit: 'contain' }}
+                                  src='/assets/images/stock-images/livechance-fallback.png'
+                                  placeholderImg='/assets/images/stock-images/livechance-fallback.png'
+                                />
+                                <ImageLazyLoad
+                                  style={{ objectFit: 'contain', height: '100%', width: '100%' }}
                                   src={customGamesPage[game?.gameName]?.imgUrl}
                                   placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
                                   className='position-absolute bottom-0 mb-2 px-1'
-                                />
-                                <ImageLazyLoad
-                                  style={{ objectFit: 'contain' }}
-                                  src='/assets/images/casino/customgame-bg.jpeg'
-                                  placeholderImg='/assets/images/casino/customgame-bg.jpeg'
                                 />
                                 <div className='card-overlay'>
                                   <h4>{capitalize('play now')}</h4>

@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import './lobby.scss'
 
+import { CommonButton } from '../../../../../components/CustomButton'
+import { CommonInput } from '../../../../../components/CustomInput'
+import CustomSelect from '../../../../../components/CustomSelect'
 import TimeSpin from '../../common-components/CustomTimeSpin'
 import { fetchZegoCloudToken, getAtomicRouletteLobbyListing } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_SORTING_FILTERS, STREAM_RATINGS } from '../../utils/constants'
 import { removeMp4Setting } from '../../utils/sessionStorage'
-import { CommonButton } from '../../../../../components/CustomButton'
-import { CommonInput } from '../../../../../components/CustomInput'
-import CustomSelect from '../../../../../components/CustomSelect'
 
 const LobbyListingForStreams = () => {
   const history = useHistory()
   const dispatch = useDispatch()
+  const { t } = useTranslation('atomicRoulette')
   const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
 
   const [sortBy, setSortBy] = useState('atoz')
@@ -54,11 +56,11 @@ const LobbyListingForStreams = () => {
         <div className='d-flex justify-content-between align-content-self pt-4 pb-4'>
           <div>
             <div class='d-flex game-heading gap-2 pt-0 pb-2'>
-              <p class='p-0 m-0'>Atomic Roulette</p>
+              <p class='p-0 m-0'>{t('Atomic Roulette')}</p>
             </div>
 
             <h2 className='live-now p-0 m-0 '>
-              Live now
+              {t('Live now')}
             </h2>
           </div>
 
@@ -84,11 +86,11 @@ const LobbyListingForStreams = () => {
           <div className='d-flex dropdowns gap-3'>
             <div className='sort'>
               <label className='mb-2'>
-                Sort
+                {t('Sort by')}
               </label>
               <CustomSelect
                 options={DEFAULT_SORTING_FILTERS}
-                placeholder='Most popular'
+                placeholder={t('Most popular')}
                 value={sortBy}
                 onChange={handleSortChange}
               />
@@ -97,7 +99,7 @@ const LobbyListingForStreams = () => {
             <div className='rating-filter'>
               <label className='d-flex justify-content-between align-items-center mb-2'>
                 <span>
-                  Rating Filter
+                  {t('Rating Filter')}
                 </span>
                 <span>
                   <img src='/assets/images/info-icon.svg' alt='info-icon' />
@@ -118,8 +120,8 @@ const LobbyListingForStreams = () => {
             <>
               <div>
                 <h2 className='live-chance-heading'>
-                  <img src='/assets/images/lobby-icon-1.svg' alt='Livechance specials' />
-                  Livechance specials
+                  <img src='/assets/images/lobby-icon-1.svg' alt='LiveChance specials' />
+                  {t('LiveChance specials')}
                 </h2>
               </div>
               <div className=' d-grid card-parent'>
@@ -132,7 +134,7 @@ const LobbyListingForStreams = () => {
                           {item?.likeCount ? item?.likeCount : 0}
                         </span>
                         <span className='rating'>
-                          Rating: <span>{item.rating?.ratings}</span>
+                          {t('Rating')}: <span>{item.rating?.ratings}</span>
                         </span>
                       </div>
 
@@ -151,7 +153,7 @@ const LobbyListingForStreams = () => {
                             {item?.name}
                           </h5>
                           <p className='card-sub-text mb-0'>
-                            (23) players in lobby
+                            (23) {t('players in lobby')}
                           </p>
                           <p className='card-text'>{item?.description}</p>
                         </div>
@@ -165,7 +167,7 @@ const LobbyListingForStreams = () => {
         <div>
           <h2 className='live-chance-heading'>
             <img src='/assets/images/lobby-icon-2.svg' alt='Lobby list' />
-            Lobby list
+            {t('Lobby list')}
           </h2>
         </div>
 

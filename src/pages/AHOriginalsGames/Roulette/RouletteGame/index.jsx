@@ -38,6 +38,7 @@ import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import RouletteTable from './components/RouletteTable/index'
 import { initialStateBetDetailsMap, rouletteNumberColor } from './game-helpers/index'
 import './roulette.scss'
+import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
@@ -701,12 +702,7 @@ const RouletteGame = (props) => {
                         <div className='col-sm-12 main-column order-1 order-lg-1'>
                           <label className='form-label'>
                             {t('labels.chip')} 1.00
-                            <img
-                              src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`}
-                              className='img-fluid mx-1'
-                              alt='Icon'
-                              style={{ width: '18px', height: '18px' }}
-                            />
+                            {getCurrentSelectedCurrencyIcon()}
                           </label>
                           <div className='scroll-wrapper'>
                             <div className='scroll-content coins-sider py-1 py-md-0 rounded'>

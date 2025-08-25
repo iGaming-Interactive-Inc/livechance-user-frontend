@@ -67,7 +67,7 @@ export const getLiveStreamingListing = createAsyncThunk('atomic-roulette-game/li
     const res = await getLiveStreamingListingService()
     return res
   } catch (error) {
-    console.log('✌️error --->', error)
+    console.log('❌error --->', error)
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -78,7 +78,7 @@ export const getZegoCloudToken = createAsyncThunk('live-streaming-listing/get-ze
     setZegoCloudToken(res?.zegocloudToken)
     return res
   } catch (error) {
-    console.log('✌️error --->', error)
+    console.log('❌error --->', error)
     return thunkApi.rejectWithValue(error[0].description)
   }
 })

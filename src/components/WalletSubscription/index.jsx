@@ -3,7 +3,7 @@ import React, { lazy, memo, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { setSelectedWallet, setUserData } from '../../redux-store/redux-slices/Users/user'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
+import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import useWalletSocketNameSpace from '../../socket-resources/hooks/useWalletSocketNameSpace'
 
 const CurrencyDropdown = lazy(() => import('../CurrencyDropdown'))
@@ -58,6 +58,7 @@ const WalletSubscription = (props) => {
       }
     })
     if (selectedWallet?.currencyId === updatedWalletData?.currencyId) {
+      setCurrentSelectedCurrency(updatedWalletData?.currencyId)
       dispatch(setSelectedWallet({
         ...selectedWallet,
         amount: updatedWalletData.amount

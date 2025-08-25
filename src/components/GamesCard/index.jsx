@@ -28,7 +28,7 @@ const AllGamesCard = (props) => {
             {/* <GameImg imgSrc={item?.image} /> */}
             <ImageLazyLoad
               src={item?.image}
-              placeholderImg='/assets/images/casino/customgame-bg.jpeg'
+              placeholderImg='/assets/images/stock-images/livechance-fallback.png'
             />
             <div className='card-overlay'>
               <h4>{capitalize('play now')}</h4>

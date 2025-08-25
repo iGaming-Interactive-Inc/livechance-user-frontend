@@ -1,3 +1,6 @@
+import { ChipsIcon, NoteIcon } from '../../icons'
+import { getCurrentSelectedCurrency } from '../common-services/cookie.services'
+
 /**
  * Generate a random card number between [1,52]
  * @returns {number}
@@ -31,4 +34,9 @@ export const getAmountByCurrencyCode = (wallets, currencyCode) => {
 
 export const getWalletById = (wallets, id) => {
   return wallets.find(wallet => String(wallet.id) === String(id)) || null
+}
+
+export const getCurrentSelectedCurrencyIcon = () => {
+  const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
+  return currentSelectedCurrency === 1 ? <ChipsIcon /> : <NoteIcon />
 }

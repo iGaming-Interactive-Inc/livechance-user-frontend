@@ -56,7 +56,7 @@ const useLiveStreamingWindowHook = () => {
       }
       if (errorCode) {
         console.log('✌️extendedData --->', extendedData)
-        console.log('✌️errorCode --->', errorCode)
+        console.log('❌errorCode --->', errorCode)
       }
     })
   }
@@ -70,7 +70,7 @@ const useLiveStreamingWindowHook = () => {
       await loginRoom(streamID, userID, userName, token)
       setIsLogin(true)
     } catch (err) {
-      console.log('✌️err --->', err)
+      console.log('❌err --->', err)
       setIsLogin(false)
     }
   }
@@ -83,7 +83,7 @@ const useLiveStreamingWindowHook = () => {
       logoutRoom(streamID)
       setIsLogin(false)
     } catch (err) {
-      console.log('✌️err --->', err)
+      console.log('❌err --->', err)
     }
   }
 
@@ -101,7 +101,7 @@ const useLiveStreamingWindowHook = () => {
       // setRemoteStream(remoteStream)
       return true
     } catch (err) {
-      console.log('✌️err --->', err)
+      console.log('❌err --->', err)
       return false
     }
   }
@@ -171,7 +171,7 @@ const useLiveStreamingWindowHook = () => {
   //     zg.mutePlayStreamAudio(streamID, muteStream).then(() => {
   //       console.log(`✌️Audio for stream ${streamID} ${muteStream ? 'muted' : 'unmuted'}`)
   //     }).catch((error) => {
-  //       console.log('✌️error --->', error)
+  //       console.log('❌error --->', error)
   //       console.error('✌️Failed to mute/unmute audio:', streamID, muteStream)
   //     })
   //   }

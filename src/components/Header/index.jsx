@@ -35,7 +35,7 @@ import {
 } from '../../redux-store/redux/thunk/gameSetting'
 import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
 import useCurrentGameAllBetsSocket from '../../socket-resources/hooks/useCurrentGameAllBetsSocket'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
+import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../utils/constants'
 import WalletSetting from '../CurrencyDropdown/WalletSetting'
 import GamePopup from '../GamePopup'
@@ -172,10 +172,13 @@ const Header = (props) => {
     if (user) {
       if (!selectedWallet) {
         if (user?.userSetting?.currencyId) {
+          // Set current selected currency in local storage so we can have the currency symbol
+          setCurrentSelectedCurrency(user?.userSetting?.currencyId)
           dispatch(setSelectedWallet(user?.userSetting?.currencyId))
         } else {
           const currentWallet =
             user.wallets.find((ele) => ele.primary) || user.wallets[0]
+          setCurrentSelectedCurrency(currentWallet?.currencyId)
           dispatch(setSelectedWallet(currentWallet))
         }
       }

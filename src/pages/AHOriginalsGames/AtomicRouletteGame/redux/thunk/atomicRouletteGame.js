@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import { pixiResetRoulette } from '../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
 import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService } from '../../services/atomicRouletteGame.service'
 import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
-import { setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
+import { setCurrentSelectedCurrency, setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
 import { delay } from '../../../../../utils/helper'
 
 const updateUserBalanceOnWallet = (thunkApi, payload) => {
@@ -32,6 +32,7 @@ const updateUserBalanceOnWallet = (thunkApi, payload) => {
     amount: updatedWalletData.amount
   }))
   // }
+  setCurrentSelectedCurrency(selectedWallet?.currencyId)
   thunkApi?.dispatch(setUserData({
     ...user,
     wallets: updatedUserWalletData
@@ -90,7 +91,7 @@ export const getLiveStreamingListing = createAsyncThunk('atomic-roulette-game/li
     const res = await getLiveStreamingListingService()
     return res
   } catch (error) {
-    console.log('✌️error --->', error)
+    console.log('❌ error --->', error)
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -101,7 +102,7 @@ export const fetchZegoCloudToken = createAsyncThunk('live-streaming-listing/get-
     setZegoCloudToken(res?.zegocloudToken)
     return res
   } catch (error) {
-    console.log('✌️error --->', error)
+    console.log('❌ error --->', error)
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
@@ -193,7 +194,7 @@ export const getAtomicRouletteLastRoundsDetails = createAsyncThunk(
       const res = await getAtomicRouletteLastRoundsDetailsService()
       return res
     } catch (error) {
-      console.log('✌️error --->', error)
+      console.log('❌ error --->', error)
       return thunkApi.rejectWithValue(error[0].description)
     }
   }
@@ -206,7 +207,7 @@ export const getAtomicRouletteDefaultGameDetails = createAsyncThunk(
       const res = await getAtomicRouletteDefaultGameDetailsService(data)
       return res
     } catch (error) {
-      console.log('✌️error --->', error)
+      console.log('❌ error --->', error)
       return thunkApi.rejectWithValue(error[0].description)
     }
   }
@@ -220,7 +221,7 @@ export const saveAtomicRouletteDefaultGameDetails = createAsyncThunk(
       addToast({ message: 'Default game details saved successfully', appearance: 'success' })
       return res
     } catch (error) {
-      console.log('✌️error --->', error)
+      console.log('❌ error --->', error)
       return thunkApi.rejectWithValue(error[0].description)
     }
   }

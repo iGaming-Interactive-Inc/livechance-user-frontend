@@ -66,34 +66,34 @@ const gameSlider = {
 const gameDefaultDetails = [
   {
     nameUrl: '/assets/images/stock-images/blackjack-img.png',
-    altGameImgUrl: '/assets/images/stock-images/girl-1.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.BLACKJACK_GAME,
     name: 'blackjack'
   },
   {
     nameUrl: '/assets/images/stock-images/roulette-img.png',
-    altGameImgUrl: '/assets/images/stock-images/girl-2.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.ROULETTE,
     name: 'roulette'
   },
   {
     nameUrl: '/assets/images/stock-images/dice-img.png',
-    altGameImgUrl: '/assets/images/stock-images/girl-3.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.DICE_GAME,
     name: 'dice'
   },
   {
     nameUrl: '/assets/images/stock-images/crash-img.png',
-    altGameImgUrl: '/assets/images/stock-images/girl-4.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.CRASH_GAME,
     name: 'crash'
-  },
-  {
-    nameUrl: '/assets/images/stock-images/atomic-roulette.png',
-    altGameImgUrl: '/assets/images/stock-images/girl-2.png',
-    route: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
-    name: 'atomic_roulette'
   }
+  // {
+  //   nameUrl: '/assets/images/stock-images/atomic-roulette.png',
+  //   altGameImgUrl: '/assets/images/stock-images/girl-2.png',
+  //   route: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
+  //   name: 'atomic_roulette'
+  // }
 ]
 
 const HomeSilderSection = ({ allFilter = false }) => {

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { NavLink, useHistory } from 'react-router-dom'
 
 import {
@@ -38,6 +38,9 @@ import './sideNavBar.scss'
 const SideNavbar = ({ isToggled, toggleClass }) => {
   const { t } = useTranslation('home')
   const dispatch = useDispatch()
+  const isLoggedIn = getAuthToken()
+  const { user } = useSelector(state => state.user)
+
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
   const [windowHeight, setWindowHeight] = useState(window.innerHeight)
   const [isAsideOpen, setIsAsideOpen] = useState(false)
@@ -132,23 +135,25 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                 </a>
               </div>
 
-              <div className='level-section d-flex'>
-                <div className='level-img d-flex justify-content-center align-items-center position-relative'>
-                  <img src='assets/images/level.png' alt='level img' />
-                  <span className='position-absolute inset-0 d-flex justify-content-center align-items-center'>
-                    2
-                  </span>
-                </div>
-                <div className='user-info'>
-                  <div className='d-flex justify-content-between'>
-                    <span>Mattyaction</span>
-                    <span>Level 2</span>
+              {isLoggedIn &&
+              (
+                <div className='level-section d-flex'>
+                  <div className='level-img d-flex justify-content-center align-items-center position-relative'>
+                    <img src='/assets/images/level.png' alt='level img' />
+                    <span className='position-absolute inset-0 d-flex justify-content-center align-items-center'>
+                      {user?.level ? user?.level : '1'}
+                    </span>
                   </div>
-                  <div className='progress'>
-                    <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: '25%' }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
+                  <div className='user-info'>
+                    <div className='d-flex justify-content-between'>
+                      <span>{user?.userName}</span>
+                      <span>{user?.level ? `Level ${user?.level}` : 'Level 1'}</span>
+                    </div>
+                    <div className='progress'>
+                      <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: '25%' }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
+                    </div>
                   </div>
-                </div>
-              </div>
+                </div>)}
 
               <div className='sidebar-menu d-sm-none'>
                 <HomeFilterSection

@@ -90,7 +90,7 @@ const favoritesGamesSection = () => {
                           />
                           <ImageLazyLoad
                             style={{ objectFit: 'contain' }}
-                            src='/assets/images/casino/customgame-bg.jpeg'
+                            src='/assets/images/stock-images/livechance-fallback.png'
                             placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
                           />
                         </div>

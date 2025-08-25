@@ -1,4 +1,4 @@
-import { IS_MP4_STREAM, MP4_LINK, TOKEN, ZEGO_CLOUD_TOKEN } from '../../utils/constants/index'
+import { CURRENT_SELECTED_CURRENCY, IS_MP4_STREAM, MP4_LINK, TOKEN, ZEGO_CLOUD_TOKEN } from '../../utils/constants/index'
 
 export const getAuthToken = () => {
   const tokenString = window.sessionStorage.getItem(TOKEN)
@@ -34,6 +34,14 @@ export const removeAuthToken = () => {
 
 export const removeMaxBtn = () => {
   localStorage.removeItem('is-max-btn-enable')
+}
+
+export const setCurrentSelectedCurrency = (currency) => {
+  window.sessionStorage.setItem(CURRENT_SELECTED_CURRENCY, currency)
+}
+
+export const getCurrentSelectedCurrency = () => {
+  return window.sessionStorage.getItem(CURRENT_SELECTED_CURRENCY)
 }
 
 /* ==========================================================================
