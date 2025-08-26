@@ -45,7 +45,7 @@ const LandingPage = () => {
   return (
     <section className='landing-section text-center align-items-center d-flex justify-content-center flex-column'>
       {/* <div className='center-logo'>
-        <img src='/assets/images/logo/logo-1.svg' alt='brand logo' />
+        <img src='/assets/images/logo/logo.svg' alt='brand logo' />
       </div> */}
       <div className='d-flex game-heading gap-2'>
         <span>

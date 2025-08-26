@@ -6,9 +6,9 @@ const StreamingRulesRegulations = ({ closeEndStreamPopup, openRuleRegulationsPop
     <>
       <div className='logo-parent d-flex justify-content-between align-content-center'>
         <div className='modal-logo'>
-          <img src='/assets/images/logo/logo-1.svg' alt='modal logo' />
+          <img src='/assets/images/logo/logo.svg' alt='modal logo' />
         </div>
-        <img className='close-modal' onClick={(closeEndStreamPopup)} src='/assets/images/close-icon.svg' alt='close-icon' />
+        <img className='close-modal' onClick={(closeEndStreamPopup)} src='/assets/images/close.svg' alt='close-icon' />
       </div>
 
       <div className='modal-text'>

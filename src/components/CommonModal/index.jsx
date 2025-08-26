@@ -9,7 +9,7 @@ const CommonModal = ({ fairnessModal, footer, show, onClose, title, children, on
         <div className='modal-header border-0'>
           <h2>{title}</h2>
           <button className='close-button' onClick={onClose}>
-            <img src='/assets/images/close-icon.svg' alt='close-icon' />
+            <img src='/assets/images/close.svg' alt='close-icon' />
 
           </button>
         </div>

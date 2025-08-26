@@ -383,7 +383,7 @@ const PlayersGamePage = (props) => {
               <CommonModal
                 show={atomicRouletteHostEndedStreamData}
                 onClose={() => atomicRouletteHostEndedStreamData(false)}
-                title={<img src='/assets/images/logo/logo-1.svg' alt='logo' />}
+                title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
                 footer
               >
                 <div className='modal-content-body'>
