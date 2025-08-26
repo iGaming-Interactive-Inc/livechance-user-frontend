@@ -60,7 +60,7 @@ const HomeCasinoGamePlay = () => {
     try {
       // Build URL manually to avoid encoding
       const queryParams = [
-        `game_config_id=${gameId}`,
+        `game_config_id=${gameCode}`,
         `site_id=${siteId}`,
         `token=${token}`,
         'language=en',
@@ -83,7 +83,7 @@ const HomeCasinoGamePlay = () => {
     if ((token && selectedWallet?.currency?.code) || (!token && hasDemo)) {
       generateGameUrl(!token && hasDemo)
     }
-  }, [token, hasDemo, gameId, selectedWallet?.currency?.code])
+  }, [token, hasDemo, gameCode, selectedWallet?.currency?.code])
 
   useEffect(() => {
     (async () => {
