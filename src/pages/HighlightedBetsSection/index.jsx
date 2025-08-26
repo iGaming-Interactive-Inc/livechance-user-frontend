@@ -6,6 +6,7 @@ import BetsTable from '../../components/BetsTable'
 import { getCustomGameHighRollerTransactions, getCustomGameTransactions, getMyCustomGameTransactions } from '../../redux-store/redux/thunk/game'
 import { useTranslation } from 'react-i18next'
 import Pagination from '../Pagination/Pagination'
+import CustomSelect from '../../components/CustomSelect'
 
 const HighlightedBetsSection = () => {
   const dispatch = useDispatch()
@@ -92,6 +93,18 @@ const HighlightedBetsSection = () => {
                 <option key={number} value={number}>{number}</option>
               ))}
             </select>
+           
+            {/* <CustomSelect
+              value={currentDefaultBetAmount?.label}
+              options={DEFAULT_BETS_AMOUNT_OPTIONS}
+              placeholder='Select Default Bet amount'
+              defaultIcon='true'
+              defaultValue={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
+              onChange={(e) => {
+                setCurrentDefaultBetAmount(e)
+              }}
+              disabled={betLock}
+            /> */}
           </div>
           {/* <!-- Tabs content --> */}
           <div className='tab-content'>

@@ -11,7 +11,7 @@ import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casinoGame'
 
 import { capitalize } from 'lodash'
-import { DownIcon, SlotIcon, SlotsIcon } from '../../icons'
+import { DownIcon, LeftIcon, SlotIcon, SlotsIcon } from '../../icons'
 
 const gameSlider = {
   dots: false,
@@ -100,7 +100,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                   </h1>
                   <NavLink to='/' className='see-more'>
                     See More
-                    <DownIcon />
+                    <LeftIcon />
                   </NavLink>
                 </div>
                 <div className='casino-container'>
@@ -151,7 +151,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                   </h1>
                   <NavLink to='/' className='see-more'>
                     See More
-                    <DownIcon />
+                    <LeftIcon />
                   </NavLink>
                 </div>
                 {

@@ -131,7 +131,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   <span className='icon collapse-icon'>
                     <CollapseMenuIcon />
                   </span>
-                  <span className='text fw-light'>Collapse Menu</span>
+                  <span className='text fw-light'>Collapse menu</span>
                 </a>
               </div>
 

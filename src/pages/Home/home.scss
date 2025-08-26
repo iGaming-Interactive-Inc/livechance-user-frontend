@@ -678,14 +678,12 @@
       svg {
         width: 10px;
         height: 15px;
-        transform: rotate(-90deg);
 
         path {
           fill: #00E0EA;
         }
 
         height: 15px;
-        transform: rotate(-90deg);
 
         path {
           fill: #00E0EA;
@@ -904,6 +902,7 @@
               background-color: #00E0EA26;
               border: 1px solid #E8EDFF26;
               color: #E8EDFF;
+              border-radius: 12px;
             }
           }
         }
@@ -924,7 +923,8 @@
   .select-box {
     width: 70px;
     background-color: transparent;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("../../../public/assets/images/select-icon.png");
+    background-size: auto;
     border: 0;
     color: var(--white);
     font-size: 0.875rem;
@@ -1111,26 +1111,6 @@
         align-items: flex-start;
         width: 100%;
         font-size: 22px;
-      }
-    }
-
-    .banner-timer-section {
-      background-color: rgba(0, 40, 59, 0.9);
-      padding: 0 .8125rem;
-      border-radius: 5px;
-
-      @media screen and (max-width: 767.98px) {
-        display: none;
-      }
-
-      span {
-        font-family: Montserrat;
-        font-weight: 600;
-        font-size: 16px;
-        line-height: 23.25px;
-        vertical-align: middle;
-        color: rgba(217, 238, 253, 1);
-        font-variant-numeric: tabular-nums;
       }
     }
 

@@ -56,7 +56,7 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
     <>
       <GamePopup
         id='registerModal'
-        title='Create an Account'
+        title='Create an account'
         className={`auth-modal-form ${showsignUpPopup ? 'show d-block' : ''}`}
         handleClose={handlesignUpPopClose}
       >

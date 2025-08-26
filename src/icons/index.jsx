@@ -136,9 +136,10 @@ import { ReactComponent as WhiteSearch } from './white-search.svg'
 import { ReactComponent as WidthdrawSuccessicn } from './WidthdrawSuccessicn.svg'
 import { ReactComponent as leftSlotIcon } from './leftSlot.svg'
 import { ReactComponent as submitFeedbackIcon } from './feedbackIcon.svg'
+import { ReactComponent as LeftIcon } from './leftIcon.svg'
 
 export {
-  AgeGroupIcon, AllGamesIcon, leftSlotIcon, submitFeedbackIcon,
+  AgeGroupIcon, AllGamesIcon, leftSlotIcon, submitFeedbackIcon,LeftIcon,
   AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
   ArrowLeftIcon,
   ArrowRightIcon,

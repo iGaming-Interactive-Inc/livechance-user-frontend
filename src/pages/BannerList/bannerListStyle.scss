@@ -7,10 +7,31 @@
 
     .live-now-text {
         font-weight: 600;
-        font-size: 26px;
+        font-size: 20px;
         line-height: 48px;
-        color: rgba(0, 224, 234, 1);
+        color: #E8EDFF;
         text-transform: uppercase;
+        margin-bottom: 0;
+    }
+
+    .banner-timer-section {
+        background-color: rgba(0, 40, 59, 0.9);
+        padding: 0 .8125rem;
+        border-radius: 5px;
+
+        @media screen and (max-width: 767.98px) {
+            display: none;
+        }
+
+        span {
+            font-family: Montserrat;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 23.25px;
+            vertical-align: middle;
+            color: rgba(217, 238, 253, 1);
+            font-variant-numeric: tabular-nums;
+        }
     }
 
     .rightSection {
@@ -18,7 +39,7 @@
         display: grid;
         gap: 1.25rem;
 
-         @media screen and (max-width: 991.98px) {
+        @media screen and (max-width: 991.98px) {
             display: flex;
             gap: .625rem;
             overflow-x: scroll;

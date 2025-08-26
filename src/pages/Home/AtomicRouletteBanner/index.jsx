@@ -13,16 +13,16 @@ const AtomicRouletteBanner = () => {
 
   const isAuthenticated = !!getAuthToken()
   const { t } = useTranslation('home')
-  const time = useUtcTime()
+  // const time = useUtcTime()
 
   const { user } = useSelector((state) => state.user)
 
-  const utcSeconds = time.getUTCSeconds()
-  const utcMilliseconds = time.getUTCMilliseconds()
-  const nextTarget = utcSeconds < 30 ? 30 : 60
+  // const utcSeconds = time.getUTCSeconds()
+  // const utcMilliseconds = time.getUTCMilliseconds()
+  // const nextTarget = utcSeconds < 30 ? 30 : 60
 
-  const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
-  const timeLeft = Math.ceil(msLeft / 1000)
+  // const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
+  // const timeLeft = Math.ceil(msLeft / 1000)
 
   return (
     <div className='atomic-roulette d-flex justify-content-between align-items-center'>
@@ -31,12 +31,12 @@ const AtomicRouletteBanner = () => {
           <p className='live-text'>
             {t('atomicRoulette.Live')}
           </p>
-          <div className='banner-timer-section'>
+          {/* <div className='banner-timer-section'>
             <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' className='me-2' />
             <span>
               {`00:00:${timeLeft < 10 ? `0${timeLeft}` : timeLeft}`}
             </span>
-          </div>
+          </div> */}
         </div>
 
         <div>
