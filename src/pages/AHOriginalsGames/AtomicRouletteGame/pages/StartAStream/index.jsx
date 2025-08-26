@@ -190,12 +190,12 @@ const StartAStream = () => {
                             {tableData?.map((row, index) => (
                               <tr key={index}>
                                 <td>
-                                  <img
+                                  {/* <img
                                     src='/assets/images/roulette.svg'
                                     alt='glow-roulette'
                                     className='me-2'
                                     style={{ width: '20px' }}
-                                  />
+                                  /> */}
                                   {formatStreamStartTime(row?.createdAt)}
                                 </td>
                                 <td>{getTotalStreamDuration(row?.createdAt, row?.createdAt)}</td>
@@ -239,7 +239,7 @@ const StartAStream = () => {
                     <CustomSelect
                       options={DEFAULT_BETS_OPTIONS}
                       placeholder='Select'
-                      value={defaultBet?.label}
+                      value={DEFAULT_BETS_OPTIONS.find(obj => obj.label === defaultBet?.label)}
                       defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.label === defaultBet?.label)}
                       onChange={(e) => {
                         setDefaultBet(e)

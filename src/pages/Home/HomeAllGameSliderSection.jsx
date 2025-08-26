@@ -115,7 +115,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                           >
                             <ImageLazyLoad
                               src={game?.image}
-                              placeholderImg='/assets/images/casino/AHO_slider_bg.png'
+                              placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                               className='img-fluid'
                               alt='Img'
                             />
@@ -174,7 +174,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                                         >
                                           <ImageLazyLoad
                                             src={image}
-                                            placeholderImg='/assets/images/casino/AHO_slider_bg.png'
+                                            placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                                             className='img-fluid'
                                             alt='Img'
                                           />
@@ -199,7 +199,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                           <div className='casino-game' type='button' key={game.id}>
                             <ImageLazyLoad
                               src={game?.image}
-                              placeholderImg='/assets/images/casino/AHO_slider_bg.png'
+                              placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                             />
                             <div className='live-player'>
                               {/* <span /> */}

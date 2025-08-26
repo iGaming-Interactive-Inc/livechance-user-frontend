@@ -12,7 +12,7 @@
 		}
 	}
 
-	.placebet-section {
+	.place-bet-section {
 		background-color: var(--darkSlate);
 		border-radius: 10px;
 		padding: 10px;
@@ -259,14 +259,14 @@
 //New design
 @media screen and (min-width: 992px) {
 	.crash-game-wrap {
-		.placebet-section {
+		.place-bet-section {
 			height: calc(100vh - 147px);
 		}
 	}
 
 	.crash-container {
 		&.crash-game-wrap {
-			.placebet-section {
+			.place-bet-section {
 				height: calc(100vh - 256px);
 				min-height: 400px;
 			}
@@ -290,7 +290,7 @@
 }
 
 .crash-game-wrap {
-	.placebet-section {
+	.place-bet-section {
 		width: 100%;
 		background-color: #162f55;
 		border-radius: 10px;
@@ -309,7 +309,7 @@
 		right: 15px;
 		width: calc(100% - 40px);
 	}
-	.placebet-card {
+	.place-bet-card {
 		position: relative;
 		overflow-x: hidden !important;
 		.disabled-box {
@@ -345,7 +345,7 @@
 		}
 	}
 
-	.placebet-section .logo-box {
+	.place-bet-section .logo-box {
 		background-color: var(--primaryDark);
 		border: 2px solid var(--aquaBlue);
 		border-bottom: 0;
@@ -353,7 +353,7 @@
 		padding: 18px;
 	}
 
-	.placebet-section .form-box {
+	.place-bet-section .form-box {
 		height: 100%;
 		overflow-y: auto;
 	}
@@ -606,7 +606,7 @@ body {
 			-moz-transform: translateY(-50%);
 			-ms-transform: translateY(-50%);
 			-o-transform: translateY(-50%);
-	
+
 			.cashout-box {
 				width: fit-content;
 				background: #00355d;
@@ -630,17 +630,17 @@ body {
 					width: 1rem;
 					height: auto;
 					margin: 0 0.313rem;
-	
+
 					&.user-img {
 						margin: 0 0.313rem 0 0;
 					}
 				}
-	
+
 				.user-text {
 					font-size: 0.75rem;
 					font-weight: 600;
 				}
-	
+
 				.cashout-currency {
 					font-size: 0.75rem;
 					font-weight: 600;

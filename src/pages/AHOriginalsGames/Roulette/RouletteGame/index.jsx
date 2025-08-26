@@ -133,10 +133,10 @@ const RouletteGame = (props) => {
   let disableHalf = true
   let disableDouble = true
 
-  const { allCustomGames, favouriteGames } = useSelector(state => state.games)
+  const { allCustomGames, favoriteGames } = useSelector(state => state.games)
 
   const currentGameId = useMemo(() => allCustomGames?.find(game => game.name === gameName)?.id || DEFAULT_GAME_ID.ROULETTE, [allCustomGames?.length])
-  const isCurrentGameFav = useMemo(() => favouriteGames?.customGames?.count && !!favouriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favouriteGames?.customGames?.count])
+  const isCurrentGameFav = useMemo(() => favoriteGames?.customGames?.count && !!favoriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favoriteGames?.customGames?.count])
 
   if (currentWallet) {
     if (parseFloat(betAmount) > rouletteGameSetting?.minBetData) {

@@ -7,7 +7,7 @@ const initialState = {
   providers: null,
   casinoCategoriesList: null,
   categoryWiseGamesList: [],
-  favouriteGames: null,
+  favoriteGames: null,
   usersCasinoTransactions: null,
   viewAllGames: null,
   showAllFavGames: false,
@@ -39,7 +39,7 @@ const {
   reducers: {
     setFavouriteGame: (state, action) => ({
       ...state,
-      favouriteGames: action.payload
+      favoriteGames: action.payload
     }),
     setShowAllFavGames: (state, action) => ({
       ...state,
@@ -198,7 +198,7 @@ const {
         return {
           ...state,
           loading: false,
-          favouriteGames: action?.payload
+          favoriteGames: action?.payload
         }
       })
       .addCase(getAllFavoriteGames.rejected, (state, action) => {

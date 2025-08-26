@@ -81,10 +81,10 @@ const DiceGame = () => {
 
   const { betResult, diceBetHistory, wins, losses, profit, wagered } = useSelector((state) => state?.diceGame)
   const previousWinningNumber = usePrevious(betResult?.winningNumber || 0)
-  const { allCustomGames, favouriteGames } = useSelector(state => state.games)
+  const { allCustomGames, favoriteGames } = useSelector(state => state.games)
 
   const currentGameId = useMemo(() => allCustomGames?.find(game => game.name === gameName)?.id || DEFAULT_GAME_ID?.DICE, [allCustomGames?.length])
-  const isCurrentGameFav = useMemo(() => favouriteGames?.customGames?.count && !!favouriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favouriteGames?.customGames?.count])
+  const isCurrentGameFav = useMemo(() => favoriteGames?.customGames?.count && !!favoriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favoriteGames?.customGames?.count])
 
   const {
     strategies,

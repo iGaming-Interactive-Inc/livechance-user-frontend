@@ -97,7 +97,7 @@ export const userItems = [
 export const STREAM_RATINGS = [
   { label: 'G', value: 'G' },
   { label: 'R', value: 'R' },
-  { label: '∞', value: '∞' }
+  { label: '∞', value: 'X' }
 ]
 
 export const DEFAULT_SORTING_FILTERS = [

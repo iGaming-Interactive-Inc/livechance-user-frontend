@@ -130,7 +130,7 @@ const LobbyListingForStreams = () => {
                     <div key={index} className='card-section' onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}>
                       <div className='card-header d-flex justify-content-between align-items-center'>
                         <span className='like-count'>
-                          <img src='/assets/images/like.svg' alt='number of likes' />
+                          <img src='/assets/images/atomiclike.svg' alt='number of likes' />
                           {item?.likeCount ? item?.likeCount : 0}
                         </span>
                         <span className='rating'>

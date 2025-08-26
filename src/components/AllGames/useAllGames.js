@@ -11,7 +11,7 @@ export const useAllGames = ({ navRef, tab, gameName, providerName, gameCategory 
   const [provider, setProvider] = useState(providerName || '')
   const [items, setItems] = useState(null)
 
-  const { loading, favouriteGames, viewAllGames } = useSelector(state => state.games)
+  const { loading, favoriteGames, viewAllGames } = useSelector(state => state.games)
   const { user } = useSelector(state => state?.user)
 
   const limit = 24
@@ -28,8 +28,8 @@ export const useAllGames = ({ navRef, tab, gameName, providerName, gameCategory 
   }, [gameName, gameCategory])
 
   useEffect(() => {
-    isFavorite && setItems(favouriteGames)
-  }, [favouriteGames])
+    isFavorite && setItems(favoriteGames)
+  }, [favoriteGames])
 
   // favorites ends
 

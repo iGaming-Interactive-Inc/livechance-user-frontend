@@ -80,8 +80,8 @@ export const getAllFavoriteGames = createAsyncThunk(
     try {
       let res = await getAllFavoriteGamesService(data)
       if (data?.offset > 0) {
-        const { favouriteGames } = thunkApi?.getState()?.games
-        res = { count: res?.count, rows: [...favouriteGames?.rows, ...res?.rows] }
+        const { favoriteGames } = thunkApi?.getState()?.games
+        res = { count: res?.count, rows: [...favoriteGames?.rows, ...res?.rows] }
       }
       return res
     } catch (error) {
@@ -95,8 +95,8 @@ export const addFavouriteCustomGame = createAsyncThunk(
   async ({ game }, thunkApi) => {
     try {
       const res = await addCustomFavouriteGameService({ customGameId: game?.id })
-      const { favouriteGames } = thunkApi?.getState()?.games
-      const addFavGame = { ...favouriteGames, customGames: { count: favouriteGames?.customGames?.count + 1, rows: [{ Game: { ...game } }, ...favouriteGames.customGames.rows] } }
+      const { favoriteGames } = thunkApi?.getState()?.games
+      const addFavGame = { ...favoriteGames, customGames: { count: favoriteGames?.customGames?.count + 1, rows: [{ Game: { ...game } }, ...favoriteGames.customGames.rows] } }
       thunkApi?.dispatch(setFavouriteGame(addFavGame))
       return res
     } catch (error) {
@@ -110,8 +110,8 @@ export const removeFavouriteCustomGame = createAsyncThunk(
   async ({ game }, thunkApi) => {
     try {
       const res = await removeCustomFavouriteGameService({ customGameId: game?.id })
-      const { favouriteGames } = thunkApi?.getState()?.games
-      const removeFavGame = { ...favouriteGames, customGames: { count: favouriteGames?.customGames?.count - 1, rows: favouriteGames?.customGames?.rows?.filter(ele => ele?.Game?.id !== game?.id) } }
+      const { favoriteGames } = thunkApi?.getState()?.games
+      const removeFavGame = { ...favoriteGames, customGames: { count: favoriteGames?.customGames?.count - 1, rows: favoriteGames?.customGames?.rows?.filter(ele => ele?.Game?.id !== game?.id) } }
       thunkApi?.dispatch(setFavouriteGame(removeFavGame))
       return res
     } catch (error) {
@@ -125,8 +125,8 @@ export const addFavoriteGame = createAsyncThunk(
   async ({ game, gameData }, thunkApi) => {
     try {
       const res = await addFavoriteGameService({ gameId: game?.id })
-      const { favouriteGames } = thunkApi?.getState()?.games
-      const addFavGame = { ...favouriteGames, casinoGames: { count: favouriteGames?.casinoGames?.count + 1, rows: [{ CasinoGame: { ...gameData } }, ...favouriteGames.casinoGames.rows] } }
+      const { favoriteGames } = thunkApi?.getState()?.games
+      const addFavGame = { ...favoriteGames, casinoGames: { count: favoriteGames?.casinoGames?.count + 1, rows: [{ CasinoGame: { ...gameData } }, ...favoriteGames.casinoGames.rows] } }
       thunkApi?.dispatch(setFavouriteGame(addFavGame))
       thunkApi?.dispatch(setSelectedCasinoGame({ ...gameData, isFavorite: true }))
       return res
@@ -141,8 +141,8 @@ export const removeFavoriteGame = createAsyncThunk(
   async ({ game, gameData }, thunkApi) => {
     try {
       const res = await removeFavoriteGameService({ gameId: game?.id })
-      const { favouriteGames } = thunkApi?.getState()?.games
-      const removeFavGame = { ...favouriteGames, casinoGames: { count: favouriteGames?.casinoGames?.count - 1, rows: favouriteGames?.casinoGames?.rows?.filter(ele => ele?.CasinoGame?.id !== game?.id) } }
+      const { favoriteGames } = thunkApi?.getState()?.games
+      const removeFavGame = { ...favoriteGames, casinoGames: { count: favoriteGames?.casinoGames?.count - 1, rows: favoriteGames?.casinoGames?.rows?.filter(ele => ele?.CasinoGame?.id !== game?.id) } }
       thunkApi?.dispatch(setFavouriteGame(removeFavGame))
       thunkApi?.dispatch(setSelectedCasinoGame({ ...gameData, isFavorite: false }))
       return res

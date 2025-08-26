@@ -73,6 +73,8 @@ const StreamerGamePage = () => {
     handleRecentRoundBets,
     loadPixiDivRef
   } = useAtomicRouletteHooks()
+  console.log('✌️currentDefaultBet --->', currentDefaultBet)
+  console.log('✌️currentDefaultBetAmount --->', currentDefaultBetAmount)
 
   const history = useHistory()
   const time = useUtcTime()

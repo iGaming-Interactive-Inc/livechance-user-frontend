@@ -35,7 +35,7 @@ const favoritesGamesSection = () => {
   const history = useHistory()
   const [offset, setOffset] = useState(20)
   const [favGamesToShow, setFavGameToShow] = useState(null)
-  const { favouriteGames, loading: favLoading } = useSelector(state => state.games)
+  const { favoriteGames, loading: favLoading } = useSelector(state => state.games)
 
   const goToPlayGamePage = useCallback(async (gameData) => {
     const { gameCode, id } = gameData
@@ -56,10 +56,10 @@ const favoritesGamesSection = () => {
   }, [])
 
   useEffect(() => {
-    if (favouriteGames) {
-      setFavGameToShow([...favouriteGames?.customGames?.rows, ...favouriteGames?.casinoGames?.rows])
+    if (favoriteGames) {
+      setFavGameToShow([...favoriteGames?.customGames?.rows, ...favoriteGames?.casinoGames?.rows])
     }
-  }, [favouriteGames])
+  }, [favoriteGames])
 
   const fetchMore = () => {
     dispatch(getAllFavoriteGames({ offset, limit }))
@@ -120,9 +120,9 @@ const favoritesGamesSection = () => {
           {favGamesToShow?.length && (
             <button
               className='btn btn-outline-primary d-flex mx-auto my-2 pt-2 px-4'
-              disabled={favouriteGames?.casinoGames?.rows?.length >= favouriteGames?.casinoGames?.count}
+              disabled={favoriteGames?.casinoGames?.rows?.length >= favoriteGames?.casinoGames?.count}
               onClick={() => {
-                if (favouriteGames?.casinoGames?.rows?.length < favouriteGames?.casinoGames?.count) {
+                if (favoriteGames?.casinoGames?.rows?.length < favoriteGames?.casinoGames?.count) {
                   fetchMore()
                 }
               }}

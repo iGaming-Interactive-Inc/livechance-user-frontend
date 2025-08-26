@@ -132,7 +132,7 @@ const HomeSilderSection = ({ allFilter = false }) => {
                       <NavLink key={gameDetail.name} to={gameDetail.route} className='img-box'>
                         <ImageLazyLoad
                           src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.altGameImgUrl}
-                          placeholderImg='/assets/images/casino/AHO_slider_bg.png'
+                          placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                           className='img-fluid'
                           alt='Img'
                         />

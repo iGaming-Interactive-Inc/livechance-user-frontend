@@ -6,6 +6,7 @@ import { useDeepCompareEffect } from 'react-use'
 import { capitalize } from 'lodash'
 import { setCurrentRoundId, setPlacedBetsData } from '../../../../redux-store/redux-slices/Games/crashGame'
 import { setNewAllBets, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
+import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 
 // Convert the input object to the desired output object
 const convertObject = (inputObject) => {
@@ -123,7 +124,8 @@ const CrashGamePlacedBets = props => {
           <span className='align-text-top'>{placedBets?.length || 0}</span>
         </div>
         <div>
-          <img src={`/assets/images/currency/currency-${selectedCurrencyCode || 'default'}.png`} className='img-fluid me-1' alt='age icon' width='14' />
+          {/* <img src={`/assets/images/currency/currency-${selectedCurrencyCode || 'default'}.png`} className='img-fluid me-1' alt='selected currency' width='14' /> */}
+          {getCurrentSelectedCurrencyIcon()}
           <span className='align-text-top'>{totalBetAmount}</span>
         </div>
       </div>

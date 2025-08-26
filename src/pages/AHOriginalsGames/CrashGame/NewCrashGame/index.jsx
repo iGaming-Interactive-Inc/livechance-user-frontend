@@ -115,10 +115,10 @@ const CrashGame = () => {
   const { user, selectedFiat, displayFiatCurrency, selectedWallet } = useSelector(state => state.user)
   const { betHistoryData, placedCrashBetId, resultData, allRoundHistoryData } = useSelector(state => state?.crashGame)
   const { systemGameData, demoWallet, gameWiseSounds } = useSelector(state => state.gameSetting)
-  const { allCustomGames, favouriteGames } = useSelector(state => state.games)
+  const { allCustomGames, favoriteGames } = useSelector(state => state.games)
 
   const currentGameId = useMemo(() => allCustomGames?.find(game => game.name === gameName)?.id || DEFAULT_GAME_ID?.CRASH, [allCustomGames?.length])
-  const isCurrentGameFav = useMemo(() => favouriteGames?.customGames?.count && !!favouriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favouriteGames?.customGames?.count])
+  const isCurrentGameFav = useMemo(() => favoriteGames?.customGames?.count && !!favoriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favoriteGames?.customGames?.count])
   const startBetAudio = useMemo(() => {
     const audio = new Howl({
       src: ['/music/Game/Crash/Xylophone Win.wav'],
@@ -682,19 +682,19 @@ const CrashGame = () => {
   }
 
   const maxBetAmount = () => {
-    const currentWAlletBlc =
+    const currentWalletBalance =
       user && user.wallets
         ? user.wallets.find(
             wallet => wallet.currencyId === selectedWallet.currencyId
           ).amount
         : 0
     const maxCurrentUnitAmount = crashGameSetting?.maxBetData
-    const currentWAlletBlcUnit = currentWAlletBlc
+    const currentWalletBalanceUnit = currentWalletBalance
 
     const maxAmount =
-      currentWAlletBlcUnit > maxCurrentUnitAmount
+      currentWalletBalanceUnit > maxCurrentUnitAmount
         ? parseFloat(maxCurrentUnitAmount)
-        : currentWAlletBlcUnit
+        : currentWalletBalanceUnit
     setBetAmount(
       parseFloat(Number(maxAmount)?.toFixed(10).replace(/(\.[0-9]*[1-9])0+$|\.0*$/, '$1'))
     )
@@ -747,7 +747,7 @@ const CrashGame = () => {
     }
   }
 
-  // Conditions for the stoping autobet on specific profit or loss
+  // Conditions for the stopping autobet on specific profit or loss
   const shouldStopAutobet = () => {
     if (autoBetStopAmountOnProfit && autoBetProfitRef.current >= autoBetStopAmountOnProfit) {
       return true
@@ -876,9 +876,9 @@ const CrashGame = () => {
         <div className='game-box'>
           <div className='row game-row flex-lg-nowrap gx-0'>
             <div className='col-lg-auto order-1 order-lg-0'>
-              {/* // <!-- PLACEBET SECTION START --> */}
-              <div className='placebet-section col-lg-auto order-1 order-lg-0'>
-                <div className='placebet-card h-100 overflow-auto'>
+              {/* // <!-- PLACE BET SECTION START --> */}
+              <div className='place-bet-section col-lg-auto order-1 order-lg-0'>
+                <div className='place-bet-card h-100 overflow-auto'>
                   <img src='/assets/images/crash-game/overlay-pink-img.png' alt='overlay-img' className='img-fluid d-lg-none mobile-overlay-img' />
                   <div className='content-box d-flex flex-column-reverse flex-lg-column'>
                     <div className='nav-box px-3 pt-lg-3'>
@@ -887,7 +887,7 @@ const CrashGame = () => {
                           <a
                             className='nav-link active'
                             data-bs-toggle='pill'
-                            href='#placebet'
+                            href='#place-bet'
                             style={disableInput ? { cursor: 'not-allowed' } : {}}
                             onClick={() => {
                               !disableInput && setBetMode(CRASH_BET_MODES.MANUAL)
@@ -915,15 +915,15 @@ const CrashGame = () => {
                     </div>
 
                     <div className='tab-content mb-3 ms-3 me-3 mt-2'>
-                      <div id='placebet' className='tab-pane active'>
+                      <div id='place-bet' className='tab-pane active'>
                         <div className='d-flex flex-column'>
                           <div className='mb-2 order-1 order-md-0'>
                             <label className='form-label'>{t('inputField.betAmount')}</label>
-                            {!!selectedWallet?.currency?.code && displayFiatCurrency && (
+                            {/* {!!selectedWallet?.currency?.code && displayFiatCurrency && (
                               <div>
                                 {convertedFiatBetAmount}
                               </div>
-                            )}
+                            )} */}
                             <div className='input-group'>
                               <Tooltip
                                 placement='top'

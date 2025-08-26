@@ -63,10 +63,10 @@ const BlackjackGame = () => {
   const { unFinishedBet } = useSelector((state) => state.blackjackGame)
   const { systemGameData, gameWiseSounds } = useSelector(state => state.gameSetting)
   const { myBlackjackTransactions } = useSelector(state => state.blackjackGame)
-  const { allCustomGames, favouriteGames } = useSelector(state => state.games)
+  const { allCustomGames, favoriteGames } = useSelector(state => state.games)
 
   const currentGameId = useMemo(() => allCustomGames?.find(game => game.name === gameName)?.id || DEFAULT_GAME_ID?.BLACKJACK, [allCustomGames?.length])
-  const isCurrentGameFav = useMemo(() => favouriteGames?.customGames?.count && !!favouriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favouriteGames?.customGames?.count])
+  const isCurrentGameFav = useMemo(() => favoriteGames?.customGames?.count && !!favoriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favoriteGames?.customGames?.count])
 
   useEffect(() => {
     // Add the class to the body when the component mounts
