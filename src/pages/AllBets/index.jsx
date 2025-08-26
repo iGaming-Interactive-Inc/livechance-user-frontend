@@ -16,7 +16,7 @@ const AllBets = () => {
       <div className='card'>
         <div className='card-header'>
           <div className='btn-box'>
-            <div className='dropdown language-dropdown mx-md-auto me-auto'>
+            {/* <div className='dropdown language-dropdown mx-md-auto me-auto'>
               <button className='btn text-btn' type='button' id='dropdownMenuButton1' data-bs-toggle='dropdown' aria-expanded='false'>
                 <span className='icon'>
                   <img src='/assets/images/stock-images/united-kingdom.jpg' className='img-fluid' alt='Icon' />
@@ -33,10 +33,10 @@ const AllBets = () => {
                   </a>
                 </li>
               </ul>
-            </div>
-            <button type='button' className='btn text-btn desktop-btn'>
+            </div> */}
+            {/* <button type='button' className='btn text-btn desktop-btn'>
               <RedirectIcon />
-            </button>
+            </button> */}           
             <button type='button' className='btn text-btn desktop-btn' onClick={handleSideBetListToggle}>
               <CloseXIcon />
             </button>

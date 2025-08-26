@@ -92,11 +92,14 @@ const SideBetHistory = () => {
       <div className='card'>
         <div className='card-header'>
           <div className='btn-box'>
-            <LanguageSwitcher />
-            <button type='button' className='btn text-btn desktop-btn'>
+            {/* <LanguageSwitcher /> */}
+            {/* <button type='button' className='btn text-btn desktop-btn'>
               <RedirectIcon />
-            </button>
-            <button type='button' className='btn text-btn desktop-btn' onClick={handleSideBetListClose}>
+            </button> */}
+            <div>
+              Betting History
+            </div>
+            <button type='button' className='btn text-btn desktop-btn p-0 bet-close-btn' onClick={handleSideBetListClose}>
               <CloseXIcon />
             </button>
           </div>

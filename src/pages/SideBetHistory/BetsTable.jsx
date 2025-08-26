@@ -29,9 +29,9 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                   <th scope='col'>
                     {t('betsTable.sideBetTableHeading.player')}
                   </th>)}
-                <th scope='col' className='text-start ps-4'><span className='ms-1'>{t('betsTable.sideBetTableHeading.game')}</span></th>
+                <th scope='col' className='text-start'><span className='ms-1'>{t('betsTable.sideBetTableHeading.game')}</span></th>
                 {isMyBet && (
-                  <th scope='col' className='text-start ps-4'>
+                  <th scope='col' className='text-start'>
                     <span className='ms-1'>
                       {t('betsTable.sideBetTableHeading.bet')}
                     </span>
