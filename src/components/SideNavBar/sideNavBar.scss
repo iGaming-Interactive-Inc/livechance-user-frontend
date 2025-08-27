@@ -16,8 +16,8 @@
     @media screen and (max-width: 1024px) {
       &.mob-sidebar-open-bg {
         display: inline-block;
-        width: 18.75rem;
-        min-width: 18.75rem;
+        width: 100%;
+        min-width: 100%;
         background: radial-gradient(140.22% 355.56% at 143.99% -45.67%, #00354ead 0%, #001b3be8 59.68%, #00103300 100%);
         position: absolute;
         top: 0;
@@ -110,7 +110,17 @@
     padding: 1rem;
     background: rgba(10, 21, 60, 1);
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.12), 0px 1px 3px 0px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 50px;
+    z-index: 9;
+    overflow: scroll;
     height: 100vh;
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+    @media screen and (max-width: 1024px) {
+      height: calc(100vh - 100px);
+    }
 
     .sub-list {
       display: flex;

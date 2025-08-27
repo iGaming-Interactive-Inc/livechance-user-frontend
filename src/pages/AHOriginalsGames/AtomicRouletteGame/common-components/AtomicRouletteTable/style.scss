@@ -124,13 +124,13 @@
       align-items: center;
 
       .chips-coin {
-        background-color: burlywood;
+        // background-color: burlywood;
         border-radius: 50em;
         color: #230e2f;
         font-size: 10px;
         letter-spacing: -0.03rem;
         font-weight: 600;
-        background-color: #0a174b;
+        // background-color: #0a174b;
         background-repeat: no-repeat;
         background-size: contain;
         /* box-shadow: rgb(101 61 2) 0px 0.2em 0px 0px; */
@@ -140,9 +140,9 @@
         height: 2rem;
         line-height: 2rem;
         overflow: hidden;
-        background-image: url("../../../../../../public/assets/images/x-roulette-game/casino-chip-1k.svg");
+        background-image: url("../../../../../../src/icons/chips.svg");
 
-         @media screen and (max-width: 767.98px) {
+        @media screen and (max-width: 767.98px) {
           min-width: 1.5rem;
           max-width: 1.5rem;
           width: 1.5rem;

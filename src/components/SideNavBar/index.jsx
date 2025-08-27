@@ -385,13 +385,13 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
 
       <div className='mobile-bottom-bar'>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center list-unstyled'>
-          <li className='nav-item flex-0 text-center'>
+          <li className='nav-item text-center'>
             <span className='cursor-pointer' onClick={() => setIsAsideOpen(!isAsideOpen)}>
               <span className='icon'>
                 {isAsideOpen ? <MenuIcon /> : <CloseXIcon />}
               </span>
               <span className='text text-uppercase text-white'>
-                {isAsideOpen ? 'MENU' : 'CLOSE'}
+                {isAsideOpen ? 'Open Menu' : 'Close Menu'}
               </span>
             </span>
           </li>

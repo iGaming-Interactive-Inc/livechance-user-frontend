@@ -81,13 +81,31 @@ header {
       min-width: 15.625rem;
       right: 0 !important;
       top: 14px !important;
+      background-color: #020922;
+
+      li {
+        .dropdown-item {
+          &.active {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.05);
+          }
+
+          svg {
+            .cls-1 {
+              fill: rgba(0, 224, 234, 1);
+            }
+          }
+        }
+      }
     }
+
     ul {
       li {
         a {
           &.logout-menu {
             background-color: #010513;
           }
+
           .notification-number {
             color: #F50303;
           }
@@ -99,6 +117,7 @@ header {
   .wallet-section {
     ul {
       cursor: pointer;
+
       li {
         padding: .4375rem 1.6875rem;
         border: 1px solid #00E0EA40;
