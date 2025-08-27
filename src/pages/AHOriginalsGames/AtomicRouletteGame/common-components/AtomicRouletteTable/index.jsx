@@ -10,6 +10,7 @@ import { defaultBetDetails, DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_COLORS_I
 import { ROULETTE_BET_TYPES } from '../../utils/constants'
 import UtcClock from '../UtcClock'
 import { playPlaceChipSound } from '../../game-helper/soundManagerHook'
+import { ChipsIcon } from '../../../../../icons'
 
 const AtomicRouletteTable = ({
   betLock,
@@ -59,6 +60,8 @@ const AtomicRouletteTable = ({
 
   const shouldShowTimer = useRef(true)
 
+  const scorePopup = true
+
   useEffect(() => {
     if (timeLeft === 26 && betLock) {
       shouldShowTimer.current = false
@@ -78,6 +81,23 @@ const AtomicRouletteTable = ({
               <img src='/assets/images/glow-roulette.svg' alt='' />
               {`${timeLeft - 26} sec`}
             </span>}
+        </div>}
+
+      {scorePopup &&
+        <div className='position-absolute inset-0 winning-score-model'>
+          <div className='score-popup'>
+            <p className='number'>
+              8
+            </p>
+            <p className='multiplier'>
+              4.13 <span>X</span>
+            </p>
+            <p className='divider' />
+            <p className='chip-score'>
+              264.00
+              <ChipsIcon />
+            </p>
+          </div>
         </div>}
       <div className='d-flex gap-3 align-items-center'>
         <div className='w-100'>
@@ -112,7 +132,7 @@ const AtomicRouletteTable = ({
               Clear
             </div>
           </div>
-          <div className={`${betLock ? 'table-disable' : ' '} roulette-table`}>
+          <div className={`position-relative ${betLock ? 'table-disable' : ' '} roulette-table`}>
             {defaultBetDetails && defaultBetDetails.map(item => {
               const lastUnderscoreIndex = item.lastIndexOf('_')
               const betType = item.substring(0, lastUnderscoreIndex)
@@ -243,7 +263,7 @@ const AtomicRouletteTable = ({
           </div>
         </div>
       </div>
-    </section>
+    </section >
   )
 }
 

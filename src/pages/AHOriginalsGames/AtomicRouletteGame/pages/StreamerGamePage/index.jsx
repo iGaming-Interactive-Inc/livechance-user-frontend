@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useHistory } from 'react-router-dom'
 
 import useAtomicRouletteHooks from './hooks/useAtomicRouletteHooks'
@@ -18,6 +18,7 @@ import { CommonButton } from '../../../../../components/CustomButton'
 import CustomSelect from '../../../../../components/CustomSelect'
 import CommonModal from '../../../../../components/CommonModal'
 import CommonPopup from '../../../../../components/CommonPopup'
+import { ChipsIcon, ClosedIcn, NoteIcon } from '../../../../../icons'
 
 const StreamerGamePage = () => {
   const {
@@ -93,6 +94,10 @@ const StreamerGamePage = () => {
     }
   }, [timeLeft])
 
+  const [activeTab, setActiveTab] = useState("Wins");
+
+  const tipSuccess = false
+
   return (
     <section className='bg-color'>
       <div className='roulette-wrapper'>
@@ -109,12 +114,57 @@ const StreamerGamePage = () => {
 
                 {
                   !hideVideo &&
-                    <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
-                      <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
-                    </div>
+                  <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
+                    <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
+                  </div>
                 }
               </div>
               <div className='top-section position-absolute'>
+                <div className='tip-section'>
+                  <button className='tip-button'>
+                    TIP
+                  </button>
+                  {
+                    tipSuccess ?
+                      (<div className='tip-host-model'>
+                        <div className='host-model-heading'>
+                          <p>
+                            Tip host
+                          </p>
+                          <button className='hot-model-close'>
+                            ESC <ClosedIcn />
+                          </button>
+                        </div>
+
+                        <div className='tip-amt-section'>
+                          <label>
+                            Tip Amount
+                          </label>
+                          <input type='text' />
+                        </div>
+                        <button className='share-tip-button'>
+                          Share Tip
+                        </button>
+                      </div>)
+                      :
+                      (
+                        <div className='tip-success-model'>
+                          <p className='amount'>
+                            1000
+                            <span className='icon-bg'>
+                              <ChipsIcon />
+                            </span>
+                          </p>
+                          <small>
+                            Successfully sent to:
+                          </small>
+                          <p className='user-name'>
+                            User Name
+                          </p>
+                        </div>
+                      )
+                  }
+                </div>
                 <div className='d-flex justify-content-between w-100 h-100'>
                   <div>
                     <img src='/assets/images/info-icon.svg' alt='info icon' />
@@ -135,6 +185,26 @@ const StreamerGamePage = () => {
                         </li>
                       )
                       )}
+                      <li>
+                        26
+                        <span className='circle'></span>
+                      </li>
+                      <li>
+                        26
+                        <span className='circle'></span>
+                      </li>
+                      <li>
+                        26
+                        <span className='circle'></span>
+                      </li>
+                      <li>
+                        26
+                        <span className='circle'></span>
+                      </li>
+                      <li>
+                        26
+                        <span className='circle'></span>
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -174,10 +244,39 @@ const StreamerGamePage = () => {
 
             {/* Live Stats Section */}
             <div className='rightSection d-none d-lg-block'>
-              <h3 className='mb-3'>
-                <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
-                Lobby Wins
-              </h3>
+              <div className='d-flex justify-content-between align-items-center'>
+                <h3 className='mb-3'>
+                  <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+                  Lobby Wins
+                </h3>
+
+                <div className='currency-tab'>
+                  <ul className='d-flex justify-content-center list-unstyled'>
+                    <li className='active'>
+                      <span className='icon-bg'>
+                        <ChipsIcon />
+                      </span>
+                    </li>
+                    <li>
+                      <span className='icon-bg2'>
+                        <NoteIcon />
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="d-flex justify-content-center gap-3 tabs-container">
+                {["Me", "Wins", "Totals"].map((tab) => (
+                  <button
+                    key={tab}
+                    className={`tab-btn ${activeTab === tab ? "active" : ""}`}
+                    onClick={() => setActiveTab(tab)}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
               <ul className=' list-unstyled p-0 mb-4'>
                 {atomicRouletteTopWins?.rows && atomicRouletteTopWins?.rows?.map((bet) => (
                   <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
