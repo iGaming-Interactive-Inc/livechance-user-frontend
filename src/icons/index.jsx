@@ -44,6 +44,7 @@ import { ReactComponent as FacebookIcon } from './facebook.svg'
 import { ReactComponent as FavoritesIcon } from './Favorites.svg'
 import { ReactComponent as FeatureIcon } from './feature.svg'
 import { ReactComponent as FeedbackIcon } from './Feedback.svg'
+import { ReactComponent as submitFeedbackIcon } from './feedbackIcon.svg'
 import { ReactComponent as FireIcon } from './fire.svg'
 import { ReactComponent as GameIcon } from './game.svg'
 import { ReactComponent as GameShowsIcon } from './GameShows.svg'
@@ -66,6 +67,8 @@ import { ReactComponent as KeyboardIcon } from './keyboard.svg'
 import { ReactComponent as KycMenuIcon } from './kyc_icon.svg'
 import { ReactComponent as LanguageIcon } from './Language.svg'
 import { ReactComponent as LeftArrowIcon } from './left-arrow.svg'
+import { ReactComponent as LeftIcon } from './leftIcon.svg'
+import { ReactComponent as leftSlotIcon } from './leftSlot.svg'
 import { ReactComponent as LineIcon } from './line.svg'
 import { ReactComponent as LiveCasinoIcon } from './live-casino.svg'
 import { ReactComponent as LiveIcon } from './live-icon.svg'
@@ -134,13 +137,9 @@ import { ReactComponent as WalletIcon } from './wallet.svg'
 import { ReactComponent as ToastWarningIcon } from './warning-icn.svg'
 import { ReactComponent as WhiteSearch } from './white-search.svg'
 import { ReactComponent as WidthdrawSuccessicn } from './WidthdrawSuccessicn.svg'
-import { ReactComponent as leftSlotIcon } from './leftSlot.svg'
-import { ReactComponent as submitFeedbackIcon } from './feedbackIcon.svg'
-import { ReactComponent as LeftIcon } from './leftIcon.svg'
 
 export {
-  AgeGroupIcon, AllGamesIcon, leftSlotIcon, submitFeedbackIcon,LeftIcon,
-  AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
+  AgeGroupIcon, AllGamesIcon, AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowTopIcon, AtomicRouletteIcon,
@@ -167,8 +166,7 @@ export {
   HitIcon,
   HomeIcon,
   ImageIcon, InfiniteRatingIcon, InfoIcon, InfoIcon1,
-  InfoIcon2, KeyboardIcon, KycMenuIcon, LanguageIcon, LeftArrowIcon,
-  LineIcon,
+  InfoIcon2, KeyboardIcon, KycMenuIcon, LanguageIcon, LeftArrowIcon, LeftIcon, leftSlotIcon, LineIcon,
   LiveCasinoIcon, LiveIcon, LiveSupportIcon, LobbyIcon,
   LogoutIcon, LogOutIcon, LoyaltyIcon,
   LoyaltyProgramIcon, MaintenanceCodeIcn, MaximizeIcon, MegaPhone, MenuIcon, MenuIcons, MinimizeIcon,
@@ -178,7 +176,7 @@ export {
   RedirectIcon, RewardIcon, RightArrowIcon,
   RocketIcon, RocketLaunchIcn, RouletteIcon, SearchIcon,
   SettingIcon, SettingMenuIcon, SIcon, SlotIcon, SlotsIcon, SplitIcon, SponsorshipIcon, SportsIcon, SquareClockIcn, StandIcon, StarFilledIcn, StarFillIcon,
-  StarIcon, StarUnfilledIcn, StreamlineIcn, TableGamesIcon, TickIcon, ToastErrorIcon,
+  StarIcon, StarUnfilledIcn, StreamlineIcn, submitFeedbackIcon, TableGamesIcon, TickIcon, ToastErrorIcon,
   ToastInfoIcon, ToastSuccessIcon, ToastWarningIcon, TransactionIcon2, TransactionMenuIcon, TransactionsIcon, TrashIcn, TwitchIcon, UndoIcon, UpIcon, UserCircleIcn, UserIcon, VolumeIcon, VolumeMuteIcon,
   VolumeUnmuteIcon, WalletIcon, WhiteSearch, WidthdrawSuccessicn
 }

@@ -104,6 +104,7 @@ const useAtomicRouletteGameHooks = () => {
   const [gameVolume, setGameVolume] = useState(gameWiseSounds?.volume || 0.5)
   const [numberOfBets, setNumberOfBets] = useState(0)
   const [recentRoundBets, setRecentRoundBets] = useState({ betDetails: [], betDetailsMap: {} })
+  const [roundResult, setRoundResult] = useState(null)
 
   const [atomicRouletteRoundStartedData, setAtomicRouletteRoundStartedData] = useState(null)
   const [atomicRouletteRoundWaitingTimerData, setAtomicRouletteRoundWaitingTimerData] = useState()
@@ -754,6 +755,13 @@ const useAtomicRouletteGameHooks = () => {
   useEffect(() => {
     if (atomicRoulettePlacedBetsData?.bets && atomicRoulettePlacedBetsData?.bets.length > 0) {
       const result = atomicRoulettePlacedBetsData?.bets.find(item => item.userId === user?.id)
+      if (result?.result === 'won') {
+        setRoundResult({
+          winningAmount: result?.winningAmount,
+          winningNumber: result?.winningNumber,
+          betAmount: result?.betAmount
+        })
+      }
       if (result?.winningAmount) {
         setTimeout(() => {
           setPlayerWins({
@@ -931,7 +939,8 @@ const useAtomicRouletteGameHooks = () => {
     setGameVolume,
     numberOfBets,
     setNumberOfBets,
-    handleRecentRoundBets
+    handleRecentRoundBets,
+    roundResult
   }
 }
 

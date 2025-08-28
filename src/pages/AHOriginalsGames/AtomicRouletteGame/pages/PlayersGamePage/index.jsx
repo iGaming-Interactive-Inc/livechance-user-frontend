@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
+import './playerGame.scss'
 
 import '../../common-components/HostBet/HostBet.scss'
 import '../StreamerGamePage/hostGame.scss'
@@ -17,6 +18,7 @@ import { useUtcTime } from '../../game-helper/useUtcTime'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import FairnessModal from './components/FairnessModal'
+import HostTipModal from './components/HostTipModal'
 
 const PlayersGamePage = (props) => {
   const {
@@ -71,7 +73,8 @@ const PlayersGamePage = (props) => {
     setGameVolume,
     numberOfBets,
     setNumberOfBets,
-    handleRecentRoundBets
+    handleRecentRoundBets,
+    roundResult
   } = useAtomicRouletteGameHooks()
   const time = useUtcTime()
 
@@ -107,6 +110,7 @@ const PlayersGamePage = (props) => {
                   />
                 </div>
                 <div className='top-section position-absolute'>
+                  <HostTipModal />
                   <div className='d-flex justify-content-between w-100 h-100'>
                     <div className={`d-flex align-items-center gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content' }}>
                       <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
@@ -182,6 +186,7 @@ const PlayersGamePage = (props) => {
                   </div>
                   <div className='w-100 position-relative'>
                     <AtomicRouletteTable
+                      rouletteResult={roundResult}
                       isReadOnly={false}
                       isGameRunning={isGameRunning}
                       betAmount={betAmount}

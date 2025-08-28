@@ -7,6 +7,11 @@ import './hostGame.scss'
 
 import StreamEndModal from './components/StreamEndModal'
 
+import CommonModal from '../../../../../components/CommonModal'
+import CommonPopup from '../../../../../components/CommonPopup'
+import { CommonButton } from '../../../../../components/CustomButton'
+import CustomSelect from '../../../../../components/CustomSelect'
+import { ChipsIcon, NoteIcon } from '../../../../../icons'
 import { ROUTE_PATHS } from '../../../../../utils/constants'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
@@ -14,11 +19,6 @@ import { useUtcTime } from '../../game-helper/useUtcTime'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import ChatSection from './components/ChatSection'
-import { CommonButton } from '../../../../../components/CustomButton'
-import CustomSelect from '../../../../../components/CustomSelect'
-import CommonModal from '../../../../../components/CommonModal'
-import CommonPopup from '../../../../../components/CommonPopup'
-import { ChipsIcon, ClosedIcn, NoteIcon } from '../../../../../icons'
 
 const StreamerGamePage = () => {
   const {
@@ -35,7 +35,7 @@ const StreamerGamePage = () => {
   const {
     user,
     betAmount,
-    rouletteResult,
+    roundResult,
     setAmountLock,
     rouletteGameSetting,
     betDetailsMap,
@@ -74,8 +74,6 @@ const StreamerGamePage = () => {
     handleRecentRoundBets,
     loadPixiDivRef
   } = useAtomicRouletteHooks()
-  console.log('✌️currentDefaultBet --->', currentDefaultBet)
-  console.log('✌️currentDefaultBetAmount --->', currentDefaultBetAmount)
 
   const history = useHistory()
   const time = useUtcTime()
@@ -94,9 +92,7 @@ const StreamerGamePage = () => {
     }
   }, [timeLeft])
 
-  const [activeTab, setActiveTab] = useState("Wins");
-
-  const tipSuccess = false
+  const [activeTab, setActiveTab] = useState('Wins')
 
   return (
     <section className='bg-color'>
@@ -114,57 +110,13 @@ const StreamerGamePage = () => {
 
                 {
                   !hideVideo &&
-                  <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
-                    <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
-                  </div>
+                    <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
+                      <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
+                    </div>
                 }
               </div>
               <div className='top-section position-absolute'>
-                <div className='tip-section'>
-                  <button className='tip-button'>
-                    TIP
-                  </button>
-                  {
-                    tipSuccess ?
-                      (<div className='tip-host-model'>
-                        <div className='host-model-heading'>
-                          <p>
-                            Tip host
-                          </p>
-                          <button className='hot-model-close'>
-                            ESC <ClosedIcn />
-                          </button>
-                        </div>
 
-                        <div className='tip-amt-section'>
-                          <label>
-                            Tip Amount
-                          </label>
-                          <input type='text' />
-                        </div>
-                        <button className='share-tip-button'>
-                          Share Tip
-                        </button>
-                      </div>)
-                      :
-                      (
-                        <div className='tip-success-model'>
-                          <p className='amount'>
-                            1000
-                            <span className='icon-bg'>
-                              <ChipsIcon />
-                            </span>
-                          </p>
-                          <small>
-                            Successfully sent to:
-                          </small>
-                          <p className='user-name'>
-                            User Name
-                          </p>
-                        </div>
-                      )
-                  }
-                </div>
                 <div className='d-flex justify-content-between w-100 h-100'>
                   <div>
                     <img src='/assets/images/info-icon.svg' alt='info icon' />
@@ -187,23 +139,23 @@ const StreamerGamePage = () => {
                       )}
                       <li>
                         26
-                        <span className='circle'></span>
+                        <span className='circle' />
                       </li>
                       <li>
                         26
-                        <span className='circle'></span>
+                        <span className='circle' />
                       </li>
                       <li>
                         26
-                        <span className='circle'></span>
+                        <span className='circle' />
                       </li>
                       <li>
                         26
-                        <span className='circle'></span>
+                        <span className='circle' />
                       </li>
                       <li>
                         26
-                        <span className='circle'></span>
+                        <span className='circle' />
                       </li>
                     </ul>
                   </div>
@@ -266,11 +218,11 @@ const StreamerGamePage = () => {
                 </div>
               </div>
 
-              <div className="d-flex justify-content-center gap-3 tabs-container">
-                {["Me", "Wins", "Totals"].map((tab) => (
+              <div className='d-flex justify-content-center gap-3 tabs-container'>
+                {['Me', 'Wins', 'Totals'].map((tab) => (
                   <button
                     key={tab}
-                    className={`tab-btn ${activeTab === tab ? "active" : ""}`}
+                    className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
                     onClick={() => setActiveTab(tab)}
                   >
                     {tab}
@@ -322,7 +274,7 @@ const StreamerGamePage = () => {
                     handleClearBets={handleClearBets} s
                     handleUndoLastChip={handleUndoLastChip}
                     handleRecentRoundBets={handleRecentRoundBets}
-                    rouletteResult={rouletteResult}
+                    rouletteResult={roundResult}
                     betLock={betLock}
                     timeLeft={timeLeft}
                   />

@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
-import { HighlightedBetsTabs, NumberOfRecordList } from './constant'
+import { useTranslation } from 'react-i18next'
 import BetsTable from '../../components/BetsTable'
 import { getCustomGameHighRollerTransactions, getCustomGameTransactions, getMyCustomGameTransactions } from '../../redux-store/redux/thunk/game'
-import { useTranslation } from 'react-i18next'
 import Pagination from '../Pagination/Pagination'
-import CustomSelect from '../../components/CustomSelect'
+import { HighlightedBetsTabs, NumberOfRecordList } from './constant'
 
 const HighlightedBetsSection = () => {
   const dispatch = useDispatch()
@@ -93,7 +92,7 @@ const HighlightedBetsSection = () => {
                 <option key={number} value={number}>{number}</option>
               ))}
             </select>
-           
+
             {/* <CustomSelect
               value={currentDefaultBetAmount?.label}
               options={DEFAULT_BETS_AMOUNT_OPTIONS}

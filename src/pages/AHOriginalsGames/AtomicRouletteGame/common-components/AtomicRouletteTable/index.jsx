@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef, useEffect, useState } from 'react'
 // import { useSelector } from 'react-redux'
 
 import { v4 as uuid } from 'uuid'
@@ -32,6 +32,8 @@ const AtomicRouletteTable = ({
   timeLeft,
   handleRecentRoundBets
 }) => {
+  const [resultAnnounced, setResultAnnounced] = useState(false)
+
   const handleSetBetDetails = e => {
     playPlaceChipSound()
     const currentBetDetail = e.currentTarget.getAttribute('data-bet-type')
@@ -60,13 +62,20 @@ const AtomicRouletteTable = ({
 
   const shouldShowTimer = useRef(true)
 
-  const scorePopup = true
+  // const scorePopup = true
 
   useEffect(() => {
     if (timeLeft === 26 && betLock) {
       shouldShowTimer.current = false
     }
   }, [timeLeft])
+
+  useEffect(() => {
+    if (rouletteResult) {
+      setResultAnnounced(true)
+      setTimeout(() => setResultAnnounced(false), 3000)
+    }
+  }, [rouletteResult])
 
   return (
     <section className='my-lg-3 mb-0 mt-3  position-relative'>
@@ -83,18 +92,18 @@ const AtomicRouletteTable = ({
             </span>}
         </div>}
 
-      {scorePopup &&
+      {resultAnnounced &&
         <div className='position-absolute inset-0 winning-score-model'>
           <div className='score-popup'>
             <p className='number'>
-              8
+              {rouletteResult?.winningNumber}
             </p>
             <p className='multiplier'>
-              4.13 <span>X</span>
+              {rouletteResult?.winningAmount / rouletteResult?.betAmount} <span>X</span>
             </p>
             <p className='divider' />
             <p className='chip-score'>
-              264.00
+              {rouletteResult?.winningAmount}
               <ChipsIcon />
             </p>
           </div>
@@ -263,7 +272,7 @@ const AtomicRouletteTable = ({
           </div>
         </div>
       </div>
-    </section >
+    </section>
   )
 }
 

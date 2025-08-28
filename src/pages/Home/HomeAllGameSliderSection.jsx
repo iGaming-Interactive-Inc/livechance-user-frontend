@@ -11,7 +11,7 @@ import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casinoGame'
 
 import { capitalize } from 'lodash'
-import { DownIcon, LeftIcon, SlotIcon, SlotsIcon } from '../../icons'
+import { LeftIcon, SlotIcon, SlotsIcon } from '../../icons'
 
 const gameSlider = {
   dots: false,

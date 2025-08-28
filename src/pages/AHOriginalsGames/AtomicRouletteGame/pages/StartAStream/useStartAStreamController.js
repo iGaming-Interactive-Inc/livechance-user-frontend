@@ -34,7 +34,6 @@ const useStartAStreamController = () => {
   const [lobbyDescription, setLobbyDescription] = useState('')
   const [lobbyPassword, setLobbyPassword] = useState('')
   const [defaultBet, setDefaultBet] = useState('')
-  console.log('✌️defaultBet --->', defaultBet)
   const [defaultBetAmount, setDefaultBetAmount] = useState('')
   const [micOn, setMicOn] = useState(true)
   const [cameraOn, setCameraOn] = useState(true)
@@ -148,13 +147,13 @@ const useStartAStreamController = () => {
 
   const checkIfSystemIsFit = async () => {
     if (!zg) {
-      console.log('✌️zg First connect the engine --->', zg)
+      console.log('📷zg First connect the engine --->', zg)
     }
     const result = await checkSystemRequirements()
     if (result) {
       enumDevices()
     } else {
-      console.log('✌️result --->', result)
+      console.log('📷result --->', result)
     }
   }
 

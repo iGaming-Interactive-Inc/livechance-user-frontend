@@ -1,0 +1,149 @@
+.tip-section {
+  position: relative;
+
+  .tip-button {
+    background-color: rgba(0, 224, 234, 0.25);
+    border: 1px solid rgba(0, 224, 234, 0.5);
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 24px;
+    color: rgba(255, 255, 255, 1);
+    padding: 0 10px;
+    border-radius: 5px;
+  }
+
+  .tip-host-model {
+    padding: 1rem;
+    background-color: rgba(0, 33, 66, 1);
+    border: 1px solid rgba(0, 224, 234, 1);
+    box-shadow: 2px 11px 12px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    max-width: 18.875rem;
+    position: absolute;
+    top: 0;
+    left: 45px;
+
+    .host-model-heading {
+      display: flex;
+      justify-content: space-between;
+
+      p {
+        margin-bottom: 0;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        color: rgba(232, 237, 255, 1);
+      }
+
+      button {
+        border: 0;
+        background-color: transparent;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 24px;
+        letter-spacing: 0%;
+        color: rgba(192, 206, 255, 0.4);
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: .375rem;
+      }
+    }
+
+    .tip-amt-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 8px;
+      margin-bottom: 4px;
+
+      label {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 16.8px;
+        letter-spacing: 0%;
+        color: rgba(192, 206, 255, 1);
+      }
+
+      input {
+        background-color: rgba(2, 9, 34, 1);
+        border: 1px solid rgba(232, 237, 255, 0.05);
+        border-radius: 8px;
+        max-width: 160px;
+        min-height: 48px;
+        color: rgba(232, 237, 255, 1);
+        font-size: 1rem;
+        font-weight: 500;
+        padding: 0.7rem 1rem;
+
+        &:focus {
+          outline: none;
+        }
+      }
+    }
+
+    .share-tip-button {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 27px;
+      text-align: center;
+      color: rgba(2, 9, 34, 1);
+      background-color: rgba(0, 224, 234, 1);
+      border-radius: 12px;
+      border: 0;
+      width: 100%;
+      padding: 7px 0;
+    }
+  }
+
+  .tip-success-model {
+    background-color: rgba(0, 33, 66, 1);
+    border: 1px solid rgba(0, 224, 234, 1);
+    box-shadow: 2px 11px 12px 0px rgba(0, 0, 0, 0.25), 1px 4px 38.8px 0px rgba(2, 202, 204, 0.25) inset;
+    padding: 1rem;
+    border-radius: 8px;
+    max-width: 18.875rem;
+    min-width: 18.875rem;
+    min-height: 9.3125rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 45px;
+
+    .amount {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 16.8px;
+      letter-spacing: 0%;
+      color: rgba(232, 237, 255, 1);
+      margin-bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    small {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 16.8px;
+      color: rgba(192, 206, 255, 1);
+      padding-bottom: 1rem;
+      padding-top: 0.4rem;
+    }
+
+    .user-name {
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 16.8px;
+      text-align: center;
+      color: rgba(232, 237, 255, 1);
+      margin-bottom: 0;
+    }
+  }
+}

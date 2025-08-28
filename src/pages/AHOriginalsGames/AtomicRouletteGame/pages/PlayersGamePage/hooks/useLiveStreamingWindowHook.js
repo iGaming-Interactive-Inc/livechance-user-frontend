@@ -55,7 +55,7 @@ const useLiveStreamingWindowHook = () => {
         setConnectStatus('DISCONNECTED')
       }
       if (errorCode) {
-        console.log('✌️extendedData --->', extendedData)
+        console.log('📷extendedData --->', extendedData)
         console.log('❌errorCode --->', errorCode)
       }
     })

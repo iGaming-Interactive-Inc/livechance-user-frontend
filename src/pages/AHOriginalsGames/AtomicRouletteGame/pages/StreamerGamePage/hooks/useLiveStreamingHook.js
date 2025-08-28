@@ -44,7 +44,6 @@ const useLiveStreamingHook = () => {
   const [publishedStream, setPublishedStream] = useState(null)
 
   // const [numberOfUsers, setNumberOfUsers] = useState(0)
-  // console.log('✌️numberOfUsers --->', numberOfUsers)
 
   const enumDevices = async () => {
     const deviceInfo = await zg.enumDevices()
@@ -107,11 +106,11 @@ const useLiveStreamingHook = () => {
 
   const checkIfSystemIsFit = async () => {
     if (!zg) {
-      console.log('✌️zg First connect the engine --->', zg)
+      console.log('📷zg First connect the engine --->', zg)
     }
     const result = await checkSystemRequirements()
     if (result) {
-      console.log('✌️result --->', result)
+      console.log('📷result --->', result)
       setCheckSystemRequireStatus('SUCCESS')
       enumDevices()
     } else {

@@ -64,6 +64,7 @@ const useAtomicRouletteHooks = () => {
   const [autoBet, setAutoBet] = useState(false)
   const [numberOfBets, setNumberOfBets] = useState(0)
   const [recentRoundBets, setRecentRoundBets] = useState({ betDetails: [], betDetailsMap: {} })
+  const [roundResult, setRoundResult] = useState(null)
 
   const [atomicRouletteRoundStartedData, setAtomicRouletteRoundStartedData] = useState(null)
   const [atomicRouletteRoundWaitingTimerData, setAtomicRouletteRoundWaitingTimerData] = useState()
@@ -177,7 +178,7 @@ const useAtomicRouletteHooks = () => {
             const res = await dispatch(hostPlacedBetAtomicRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet }))
             return res
           } catch (e) {
-            console.log('✌️e --->', e)
+            console.log('❌error --->', e)
             stopStartBetSound()
           }
         }
@@ -452,7 +453,6 @@ const useAtomicRouletteHooks = () => {
     if (atomicRouletteRoundStoppedData) {
       if (atomicRouletteRoundResultData?.result?.winningNumber >= 0) {
         const result = atomicRouletteRoundResultData?.result?.winningNumber
-        console.log('✌️result --->', result)
         setTimeout(() => {
           pixiStopRoulette(result)
         }, 500)
@@ -465,10 +465,17 @@ const useAtomicRouletteHooks = () => {
   useEffect(() => {
     if (atomicRouletteHostsPlacedBetsData?.hostBets && atomicRouletteHostsPlacedBetsData?.hostBets.length > 0) {
       const hostResult = atomicRouletteHostsPlacedBetsData?.hostBets.find(item => item.userId === user?.id)
+
       if (hostResult?.winningNumber) {
         const winningNumber = hostResult?.winningNumber
         const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`
-
+        if (hostResult?.result === 'won') {
+          setRoundResult({
+            winningAmount: hostResult?.winningAmount,
+            winningNumber: hostResult?.winningNumber,
+            betAmount: hostResult?.betAmount
+          })
+        }
         if (hostResult?.winningAmount) {
           setTimeout(() => {
             handleShowWinningNumber(key)
@@ -581,7 +588,8 @@ const useAtomicRouletteHooks = () => {
     numberOfBets,
     setNumberOfBets,
     handleRecentRoundBets,
-    loadPixiDivRef
+    loadPixiDivRef,
+    roundResult
   }
 }
 

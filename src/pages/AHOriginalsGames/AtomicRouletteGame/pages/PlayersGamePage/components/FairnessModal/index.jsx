@@ -92,7 +92,7 @@ const FairnessModal = ({
                   className='w-100'
                   goLive
                   onClick={() => {
-                    console.log('✌️console generate new client seed--->')
+                    console.log('console generate new client seed--->')
                   }}
                 /> */}
               </div>

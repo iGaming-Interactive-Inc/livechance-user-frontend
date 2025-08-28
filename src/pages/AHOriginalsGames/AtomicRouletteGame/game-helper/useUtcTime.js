@@ -65,9 +65,9 @@ export const useUtcTime = () => {
         baseUtcMsRef.current = data.timestamp
         basePerfRef.current = performance.now()
         isSyncedRef.current = true
-        console.log('✌️ ✅ Synced with atomic clock:', new Date(data.timestamp).toISOString())
+        console.log('✅ Synced with atomic clock:', new Date(data.timestamp).toISOString())
       } catch (err) {
-        console.error('✌️ ❌ Failed to sync with clock server:', err.message)
+        console.error('❌ Failed to sync with clock server:', err.message)
         // Optional: Retry sync after some time
         setTimeout(syncWithServer, 5000)
       }

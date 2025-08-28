@@ -1,12 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { useHistory } from 'react-router-dom'
 import { useSelector } from 'react-redux'
+import { useHistory } from 'react-router-dom'
 
 import { LiveIcon } from '../../../icons'
-import { ROUTE_PATHS } from '../../../utils/constants'
-import { useUtcTime } from '../../AHOriginalsGames/AtomicRouletteGame/game-helper/useUtcTime'
-import BannerList from '../../BannerList'
 import { getAuthToken } from '../../../utils/common-services/cookie.services'
+import { ROUTE_PATHS } from '../../../utils/constants'
+import BannerList from '../../BannerList'
 
 const AtomicRouletteBanner = () => {
   const history = useHistory()

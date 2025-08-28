@@ -1,8 +1,8 @@
-import React, { useCallback } from 'react'
+import { useCallback } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { BlackjackIcon, CloseXIcon, CrashIcon, DiceIcon, HiddenIcon, RouletteIcon } from '../../icons'
 import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import './bets.scss'
-import { BlackjackIcon, CloseXIcon, CrashIcon, DiceIcon, HiddenIcon, RedirectIcon, RouletteIcon } from '../../icons'
-import { useDispatch, useSelector } from 'react-redux'
 
 const AllBets = () => {
   const { showSideBetList } = useSelector(state => state?.settings)
@@ -36,7 +36,7 @@ const AllBets = () => {
             </div> */}
             {/* <button type='button' className='btn text-btn desktop-btn'>
               <RedirectIcon />
-            </button> */}           
+            </button> */}
             <button type='button' className='btn text-btn desktop-btn' onClick={handleSideBetListToggle}>
               <CloseXIcon />
             </button>

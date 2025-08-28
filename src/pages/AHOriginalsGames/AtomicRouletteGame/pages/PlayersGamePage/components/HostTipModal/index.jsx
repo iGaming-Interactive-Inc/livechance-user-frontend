@@ -2,90 +2,88 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import { useToast } from '../../../../../../../components/CustomAddToast'
-import { TickIcon } from '../../../../../icons'
-import { sendHostTip } from '../../../../../redux-store/redux/thunk/Games/atomicRouletteGame'
+import { ChipsIcon, ClosedIcn } from '../../../../../../../icons'
+import { sendHostTip } from '../../../../../../../redux-store/redux/thunk/Games/atomicRouletteGame'
 import { getHostId, getLiveStreamingId } from '../../../../utils/common-functions'
 
-const HostTipModal = ({ closeHostBoard, hostBoard }) => {
+const HostTipModal = () => {
   const { addToast } = useToast()
   const dispatch = useDispatch()
   const [tipAmount, setTipAmount] = useState(1)
   const [tipSuccessMsg, setTipSuccessMsg] = useState(false)
-  const { liveStreamingListing } = useSelector((state) => state.atomicRouletteGame)
+  const [showTipModal, setShowTipModal] = useState(false)
+  const { selectedWallet } = useSelector((state) => state.user)
 
   const hostId = getHostId()
   const liveStreamId = getLiveStreamingId()
-
-  const liveStreamUser = Array.isArray(liveStreamingListing?.result)
-    ? liveStreamingListing.result.reduce((foundUser, item) => {
-        if (foundUser) return foundUser
-        const hasMatchingStream = item.liveStreams?.some(
-          (stream) => stream?.meetingId === liveStreamId
-        )
-        return hasMatchingStream ? item : null
-      }, null)
-    : null
-
-  const userName = liveStreamUser?.userName || 'Host'
 
   const handleSendTip = () => {
     if (tipAmount > 0) {
       const payload = {
         hostId,
         tipAmount,
-        liveStreamId
+        liveStreamId,
+        currencyId: selectedWallet?.currencyId
       }
       dispatch(sendHostTip({ payload, addToast }))
       setTipSuccessMsg(true)
       setTimeout(() => {
         setTipSuccessMsg(false)
-        closeHostBoard()
+        setShowTipModal(!showTipModal)
       }, 2000)
     } else {
       addToast({ message: 'Please provide tip amount', appearance: 'error' })
     }
   }
+
   return (
-    <section className='tip-section-bg'>
-      {!tipSuccessMsg
-        ? (
-          <>
-            <div className='d-flex justify-content-center position-relative'>
-              <h2>TIP</h2>
-            </div>
-
-            <div className='d-flex justify-content-between content align-items-center'>
-              <p>Tip Amount</p>
-              <div className='position-relative'>
-                <input type='number' value={tipAmount} onChange={(e) => setTipAmount(e.target.value)} />
-                <div className='position-absolute dollar-sign'>$</div>
+    <div className='tip-section'>
+      <button className='tip-button' onClick={() => setShowTipModal(!showTipModal)}>
+        TIP
+      </button>
+      {showTipModal && (
+        !tipSuccessMsg
+          ? (
+            <div className='tip-host-model'>
+              <div className='host-model-heading'>
+                <p>
+                  Tip host
+                </p>
+                <button className='hot-model-close' onClick={() => setShowTipModal(!showTipModal)}>
+                  ESC <ClosedIcn />
+                </button>
               </div>
-            </div>
 
-            <div className='sent-tip'>
-              <button onClick={handleSendTip} disabled={tipAmount <= 0}>Send Tip</button>
+              <div className='tip-amt-section'>
+                <label>
+                  Tip Amount
+                </label>
+                <input type='number' value={tipAmount} onChange={(e) => setTipAmount(e.target.value)} />
+              </div>
+              <button className='share-tip-button' onClick={handleSendTip}>
+                Share Tip
+              </button>
             </div>
-          </>
-          )
-        : (
-          <>
-            <div className='d-flex justify-content-center position-relative'>
-              <TickIcon />
+            )
+          : (
+            <div className='tip-success-model'>
+              <p className='amount'>
+                {tipAmount}
+                <span className='icon-bg'>
+                  <ChipsIcon />
+                </span>
+              </p>
+              <small>
+                Tip Successfully sent to:
+              </small>
+              <p className='user-name'>
+                Host
+              </p>
             </div>
-            <div className='d-flex justify-content-center position-relative flex-column align-items-center content-success'>
-              <h3>
-                Tip Successfully Sent
-              </h3>
-              <h5>
-                to
-              </h5>
-              <h3>
-                {userName}
-              </h3>
-            </div>
-          </>
-          )}
-    </section>
+            )
+      )}
+    </div>
+
   )
 }
 
