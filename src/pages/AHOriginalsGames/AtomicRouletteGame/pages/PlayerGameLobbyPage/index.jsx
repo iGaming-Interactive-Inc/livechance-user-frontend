@@ -15,13 +15,14 @@ import TimeSpin from '../../common-components/CustomTimeSpin'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import { setDefaultBetDetailsForPlayers, setMp4Setting } from '../../utils/sessionStorage'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
+import { CupIcon } from '../../../../../icons'
 
 // The default values of the host streaming lobby will be stored in the session storage
 const PlayerGameLobbyPage = () => {
   const history = useHistory()
   const { state } = useLocation()
 
-  const lobbyPassword = false
+  const lobbyPassword = true
 
   const { t } = useTranslation('home')
   const [defaultBet, setDefaultBet] = useState('')
@@ -91,38 +92,73 @@ const PlayerGameLobbyPage = () => {
             </div>
           </div>
 
-          <div className='detail-section-parent d-flex align-content-center justify-content-between'>
+          <div className='detail-section-parent d-flex justify-content-between flex-column'>
             <div className='detail-section'>
               <small>
                 Joining lobby:
               </small>
-              <h2>
-                {state?.hostName}
-              </h2>
-              <p>
-                22 players in lobby
-              </p>
+
+
             </div>
 
-            <div>
-              <p className='gr-rating'>
-                {state?.rating?.ratings}
-                <Tooltip
-                  placement='right'
-                  trigger={['click']}
-                  overlay={<span className='rating-tooltip'>This streamer determined this rating for this Lobby to be acceptable for all Audiences on our platform"</span>}
-                >
-                  <img src='/assets/images/info-icon.svg' alt='info-icon' className='ms-2' />
-                </Tooltip>
+            <div className='hostname-wrapper d-flex justify-content-between align-items-center'>
+              <h2 className=''>
+                {state?.hostName || 'Pool Party'}
+              </h2>
+              <div>
+                <p className='gr-rating m-0'>
+                  {state?.rating?.ratings} Rating
+                  <Tooltip
+                    placement='right'
+                    trigger={['click']}
+                    overlay={<span className='rating-tooltip'>This streamer determined this rating for this Lobby to be acceptable for all Audiences on our platform"</span>}
+                  >
+                    <img src='/assets/images/info-icon.svg' alt='info-icon' className='ms-2' />
+                  </Tooltip>
+                </p>
+              </div>
+            </div>
+
+            <div className='player-wrapper d-flex justify-content-between align-items-center'>
+              <p className='m-0'>
+                22 players in lobby
               </p>
+
+              <div className='cost-number d-flex align-items-center'>
+                <label>
+                  Cost to enter:
+                </label>
+                <button className='border-0 d-flex align-items-center'>
+                  <img src="/assets/images/coin-1.svg" />
+                  20
+                </button>
+              </div>
             </div>
           </div>
 
           <div className='lobby-detail'>
             <h3>
-              Game Setup
+              Lobby  details
               {/* {state?.description} */}
             </h3>
+
+
+            <div className='d-flex justify-content-between align-items-center mb-2'>
+              <label>
+                Max spins
+              </label>
+              <div className='w-100 default-bet-dropdown'>
+                <CustomSelect
+                  options={DEFAULT_BETS_OPTIONS}
+                  placeholder='Select'
+                  onChange={(e) => {
+                    setDefaultBet(e)
+                    setDefaultBetError('')
+                  }}
+                />
+                {defaultBetError && <span className='error-message text-danger fs-large'>{defaultBetError}</span>}
+              </div>
+            </div>
 
             <div className='d-flex justify-content-between align-items-center mb-2'>
               <label>
@@ -160,10 +196,10 @@ const PlayerGameLobbyPage = () => {
             </div>
 
             {lobbyPassword &&
-              <div className='lobby-pwd'>
+              <div className='lobby-pwd-wrapper'>
                 <div className='d-flex justify-content-between align-items-center mb-3'>
                   <label>
-                    Lobby Password<small>*</small>
+                    Lobby Password<small className='text-danger ms-2'>*</small>
                   </label>
                   <div className='w-100 default-bet-dropdown'>
                     <CommonInput
@@ -172,11 +208,11 @@ const PlayerGameLobbyPage = () => {
                       icon='true'
                       className='w-100'
                     />
+                    <p className='text-end m-0'>
+                      *Usually provided by the host
+                    </p>
                   </div>
                 </div>
-                <p>
-                  *Usually provided by the host
-                </p>
               </div>}
 
             <div className='d-flex gap-3 flex-column'>

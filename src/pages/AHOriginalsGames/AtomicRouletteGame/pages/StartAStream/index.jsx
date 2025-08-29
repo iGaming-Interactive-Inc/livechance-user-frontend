@@ -107,33 +107,33 @@ const StartAStream = () => {
                 <div className='d-flex justify-content-between align-items-center w-100 host-video'>
                   {cameraOn
                     ? (<Webcam
-                        width='100%'
-                        height='100%'
-                        audio={false}
-                        videoConstraints={videoConstraints}
-                        mirrored
-                       />)
+                      width='100%'
+                      height='100%'
+                      audio={false}
+                      videoConstraints={videoConstraints}
+                      mirrored
+                    />)
                     : (
                       <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
                         <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '10%' }} />
                       </div>
-                      )}
+                    )}
                   <div className='d-flex justify-content-between host-footer align-items-center'>
                     <div className='w-100'>
                       <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
                         <li>
                           {
-                          micOn
-                            ? <img src='/assets/images/mic.svg' alt='micOn' onClick={() => { setMicOn(false) }} />
-                            : <img src='/assets/images/unmute.svg' alt='micOff' onClick={() => { setMicOn(true) }} />
-                        }
+                            micOn
+                              ? <img src='/assets/images/mic.svg' alt='micOn' onClick={() => { setMicOn(false) }} />
+                              : <img src='/assets/images/unmute.svg' alt='micOff' onClick={() => { setMicOn(true) }} />
+                          }
                         </li>
                         <li>
                           {
-                          cameraOn
-                            ? <img src='/assets/images/camera.svg' alt='cameraOff' onClick={() => { setCameraOn(false) }} />
-                            : <img src='/assets/images/no-video.svg' alt='cameraOn' onClick={() => { setCameraOn(true) }} />
-                        }
+                            cameraOn
+                              ? <img src='/assets/images/camera.svg' alt='cameraOff' onClick={() => { setCameraOn(false) }} />
+                              : <img src='/assets/images/no-video.svg' alt='cameraOn' onClick={() => { setCameraOn(true) }} />
+                          }
                         </li>
                       </ul>
                     </div>
@@ -411,9 +411,29 @@ const StartAStream = () => {
                 </div>
               </div>
 
+              <div className='d-flex justify-content-between align-items-center'>
+                <label>
+                  Cost to enter
+                </label>
+
+                <div>
+                  <CustomSelect
+                    options={DEFAULT_BETS_OPTIONS}
+                    placeholder='Select'
+                    value={DEFAULT_BETS_OPTIONS.find(obj => obj.label === defaultBet?.label)}
+                    defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.label === defaultBet?.label)}
+                    onChange={(e) => {
+                      setDefaultBet(e)
+                      setDefaultBetError('')
+                    }}
+                  />
+                  {defaultBetError && <span className='error-message text-danger fs-large'>{defaultBetError}</span>}
+                </div>
+              </div>
+
               <div>
                 <h3>
-                  Profile picture
+                  Thumbnail picture
                 </h3>
 
                 <div className='profile-picture'>
@@ -429,17 +449,17 @@ const StartAStream = () => {
                         </div>
                       )}
                       {
-                      !image &&
+                        !image &&
                         <button>
                           Upload
                         </button>
-                    }
+                      }
                       {
-                      image &&
+                        image &&
                         <button onClick={handleRemovePoster}>
                           Remove
                         </button>
-                    }
+                      }
                     </div>
                     <p>
                       Image will displayed as the lobby thumbnail & when the host camera is turned off.

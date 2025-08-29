@@ -137,23 +137,23 @@ const StreamerGamePage = () => {
                         </li>
                       )
                       )}
-                      <li>
+                      <li className=' h-auto'>
                         26
                         <span className='circle' />
                       </li>
-                      <li>
+                      <li className=' h-auto'>
                         26
                         <span className='circle' />
                       </li>
-                      <li>
+                      <li className=' h-auto'>
                         26
                         <span className='circle' />
                       </li>
-                      <li>
+                      <li className=' h-auto'>
                         26
                         <span className='circle' />
                       </li>
-                      <li>
+                      <li className=' h-auto'>
                         26
                         <span className='circle' />
                       </li>

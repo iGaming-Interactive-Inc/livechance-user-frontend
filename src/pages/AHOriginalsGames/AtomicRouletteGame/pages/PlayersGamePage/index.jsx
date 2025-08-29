@@ -19,6 +19,7 @@ import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import FairnessModal from './components/FairnessModal'
 import HostTipModal from './components/HostTipModal'
+import { ChipsIcon, NoteIcon } from '../../../../../icons'
 
 const PlayersGamePage = (props) => {
   const {
@@ -151,10 +152,40 @@ const PlayersGamePage = (props) => {
 
               {/* Winnings Section */}
               <div className='rightSection d-none d-lg-block'>
-                <h3 className='mb-3'>
-                  <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
-                  Lobby Wins
-                </h3>
+                <div className='d-flex justify-content-between align-items-center'>
+                  <h3 className='mb-3'>
+                    <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+                    Lobby Wins
+                  </h3>
+
+                  <div className='currency-tab'>
+                    <ul className='d-flex justify-content-center list-unstyled'>
+                      <li className='active'>
+                        <span className='icon-bg'>
+                          <ChipsIcon />
+                        </span>
+                      </li>
+                      <li>
+                        <span className='icon-bg2'>
+                          <NoteIcon />
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="d-flex justify-content-center gap-3 tabs-container">
+                  {["Me", "Wins"].map((tab) => (
+                    <button
+                      key={tab}
+                      className={`tab-btn ${activeTab === tab ? "active" : ""}`}
+                      onClick={() => setActiveTab(tab)}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+
                 <ul className=' list-unstyled p-0 mb-4'>
                   {atomicRouletteTopWins?.rows && atomicRouletteTopWins?.rows?.map((bet) => (
                     <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
@@ -162,7 +193,7 @@ const PlayersGamePage = (props) => {
                         {bet?.user?.userName}
                       </span>
                       <span className='table-coin'>
-                        <img src='/assets/images/coin-1.svg' alt='live-wins' className='me-3' style={{ width: '20px' }} />
+                        <img src='/assets/images/coin-1.svg' alt='live-wins' className='me-1' style={{ width: '20px' }} />
                         {bet?.winningAmount ? bet?.winningAmount : 0}
                       </span>
                     </li>
@@ -346,7 +377,7 @@ const PlayersGamePage = (props) => {
                         {bet?.user?.userName}
                       </span>
                       <span className='table-coin'>
-                        <img src='/assets/images/coin-1.svg' alt='live-wins' className='me-3' style={{ width: '20px' }} />
+                        <img src='/assets/images/coin-1.svg' alt='live-wins' className='me-1' style={{ width: '20px' }} />
                         {bet?.winningAmount ? bet?.winningAmount : 0}
                       </span>
                     </li>

@@ -35,6 +35,48 @@
       }
     }
 
+    .hostname-wrapper {
+      h2 {
+        font-weight: 600;
+        font-size: 2rem;
+        line-height: 1.5rem;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #E8EDFF;
+        margin: 1rem 0;
+      }
+    }
+
+    .player-wrapper {
+      p {
+        font-weight: 600;
+        font-size: 10px;
+        line-height: 12px;
+        color: #00E0EA;
+      }
+
+      .cost-number {
+        label {
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 24px;
+          color: #C0CEFF;
+        }
+
+        button {
+          max-width: 70px;
+          min-width: 70px;
+          background-color: rgba(2, 9, 34, 0.9);
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 12px;
+          text-align: center;
+          color: rgba(192, 206, 255, 1);
+          margin-left: 8px;
+        }
+      }
+    }
+
     .detail-section-parent {
       .detail-section {
         small {
@@ -44,16 +86,6 @@
           letter-spacing: 0%;
           vertical-align: middle;
           color: #C0CEFF;
-        }
-
-        h2 {
-          font-weight: 600;
-          font-size: 2rem;
-          line-height: 1.5rem;
-          letter-spacing: 0%;
-          vertical-align: middle;
-          color: #E8EDFF;
-          margin: 1rem 0;
         }
 
         p {
@@ -78,6 +110,7 @@
     }
 
     .lobby-detail {
+      margin-top: 2.6875rem;
       h3 {
         color: #E8EDFF;
         font-weight: 500;
@@ -110,6 +143,64 @@
         border-radius: 0.75rem;
         padding: 0 1rem;
         width: 100%;
+      }
+
+      .lobby-pwd-wrapper {
+        input {
+          border: 1px solid #E8EDFF0D;
+          background-color: #020922;
+          min-width: 10.625rem;
+          height: 3rem;
+          border-radius: 0.75rem;
+          padding: 0 1rem;
+          width: 100%;
+          padding-right: 35px;
+
+          &::-webkit-input-placeholder {
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 21px;
+            color: rgba(232, 237, 255, 0.2);
+          }
+
+          &::-moz-placeholder {
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 21px;
+            color: rgba(232, 237, 255, 0.2);
+          }
+
+          &:-ms-input-placeholder {
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 21px;
+            color: rgba(232, 237, 255, 0.2);
+          }
+
+          &:-moz-placeholder {
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 21px;
+            color: rgba(232, 237, 255, 0.2);
+          }
+        }
+
+        .pwdIcon {
+          position: absolute;
+          right: 15px;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        .default-bet-dropdown {
+          p {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 16.8px;
+            color: rgba(232, 237, 255, 0.7);
+            padding-top: 4px;
+          }
+        }
       }
     }
   }
@@ -167,6 +258,7 @@
   .rc-tooltip-arrow {
     display: none;
   }
+
   .rc-tooltip-inner {
     background-color: #020922 !important;
     border-radius: 8px !important;

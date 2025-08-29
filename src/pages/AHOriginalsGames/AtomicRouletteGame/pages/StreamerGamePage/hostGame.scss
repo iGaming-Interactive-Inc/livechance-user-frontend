@@ -375,6 +375,9 @@ video {
       }
 
       .endstream {
+        margin-top: -26px;
+        z-index: 9;
+
         .common-button {
           background: rgba(13, 26, 70, 0.50);
           padding: 0.6rem 1.25rem;
