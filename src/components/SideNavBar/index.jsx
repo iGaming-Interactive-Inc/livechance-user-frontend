@@ -10,6 +10,7 @@ import {
   BecomeAPartnerIcon,
   BlackJackIcon,
   BlogIcon,
+  CloseIcon,
   CloseXIcon,
   CollapseMenuIcon,
   FavoritesIcon,
@@ -136,24 +137,24 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
               </div>
 
               {isLoggedIn &&
-              (
-                <div className='level-section d-flex'>
-                  <div className='level-img d-flex justify-content-center align-items-center position-relative'>
-                    <img src='/assets/images/level.png' alt='level img' />
-                    <span className='position-absolute inset-0 d-flex justify-content-center align-items-center'>
-                      {user?.level ? user?.level : '1'}
-                    </span>
-                  </div>
-                  <div className='user-info'>
-                    <div className='d-flex justify-content-between'>
-                      <span>{user?.userName}</span>
-                      <span>{user?.level ? `Level ${user?.level}` : 'Level 1'}</span>
+                (
+                  <div className='level-section d-flex'>
+                    <div className='level-img d-flex justify-content-center align-items-center position-relative'>
+                      <img src='/assets/images/level.png' alt='level img' />
+                      <span className='position-absolute inset-0 d-flex justify-content-center align-items-center'>
+                        {user?.level ? user?.level : '1'}
+                      </span>
                     </div>
-                    <div className='progress'>
-                      <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: '25%' }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
+                    <div className='user-info'>
+                      <div className='d-flex justify-content-between'>
+                        <span>{user?.userName}</span>
+                        <span>{user?.level ? `Level ${user?.level}` : 'Level 1'}</span>
+                      </div>
+                      <div className='progress'>
+                        <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: '25%' }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
+                      </div>
                     </div>
-                  </div>
-                </div>)}
+                  </div>)}
 
               <div className='sidebar-menu d-sm-none'>
                 <HomeFilterSection
@@ -383,19 +384,30 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
         </aside>
       </div>
 
-      <div className='mobile-bottom-bar'>
+      <div className={`mobile-bottom-bar ${isAsideOpen ? 'open' : 'close'}`}>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center list-unstyled'>
-          <li className='nav-item text-center'>
-            <span className='cursor-pointer' onClick={() => setIsAsideOpen(!isAsideOpen)}>
-              <span className='icon'>
-                {isAsideOpen ? <MenuIcon /> : <CloseXIcon />}
-              </span>
-              <span className='text text-uppercase text-white'>
-                {isAsideOpen ? 'Open Menu' : 'Close Menu'}
-              </span>
-            </span>
-          </li>
+          <li className='nav-item text-center' onClick={() => setIsAsideOpen(!isAsideOpen)}>
+            {
+              isAsideOpen ?
+                (
+                  <div>
+                    <p className='m-0'>
+                      <MenuIcon className='me-2' /> Open Menu
+                    </p>
+                  </div>
+                )
+                :
+                (
+                  <div>
+                    <CloseIcon className='mb-2 color-change' />
+                    <p className='m-0'>
+                      Close Menu
+                    </p>
+                  </div>
+                )
+            }
 
+          </li>
         </ul>
       </div>
 

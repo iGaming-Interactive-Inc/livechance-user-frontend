@@ -83,6 +83,8 @@
   .main-section {
     padding: 1.5rem 0 0;
     min-height: calc(100vh - 405px);
+    position: relative;
+    z-index: 1;
 
     @media screen and (max-width:767px) {
       padding: 1.5rem 0 2rem;
