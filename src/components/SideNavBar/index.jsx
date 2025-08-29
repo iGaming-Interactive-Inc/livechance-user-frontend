@@ -266,7 +266,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   <span className='icon'>
                     <AtomicRouletteIcon />
                   </span>
-                  <span className='text'><span style={{ color: 'red' }}>LIVE</span> {t('sideNavBar.casinoTabsList.atomicRoulette')}</span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.atomicRoulette')}</span>
                 </NavLink>
 
                 {/* Baccarat Game */}

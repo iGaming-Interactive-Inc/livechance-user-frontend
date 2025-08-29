@@ -83,7 +83,7 @@ const PlayerGameLobbyPage = () => {
         <div className='host-streaming-wrapper'>
           <div className='d-flex justify-content-between'>
             <div>
-              <div class='d-flex game-heading gap-2 pt-0 pb-1'><span>LIVE</span><p class='p-0 m-0'>Atomic Roulette<sup>BETA</sup></p></div>
+              <div class='d-flex game-heading gap-2 pt-0 pb-1'><p class='p-0 m-0'>Atomic Roulette</p></div>
             </div>
 
             <div>

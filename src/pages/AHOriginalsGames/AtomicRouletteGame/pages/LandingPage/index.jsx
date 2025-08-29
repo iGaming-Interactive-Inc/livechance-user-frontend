@@ -47,15 +47,9 @@ const LandingPage = () => {
       {/* <div className='center-logo'>
         <img src='/assets/images/logo/logo.svg' alt='brand logo' />
       </div> */}
-      <div className='d-flex game-heading gap-2'>
-        <span>
-          LIVE
-        </span>
+      <div className='d-flex game-heading gap-2'>      
         <p className='p-0 m-0'>
           Atomic Roulette
-          <sup>
-            BETA
-          </sup>
         </p>
       </div>
       <div className='text-center game-info'>
