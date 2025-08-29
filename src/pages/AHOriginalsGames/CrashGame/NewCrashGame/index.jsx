@@ -33,6 +33,7 @@ import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import CrashGamePlacedBets from '../CrashGamePlacedBets'
 import './crashGame.scss'
 import useCrashGameSocketNameSpace from './socket/useCrashGameSocketNameSpace'
+import { NoteIcon } from '../../../../icons'
 
 // const CrashGameAllBets = lazy(() => import('../AllBets/index'))
 const CrashGameResultSection = lazy(() => import('../CrashGameResultSection'))
@@ -685,8 +686,8 @@ const CrashGame = () => {
     const currentWalletBalance =
       user && user.wallets
         ? user.wallets.find(
-            wallet => wallet.currencyId === selectedWallet.currencyId
-          ).amount
+          wallet => wallet.currencyId === selectedWallet.currencyId
+        ).amount
         : 0
     const maxCurrentUnitAmount = crashGameSetting?.maxBetData
     const currentWalletBalanceUnit = currentWalletBalance
@@ -825,8 +826,8 @@ const CrashGame = () => {
 
   const tooltipContent = (betAmount > 0)
     ? (betAmount > (user ? selectedWallet?.amount : demoWallet))
-        ? t('toolTip.noBalance')
-        : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
+      ? t('toolTip.noBalance')
+      : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
     : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
 
   // const isOnGame = useMemo(() => {
@@ -924,7 +925,7 @@ const CrashGame = () => {
                                 {convertedFiatBetAmount}
                               </div>
                             )} */}
-                            <div className='input-group'>
+                            <div className=''>
                               <Tooltip
                                 placement='top'
                                 visible={showTooltip}
@@ -935,65 +936,69 @@ const CrashGame = () => {
                                   </span>
                                 }
                               >
-                                <input
-                                  id='betAmountInput'
-                                  value={betAmount}
-                                  onChange={handleBetAmountChange}
-                                  disabled={disableInput}
-                                  aria-label='Username'
-                                  type='number'
-                                  min={0}
-                                  className={`form-control input-coin ${isInvalidBetAmount ? 'is-invalid' : ''}`}
-                                  style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
-                                  placeholder={t('inputField.betAmount')}
-                                  aria-describedby='button-addon1'
-                                  onKeyDown={blockInvalidChar}
-                                  onFocus={() => {
-                                    setBetAmountFocus(true)
-                                  }}
-                                  onBlur={() => {
-                                    setBetAmountFocus(false)
-                                  }}
-                                />
+                                <div className='input-wrapper'>
+                                  <div className='currency-icon'>
+                                    <NoteIcon />
+                                  </div>
+                                  <input
+                                    id='betAmountInput'
+                                    value={betAmount}
+                                    onChange={handleBetAmountChange}
+                                    disabled={disableInput}
+                                    aria-label='Username'
+                                    type='number'
+                                    min={0}
+                                    className={`gameInput ${isInvalidBetAmount ? 'is-invalid' : ''}`}
+                                    placeholder={t('inputField.betAmount')}
+                                    aria-describedby='button-addon1'
+                                    onKeyDown={blockInvalidChar}
+                                    onFocus={() => {
+                                      setBetAmountFocus(true)
+                                    }}
+                                    onBlur={() => {
+                                      setBetAmountFocus(false)
+                                    }}
+                                  />
+                                  <div className='action-group'>
+                                    <div className='d-flex align-items-center gap-2'>
+                                      <button
+                                        type='button'
+                                        onClick={halfBetAmount}
+                                        className='bet-amount-btn border-0'
+                                        disabled={disableHalf || disableInput}
+                                      >
+                                        {t('inputField.btn.half')}
+                                      </button>
+                                      {/* </span> */}
+                                      <button
+                                        type='button'
+                                        onClick={doubleBetAmount}
+                                        className='bet-amount-btn border-0'
+                                        disabled={disableDouble || disableInput}
+                                      >
+                                        {t('inputField.btn.double')}
+                                      </button>
+                                      {isMaxBtnEnable && (
+                                        <button
+                                          type='button'
+                                          onClick={maxBetAmount}
+                                          className='bet-amount-btn border-0'
+                                          disabled={disableMax || disableInput}
+                                        >
+                                          <a>{t('inputField.btn.max')}</a>
+                                        </button>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
                               </Tooltip>
-                              {/* <span className='icon pt-2 px-1' style={{ width: '26px', backgroundColor: '#000625' }}>
-                                <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
-                              </span> */}
-                              <button
-                                type='button'
-                                onClick={halfBetAmount}
-                                className='btn bet-amount-btn py-0 fw-bold input-group-text px-4 px-lg-3'
-                                disabled={disableHalf || disableInput}
-                              >
-                                {t('inputField.btn.half')}
-                              </button>
-                              {/* </span> */}
-                              <button
-                                type='button'
-                                onClick={doubleBetAmount}
-                                className='btn bet-amount-btn py-0 fw-bold input-group-text px-4 px-lg-3'
-                                disabled={disableDouble || disableInput}
-                              >
-                                {t('inputField.btn.double')}
-                              </button>
-                              {isMaxBtnEnable && (
-                                <button
-                                  type='button'
-                                  onClick={maxBetAmount}
-                                  className='btn bet-amount-btn py-0 fw-bold input-group-text px-4 px-lg-3'
-                                  disabled={disableMax || disableInput}
-                                >
-                                  <a>{t('inputField.btn.max')}</a>
-                                </button>
-                              )}
-
                             </div>
                           </div>
 
                           <div className='row gx-2 order-1 order-md-0'>
                             <div className='mb-2'>
                               <label className='form-label'>{t('inputField.cashoutAt')}</label>
-                              <div className='input-group'>
+                              <div className=''>
                                 <Tooltip
                                   placement='top'
                                   visible={targetPayoutFocus && (!targetPayout || targetPayout < MIN_PAYOUT.CRASH)}
@@ -1009,7 +1014,7 @@ const CrashGame = () => {
                                     aria-label='Username'
                                     type='number'
                                     placeholder={t('inputField.cashoutAt')}
-                                    className={`form-control ${(!targetPayout || targetPayout < MIN_PAYOUT.CRASH) ? 'is-invalid' : ''}`}
+                                    className={`gameInput ${(!targetPayout || targetPayout < MIN_PAYOUT.CRASH) ? 'is-invalid' : ''}`}
                                     aria-describedby='button-addon1'
                                     disabled={disableInput}
                                     min={0}
@@ -1030,7 +1035,7 @@ const CrashGame = () => {
                                 <button
                                   onClick={() => { setTargetPayout(value => value ? (+value + 1).toFixed(2) : 1) }}
                                   type='button'
-                                  className='btn bet-amount-btn py-0 input-group-text'
+                                  className='btn bet-amount-btn py-0 -text'
                                   disabled={disableInput}
                                 >
                                   <i className='fa fa-chevron-up small' aria-hidden='true' />
@@ -1039,7 +1044,7 @@ const CrashGame = () => {
                                   disabled={!targetPayout || targetPayout <= 1.1 || disableInput || targetPayout - 1 < MIN_PAYOUT.CRASH}
                                   onClick={() => { setTargetPayout(value => (+value - 1).toFixed(2)) }}
                                   type='button'
-                                  className='btn bet-amount-btn py-0 input-group-text'
+                                  className='btn bet-amount-btn py-0 -text'
                                 >
                                   <i className='fa fa-chevron-down small' aria-hidden='true' />
                                 </button>
@@ -1054,12 +1059,12 @@ const CrashGame = () => {
                           </div>
                           <div className='mb-2 order-1 order-md-0'>
                             <label className='form-label'>{t('inputField.netGain')}</label>
-                            <div className='input-group'>
+                            <div className=''>
                               <input
                                 id='netGain'
                                 aria-label='Username'
                                 type='number'
-                                className='form-control light-input input-coin'
+                                className='gameInput light-input input-coin'
                                 style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
                                 placeholder='0'
                                 value={getNetGainValue}
@@ -1164,7 +1169,7 @@ const CrashGame = () => {
                                       {convertedFiatBetAmount}
                                     </div>
                                   )}
-                                  <div className='input-group'>
+                                  <div className=''>
                                     <Tooltip
                                       placement='top'
                                       visible={showTooltip}
@@ -1183,8 +1188,7 @@ const CrashGame = () => {
                                         aria-label='Username'
                                         type='number'
                                         min={0}
-                                        className={`form-control input-coin ${isInvalidBetAmount ? 'is-invalid' : ''}`}
-                                        style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
+                                        className={`gameInput ${isInvalidBetAmount ? 'is-invalid' : ''}`}
                                         placeholder={t('inputField.betAmount')}
                                         aria-describedby='button-addon1'
                                         onKeyDown={blockInvalidChar}
@@ -1209,7 +1213,7 @@ const CrashGame = () => {
                                     <button
                                       type='button'
                                       onClick={halfBetAmount}
-                                      className='btn bet-amount-btn py-0 fw-bold input-group-text px-4 px-lg-3'
+                                      className='btn bet-amount-btn py-0 fw-bold -text px-4 px-lg-3'
                                       disabled={disableHalf || disableInput}
                                     >
                                       {t('inputField.btn.half')}
@@ -1217,7 +1221,7 @@ const CrashGame = () => {
                                     <button
                                       type='button'
                                       onClick={doubleBetAmount}
-                                      className='btn bet-amount-btn py-0 fw-bold input-group-text px-4 px-lg-3'
+                                      className='btn bet-amount-btn py-0 fw-bold -text px-4 px-lg-3'
                                       disabled={disableDouble || disableInput}
                                     >
                                       {t('inputField.btn.double')}
@@ -1226,7 +1230,7 @@ const CrashGame = () => {
                                       <button
                                         onClick={maxBetAmount}
                                         type='button'
-                                        className='btn bet-amount-btn py-0 fw-bold input-group-text px-4 px-lg-3'
+                                        className='btn bet-amount-btn py-0 fw-bold -text px-4 px-lg-3'
                                         disabled={disableMax || disableInput}
                                       >
                                         <a>{t('inputField.btn.max')}</a>
@@ -1237,7 +1241,7 @@ const CrashGame = () => {
                                 <div className='row gx-2 order-1 order-md-0'>
                                   <div className='col-6 col-sm-7 mb-2'>
                                     <label className='form-label'>{t('inputField.cashoutAt')}</label>
-                                    <div className='input-group'>
+                                    <div className=''>
                                       <Tooltip
                                         placement='top'
                                         visible={targetPayoutFocus && (!targetPayout || targetPayout < MIN_PAYOUT.CRASH)}
@@ -1254,7 +1258,7 @@ const CrashGame = () => {
                                           type='number'
                                           disabled={disableInput}
                                           placeholder={t('inputField.cashoutAt')}
-                                          className={`form-control ${(!targetPayout || targetPayout < MIN_PAYOUT.CRASH) ? 'is-invalid' : ''}`}
+                                          className={`gameInput ${(!targetPayout || targetPayout < MIN_PAYOUT.CRASH) ? 'is-invalid' : ''}`}
                                           aria-describedby='button-addon1'
                                           value={targetPayout}
                                           onChange={handleTargetPayoutChange}
@@ -1270,7 +1274,7 @@ const CrashGame = () => {
                                       <button
                                         onClick={() => { setTargetPayout(value => value ? (+value + 1) : 1) }}
                                         type='button'
-                                        className='btn bet-amount-btn py-0 input-group-text'
+                                        className='btn bet-amount-btn py-0 -text'
                                         disabled={disableInput}
                                       >
                                         <i className='fa fa-chevron-up small' aria-hidden='true' />
@@ -1279,7 +1283,7 @@ const CrashGame = () => {
                                         disabled={!targetPayout || targetPayout <= 1.1 || disableInput}
                                         onClick={() => { setTargetPayout(value => value - 1) }}
                                         type='button'
-                                        className='btn bet-amount-btn py-0 input-group-text'
+                                        className='btn bet-amount-btn py-0 -text'
                                       >
                                         <i className='fa fa-chevron-down small' aria-hidden='true' />
                                       </button>
@@ -1302,7 +1306,7 @@ const CrashGame = () => {
                                         aria-label='Username'
                                         type='number'
                                         disabled={disableInput}
-                                        className={`form-control ${(rollOverCount >= 0) ? '' : 'is-invalid'}`} // TO ADD PERCENTAGE ICON ADD THE FOLLOWING CLASS "percentage-icon"
+                                        className={`gameInput ${(rollOverCount >= 0) ? '' : 'is-invalid'}`} // TO ADD PERCENTAGE ICON ADD THE FOLLOWING CLASS "percentage-icon"
                                         placeholder='0'
                                         min={0}
                                         aria-describedby='button-addon1'
@@ -1323,11 +1327,11 @@ const CrashGame = () => {
                                 </div>
                                 <div className='mb-2 order-1 order-md-0'>
                                   <label className='form-label'>{t('inputField.onWin')}</label>
-                                  <div className='input-group'>
+                                  <div className=''>
                                     <button
                                       type='button'
                                       disabled={disableInput}
-                                      className={`btn bet-amount-btn input-group-text ${!resetOnWin ? 'active' : ''}`}
+                                      className={`btn bet-amount-btn -text ${!resetOnWin ? 'active' : ''}`}
                                       onClick={() => {
                                         setIncreasedByOnWin(0)
                                         setResetOnWin(false)
@@ -1338,7 +1342,7 @@ const CrashGame = () => {
                                     <button
                                       type='button'
                                       disabled={disableInput}
-                                      className={`btn bet-amount-btn input-group-text ${resetOnWin ? 'active' : ''}`}
+                                      className={`btn bet-amount-btn -text ${resetOnWin ? 'active' : ''}`}
                                       onClick={() => {
                                         setResetOnWin(true)
                                       }}
@@ -1349,7 +1353,7 @@ const CrashGame = () => {
                                       id='betAmountInput'
                                       aria-label='Username'
                                       type='number'
-                                      className='form-control percentage-icon'
+                                      className='gameInput percentage-icon'
                                       placeholder='0'
                                       aria-describedby='button-addon1'
                                       min={0}
@@ -1364,11 +1368,11 @@ const CrashGame = () => {
                                 </div>
                                 <div className='mb-2 order-1 order-md-0'>
                                   <label className='form-label'>{t('inputField.onLoss')}</label>
-                                  <div className='input-group'>
+                                  <div className=''>
                                     <button
                                       type='button'
                                       disabled={disableInput}
-                                      className={`btn bet-amount-btn input-group-text ${!resetOnLoss ? 'active' : ''}`}
+                                      className={`btn bet-amount-btn -text ${!resetOnLoss ? 'active' : ''}`}
                                       onClick={() => {
                                         setIncreasedByOnLoss(0)
                                         setResetOnLoss(false)
@@ -1378,7 +1382,7 @@ const CrashGame = () => {
                                     <button
                                       type='button'
                                       disabled={disableInput}
-                                      className={`btn bet-amount-btn input-group-text ${resetOnLoss ? 'active' : ''}`}
+                                      className={`btn bet-amount-btn -text ${resetOnLoss ? 'active' : ''}`}
                                       onClick={() => {
                                         setResetOnLoss(true)
                                       }}
@@ -1388,7 +1392,7 @@ const CrashGame = () => {
                                       id='betAmountInput'
                                       aria-label='Username'
                                       type='number'
-                                      className='form-control percentage-icon'
+                                      className='gameInput percentage-icon'
                                       placeholder='0'
                                       min={0}
                                       aria-describedby='button-addon1'
@@ -1403,7 +1407,7 @@ const CrashGame = () => {
                                 </div>
                                 <div className='mb-2 order-1 order-md-0'>
                                   <label className='form-label small mb-1'>{t('inputField.stopOnProfit')}</label>
-                                  <div className='input-group'>
+                                  <div className=''>
                                     <input
                                       type='number'
                                       disabled={disableInput}
@@ -1411,8 +1415,6 @@ const CrashGame = () => {
                                       id='stop_profit'
                                       placeholder='0.00000'
                                       min={0}
-                                      className='form-control input-coin'
-                                      style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
                                       value={autoBetStopAmountOnProfit}
                                       onChange={(e) => setAutoBetStopAmountOnProfit(e?.target?.value)}
                                     />
@@ -1423,7 +1425,7 @@ const CrashGame = () => {
                                 </div>
                                 <div className='mb-2 order-1 order-md-0'>
                                   <label className='form-label small mb-1'>{t('inputField.stopOnLoss')}</label>
-                                  <div className='input-group'>
+                                  <div className=''>
                                     <input
                                       type='number'
                                       disabled={disableInput}
@@ -1431,8 +1433,6 @@ const CrashGame = () => {
                                       id='stop_profit'
                                       placeholder='0.00000'
                                       min={0}
-                                      className='form-control input-coin'
-                                      style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
                                       value={autoBetStopAmountOnLoss}
                                       onChange={(e) => setAutoBetStopAmountOnLoss(e?.target?.value)}
                                     />
@@ -1442,7 +1442,7 @@ const CrashGame = () => {
                                   </div>
                                 </div>
                               </>
-                              )
+                            )
                             : (
                               <div className='auto-leaderboard-tab order-1 order-md-0'>
                                 <CrashGamePlacedBets
@@ -1455,12 +1455,12 @@ const CrashGame = () => {
                                 />
                                 <div className='my-2'>
                                   <label className='form-label'>{t('inputField.netGain')}</label>
-                                  <div className='input-group'>
+                                  <div className=''>
                                     <input
                                       id='netGain'
                                       aria-label='Username'
                                       type='number'
-                                      className='form-control percentage-icon light-input input-coin'
+                                      className='gameInput percentage-icon light-input input-coin'
                                       style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
                                       placeholder='0'
                                       value={getNetGainValue}
@@ -1471,7 +1471,7 @@ const CrashGame = () => {
                                   </div>
                                 </div>
                               </div>
-                              )}
+                            )}
                           <div className='order-0 order-md-2'>
                             {/* <button className="btn mainBtn w-100">Place A Bet</button> */}
                             <CrashGameButton

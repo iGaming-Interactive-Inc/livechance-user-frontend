@@ -698,7 +698,7 @@ const BlackjackGame = () => {
                     <div className='col-sm-12 main-column'>
                       <label className='form-label game-input-heading'>{t('input.amount')}</label>
                       <div className='input-group'>
-                        <input type='number' className='form-control input-coin' style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }} value={betAmount} onChange={handleBetAmountChange} disabled={gameOn} />
+                        <input type='number' value={betAmount} onChange={handleBetAmountChange} disabled={gameOn} />
                         <span className={`addon addon-right addon-double cursor-pointer ${isMaxBtnEnable ? 'addon-max' : ''}`}>
                           <button type='button' className='input-btn' onClick={halfBetAmount} disabled={gameOn}>
                             <span className='text'>{t('input.half')}</span>

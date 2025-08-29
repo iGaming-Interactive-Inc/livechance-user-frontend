@@ -560,38 +560,38 @@ const RouletteGame = (props) => {
           )} ${t('notAchieved')}`
         )
       } else
-      if (autoBetCounter >= 0) {
-        setAutoBetPlaced(true)
-        if (autoBetCounter === 0) setAutoBetStart(prev => prev + 1)
-        try {
-          const payload = {
-            betDetails,
-            clientSeed,
-            currencyId: selectedWallet?.currency?.id
+        if (autoBetCounter >= 0) {
+          setAutoBetPlaced(true)
+          if (autoBetCounter === 0) setAutoBetStart(prev => prev + 1)
+          try {
+            const payload = {
+              betDetails,
+              clientSeed,
+              currencyId: selectedWallet?.currency?.id
+            }
+            const isAutoBet = true
+            const res = await dispatch(placedBetRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet, startBetAudio }))
+            if (res?.payload?.result && autoBetCounter !== 0) setAutoBetCounter(prev => prev - 1)
+            if (res?.payload?.result) {
+              setIsGameRunning(true)
+              //   const { winningAmount, betAmount } = res?.payload || {}
+              //   const netGain = parseFloat(winningAmount) - parseFloat(betAmount)
+              //   console.log('netGain', winningAmount, betAmount, netGain)
+              //   setCurrentRoundWinLoss(prev => {
+              //     const currentWinLoss = {...prev}
+              //     if (netGain > 0) currentWinLoss.win += netGain
+              //     else currentWinLoss.loss += (netGain * -1)
+              //     return currentWinLoss
+              //   })
+            }
+          } catch (e) {
+            startBetAudio.stop()
+            setAutoBetCounter(0)
+            setAutoBetPlaced(false)
+            setAutoBetStart(0)
+            setIsGameRunning(false)
           }
-          const isAutoBet = true
-          const res = await dispatch(placedBetRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet, startBetAudio }))
-          if (res?.payload?.result && autoBetCounter !== 0) setAutoBetCounter(prev => prev - 1)
-          if (res?.payload?.result) {
-            setIsGameRunning(true)
-            //   const { winningAmount, betAmount } = res?.payload || {}
-            //   const netGain = parseFloat(winningAmount) - parseFloat(betAmount)
-            //   console.log('netGain', winningAmount, betAmount, netGain)
-            //   setCurrentRoundWinLoss(prev => {
-            //     const currentWinLoss = {...prev}
-            //     if (netGain > 0) currentWinLoss.win += netGain
-            //     else currentWinLoss.loss += (netGain * -1)
-            //     return currentWinLoss
-            //   })
-          }
-        } catch (e) {
-          startBetAudio.stop()
-          setAutoBetCounter(0)
-          setAutoBetPlaced(false)
-          setAutoBetStart(0)
-          setIsGameRunning(false)
         }
-      }
       // }
     }
   }
@@ -717,16 +717,11 @@ const RouletteGame = (props) => {
                           <div className='input-group'>
                             <input
                               type='number'
-                              className='form-control input-coin'
-                              style={{ '--input-coin-img': 'url(\'/assets/images/chipcoin.png\')' }}
                               disabled
                               placeholder='0.00'
                               value={betAmount}
                               onChange={handleBetAmountChange}
                             />
-                            {/* <span className='icon' style={{ right: '6.9rem' }}>
-                              <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
-                            </span> */}
                             <span className='addon addon-right addon-double cursor-pointer'>
                               <button
                                 type='button'
@@ -758,7 +753,7 @@ const RouletteGame = (props) => {
                               >
                                 {t('labels.play')}
                               </button>
-                              )
+                            )
                             : <button type='button' className='btn optional-btn-color w-100 play-btn' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('labels.play')}</button>}
                         </div>
                       </div>
@@ -792,8 +787,6 @@ const RouletteGame = (props) => {
                           <div className='input-group'>
                             <input
                               type='number'
-                              className='form-control input-coin'
-                              style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
                               disabled
                               placeholder='0.00'
                               value={betAmount}
@@ -841,7 +834,7 @@ const RouletteGame = (props) => {
                             <label className='input-group-text py-0 pe-0 ps-1' id='basic-addon01'>
                               <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onWinEnable ? '' : 'active'}`} disabled={!autoBetIncrementConditions?.onWinEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onWin')}>{t('labels.reset')}</button>
                               <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onWinEnable ? 'active' : ''}`} disabled={autoBetIncrementConditions?.onWinEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onWin')}>{t('labels.increaseBy')}</button>
-                              <input type='number' className='form-control pe-4' placeholder='0' aria-label='Username' aria-describedby='basic-addon01' value={autoBetConditions?.onWin} onChange={(e) => handleAutoBetConditionChange(e, 'onWin')} disabled={!autoBetIncrementConditions?.onWinEnable} />
+                              <input type='number' className='pe-4' placeholder='0' aria-label='Username' aria-describedby='basic-addon01' value={autoBetConditions?.onWin} onChange={(e) => handleAutoBetConditionChange(e, 'onWin')} disabled={!autoBetIncrementConditions?.onWinEnable} />
                               <span className='icon' style={{ right: '-0.25rem' }}>%</span>
                             </label>
                           </div>
@@ -852,7 +845,7 @@ const RouletteGame = (props) => {
                             <label className='input-group-text py-0 pe-0 ps-1' id='basic-addon02'>
                               <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onLossEnable ? '' : 'active'}`} disabled={!autoBetIncrementConditions?.onLossEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onLoss')}>{t('labels.reset')}</button>
                               <button type='button' className={`input-addon-btn py-1 px-2 me-1 ${autoBetIncrementConditions?.onLossEnable ? 'active' : ''}`} disabled={autoBetIncrementConditions?.onLossEnable} onClick={(e) => handleAutoBetIncrementIncrement(e, 'onLoss')}>{t('labels.increaseBy')}</button>
-                              <input type='number' className='form-control pe-4' placeholder='0' aria-label='Username' aria-describedby='basic-addon02' value={autoBetConditions?.onLoss} onChange={(e) => handleAutoBetConditionChange(e, 'onLoss')} disabled={!autoBetIncrementConditions?.onLossEnable} />
+                              <input type='number' className='pe-4' placeholder='0' aria-label='Username' aria-describedby='basic-addon02' value={autoBetConditions?.onLoss} onChange={(e) => handleAutoBetConditionChange(e, 'onLoss')} disabled={!autoBetIncrementConditions?.onLossEnable} />
                               <span className='icon' style={{ right: '-0.25rem' }}>%</span>
                             </label>
                           </div>
@@ -860,48 +853,40 @@ const RouletteGame = (props) => {
                         <div className='col-sm-12 main-column order-2 order-lg-1'>
                           <div className='d-flex justify-content-between'>
                             <label className='form-label'>{t('labels.stopOnProfit')}</label>
-                            {/* <label className='form-label'><small>$0.00</small></label> */}
                           </div>
                           <div className='input-group'>
-                            <input type='number' className='form-control input-coin' style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }} value={autoBetConditions?.stopOnProfit} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnProfit')} />
-                            {/* <span className='icon' style={{ right: '0.75rem' }}>
-                              <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
-                            </span> */}
+                            <input type='number' value={autoBetConditions?.stopOnProfit} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnProfit')} />
                           </div>
                         </div>
                         <div className='col-sm-12 main-column order-2 order-lg-1'>
                           <div className='d-flex justify-content-between'>
                             <label className='form-label'>{t('labels.stopOnLoss')}</label>
-                            {/* <label className='form-label'><small>$0.00</small></label> */}
                           </div>
                           <div className='input-group'>
-                            <input type='number' className='form-control input-coin' style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }} value={autoBetConditions?.stopOnLoss} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnLoss')} />
-                            {/* <span className='icon' style={{ right: '0.75rem' }}>
-                              <img src={`/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' />
-                            </span> */}
+                            <input type='number' value={autoBetConditions?.stopOnLoss} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnLoss')} />
                           </div>
                         </div>
                         <div className='col-sm-12 main-column order-1 order-lg-2'>
                           {token
                             ? autoBetPlaced
-                                ? (
-                                  <button
-                                    className='btn optional-btn-color w-100 play-btn'
-                                    onClick={cancelAutoBetHandler}
-                                  >
-                                    {t('labels.stopAutoBet')}
-                                    {/* Cancel ({autoBetCounter} Bet(s)) */}
-                                  </button>
-                                  )
-                                : (
-                                  <button
-                                    disabled={betLock || !betAmount}
-                                    className='btn optional-btn-color w-100 play-btn'
-                                    onClick={handleAutoBetPlace}
-                                  >
-                                    {t('labels.startAutoBet')}
-                                  </button>
-                                  )
+                              ? (
+                                <button
+                                  className='btn optional-btn-color w-100 play-btn'
+                                  onClick={cancelAutoBetHandler}
+                                >
+                                  {t('labels.stopAutoBet')}
+                                  {/* Cancel ({autoBetCounter} Bet(s)) */}
+                                </button>
+                              )
+                              : (
+                                <button
+                                  disabled={betLock || !betAmount}
+                                  className='btn optional-btn-color w-100 play-btn'
+                                  onClick={handleAutoBetPlace}
+                                >
+                                  {t('labels.startAutoBet')}
+                                </button>
+                              )
                             : <button type='button' className='btn optional-btn-color w-100 play-btn' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('labels.play')}</button>}
                         </div>
                       </div>
