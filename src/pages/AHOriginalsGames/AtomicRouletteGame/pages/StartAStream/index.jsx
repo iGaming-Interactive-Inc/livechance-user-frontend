@@ -8,7 +8,7 @@ import TimeSpin from '../../common-components/CustomTimeSpin'
 
 import { useUtcTime } from '../../game-helper/useUtcTime'
 import { formatStreamStartTime, getTotalStreamDuration } from '../../utils/common-functions'
-import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, STREAM_OPTIONS, STREAM_RATINGS } from '../../utils/constants'
+import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, DEFAULT_ENTRY_FEES_OPTIONS, STREAM_OPTIONS, STREAM_RATINGS } from '../../utils/constants'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
 import useStartAStreamController from './useStartAStreamController'
 
@@ -64,7 +64,11 @@ const StartAStream = () => {
     setSetupNextError,
     agreementError,
     setAgreementError,
-    hostAllRoundDetails
+    hostAllRoundDetails,
+    defaultEntryFees,
+    setDefaultEntryFees,
+    defaultEntryFeesError,
+    setDefaultEntryFeesError
   } = useStartAStreamController()
 
   const videoConstraints = {
@@ -107,17 +111,17 @@ const StartAStream = () => {
                 <div className='d-flex justify-content-between align-items-center w-100 host-video'>
                   {cameraOn
                     ? (<Webcam
-                      width='100%'
-                      height='100%'
-                      audio={false}
-                      videoConstraints={videoConstraints}
-                      mirrored
-                    />)
+                        width='100%'
+                        height='100%'
+                        audio={false}
+                        videoConstraints={videoConstraints}
+                        mirrored
+                       />)
                     : (
                       <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
                         <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '10%' }} />
                       </div>
-                    )}
+                      )}
                   <div className='d-flex justify-content-between host-footer align-items-center'>
                     <div className='w-100'>
                       <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
@@ -418,16 +422,16 @@ const StartAStream = () => {
 
                 <div>
                   <CustomSelect
-                    options={DEFAULT_BETS_OPTIONS}
+                    options={DEFAULT_ENTRY_FEES_OPTIONS}
                     placeholder='Select'
-                    value={DEFAULT_BETS_OPTIONS.find(obj => obj.label === defaultBet?.label)}
-                    defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.label === defaultBet?.label)}
+                    value={DEFAULT_ENTRY_FEES_OPTIONS.find(obj => obj.label === defaultEntryFees?.label)}
+                    defaultValue={DEFAULT_ENTRY_FEES_OPTIONS.find(obj => obj.label === defaultEntryFees?.label)}
                     onChange={(e) => {
-                      setDefaultBet(e)
-                      setDefaultBetError('')
+                      setDefaultEntryFees(e)
+                      setDefaultEntryFeesError('')
                     }}
                   />
-                  {defaultBetError && <span className='error-message text-danger fs-large'>{defaultBetError}</span>}
+                  {defaultEntryFeesError && <span className='error-message text-danger fs-large'>{defaultEntryFeesError}</span>}
                 </div>
               </div>
 
@@ -450,15 +454,15 @@ const StartAStream = () => {
                       )}
                       {
                         !image &&
-                        <button>
-                          Upload
-                        </button>
+                          <button>
+                            Upload
+                          </button>
                       }
                       {
                         image &&
-                        <button onClick={handleRemovePoster}>
-                          Remove
-                        </button>
+                          <button onClick={handleRemovePoster}>
+                            Remove
+                          </button>
                       }
                     </div>
                     <p>

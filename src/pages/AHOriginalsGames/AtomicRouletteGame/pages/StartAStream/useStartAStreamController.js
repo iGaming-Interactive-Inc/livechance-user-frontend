@@ -35,6 +35,9 @@ const useStartAStreamController = () => {
   const [lobbyPassword, setLobbyPassword] = useState('')
   const [defaultBet, setDefaultBet] = useState('')
   const [defaultBetAmount, setDefaultBetAmount] = useState('')
+  const [defaultEntryFees, setDefaultEntryFees] = useState('')
+  const [defaultEntryFeesError, setDefaultEntryFeesError] = useState('')
+
   const [micOn, setMicOn] = useState(true)
   const [cameraOn, setCameraOn] = useState(true)
   const [saveSetupForNextTime, setSaveSetupForNextTime] = useState(false)
@@ -331,7 +334,11 @@ const useStartAStreamController = () => {
     setSetupNextError,
     agreementError,
     setAgreementError,
-    hostAllRoundDetails
+    hostAllRoundDetails,
+    defaultEntryFees,
+    setDefaultEntryFees,
+    defaultEntryFeesError,
+    setDefaultEntryFeesError
   }
 }
 

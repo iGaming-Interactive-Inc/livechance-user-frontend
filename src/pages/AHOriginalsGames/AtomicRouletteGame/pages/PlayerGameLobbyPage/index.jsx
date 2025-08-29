@@ -15,7 +15,6 @@ import TimeSpin from '../../common-components/CustomTimeSpin'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import { setDefaultBetDetailsForPlayers, setMp4Setting } from '../../utils/sessionStorage'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
-import { CupIcon } from '../../../../../icons'
 
 // The default values of the host streaming lobby will be stored in the session storage
 const PlayerGameLobbyPage = () => {
@@ -98,7 +97,6 @@ const PlayerGameLobbyPage = () => {
                 Joining lobby:
               </small>
 
-
             </div>
 
             <div className='hostname-wrapper d-flex justify-content-between align-items-center'>
@@ -129,7 +127,7 @@ const PlayerGameLobbyPage = () => {
                   Cost to enter:
                 </label>
                 <button className='border-0 d-flex align-items-center'>
-                  <img src="/assets/images/coin-1.svg" />
+                  <img src='/assets/images/coin-1.svg' />
                   20
                 </button>
               </div>
@@ -141,7 +139,6 @@ const PlayerGameLobbyPage = () => {
               Lobby  details
               {/* {state?.description} */}
             </h3>
-
 
             <div className='d-flex justify-content-between align-items-center mb-2'>
               <label>

@@ -51,6 +51,15 @@ export const DEFAULT_BETS_AMOUNT_OPTIONS = [
   { id: uuidv4(), value: '20', label: '20' },
   { id: uuidv4(), value: '25', label: '25' }
 ]
+export const DEFAULT_ENTRY_FEES_OPTIONS = [
+  { id: uuidv4(), value: '1', label: '1' },
+  { id: uuidv4(), value: '5', label: '5' },
+  { id: uuidv4(), value: '10', label: '10' },
+  { id: uuidv4(), value: '50', label: '50' },
+  { id: uuidv4(), value: '100', label: '100' },
+  { id: uuidv4(), value: '500', label: '500' },
+  { id: uuidv4(), value: '1000', label: '1K' }
+]
 
 export const userItems = [
   {
@@ -114,8 +123,8 @@ export const MANUAL_AUTO_BET = [
 ]
 
 export const STREAM_OPTIONS = [
-  { label: 'Public', value: 'public' }
-  // { label: 'Private', value: 'private' }
+  { label: 'Public', value: 'public' },
+  { label: 'Private', value: 'private' }
 ]
 
 export const MAX_AUTO_BET_LIMIT_WITHOUT_INPUT = 50

@@ -375,7 +375,7 @@ video {
       }
 
       .endstream {
-        margin-top: -26px;
+        // margin-top: -26px;
         z-index: 9;
 
         .common-button {
@@ -460,7 +460,7 @@ video {
         align-items: center;
         color: #fff;
         border-radius: 0.5rem;
-        height: 28.125rem;
+        height: 32rem;
 
 
         @media screen and (max-width: 767.98px) {
