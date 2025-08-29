@@ -72,7 +72,8 @@ const StreamerGamePage = () => {
     numberOfBets,
     setNumberOfBets,
     handleRecentRoundBets,
-    loadPixiDivRef
+    loadPixiDivRef,
+    showOlderWins
   } = useAtomicRouletteHooks()
 
   const history = useHistory()
@@ -137,26 +138,12 @@ const StreamerGamePage = () => {
                         </li>
                       )
                       )}
-                      <li className=' h-auto'>
-                        26
-                        <span className='circle' />
-                      </li>
-                      <li className=' h-auto'>
-                        26
-                        <span className='circle' />
-                      </li>
-                      <li className=' h-auto'>
-                        26
-                        <span className='circle' />
-                      </li>
-                      <li className=' h-auto'>
-                        26
-                        <span className='circle' />
-                      </li>
-                      <li className=' h-auto'>
-                        26
-                        <span className='circle' />
-                      </li>
+                      {showOlderWins?.map((item, index) => (
+                        <li key={index} className='h-auto '>
+                          {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                          <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}-bg `} />
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>

@@ -99,7 +99,7 @@ const AtomicRouletteTable = ({
               {rouletteResult?.winningNumber}
             </p>
             <p className='multiplier'>
-              {rouletteResult?.winningAmount / rouletteResult?.betAmount} <span>X</span>
+              {(rouletteResult?.winningAmount / rouletteResult?.betAmount).toFixed(2)} <span>X</span>
             </p>
             <p className='divider' />
             <p className='chip-score'>

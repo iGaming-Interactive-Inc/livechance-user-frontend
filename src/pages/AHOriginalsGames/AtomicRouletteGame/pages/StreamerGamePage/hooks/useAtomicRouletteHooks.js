@@ -43,6 +43,7 @@ const useAtomicRouletteHooks = () => {
   const { betLock, recentRoundResults, atomicRouletteTopWins } = useSelector((state) => state.atomicRouletteGame)
 
   const displayResult = recentRoundResults.slice(-3).reverse()
+  const showOlderWins = recentRoundResults.length > 3 ? recentRoundResults.slice(-9, -3).reverse() : []
 
   const currentGameId = '5'
 
@@ -589,7 +590,8 @@ const useAtomicRouletteHooks = () => {
     setNumberOfBets,
     handleRecentRoundBets,
     loadPixiDivRef,
-    roundResult
+    roundResult,
+    showOlderWins
   }
 }
 
