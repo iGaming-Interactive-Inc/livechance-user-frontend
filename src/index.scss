@@ -907,6 +907,20 @@ body.home-wrap-styles {
   }
 }
 
-.rules-modal-content {
-  padding: 1rem;
+.modal-dialog {
+  &.rules-modal-dialog {
+    max-width: 750px;
+  }
+
+  .logo-parent {
+    margin-bottom: 1rem;
+  }
+
+  .modal-body {
+    padding: 2rem !important;
+  }
+
+  .btn-close.button-close {
+    display: none;
+  }
 }

@@ -411,7 +411,6 @@ video {
               height: 10px;
               width: 10px;
               border-radius: 100%;
-              background-color: rgba(15, 31, 91, 1);
               margin-left: 4px;
             }
 
@@ -428,6 +427,18 @@ video {
             &.blue {
               border: 1px solid rgba(217, 238, 253, 0.1);
               background: rgba(15, 31, 91, 1);
+            }
+
+            span.red {
+              background: rgba(225, 68, 105, 1);
+            }
+
+            span.blue {
+              background: rgba(15, 31, 91, 1);
+            }
+
+            span.green {
+              background: rgba(87, 199, 133, 1);
             }
 
             &.green {
