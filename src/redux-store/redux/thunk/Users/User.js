@@ -431,7 +431,7 @@ export const createPartner = createAsyncThunk('user/partner-program', async ({ p
 export const togglePrimaryWallet = createAsyncThunk('user/toggle-primary-wallet', async ({ payload, addToast }, thunkApi) => {
   try {
     const res = await togglePrimaryWalletService(payload)
-    addToast({ message: 'Primary wallet changed successfully!', appearance: 'success' })
+    // addToast({ message: 'Primary wallet changed successfully!', appearance: 'success' })
     return res
   } catch (error) {
     addToast({ message: error[0].description, appearance: 'error' })

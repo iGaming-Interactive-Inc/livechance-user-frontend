@@ -8,11 +8,12 @@ import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 import { setSelectedWallet } from '../../redux-store/redux-slices/Users/user'
 import { getAllCurrency } from '../../redux-store/redux/thunk/gameSetting'
 import { fetchUserInformation, togglePrimaryWallet } from '../../redux-store/redux/thunk/Users/User'
-import { getAmountByCurrencyCode, getWalletById } from '../../utils/common-functions'
+import { formatWalletAmount, getAmountByCurrencyCode, getWalletById } from '../../utils/common-functions'
 import { setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import { CURRENCY_CODE } from '../../utils/constants'
 import { useToast } from '../CustomAddToast'
 import './CurrencyDropdown.scss'
+import { isMobile } from 'react-device-detect'
 
 const CurrencyDropdown = (props) => {
   const { addToast } = useToast()
@@ -73,7 +74,7 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(1)}
             >
-              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2) : 0.00}
+              {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : 0.00}
               <div className='icon-bg'>
                 <ChipsIcon />
               </div>
@@ -82,7 +83,7 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(2)}
             >
-              {user?.wallets ? getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2) : 0.00}
+              {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : 0.00}
               <div className='icon-bg2'>
                 <NoteIcon />
               </div>

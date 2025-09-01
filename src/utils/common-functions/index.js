@@ -40,3 +40,13 @@ export const getCurrentSelectedCurrencyIcon = () => {
   const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
   return currentSelectedCurrency === 1 ? <ChipsIcon /> : <NoteIcon />
 }
+
+export const formatWalletAmount = (amount) => {
+  if (amount >= 1000000) {
+    return (amount / 1000000).toFixed(1).replace(/\.0$/, '') + 'M'
+  }
+  if (amount >= 1000) {
+    return (amount / 1000).toFixed(1).replace(/\.0$/, '') + 'K'
+  }
+  return amount.toString()
+}

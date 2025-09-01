@@ -52,13 +52,13 @@ export const DEFAULT_BETS_AMOUNT_OPTIONS = [
   { id: uuidv4(), value: '25', label: '25' }
 ]
 export const DEFAULT_ENTRY_FEES_OPTIONS = [
-  { id: uuidv4(), value: '1', label: '1' },
-  { id: uuidv4(), value: '5', label: '5' },
-  { id: uuidv4(), value: '10', label: '10' },
-  { id: uuidv4(), value: '50', label: '50' },
-  { id: uuidv4(), value: '100', label: '100' },
-  { id: uuidv4(), value: '500', label: '500' },
-  { id: uuidv4(), value: '1000', label: '1K' }
+  { id: uuidv4(), value: 'free', label: 'Free' },
+  { id: uuidv4(), value: '1000', label: '1K' },
+  { id: uuidv4(), value: '2000', label: '2K' },
+  { id: uuidv4(), value: '3000', label: '3K' },
+  { id: uuidv4(), value: '5000', label: '5K' },
+  { id: uuidv4(), value: '10000', label: '10K' },
+  { id: uuidv4(), value: '20000', label: '20K' }
 ]
 
 export const userItems = [

@@ -11,7 +11,6 @@ import {
   BlackJackIcon,
   BlogIcon,
   CloseIcon,
-  CloseXIcon,
   CollapseMenuIcon,
   FavoritesIcon,
   FeedbackIcon,
@@ -122,7 +121,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
       {/* NEW SIDEBAR DESIGN START */}
       <div className={`sidebar
         ${isToggled ? 'sidebar-open-bg' : 'sidebar-close-bg'}
-         ${!isAsideOpen ? 'mob-sidebar-open-bg' : 'mob-sidebar-close-bg'}`}
+         ${isAsideOpen ? 'mob-sidebar-open-bg' : 'mob-sidebar-close-bg'}`}
       >
         <aside ref={sliderRef}>
           <div className='sidenav-warp'>
@@ -388,23 +387,22 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center list-unstyled'>
           <li className='nav-item text-center' onClick={() => setIsAsideOpen(!isAsideOpen)}>
             {
-              isAsideOpen ?
-                (
+              !isAsideOpen
+                ? (
                   <div>
                     <p className='m-0'>
-                      <MenuIcon className='me-2' /> Open Menu
+                      <MenuIcon className='me-2 color-change' /> Open Menu
                     </p>
                   </div>
-                )
-                :
-                (
+                  )
+                : (
                   <div>
                     <CloseIcon className='mb-2 color-change' />
                     <p className='m-0'>
                       Close Menu
                     </p>
                   </div>
-                )
+                  )
             }
 
           </li>

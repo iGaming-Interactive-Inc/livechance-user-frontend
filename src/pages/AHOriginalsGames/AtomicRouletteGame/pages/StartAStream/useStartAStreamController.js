@@ -36,7 +36,6 @@ const useStartAStreamController = () => {
   const [defaultBet, setDefaultBet] = useState('')
   const [defaultBetAmount, setDefaultBetAmount] = useState('')
   const [defaultEntryFees, setDefaultEntryFees] = useState('')
-  const [defaultEntryFeesError, setDefaultEntryFeesError] = useState('')
 
   const [micOn, setMicOn] = useState(true)
   const [cameraOn, setCameraOn] = useState(true)
@@ -48,6 +47,7 @@ const useStartAStreamController = () => {
   const [lobbyNameError, setLobbyNameError] = useState('')
   const [lobbyPasswordError, setLobbyPasswordError] = useState('')
   const [lobbyDescriptionError, setLobbyDescriptionError] = useState('')
+  const [defaultEntryFeesError, setDefaultEntryFeesError] = useState('')
   const [setupNextError, setSetupNextError] = useState('')
   const [agreementError, setAgreementError] = useState('')
 
@@ -65,7 +65,8 @@ const useStartAStreamController = () => {
     meetingId: meetingId,
     name: lobbyName,
     description: lobbyDescription,
-    ...(lobbyPassword && { lobbyPassword: lobbyPassword }),
+    ...(lobbyPassword && { password: lobbyPassword }),
+    ...(defaultEntryFees && { entryFees: defaultEntryFees?.value }),
     ratingId: ratingTab
   }
 
@@ -171,7 +172,8 @@ const useStartAStreamController = () => {
       cameraOn: cameraOn,
       saveSetupForNextTime: saveSetupForNextTime,
       agreement: agreement,
-      userId: user?.id
+      userId: user?.id,
+      defaultEntryFees: defaultEntryFees
     }
     setDefaultBetDetailsForStreamer(defaultSettings)
     if (saveSetupForNextTime) {
@@ -223,7 +225,6 @@ const useStartAStreamController = () => {
   const handlePublishStream = async () => {
     if (handleValidate()) {
       handleSetDefaultBetStates()
-
       dispatch(hostPublishStream(publishStreamParams))
 
       const location = {
