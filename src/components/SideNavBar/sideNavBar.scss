@@ -132,45 +132,6 @@
       margin-bottom: 12px;
       overflow: hidden;
 
-      &.custom-game-list {
-        position: relative;
-
-        &:after {
-          position: absolute;
-          content: "";
-          height: 100%;
-          width: 100%;
-          border-radius: 100%;
-          top: 0;
-          right: -140px;
-          background: #00E0EA;
-          filter: blur(71px);
-          overflow: hidden;
-        }
-      }
-
-      .vertical-text {
-        transform: rotate(-90deg);
-        transform-origin: right center;
-        font-size: 24px;
-        font-weight: bold;
-        top: 20px;
-        left: -20px;
-        margin: 0;
-        text-align: center;
-        width: 100%;
-        height: fit-content;
-        position: absolute;
-        font-weight: 500;
-        font-size: 24px;
-        line-height: 24px;
-        letter-spacing: 0%;
-        text-align: center;
-        text-transform: uppercase;
-        color: #002142;
-        z-index: 9999;
-      }
-
       .list-item {
         display: flex;
         align-items: center;

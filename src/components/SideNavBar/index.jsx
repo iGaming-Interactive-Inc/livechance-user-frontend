@@ -282,9 +282,6 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   </span>
                   <span className='text'>{t('sideNavBar.casinoTabsList.baccarat')}</span>
                 </NavLink>
-                <p className='vertical-text'>
-                  Originals
-                </p>
               </div>
 
               <div className='sub-list'>

@@ -409,7 +409,7 @@ body {
   width: 100%;
   height: 3rem;
   background-color: var(--inputBg);
-  border: 1px solid var(--inputBorder);
+  border: 1px solid var(--inputFocusBorder);
   padding: 0.75rem 1rem;
   border-radius: 0.5rem !important;
   -webkit-border-radius: 0.5rem;
@@ -425,7 +425,7 @@ body {
 
   &:focus {
     background-color: var(--inputBg);
-    border-color: var(--inputBorder);
+    border-color: var(--inputFocusBorder);
     box-shadow: none;
     color: var(--inputColor);
     outline: 0;
@@ -839,7 +839,7 @@ select {
         &:nth-child(odd) {
           td {
             background-color: #012040;
-            border-left: 5px solid rgba(0,0,0,0.1);
+            border-left: 5px solid rgba(0, 0, 0, 0.1);
           }
         }
       }
@@ -905,21 +905,6 @@ select {
 
     .modal-body {
       border: 0;
-
-      &::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background-color: rgba(var(--primaryColor), 0.5);
-        border: 1px solid var(--primaryColor);
-        border-radius: 10px;
-      }
-
-      &::-webkit-scrollbar-track {
-        background: var(--mainColor);
-      }
 
       .or-text {
         width: 100%;

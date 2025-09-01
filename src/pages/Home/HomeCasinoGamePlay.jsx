@@ -126,7 +126,7 @@ const HomeCasinoGamePlay = () => {
 
   return (
     <section className='custom-wrapper'>
-      <div className='game-section blackjack-section'>
+      <div className='game-section blackjack-section mt-4'>
         <div className={`${!isTheatreMode ? 'shrink-container' : ''}`}>
           <div className='game-wrap overflow-visible'>
             <div className='casino-iframe-container'>
