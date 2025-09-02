@@ -48,6 +48,7 @@ import Bonus from '../Bonus'
 import { useToast } from '../CustomAddToast'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
+import { isMobile } from 'react-device-detect'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
@@ -248,9 +249,11 @@ const Header = (props) => {
           <div className='d-flex justify-content-start align-items-center flex-1'>
             <NavLink to={ROUTE_PATHS.HOME} onClick={handleLogoClick} className='header-logo'>
               <img src='/assets/images/logo/logo.svg' className='img-fluid d-none mx-auto d-sm-block' alt='Brand-logo' />
-              {token
-                ? (<img src='/assets/images/logo/logo-icon.svg' className='img-fluid mx-auto d-block d-sm-none' alt='Brand-logo' style={{ maxWidth: '50px' }} />)
-                : (<img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-sm-block' alt='Brand-logo' />)}
+              {isMobile &&
+                (token
+                  ? (<img src='/assets/images/logo/logo-icon.svg' className='img-fluid mx-auto d-block d-sm-none' alt='Brand-logo' style={{ maxWidth: '50px' }} />)
+                  : (<img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-sm-block' alt='Brand-logo' />))
+              }
             </NavLink>
           </div>
           {!!token && !isDemoGame &&
@@ -344,13 +347,13 @@ const Header = (props) => {
                       <BellSolidIcon />
                     </button>
                   </>
-                  )
+                )
                 : (
                   <>
                     <button type='button' className='border-0 bg-transparent border' data-bs-toggle='modal' data-bs-target='#loginModal'>{t('login')}</button>
                     <button type='button' className='signUp-btn border-0' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('register')}</button>
                   </>
-                  )}
+                )}
             </div>
           </div>
         </div>

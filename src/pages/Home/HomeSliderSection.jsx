@@ -16,11 +16,12 @@ import { capitalize } from 'lodash'
 
 const gameSlider = {
   dots: false,
-  infinite: false,
+  infinite: true,
   speed: 500,
   slidesToShow: 4,
   slidesToScroll: 1,
   initialSlide: 0,
+  variableWidth: true,
   prevArrow: <button type='button'><FontAwesomeIcon icon={faArrowLeft} /></button>,
   nextArrow: <button type='button'><FontAwesomeIcon icon={faArrowRight} /></button>,
   responsive: [
