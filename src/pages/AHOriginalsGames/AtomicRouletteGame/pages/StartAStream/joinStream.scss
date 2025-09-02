@@ -8,8 +8,20 @@ textarea::placeholder {
 }
 
 .roulette-wrapper {
-  max-width: 1100px;
+  max-width: calc(100% - 20rem);
   margin: 0 auto;
+
+  @media screen and (max-width: 1536px) {
+    max-width: calc(100% - 3rem);
+  }
+
+  @media screen and (max-width: 1024px) {
+    max-width: calc(100% - 3rem);
+  }
+
+  @media screen and (max-width: 768px) {
+    max-width: calc(100% - 2rem);
+  }
 }
 
 .roulette-text {
@@ -79,7 +91,7 @@ textarea::placeholder {
           vertical-align: middle;
           color: #E8EDFF;
           margin-left: 0.5rem;
-
+          font-variant-numeric: tabular-nums;
         }
 
         .leader-board-section {

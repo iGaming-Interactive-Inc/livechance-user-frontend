@@ -110,16 +110,34 @@ const StreamerGamePage = () => {
 
                 {
                   !hideVideo &&
-                    <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
-                      <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
-                    </div>
+                  <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
+                    <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
+                  </div>
                 }
               </div>
               <div className='top-section position-absolute'>
-
                 <div className='d-flex justify-content-between w-100 h-100'>
                   <div>
-                    <img src='/assets/images/info-icon.svg' alt='info icon' />
+                    <div>
+                      <img src='/assets/images/info-icon.svg' alt='info icon' />
+                    </div>
+                    <ChatSection />
+                    <div className='mt-3 d-flex justify-content-between host-footer align-items-center'>
+                      <div className='w-100'>
+                        <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
+                          <li>
+                            {!mute
+                              ? <img src='/assets/images/unmute.svg' alt='mic' onClick={() => { handleMute() }} />
+                              : <img src='/assets/images/mic.svg' alt='mic' onClick={() => { handleMute() }} />}
+                          </li>
+                          <li>
+                            {!hideVideo
+                              ? <img src='/assets/images/no-video.svg' alt='camera' onClick={() => { handleHideVideo() }} />
+                              : <img src='/assets/images/camera.svg' alt='camera' onClick={() => { handleHideVideo() }} />}
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                   <div className='endstream d-flex flex-column align-items-end'>
                     <CommonButton
@@ -130,7 +148,7 @@ const StreamerGamePage = () => {
                         handleStopStreaming()
                       }}
                     />
-                    <ul className='p-0 m-0 history-detail list-unstyled'>
+                    <ul className='p-0 m-0 history-detail list-unstyled flex-1'>
                       {displayResult?.map((item, index) => (
                         <li key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)}>
                           {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
@@ -138,45 +156,25 @@ const StreamerGamePage = () => {
                       )
                       )}
                       {showOlderWins?.map((item, index) => (
-                        <li key={index} className='h-auto '>
+                        <li key={index} className='h-auto justify-content-end'>
                           {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
                           <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
                         </li>
                       ))}
                     </ul>
+
+                    <div className='d-flex align-items-center w-100 justify-content-end'>
+                      <p className='next-spin-text m-0'>
+                        Next<br />
+                        Spin
+                      </p>
+                      <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
+                        <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                        {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} sec`}
+                      </label>
+                    </div>
                   </div>
                 </div>
-
-                <ChatSection />
-
-                <div className='d-flex justify-content-between host-footer align-items-center'>
-                  <div className='w-100'>
-                    <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
-                      <li>
-                        {!mute
-                          ? <img src='/assets/images/unmute.svg' alt='mic' onClick={() => { handleMute() }} />
-                          : <img src='/assets/images/mic.svg' alt='mic' onClick={() => { handleMute() }} />}
-                      </li>
-                      <li>
-                        {!hideVideo
-                          ? <img src='/assets/images/no-video.svg' alt='camera' onClick={() => { handleHideVideo() }} />
-                          : <img src='/assets/images/camera.svg' alt='camera' onClick={() => { handleHideVideo() }} />}
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className='d-flex align-items-center w-100 justify-content-end'>
-                    <p className='next-spin-text m-0'>
-                      Next<br />
-                      Spin
-                    </p>
-                    <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
-                      <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-                      {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} sec`}
-                    </label>
-                  </div>
-                </div>
-
               </div>
             </div>
 
@@ -234,7 +232,7 @@ const StreamerGamePage = () => {
         </div>
 
         <div className='parent'>
-          <div className='d-flex gap-3 position-relative flex-column flex-xl-row'>
+          <div className='d-flex gap-3 position-relative flex-column flex-xxl-row'>
             <div className='d-flex gap-3 w-100 flex-column'>
               <div className='d-flex gap-3 w-100'>
                 <div className={`roulette-game-bg ${betLock && shouldShowWheel.current ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>

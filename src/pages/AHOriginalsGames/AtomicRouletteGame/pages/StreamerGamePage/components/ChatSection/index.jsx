@@ -37,7 +37,10 @@ const ChatSection = ({ timeLeft }) => {
     <div className='chat-section'>
       <div className='chat-container'>
         {currentChats?.map((chat, index) => (
-          <div className='d-flex flex-column mb-1' key={index}>
+          <div className='d-flex flex-column mb-1' style={{
+            flexGrow: "1",
+              flexBasis:"0",
+          }} key={index}>
             <small>
               {chat.user.userName}:
             </small>
@@ -51,6 +54,9 @@ const ChatSection = ({ timeLeft }) => {
       <div className='chat-input'>
         <input
           type='text'
+          style={{
+            flexShrink:"0"
+          }}
           value={message}
           placeholder='Say something'
           onChange={handleMessageChange}
