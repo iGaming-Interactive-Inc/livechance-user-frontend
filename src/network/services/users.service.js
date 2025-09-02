@@ -174,3 +174,10 @@ export const togglePrimaryWalletService = (data) => {
     loader: LOADER_HANDLER_TYPES.submit
   })
 }
+
+export const joinStreamService = (data) => {
+  return axiosInstance(METHOD_TYPES.post, 'user/joinAStream', data, {
+    server: microServices.USER,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}

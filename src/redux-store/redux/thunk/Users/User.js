@@ -21,7 +21,8 @@ import {
   getUserFeedBack,
   createUserPartner,
   getBonusTransactionsService,
-  togglePrimaryWalletService
+  togglePrimaryWalletService,
+  joinStreamService
 } from '../../../../network/services/users.service'
 // import setUserData from '../../user'
 import { getMetaUser, loginWithOtpService, verifyMetaSignature } from '../../../../network/services/auth.service'
@@ -435,6 +436,15 @@ export const togglePrimaryWallet = createAsyncThunk('user/toggle-primary-wallet'
     return res
   } catch (error) {
     addToast({ message: error[0].description, appearance: 'error' })
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const joinStream = createAsyncThunk('user/join-stream', async ({ payload }, thunkApi) => {
+  try {
+    const res = await joinStreamService(payload)
+    return res
+  } catch (error) {
     return thunkApi.rejectWithValue(error[0].description)
   }
 })

@@ -52,7 +52,7 @@ export const DEFAULT_BETS_AMOUNT_OPTIONS = [
   { id: uuidv4(), value: '25', label: '25' }
 ]
 export const DEFAULT_ENTRY_FEES_OPTIONS = [
-  { id: uuidv4(), value: 'free', label: 'Free' },
+  { id: uuidv4(), value: '0', label: 'Free' },
   { id: uuidv4(), value: '1000', label: '1K' },
   { id: uuidv4(), value: '2000', label: '2K' },
   { id: uuidv4(), value: '3000', label: '3K' },
@@ -61,6 +61,15 @@ export const DEFAULT_ENTRY_FEES_OPTIONS = [
   { id: uuidv4(), value: '20000', label: '20K' }
 ]
 
+export const DEFAULT_MAX_SPINS_OPTIONS = [
+  { id: uuidv4(), value: '5', label: '5' },
+  { id: uuidv4(), value: '10', label: '10' },
+  { id: uuidv4(), value: '20', label: '20' },
+  { id: uuidv4(), value: '30', label: '30' },
+  { id: uuidv4(), value: '50', label: '50' },
+  { id: uuidv4(), value: '100', label: '100' },
+  { id: uuidv4(), value: '200', label: '200' }
+]
 export const userItems = [
   {
     image: 'https://randomuser.me/api/portraits/men/32.jpg',

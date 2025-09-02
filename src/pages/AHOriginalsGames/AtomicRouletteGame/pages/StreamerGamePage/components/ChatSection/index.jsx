@@ -29,7 +29,7 @@ const ChatSection = ({ timeLeft }) => {
     message
   } = useChatHooks()
 
-  const currentChats = allChats?.slice(-2)
+  const currentChats = allChats
   const handleMessageChange = (e) => {
     setMessage(e.target.value)
   }

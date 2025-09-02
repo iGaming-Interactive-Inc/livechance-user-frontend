@@ -7,7 +7,6 @@ import './hostGame.scss'
 
 import StreamEndModal from './components/StreamEndModal'
 
-import CommonModal from '../../../../../components/CommonModal'
 import CommonPopup from '../../../../../components/CommonPopup'
 import { CommonButton } from '../../../../../components/CustomButton'
 import CustomSelect from '../../../../../components/CustomSelect'
@@ -409,7 +408,7 @@ const StreamerGamePage = () => {
 
         {/* Stream Ended modal design */}
 
-        <CommonModal
+        {/* <CommonModal
           // show={show}
           // onClose={() => setShow(false)}
           title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
@@ -485,7 +484,7 @@ const StreamerGamePage = () => {
             label='Back to lobby list'
             variant='outline'
           />
-        </CommonModal>
+        </CommonModal> */}
 
         {atomicRouletteHostStreamEndedData &&
           <CommonPopup

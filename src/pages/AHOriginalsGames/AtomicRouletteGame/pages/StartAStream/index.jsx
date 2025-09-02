@@ -419,7 +419,6 @@ const StartAStream = () => {
                 <label>
                   Cost to enter
                 </label>
-
                 <div>
                   <CustomSelect
                     options={DEFAULT_ENTRY_FEES_OPTIONS}

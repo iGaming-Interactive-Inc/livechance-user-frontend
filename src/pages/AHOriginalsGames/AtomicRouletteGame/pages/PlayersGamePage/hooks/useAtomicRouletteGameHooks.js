@@ -68,6 +68,7 @@ const useAtomicRouletteGameHooks = () => {
   } = useSelector((state) => state.atomicRouletteGame)
 
   const displayResult = recentRoundResults.slice(-3).reverse()
+  const showOlderWins = recentRoundResults.length > 3 ? recentRoundResults.slice(-9, -3).reverse() : []
 
   const hostId = getHostId()
   const meetingId = getLiveStreamingId()
@@ -940,7 +941,8 @@ const useAtomicRouletteGameHooks = () => {
     numberOfBets,
     setNumberOfBets,
     handleRecentRoundBets,
-    roundResult
+    roundResult,
+    showOlderWins
   }
 }
 

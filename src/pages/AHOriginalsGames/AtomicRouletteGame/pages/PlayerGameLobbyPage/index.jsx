@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useDispatch } from 'react-redux'
 import { useHistory, useLocation } from 'react-router-dom'
 import './streamingLobby.scss'
 
@@ -10,18 +11,22 @@ import CommonPopup from '../../../../../components/CommonPopup'
 import { CommonButton } from '../../../../../components/CustomButton'
 import { CommonInput } from '../../../../../components/CustomInput'
 import CustomSelect from '../../../../../components/CustomSelect'
+import { joinStream } from '../../../../../redux-store/redux/thunk/Users/User'
 import { ROUTE_PATHS } from '../../../../../utils/constants'
 import TimeSpin from '../../common-components/CustomTimeSpin'
-import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
+import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, DEFAULT_MAX_SPINS_OPTIONS } from '../../utils/constants'
 import { setDefaultBetDetailsForPlayers, setMp4Setting } from '../../utils/sessionStorage'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
 
 // The default values of the host streaming lobby will be stored in the session storage
 const PlayerGameLobbyPage = () => {
   const history = useHistory()
-  const { state } = useLocation()
+  const dispatch = useDispatch()
 
-  const lobbyPassword = true
+  const { state } = useLocation()
+  console.log('✌️state --->', state)
+
+  // const lobbyPassword = true
 
   const { t } = useTranslation('home')
   const [defaultBet, setDefaultBet] = useState('')
@@ -31,6 +36,8 @@ const PlayerGameLobbyPage = () => {
   const [defaultBetError, setDefaultBetError] = useState('')
   const [defaultBetAmountError, setDefaultBetAmountError] = useState('')
   const [checkedError, setCheckedError] = useState('')
+  const [lobbyPassword, setLobbyPassword] = useState('')
+  const [lobbyPasswordError, setLobbyPasswordError] = useState('')
 
   const handleValidate = () => {
     let isValid = false
@@ -58,6 +65,19 @@ const PlayerGameLobbyPage = () => {
       }
       setDefaultBetDetailsForPlayers(defaultSettings)
       history.push(`/casino/game/atomic-roulette/player-lobby/${state?.userId}/${state?.meetingId}/game`)
+    }
+  }
+
+  const handleEnterGame = async () => {
+    const payload = {
+      meetingId: state?.meetingId,
+      ...(lobbyPassword && { password: lobbyPassword })
+    }
+    try {
+      await dispatch(joinStream({ payload }))
+      handleSetDefaultBetStates()
+    } catch (error) {
+      console.log('❌error --->', error)
     }
   }
 
@@ -101,11 +121,11 @@ const PlayerGameLobbyPage = () => {
 
             <div className='hostname-wrapper d-flex justify-content-between align-items-center'>
               <h2 className=''>
-                {state?.hostName || 'Pool Party'}
+                {state?.name}
               </h2>
               <div>
                 <p className='gr-rating m-0'>
-                  {state?.rating?.ratings} Rating
+                  {state?.rating?.ratings === 'X' ? '∞' : state?.rating?.ratings} Rating
                   <Tooltip
                     placement='right'
                     trigger={['click']}
@@ -128,7 +148,7 @@ const PlayerGameLobbyPage = () => {
                 </label>
                 <button className='border-0 d-flex align-items-center'>
                   <img src='/assets/images/coin-1.svg' />
-                  20
+                  {state?.costToEnter}
                 </button>
               </div>
             </div>
@@ -136,8 +156,8 @@ const PlayerGameLobbyPage = () => {
 
           <div className='lobby-detail'>
             <h3>
-              Lobby  details
-              {/* {state?.description} */}
+              {/* Lobby  details */}
+              {state?.description}
             </h3>
 
             <div className='d-flex justify-content-between align-items-center mb-2'>
@@ -146,7 +166,7 @@ const PlayerGameLobbyPage = () => {
               </label>
               <div className='w-100 default-bet-dropdown'>
                 <CustomSelect
-                  options={DEFAULT_BETS_OPTIONS}
+                  options={DEFAULT_MAX_SPINS_OPTIONS}
                   placeholder='Select'
                   onChange={(e) => {
                     setDefaultBet(e)
@@ -192,7 +212,7 @@ const PlayerGameLobbyPage = () => {
               </div>
             </div>
 
-            {lobbyPassword &&
+            {state?.isPrivate &&
               <div className='lobby-pwd-wrapper'>
                 <div className='d-flex justify-content-between align-items-center mb-3'>
                   <label>
@@ -204,11 +224,17 @@ const PlayerGameLobbyPage = () => {
                       type='password'
                       icon='true'
                       className='w-100'
+                      value={lobbyPassword}
+                      onChange={(e) => {
+                        setLobbyPassword(e.target.value)
+                        setLobbyPasswordError('')
+                      }}
                     />
                     <p className='text-end m-0'>
                       *Usually provided by the host
                     </p>
                   </div>
+                  {lobbyPasswordError && <span className='error-message text-danger fs-large'>{lobbyPasswordError}</span>}
                 </div>
               </div>}
 
@@ -216,7 +242,8 @@ const PlayerGameLobbyPage = () => {
               <CommonButton
                 label='Play now'
                 variant='primary'
-                onClick={handleSetDefaultBetStates}
+                onClick={handleEnterGame}
+                disabled={!isChecked}
               />
 
               <CommonButton

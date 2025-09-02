@@ -75,7 +75,8 @@ const PlayersGamePage = (props) => {
     numberOfBets,
     setNumberOfBets,
     handleRecentRoundBets,
-    roundResult
+    roundResult,
+    showOlderWins
   } = useAtomicRouletteGameHooks()
   const time = useUtcTime()
 
@@ -143,6 +144,12 @@ const PlayersGamePage = (props) => {
                           </li>
                         )
                         )}
+                        {showOlderWins?.map((item, index) => (
+                          <li key={index} className='h-auto '>
+                            {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                            <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
+                          </li>
+                        ))}
                       </ul>
                     </div>
                   </div>
