@@ -250,7 +250,7 @@ const Header = (props) => {
               <img src='/assets/images/logo/logo.svg' className='img-fluid d-none mx-auto d-sm-block' alt='Brand-logo' />
               {token
                 ? (<img src='/assets/images/logo/logo-icon.svg' className='img-fluid mx-auto d-block d-sm-none' alt='Brand-logo' style={{ maxWidth: '50px' }} />)
-                : (<img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-none d-sm-block' alt='Brand-logo' style={{ maxWidth: '50px' }} />)}
+                : (<img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-sm-block' alt='Brand-logo' />)}
             </NavLink>
           </div>
           {!!token && !isDemoGame &&
