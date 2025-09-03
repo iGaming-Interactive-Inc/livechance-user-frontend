@@ -15,7 +15,7 @@ import HomeFilterSection from './HomeFilterSection'
 import HomeTabContentSection from './HomeTabContentSection'
 import AtomicRouletteBanner from './AtomicRouletteBanner'
 
-function Home (props) {
+function Home(props) {
   const { child: Child } = props
 
   const { addToast } = useToast()
@@ -56,10 +56,16 @@ function Home (props) {
             <HomeBannerSection />
 
             {/* Home Filter Section */}
-            <HomeFilterSection selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
+            <div className='d-none d-sm-block'>
+              <HomeFilterSection selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
+            </div>
 
             {/* Atomic Roulette Banner */}
             <AtomicRouletteBanner />
+
+            <div className='d-sm-none'>
+              <HomeFilterSection selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
+            </div>
 
             {/* Home Silder Section */}
             <HomeTabContentSection selectedFilter={selectedFilter} />
