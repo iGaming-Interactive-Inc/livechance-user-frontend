@@ -119,9 +119,9 @@ const PlayersGamePage = (props) => {
                       <div className='volume-up-down'>
                         <div className={`d-flex align-items-center gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content', flexGrow: '1' }}>
                           <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
-                            {muted ? (<img src='/assets/images/sound.svg' alt='info icon' style={{width: '19px', height: '17px'}} />)
-                              :
-                              (<img src='/assets/images/no-sound.svg' alt='sound icon' style={{width: '19px', height: '17px'}} />)}
+                            {muted
+                              ? (<img src='/assets/images/sound.svg' alt='info icon' style={{ width: '19px', height: '17px' }} />)
+                              : (<img src='/assets/images/no-sound.svg' alt='sound icon' style={{ width: '19px', height: '17px' }} />)}
                           </button>
 
                           {muted &&

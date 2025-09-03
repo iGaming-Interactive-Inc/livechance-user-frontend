@@ -15,7 +15,7 @@ import HomeFilterSection from './HomeFilterSection'
 import HomeTabContentSection from './HomeTabContentSection'
 import AtomicRouletteBanner from './AtomicRouletteBanner'
 
-function Home(props) {
+function Home (props) {
   const { child: Child } = props
 
   const { addToast } = useToast()

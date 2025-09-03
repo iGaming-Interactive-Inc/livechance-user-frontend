@@ -11,25 +11,25 @@ let winAudio = null
 
 export function loadSound () {
   startBetAudio = new Howl({
-    src: ['/music/Game/Roulette/casinoroulette-spin.mp3'],
+    src: ['/music/Game/AtomicRoulette/casinoroulette-spin.mp3'],
     loop: false
   })
   placeChipAudio = new Howl({
-    src: ['/music/Game/Roulette/Chips.mp3'],
+    src: ['/music/Game/AtomicRoulette/Chips.mp3'],
     loop: false,
     volume: 0.5
   })
   resultAudio = new Howl({
-    src: ['/music/Game/Roulette/Win_Tone.wav'],
+    src: ['/music/Game/AtomicRoulette/Win_Tone.wav'],
     loop: false
   })
   wheelSpinAudio = new Howl({
-    src: ['/music/Game/Roulette/roulette_spin.wav'],
+    src: ['/music/Game/AtomicRoulette/roulette_spin.wav'],
     loop: false,
     volume: 0.5
   })
   winAudio = new Howl({
-    src: ['/music/Game/Roulette/roulette_win.wav'],
+    src: ['/music/Game/AtomicRoulette/roulette_win.wav'],
     loop: false
   })
 }
@@ -38,6 +38,7 @@ export function playStartBetSound () {
   startBetAudio?.play()
 }
 export function playPlaceChipSound () {
+  console.log('✌️playPlaceChipSound --->', playPlaceChipSound)
   placeChipAudio?.play()
 }
 export function playResultSound () {
@@ -72,6 +73,7 @@ const soundManagerHook = () => {
   const { gameWiseSounds } = useSelector((state) => state.gameSetting)
 
   const [volume, setVolume] = useState(0.2)
+  console.log('✌️volume --->', volume)
 
   useEffect(() => {
     loadSound()

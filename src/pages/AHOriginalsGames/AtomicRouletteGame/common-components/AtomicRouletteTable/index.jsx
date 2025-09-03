@@ -257,7 +257,22 @@ const AtomicRouletteTable = ({
                       style={{ gridArea: `${ROULETTE_BET_TYPES[betType]}_${typeDetail}` }}
                       data-chips={betDetailsMap[item].chips}
                     >
-                      <div className='text'>{content}</div><div className={`chip ${betDetailsMap[item].chips === 0 ? '' : 'd-flex'}`}>{betDetailsMap[item].chips === 0 ? '' : <div className='chips-coin'>{showChipsInFormat(betDetailsMap[item].chips)}</div>}</div>
+                      <div className='text'>
+                        {content}
+                      </div>
+                      <div
+                        className={`chip ${betDetailsMap[item].chips === 0 ? '' : 'd-flex'}`}
+                      >
+                        {
+                          betDetailsMap[item].chips === 0
+                            ? ''
+                            : (
+                              <div className='chips-coin'>
+                                {showChipsInFormat(betDetailsMap[item].chips)}
+                              </div>
+                              )
+                        }
+                      </div>
                     </button>)
                   : (
                     <button
