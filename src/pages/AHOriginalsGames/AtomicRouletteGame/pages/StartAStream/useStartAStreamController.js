@@ -210,7 +210,11 @@ const useStartAStreamController = () => {
     if (!agreement) {
       setAgreementError('Please select a checkbox')
     }
-    if (defaultBet && defaultBetAmount && lobbyName && lobbyDescription && agreement) {
+
+    if (!defaultEntryFees) {
+      setDefaultEntryFeesError('Please select entry fees')
+    }
+    if (defaultBet && defaultBetAmount && lobbyName && lobbyDescription && agreement && defaultEntryFees) {
       if (activeTab === 'private') {
         if (lobbyPassword) {
           isValid = true

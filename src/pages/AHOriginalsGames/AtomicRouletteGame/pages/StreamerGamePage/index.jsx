@@ -110,14 +110,14 @@ const StreamerGamePage = () => {
 
                 {
                   !hideVideo &&
-                  <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
-                    <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
-                  </div>
+                    <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
+                      <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
+                    </div>
                 }
               </div>
               <div className='top-section position-absolute'>
                 <div className='d-flex justify-content-between w-100 h-100'>
-                  <div className="d-flex flex-column">
+                  <div className='d-flex flex-column'>
                     <div className='flex-basis-100 mb-3'>
                       <img src='/assets/images/info-icon.svg' alt='info icon' />
                     </div>

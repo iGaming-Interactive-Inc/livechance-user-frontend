@@ -252,8 +252,7 @@ const Header = (props) => {
               {isMobile &&
                 (token
                   ? (<img src='/assets/images/logo/logo-icon.svg' className='img-fluid mx-auto d-block d-sm-none' alt='Brand-logo' style={{ maxWidth: '50px' }} />)
-                  : (<img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-sm-block' alt='Brand-logo' />))
-              }
+                  : (<img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-sm-block' alt='Brand-logo' />))}
             </NavLink>
           </div>
           {!!token && !isDemoGame &&
@@ -347,13 +346,13 @@ const Header = (props) => {
                       <BellSolidIcon />
                     </button>
                   </>
-                )
+                  )
                 : (
                   <>
                     <button type='button' className='border-0 bg-transparent border' data-bs-toggle='modal' data-bs-target='#loginModal'>{t('login')}</button>
                     <button type='button' className='signUp-btn border-0' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('register')}</button>
                   </>
-                )}
+                  )}
             </div>
           </div>
         </div>

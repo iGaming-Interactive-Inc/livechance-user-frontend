@@ -1,6 +1,5 @@
 
 import useChatHooks from '../../../../game-helper/useChatHooks'
-import { useUtcTime } from '../../../../game-helper/useUtcTime'
 import { LongTextFormatter } from '../../../StreamerGamePage/components/ChatSection'
 
 const ChatArea = () => {
@@ -15,15 +14,6 @@ const ChatArea = () => {
   const handleMessageChange = (e) => {
     setMessage(e.target.value)
   }
-
-  const time = useUtcTime()
-
-  const utcSeconds = time.getUTCSeconds()
-  const utcMilliseconds = time.getUTCMilliseconds()
-  const nextTarget = utcSeconds < 30 ? 30 : 60
-
-  const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
-  const timeLeft = Math.ceil(msLeft / 1000)
 
   return (
     <div className='chat-section d-flex justify-content-between'>

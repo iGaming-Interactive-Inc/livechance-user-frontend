@@ -1,89 +1,89 @@
-import React from "react";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import React from 'react'
+import Slider from 'react-slick'
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
 import './livewins.scss'
 
 const LiveWins = () => {
-	// Dummy Data (replace with API / real data)
-	const wins = [
-		{ id: 1, img: "/assets/images/live-wins.png", amount: "81.000", className: 'win-amount-green' },
-		{ id: 2, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 3, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 4, img: "/assets/images/live-wins.png", amount: "81.000", className: 'win-amount-green' },
-		{ id: 5, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 6, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 7, img: "/assets/images/live-wins.png", amount: "81.000", className: 'win-amount-green' },
-		{ id: 8, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 9, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 10, img: "/assets/images/live-wins.png", amount: "81.000", className: 'win-amount-green' },
-		{ id: 11, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 12, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 14, img: "/assets/images/live-wins.png", amount: "81.000", className: 'win-amount-green' },
-		{ id: 13, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 15, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 16, img: "/assets/images/live-wins.png", amount: "81.000", className: 'win-amount-green' },
-		{ id: 17, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 18, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-		{ id: 19, img: "/assets/images/live-wins.png", amount: "81.000", className: 'win-amount-green' },
-		{ id: 20, img: "/assets/images/live-wins.png", amount: "81.000", className: '' },
-	];
+  // Dummy Data (replace with API / real data)
+  const wins = [
+    { id: 1, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
+    { id: 2, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 3, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 4, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
+    { id: 5, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 6, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 7, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
+    { id: 8, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 9, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 10, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
+    { id: 11, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 12, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 14, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
+    { id: 13, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 15, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 16, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
+    { id: 17, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 18, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
+    { id: 19, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
+    { id: 20, img: '/assets/images/live-wins.png', amount: '81.000', className: '' }
+  ]
 
-	const settings = {
-		infinite: true,
-		slidesToShow: 11,
-		slidesToScroll: 1,
-		autoplay: true,
-		autoplaySpeed: 0,
-		speed: 6000, 
-		cssEase: "linear",
-		arrows: false,
-		pauseOnHover: true,
-		responsive: [
-			{
-				breakpoint: 1280,
-				settings: {
-					slidesToShow: 9,
-				},
-			},
-			{
-				breakpoint: 1024,
-				settings: {
-					slidesToShow: 8,
-				},
-			},
-			{
-				breakpoint: 768, 
-				settings: {
-					slidesToShow: 6,
-				},
-			},
-			{
-				breakpoint: 414, 
-				settings: {
-					slidesToShow: 4,
-				},
-			},
-		],
-	};
+  const settings = {
+    infinite: true,
+    slidesToShow: 11,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 0,
+    speed: 6000,
+    cssEase: 'linear',
+    arrows: false,
+    pauseOnHover: true,
+    responsive: [
+      {
+        breakpoint: 1280,
+        settings: {
+          slidesToShow: 9
+        }
+      },
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 8
+        }
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 6
+        }
+      },
+      {
+        breakpoint: 414,
+        settings: {
+          slidesToShow: 4
+        }
+      }
+    ]
+  }
 
-	return (
-		<div className="live-wins-wrapper">
-			<h3 className="heading">Live wins</h3>
-			<Slider {...settings}>
-				{wins.map((win) => (
-					<div key={win.id} className="win-content-section">
-						<img
-							src={win.img}
-							alt="Win"
-							className="win-img"
-						/>
-						<p className="win-amount">{win.amount}</p>
-					</div>
-				))}
-			</Slider>
-		</div>
-	);
-};
+  return (
+    <div className='live-wins-wrapper'>
+      <h3 className='heading'>Live wins</h3>
+      <Slider {...settings}>
+        {wins.map((win) => (
+          <div key={win.id} className='win-content-section'>
+            <img
+              src={win.img}
+              alt='Win'
+              className='win-img'
+            />
+            <p className='win-amount'>{win.amount}</p>
+          </div>
+        ))}
+      </Slider>
+    </div>
+  )
+}
 
-export default LiveWins;
+export default LiveWins
