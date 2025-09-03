@@ -117,8 +117,8 @@ const StreamerGamePage = () => {
               </div>
               <div className='top-section position-absolute'>
                 <div className='d-flex justify-content-between w-100 h-100'>
-                  <div>
-                    <div>
+                  <div className="d-flex flex-column">
+                    <div className='flex-basis-100 mb-3'>
                       <img src='/assets/images/info-icon.svg' alt='info icon' />
                     </div>
                     <ChatSection />
@@ -403,87 +403,7 @@ const StreamerGamePage = () => {
           </div>
 
         </div>
-
-        {/* Stream Ended modal design */}
-
-        {/* <CommonModal
-          // show={show}
-          // onClose={() => setShow(false)}
-          title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
-          footer
-        >
-          <div className='modal-content-body'>
-
-            <h3>
-              Stream ended.
-            </h3>
-            <p className='context'>
-              Stream ends in:<br />
-              Thank you for playing.
-            </p>
-            <div>
-              <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-              <span className='time'>
-                9 Sec<br />
-                Quick stats:
-              </span>
-            </div>
-            <label className='stream-ending'>
-              Stats will display after ending stream.
-            </label>
-            <div>
-              <div className='live-time'>
-                <small>
-                  Time live
-                </small>
-                <p>
-                  05:53:22
-                </p>
-              </div>
-
-              <div className='total-player'>
-                <small>
-                  Total players
-                </small>
-                <p>
-                  45
-                </p>
-              </div>
-
-              <div className='total-player'>
-                <small>
-                  Players total play
-                </small>
-                <div className='d-flex gap-4'>
-                  <p className='d-flex gap-3 number-count mb-0 align-items-center'>
-                    <span>
-                      25215.00
-                    </span>
-                    <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-                  </p>
-
-                  <p className='d-flex gap-3 number-count mb-0 align-items-center'>
-                    <span>
-                      25215.00
-                    </span>
-                    <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <CommonButton
-            label='Host another lobby'
-            variant='primary'
-            className='mb-3 mt-3 w-100 border-0'
-          />
-
-          <CommonButton
-            label='Back to lobby list'
-            variant='outline'
-          />
-        </CommonModal> */}
-
+        
         {atomicRouletteHostStreamEndedData &&
           <CommonPopup
             modalCloseHandler={() => {

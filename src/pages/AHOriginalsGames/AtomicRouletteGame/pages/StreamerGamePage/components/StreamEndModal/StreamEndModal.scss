@@ -1,5 +1,19 @@
-.tip-section-bg {
-    background-color: #0A1A34;
+.stream-end-modal-content {
+    .btn-close {
+        text-align: right;
+        background: inherit;
+        opacity: 1;
+        width: 96%;
+        &:focus, &:focus-visible {
+            outline: none;
+            box-shadow: inherit;
+        }
+    }
+    button.esc-btn{
+        display: none;
+    }
+}
+.tip-section-bg {    
     padding: 16px;
     border-radius: 12px;
     max-width: 100%;

@@ -560,12 +560,10 @@ video {
       .chat-section {
         display: flex;
           flex-direction: column;
-          height: calc(100% - 60px);
+          max-height: calc(100% - 60px);
         .chat-container {
           height: 100%;
           overflow: auto;
-          margin-bottom: 20px;
-          
           &::-webkit-scrollbar {
             width: 0;
           }
@@ -597,10 +595,11 @@ video {
             width: 100%;
             padding-right: 4rem;
             color: rgb(244 247 247);
-            ;
-
             &::placeholder {
               font-size: 0.6875rem;
+            }
+            &:focus, &:focus-visible{
+              outline: none;
             }
           }
 
@@ -657,6 +656,9 @@ video {
         height: calc(100% - 2rem);
         display: flex;
         flex-direction: column;
+        .flex-basis-100 {
+          flex-basis: 100%;
+        }
       }
     }
 
