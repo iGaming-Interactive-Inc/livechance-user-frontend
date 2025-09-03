@@ -112,48 +112,65 @@ const PlayersGamePage = (props) => {
                   />
                 </div>
                 <div className='top-section position-absolute'>
-                  <HostTipModal />
-                  <div className='d-flex justify-content-between w-100 h-100'>
-                    <div className={`d-flex align-items-center gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content' }}>
-                      <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
-                        {muted ? (<img src='/assets/images/sound.svg' alt='info icon' />) : (<img src='/assets/images/no-sound.svg' alt='info icon' />)}
-                      </button>
+                  <div className='d-flex justify-content-between h-100'>
+                    <div className='d-flex flex-column'>
+                      <HostTipModal />
 
-                      {muted &&
-                        <input
-                          type='range'
-                          min='0'
-                          max='1'
-                          step='0.01'
-                          value={gameVolume}
-                          onChange={(e) => {
-                            setVolume(parseFloat(e?.target?.value))
-                            setGameVolume(parseFloat(e?.target?.value))
-                          }}
-                          style={{
-                            background: `linear-gradient(to right, #00E0EA 0%,
+                      <div className={`d-flex align-items-start gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content', flexGrow: '1' }}>
+                        <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
+                          {muted ? (<img src='/assets/images/sound.svg' alt='info icon' />) : (<img src='/assets/images/no-sound.svg' alt='info icon' />)}
+                        </button>
+
+                        {muted &&
+                          <input
+                            type='range'
+                            min='0'
+                            max='1'
+                            step='0.01'
+                            value={gameVolume}
+                            onChange={(e) => {
+                              setVolume(parseFloat(e?.target?.value))
+                              setGameVolume(parseFloat(e?.target?.value))
+                            }}
+                            style={{
+                              background: `linear-gradient(to right, #00E0EA 0%,
                             #00E0EA ${gameVolume * 100}%, rgba(0, 224, 234, 0.2) ${gameVolume > 0.50 ? gameVolume * 100 : 0}%, rgba(0, 224, 234, 0.2) 100%)`
-                          }}
-                        />}
+                            }}
+                          />}
+                      </div>
+                      <ChatArea />
                     </div>
-                    <div className='endstream d-flex flex-column align-items-end'>
-                      <ul className='p-0 m-0 history-detail list-unstyled'>
-                        {displayResult?.map((item, index) => (
-                          <li key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)}>
-                            {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                          </li>
-                        )
-                        )}
-                        {showOlderWins?.map((item, index) => (
-                          <li key={index} className='h-auto '>
-                            {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                            <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
-                          </li>
-                        ))}
-                      </ul>
+
+                    <div className='d-flex flex-column'>
+                      <div className='endstream d-flex flex-column align-items-end'>
+                        <ul className='p-0 m-0 history-detail list-unstyled'>
+                          {displayResult?.map((item, index) => (
+                            <li key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)}>
+                              {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                            </li>
+                          )
+                          )}
+                          {showOlderWins?.map((item, index) => (
+                            <li key={index} className='h-auto '>
+                              {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                              <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className='d-flex align-items-end w-100 justify-content-end'>
+                        <p className='next-spin-text m-0'>
+                          Next<br />
+                          Spin
+                        </p>
+                        <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
+                          <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                          {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} sec`}
+                        </label>
+                      </div>
                     </div>
                   </div>
-                  <ChatArea />
                 </div>
               </div>
 

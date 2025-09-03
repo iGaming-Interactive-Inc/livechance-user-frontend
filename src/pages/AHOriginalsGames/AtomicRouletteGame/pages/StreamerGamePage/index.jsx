@@ -401,9 +401,8 @@ const StreamerGamePage = () => {
               </div>
             </div>
           </div>
-
         </div>
-        
+
         {atomicRouletteHostStreamEndedData &&
           <CommonPopup
             modalCloseHandler={() => {

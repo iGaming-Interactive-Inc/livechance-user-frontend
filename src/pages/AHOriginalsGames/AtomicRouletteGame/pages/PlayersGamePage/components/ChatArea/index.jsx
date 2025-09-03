@@ -38,39 +38,27 @@ const ChatArea = () => {
             </label>
           </div>
         ))}
-
-        <div className='chat-input'>
-          <input
-            type='text'
-            value={message}
-            placeholder='Say something'
-            onChange={handleMessageChange}
-            onKeyDown={(e) => {
-              if (e.key === 'Backspace' || e.key === 'Delete') return
-              if (message.length >= 60) {
-                e.preventDefault()
-              }
-              if (e.key === 'Enter') {
-                e.preventDefault()
-                handleSendMessage(e)
-              }
-            }}
-          />
-          <button className='send-btn' onClick={handleSendMessage}>
-            SEND
-          </button>
-        </div>
       </div>
-
-      <div className='d-flex align-items-end w-100 justify-content-end'>
-        <p className='next-spin-text m-0'>
-          Next<br />
-          Spin
-        </p>
-        <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
-          <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-          {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} sec`}
-        </label>
+      <div className='chat-input'>
+        <input
+          type='text'
+          value={message}
+          placeholder='Say something'
+          onChange={handleMessageChange}
+          onKeyDown={(e) => {
+            if (e.key === 'Backspace' || e.key === 'Delete') return
+            if (message.length >= 60) {
+              e.preventDefault()
+            }
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              handleSendMessage(e)
+            }
+          }}
+        />
+        <button className='send-btn' onClick={handleSendMessage}>
+          SEND
+        </button>
       </div>
     </div>
   )

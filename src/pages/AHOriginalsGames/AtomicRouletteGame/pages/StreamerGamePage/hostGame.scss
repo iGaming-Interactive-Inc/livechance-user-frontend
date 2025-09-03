@@ -428,8 +428,8 @@ video {
       }
 
       .endstream {
-        // margin-top: -26px;
         z-index: 9;
+        flex-grow: 1;
 
         .common-button {
           background: rgba(13, 26, 70, 0.50);
@@ -559,11 +559,13 @@ video {
 
       .chat-section {
         display: flex;
-          flex-direction: column;
-          max-height: calc(100% - 60px);
+        flex-direction: column;
+        max-height: calc(100% - 70px);
+
         .chat-container {
           height: 100%;
           overflow: auto;
+
           &::-webkit-scrollbar {
             width: 0;
           }
@@ -571,10 +573,6 @@ video {
 
         .chat-label {
           font-size: 0.75rem;
-        }
-
-        .chat-user {
-          overflow: visible;
         }
 
         .chat-input {
@@ -595,10 +593,13 @@ video {
             width: 100%;
             padding-right: 4rem;
             color: rgb(244 247 247);
+
             &::placeholder {
               font-size: 0.6875rem;
             }
-            &:focus, &:focus-visible{
+
+            &:focus,
+            &:focus-visible {
               outline: none;
             }
           }
@@ -656,6 +657,7 @@ video {
         height: calc(100% - 2rem);
         display: flex;
         flex-direction: column;
+
         .flex-basis-100 {
           flex-basis: 100%;
         }
