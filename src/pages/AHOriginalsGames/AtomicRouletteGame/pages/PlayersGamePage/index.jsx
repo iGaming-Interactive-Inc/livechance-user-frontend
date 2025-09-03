@@ -116,27 +116,31 @@ const PlayersGamePage = (props) => {
                     <div className='d-flex flex-column'>
                       <HostTipModal />
 
-                      <div className={`d-flex align-items-start gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content', flexGrow: '1' }}>
-                        <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
-                          {muted ? (<img src='/assets/images/sound.svg' alt='info icon' />) : (<img src='/assets/images/no-sound.svg' alt='info icon' />)}
-                        </button>
+                      <div className='volume-up-down'>
+                        <div className={`d-flex align-items-center gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content', flexGrow: '1' }}>
+                          <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
+                            {muted ? (<img src='/assets/images/sound.svg' alt='info icon' style={{width: '19px', height: '17px'}} />)
+                              :
+                              (<img src='/assets/images/no-sound.svg' alt='sound icon' style={{width: '19px', height: '17px'}} />)}
+                          </button>
 
-                        {muted &&
-                          <input
-                            type='range'
-                            min='0'
-                            max='1'
-                            step='0.01'
-                            value={gameVolume}
-                            onChange={(e) => {
-                              setVolume(parseFloat(e?.target?.value))
-                              setGameVolume(parseFloat(e?.target?.value))
-                            }}
-                            style={{
-                              background: `linear-gradient(to right, #00E0EA 0%,
+                          {muted &&
+                            <input
+                              type='range'
+                              min='0'
+                              max='1'
+                              step='0.01'
+                              value={gameVolume}
+                              onChange={(e) => {
+                                setVolume(parseFloat(e?.target?.value))
+                                setGameVolume(parseFloat(e?.target?.value))
+                              }}
+                              style={{
+                                background: `linear-gradient(to right, #00E0EA 0%,
                             #00E0EA ${gameVolume * 100}%, rgba(0, 224, 234, 0.2) ${gameVolume > 0.50 ? gameVolume * 100 : 0}%, rgba(0, 224, 234, 0.2) 100%)`
-                            }}
-                          />}
+                              }}
+                            />}
+                        </div>
                       </div>
                       <ChatArea />
                     </div>
