@@ -24,7 +24,6 @@ const PlayerGameLobbyPage = () => {
   const dispatch = useDispatch()
 
   const { state } = useLocation()
-  console.log('✌️state --->', state)
 
   // const lobbyPassword = true
 

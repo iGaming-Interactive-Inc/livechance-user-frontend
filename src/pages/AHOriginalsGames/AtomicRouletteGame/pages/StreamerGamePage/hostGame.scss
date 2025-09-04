@@ -235,7 +235,7 @@ video {
   background: #0D1A46;
   padding: 0.4rem 0.75rem;
   box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
-  border-radius: 0.5rem;  
+  border-radius: 0.5rem;
 }
 
 .volume-bg-none {
@@ -578,6 +578,11 @@ video {
 
         .chat-label {
           font-size: 0.75rem;
+          white-space: pre-wrap;
+          word-break: break-word;
+          .chat-user {
+            color: #8796C2;
+          }
         }
 
         .chat-input {

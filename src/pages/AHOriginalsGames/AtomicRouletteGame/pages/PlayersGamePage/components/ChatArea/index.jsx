@@ -1,6 +1,6 @@
-
+import React, { useRef, useState, useEffect } from 'react'
 import useChatHooks from '../../../../game-helper/useChatHooks'
-import { LongTextFormatter } from '../../../StreamerGamePage/components/ChatSection'
+import { LongTextFormatter } from '../../../../utils/common-functions'
 
 const ChatArea = () => {
   const {
@@ -15,20 +15,59 @@ const ChatArea = () => {
     setMessage(e.target.value)
   }
 
+  const messagesEndRef = useRef(null)
+  const scrollContainerRef = useRef(null)
+
+  const [isUserAtBottom, setIsUserAtBottom] = useState(true)
+
+  // detect scroll position
+  const handleScroll = () => {
+    const container = scrollContainerRef.current
+    const atBottom =
+        container.scrollHeight - container.scrollTop <= container.clientHeight + 1
+    setIsUserAtBottom(atBottom)
+  }
+
+  const scrollToBottom = () => {
+    if (scrollContainerRef.current) {
+      const container = scrollContainerRef.current
+      container.scrollTop = container.scrollHeight
+    }
+  }
+
+  // keep scroll inside the chat box
+  useEffect(() => {
+    if (isUserAtBottom && scrollContainerRef.current) {
+      const container = scrollContainerRef.current
+      container.scrollTop = container.scrollHeight
+    }
+  }, [currentChats, isUserAtBottom])
+
   return (
     <div className='chat-section d-flex justify-content-between'>
-      <div className='chat-container chat-user'>
+      <div
+        className='chat-container user-chat'
+        ref={scrollContainerRef}
+        onScroll={handleScroll}
+      >
         {currentChats?.map((chat, index) => (
-          <div className='d-flex flex-column mb-1' key={index}>
-            <small>
-              {chat.user.userName}:
-            </small>
+          <div
+            className='d-flex flex-column mb-1'
+            style={{
+              flexGrow: '1',
+              flexBasis: '0'
+            }}
+            key={index}
+          >
             <label className='chat-label'>
-              <LongTextFormatter text={chat.message} />
+              <span className='chat-user'>{chat.user.userName}</span>{` : ${LongTextFormatter(chat.message, 30)}`}
             </label>
           </div>
         ))}
       </div>
+
+      {/* This div is to push the chat to bottom when new message comes */}
+      <div ref={messagesEndRef} />
       <div className='chat-input'>
         <input
           type='text'
@@ -42,11 +81,18 @@ const ChatArea = () => {
             }
             if (e.key === 'Enter') {
               e.preventDefault()
+              scrollToBottom()
               handleSendMessage(e)
             }
           }}
         />
-        <button className='send-btn' onClick={handleSendMessage}>
+        <button
+          className='send-btn'
+          onClick={() => {
+            scrollToBottom()
+            handleSendMessage()
+          }}
+        >
           SEND
         </button>
       </div>

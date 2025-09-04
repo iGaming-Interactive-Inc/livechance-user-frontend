@@ -72,3 +72,79 @@ export const formatStreamStartTime = (isoString) => {
   }
   return date.toLocaleDateString('en-US', options).replace(/,/g, '')
 }
+
+export const LongTextFormatter = (text, maxChars = 90) => {
+  if (!text) return ''
+
+  // Keep original newlines by processing paragraph-by-paragraph
+  const paragraphs = String(text).split(/\r?\n/)
+  const resultLines = []
+
+  for (const para of paragraphs) {
+    if (!para.trim()) {
+      resultLines.push('') // preserve blank lines
+      continue
+    }
+
+    const words = para.split(/\s+/)
+    let line = ''
+
+    const flushLine = () => {
+      if (line.length) {
+        resultLines.push(line)
+        line = ''
+      }
+    }
+
+    for (const word of words) {
+      // If the word itself fits normally
+      if (word.length <= maxChars) {
+        if (!line.length) {
+          // start a new line
+          line = word
+        } else if (line.length + 1 + word.length <= maxChars) {
+          // fits on current line with a space
+          line += ' ' + word
+        } else {
+          // move to next line
+          flushLine()
+          line = word
+        }
+        continue
+      }
+
+      // Word is longer than maxChars → hyphenate
+      flushLine() // finish whatever we had
+
+      let i = 0
+      let continuation = false
+      while (i < word.length) {
+        const prefix = continuation ? '-' : ''
+        const prefixLen = continuation ? 1 : 0
+        const remaining = word.length - i
+
+        // If more will remain after this slice, reserve 1 char for trailing hyphen
+        const canTakeWithHyphen = maxChars - prefixLen - 1
+        if (remaining > maxChars - prefixLen) {
+          // take a chunk that leaves room for trailing "-"
+          const take = Math.max(1, canTakeWithHyphen)
+          const chunk = word.slice(i, i + take)
+          resultLines.push(prefix + chunk + '-')
+          i += take
+          continuation = true
+        } else {
+          // last chunk for this long word: no trailing hyphen
+          const take = remaining
+          const chunk = word.slice(i, i + take)
+          resultLines.push(prefix + chunk)
+          i += take
+          continuation = false
+        }
+      }
+    }
+
+    flushLine()
+  }
+
+  return resultLines.join('\n')
+}

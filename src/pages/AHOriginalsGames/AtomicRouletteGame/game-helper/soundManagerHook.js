@@ -38,7 +38,6 @@ export function playStartBetSound () {
   startBetAudio?.play()
 }
 export function playPlaceChipSound () {
-  console.log('✌️playPlaceChipSound --->', playPlaceChipSound)
   placeChipAudio?.play()
 }
 export function playResultSound () {
@@ -73,7 +72,6 @@ const soundManagerHook = () => {
   const { gameWiseSounds } = useSelector((state) => state.gameSetting)
 
   const [volume, setVolume] = useState(0.2)
-  console.log('✌️volume --->', volume)
 
   useEffect(() => {
     loadSound()
