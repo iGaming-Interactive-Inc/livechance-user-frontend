@@ -152,7 +152,7 @@ const GameSettingsFooter = (props) => {
             </button>
           </div>
         </div>
-        <div className='col text-center'><img src='/assets/images/homePage/brand-logo.png' className='img-fluid doce-footer-logo' alt='Beand-logo' /></div>
+        <div className='col text-center d-flex justify-content-center align-items-center'><img src='/assets/images/logo/logo.svg' className='img-fluid doce-footer-logo' alt='Beand-logo' /></div>
         <div className='col-auto align-self-center text-white mx-auto text-muted small'>
           <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.buttons.fairness')}</button>
         </div>

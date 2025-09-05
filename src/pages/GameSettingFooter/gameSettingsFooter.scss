@@ -1,13 +1,10 @@
 .game-setting-footer {
-    background-color: var(--gameBg);
+    background-color: rgba(0, 9, 27, 1);
     margin-top: 0.5rem;
     border-radius: 10px;
-    padding: 0 8px;
+    padding: 10px 8px;
     .doce-footer-logo {
-      height: 63px;
-      width: auto;
-      min-width: 30px;
-      opacity: 0.2;
+      max-width: 150px;
     }
     .dice-setting-list{
       .list-inline-item {

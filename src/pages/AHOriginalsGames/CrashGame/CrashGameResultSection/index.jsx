@@ -34,7 +34,7 @@ const CrashGameResultSection = ({ crashGameRoundStoppedData }) => {
           <button
             type='button'
             key={result.id}
-            className={`btn my-2 mx-1 ${parseFloat(result.crashRate) > 2 ? 'status-win' : 'status-lose'
+            className={`border-0 bg-transparent ${parseFloat(result.crashRate) > 2 ? 'status-win' : 'status-lose'
           }`}
             onClick={() => {
               if (isLoggedIn) {
@@ -48,12 +48,12 @@ const CrashGameResultSection = ({ crashGameRoundStoppedData }) => {
         ))}
         <button
           type='button'
-          className='btn my-2 mx-1 status-lose'
+          className='border-0 bg-transparent status-lose'
           onClick={() => {
             dispatch(setShowCrashGameHistoryModal(true))
           }}
         >
-          <img height='20px' width='20px' src='/assets/images/crash-game/you-icon.png' alt='history-icon' />
+          <img height='20px' width='20px' src='/assets/images/crash-game/history-icon.png' alt='history-icon' />
         </button>
       </div>
     </>

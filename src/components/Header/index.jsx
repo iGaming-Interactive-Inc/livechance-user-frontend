@@ -48,7 +48,7 @@ import Bonus from '../Bonus'
 import { useToast } from '../CustomAddToast'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
-import { isMobile } from 'react-device-detect'
+import { isTablet } from 'react-device-detect'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
@@ -249,7 +249,7 @@ const Header = (props) => {
           <div className='d-flex justify-content-start align-items-center flex-1'>
             <NavLink to={ROUTE_PATHS.HOME} onClick={handleLogoClick} className='header-logo'>
               <img src='/assets/images/logo/logo.svg' className='img-fluid d-none mx-auto d-sm-block' alt='Brand-logo' />
-              {isMobile &&
+              {isTablet &&
                 (token
                   ? (<img src='/assets/images/logo/logo-icon.svg' className='img-fluid mx-auto d-block d-sm-none' alt='Brand-logo' style={{ maxWidth: '50px' }} />)
                   : (<img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-sm-block' alt='Brand-logo' />))}
