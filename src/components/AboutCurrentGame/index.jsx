@@ -14,7 +14,7 @@ const AboutCurrentGame = ({ currentGame }) => {
   }
   const onAfterHoursOriginalClick = e => { e.preventDefault(); history.push('/') }
   return (
-    <div className='accordion accordion-flush mt-4' id='accordionFlushExample'>
+    <div className='accordion accordion-flush my-3' id='accordionFlushExample'>
       <div className={`accordion-item ${isOpen ? 'show' : ''}`}>
         <h2 className='accordion-header' id='flush-headingOne'>
           <button

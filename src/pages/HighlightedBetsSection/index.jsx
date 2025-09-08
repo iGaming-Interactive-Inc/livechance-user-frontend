@@ -112,7 +112,7 @@ const HighlightedBetsSection = () => {
             )
             )}
           </div>
-          <div className='d-flex justify-content-between align-items-center pagination-section'>
+          <div className='d-flex justify-content-between align-items-center pagination-section flex-column flex-lg-row'>
             <p className='m-0'>
               Showing 10 out of 124 bets
             </p>

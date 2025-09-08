@@ -32,9 +32,10 @@ import { BetSidebar } from './components/BetSidebar/BetSidebar'
 import DiceSlider from './components/DiceSlider'
 import './DiceGame.scss'
 import DiceGameResultSection from './DiceGameResultSection'
+import { CloseIcon, RollIcon } from '../../../icons'
 // import { delay } from '../../utils/helper'
 
-function debounce (func, wait) {
+function debounce(func, wait) {
   let timeout
   return function () {
     const context = this
@@ -106,9 +107,9 @@ const DiceGame = () => {
     return !isDemoGame
       ? selectedWallet
       : ({
-          currency: { code: diceGameSettings && Object.keys(diceGameSettings?.minBet)?.[0] },
-          amount: demoWallet
-        })
+        currency: { code: diceGameSettings && Object.keys(diceGameSettings?.minBet)?.[0] },
+        amount: demoWallet
+      })
   }, [selectedWallet, demoWallet])
 
   // const [tab, setTab] = useState(TABLE_TABS.AFTER_HOURS_ORIGINALS)
@@ -958,10 +959,9 @@ const DiceGame = () => {
 
   return (
     <main className='main-section pt-0'>
-      <div className={`game-section dice-game-wrap main-dice-game-container container ${enableTheatreMode ? 'dice-container px-3 px-xxl-5' : 'p-3 p-md-2'}`}>
-        <img src='/assets/images/crash-game/overlay-pink-img.png' alt='overlay-img' className='img-fluid d-lg-none mobile-overlay-img' />
-        <div className='row gx-0 flex-lg-nowrap game-section-row'>
-          <div className='col-lg-auto mb-3 mb-md-0 order-1 order-lg-0'>
+      <div className={`dice-game-wrap container ${enableTheatreMode ? 'dice-container px-3 px-xxl-5' : 'p-3 p-md-2'}`}>
+        <div className='game-box-wrapper'>
+          <div className='place-bet-section'>
             <BetSidebar
               betAmount={betAmount}
               setBetAmount={setBetAmount}
@@ -994,118 +994,101 @@ const DiceGame = () => {
               isGameRunning={isGameRunning}
             />
           </div>
-          <div className='col-lg mb-2 mb-md-0 order-0 order-lg-1 dice-slider-col'>
+
+          <div className='game-section dice-game-section'>
             <div className='slider-section justify-content-md-between p-2 p-md-3'>
-              <div className='p-3 p-lg-0 w-100 mobile-slider-box-border align-items-center h-100 justify-content-between d-flex flex-column'>
+              <div className='mobile-slider-box-border align-items-center h-100 justify-content-between d-flex flex-column gap-5'>
                 <DiceGameResultSection />
 
                 <DiceSlider diceGameSettings={diceGameSettings} onNumberChange={onNumberChange} betResult={betResult} isGameRunning={isGameRunning} />
-                <div />
-              </div>
 
-              <div className='form-box'>
-                <div className='row gx-3 gx-sm-2 gx-md-3'>
-                  <div className='col-4 col-xl-12 col-xxl-4 mb-4 mb-md-3'>
-                    <label className='form-label'>{t('multiplier')}</label>
-                    <div className='input-holder position-relative'>
-                      {/* <input type='text' className='form-control' value={calculateMultiplier({ isRollOver })} placeholder='Multiplier' /> */}
-                      <input
-                        type='number'
-                        className='form-control'
-                        placeholder='Multiplier'
-                        step='any'
-                        min={0}
-                        value={multiplier}
-                        disabled={isGameRunning}
-                        onChange={e => {
-                          // if (e?.target?.value > 0) {
-                          onMultiplierChange(parseFloat(e?.target?.value))
-                          setMultiplier(parseFloat(e?.target?.value))
-                          // setNumber(calculateNumber(isRollOver, e?.target?.value))
-                          // $('#diceSlider').val(calculateNumber(isRollOver, e?.target?.value)).change()
-                          // }
-                        }}
-                      />
-                      <button type='button' className='input-btn'>
-                        <img src='/assets/images/dice/cross.png' alt='Img' width='15' />
-                      </button>
+                <div className='dice-game-position'>
+                  <div className='d-flex gap-2 justify-content-between'>
+                    <div className=''>
+                      <label className='form-label'>{t('multiplier')}</label>
+                      <div className='input-holder position-relative'>
+                        <input
+                          type='number'
+                          className='form-control input-holder'
+                          placeholder='Multiplier'
+                          step='any'
+                          min={0}
+                          value={multiplier}
+                          disabled={isGameRunning}
+                          onChange={e => {
+                            onMultiplierChange(parseFloat(e?.target?.value))
+                            setMultiplier(parseFloat(e?.target?.value))
+                          }}
+                        />
+                        <button type='button' className='input-btn'>
+                          <CloseIcon />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                  <div className='col-4 col-xl-12 col-xxl-4 mb-4 mb-md-3'>
-                    <label className='form-label'>{isRollOver ? t('rollOver') : t('rollUnder')}</label>
-                    <div className='input-holder position-relative'>
-                      <input
-                        type='number'
-                        className='form-control'
-                        value={number}
-                        placeholder={isRollOver ? t('rollOver') : t('rollUnder')}
-                        disabled={isGameRunning}
-                        readOnly
-                      />
-                      <button
-                        type='button'
-                        className='input-btn'
-                        disabled={isGameRunning}
-                        onClick={() => {
-                          setIsRollOver(prev => !prev)
-                          rollOverRef.current = !isRollOver
-                          const bar = document.getElementsByClassName('rangeslider')
-                          const fillBar = document.getElementsByClassName('rangeslider__fill')
-                          if (isRollOver) {
-                            bar[0].style.background = '#ff73a7'
-                            fillBar[0].style.background = '#1ed6af'
-                          } else {
-                            bar[0].style.background = '#1ed6af'
-                            fillBar[0].style.background = '#ff73a7'
-                          }
-                          onChangeRollOver()
-                        }}
-                      >
-                        <img src='/assets/images/dice/reload.png' alt='Img' width='20' />
-                      </button>
+
+                    <div className=''>
+                      <label className='form-label'>{isRollOver ? t('rollOver') : t('rollUnder')}</label>
+                      <div className='input-holder position-relative'>
+                        <input
+                          type='number'
+                          className='form-control input-holder'
+                          value={number}
+                          placeholder={isRollOver ? t('rollOver') : t('rollUnder')}
+                          disabled={isGameRunning}
+                          readOnly
+                        />
+                        <button
+                          type='button'
+                          className='input-btn'
+                          disabled={isGameRunning}
+                          onClick={() => {
+                            setIsRollOver(prev => !prev)
+                            rollOverRef.current = !isRollOver
+                            const bar = document.getElementsByClassName('rangeslider')
+                            const fillBar = document.getElementsByClassName('rangeslider__fill')
+                            if (isRollOver) {
+                              bar[0].style.background = '#ff73a7'
+                              fillBar[0].style.background = '#1ed6af'
+                            } else {
+                              bar[0].style.background = '#1ed6af'
+                              fillBar[0].style.background = '#ff73a7'
+                            }
+                            onChangeRollOver()
+                          }}
+                        >
+                          <RollIcon />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                  <div className='col-4 col-xl-12 col-xxl-4 mb-4 mb-md-3'>
-                    <label className='form-label'>{t('winChance')}</label>
-                    <div className='input-holder position-relative'>
-                      <Tooltip
-                        placement='top'
-                        visible={winChance < 1}
-                        overlayStyle={{ fontSize: '16px' }}
-                        overlay={
-                          <span>
-                            Minimum Win Chance is 1.00
-                          </span>
-                        }
-                      >
+
+                    <div className=''>
+                      <label className='form-label'>{t('winChance')}</label>
+                      <div className='input-holder position-relative'>
                         <input
                           type='number'
                           className='form-control'
                           disabled={isGameRunning}
-                          // min={0}
                           value={
                             winChance
-                            // isRollOver
-                            //   ? (100.0 - number)?.toFixed(2)
-                            //   : number?.toFixed(2)
                           }
                           placeholder={t('winChance')}
                           onChange={(e) => {
                             onWinChanceChange(e?.target?.value ? parseFloat(e?.target?.value) : 0)
-                            // setWinChance(parseFloat(e?.target?.value))
                           }}
                         />
-                      </Tooltip>
-                      <button type='button' className='input-btn'>
-                        <img src='/assets/images/dice/percent-icon.png' alt='Img' width='18' />
-                      </button>
+                        <button type='button' className='input-btn'>
+                          <RollIcon />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
+
               </div>
             </div>
           </div>
         </div>
+
         <GameSettingsFooter
           isInstantBet={isInstantBet}
           enableAnimation={enableAnimation}
@@ -1133,22 +1116,24 @@ const DiceGame = () => {
           currentGameVolume={gameWiseSounds.dice}
           gameName={gameName}
         />
+
         <AboutCurrentGame currentGame={t('gameName')} />
         <div className='game-bet-list-mobile'>
           <HighlightedBetsSection />
         </div>
       </div>
-      {/* <DiceModals /> */}
+
       <GamePopup id='gameInfoModal' title={t('labels.gameInfo')}>
         <GameRuleContent game='dice' />
       </GamePopup>
-      {/* {showInfoModal && <GameInfoModal game={t('gameName')} setShowInfoModal={setShowInfoModal} gameMaxBet={diceGameSettings?.maxBet.BRL || '0.00'} />} */}
+
       {showBetConditionModal &&
         <BetConditionModal
           showBetConditionModal={showBetConditionModal}
           setShowBetConditionModal={setShowBetConditionModal}
         />}
-      {/* FAIRNESS MODAL START */}
+
+
       <GamePopup id='fairnessModal' title={t('labels.fairness')}>
         <FairnessContent
           currentClientSeed={clientSeed || ''}
@@ -1162,7 +1147,7 @@ const DiceGame = () => {
         />
       </GamePopup>
 
-      {/* MAX BET MODAL START */}
+
       <GamePopup id='maxBetModal' title={t('labels.maxBet')}>
         <EnableMaxBet handleMaxBtnEnable={handleMaxBtnEnable} />
       </GamePopup>

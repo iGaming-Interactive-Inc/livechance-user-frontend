@@ -1,33 +1,3 @@
-.game-box-wrapper {
-	display: flex;
-	gap: 1rem;
-
-	@media screen and (max-width: 991px) {
-		display: flex;
-		flex-direction: column-reverse;
-	}
-
-	.place-bet-section {
-		background-color: rgba(0, 24, 56, 1);
-		border-radius: .625rem;
-		max-width: 21.625rem;
-		width: 100%;
-		padding: 1rem;
-
-		@media screen and (max-width: 991px) {
-			max-width: 100%;
-		}
-	}
-
-	.game-section {
-		width: calc(100% - 21.625rem);
-
-		@media screen and (max-width: 991px) {
-			width: 100%;
-		}
-	}
-}
-
 .bet-user-history {
 	font-size: 0.75rem;
 
