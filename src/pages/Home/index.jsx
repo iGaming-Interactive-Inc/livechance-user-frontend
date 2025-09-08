@@ -13,7 +13,6 @@ import HomeBannerSection from './HomeBannerSection'
 import { GameFilter } from './homeFilterList'
 import HomeFilterSection from './HomeFilterSection'
 import HomeTabContentSection from './HomeTabContentSection'
-import AtomicRouletteBanner from './AtomicRouletteBanner'
 
 function Home (props) {
   const { child: Child } = props
@@ -61,7 +60,7 @@ function Home (props) {
             </div>
 
             {/* Atomic Roulette Banner */}
-            <AtomicRouletteBanner />
+            {/* <AtomicRouletteBanner /> */}
 
             <div className='d-sm-none'>
               <HomeFilterSection selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />

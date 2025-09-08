@@ -1,17 +1,16 @@
-import React, { memo } from 'react'
-import EmblaSlider from '../../pages/EmblaSlider/EmblaSlider'
-import '../../pages/EmblaSlider/emblaStyle.scss'
+import { memo } from 'react'
 import HomeBanner from '../../components/HomeBanner/HomeBanner'
 import LiveWins from '../../components/LiveWins/LiveWins'
+import '../../pages/EmblaSlider/emblaStyle.scss'
 
 const HomeBannerSection = () => {
   return (
     <section className='home-banner-section'>
       <LiveWins />
       <HomeBanner />
-      <div className=''>
+      {/* <div className=''>
         <EmblaSlider />
-      </div>
+      </div> */}
     </section>
   )
 }
