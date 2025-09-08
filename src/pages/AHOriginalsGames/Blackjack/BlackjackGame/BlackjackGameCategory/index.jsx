@@ -30,7 +30,7 @@ const BlackjackGameCategory = () => {
   return (
     <main className='main-section'>
       <section>
-        <div className='container'>
+        <div className='custom-wrapper '>
           <h3 style={{ color: '#ffffff' }}>Blackjack</h3>
           <div className='casino-container'>
             <div className='theme-card-wrap'>

@@ -8,7 +8,7 @@ import './BetSidebar.scss'
 import CreateStrategy from './CreateStrategyModal'
 import UserDisclaimer from './UsageDisclaimer/UserDisclaimer'
 import { NoteIcon } from '../../../../../icons'
-import LobbyWin from '../../../CommonComponents/LobbyWins/LobbyWin'
+import LobbyWin from '../../../../../components/LobbyWins/LobbyWin'
 
 export const BetSidebar = (props) => {
   const {

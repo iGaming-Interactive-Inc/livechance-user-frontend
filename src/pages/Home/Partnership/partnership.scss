@@ -12,14 +12,19 @@
 // }
 
 .partnership-section {
-  padding: 2.75rem 1rem;
+  width: 100%;
+  max-width: calc(100% - 5rem);
+  padding: 3rem 5rem;
+  margin: 0 auto;
 
   @media screen and (max-width:1399px) {
     padding: 1.5rem 0.5rem;
+    max-width: 100%;
   }
 
   @media screen and (max-width:991px) {
     padding: 0.5rem 0;
+    max-width: 100%;
   }
 
   .subtitle {

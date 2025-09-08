@@ -8,7 +8,7 @@ const Partnership = () => {
   return (
     <div className='main-container'>
       <div className='partnership-section'>
-        <div className='container'>
+        <div className=''>
           <h2 className='subtitle'>
             <FireIcon className='fire-icn' />
             For affiliates and early investors
