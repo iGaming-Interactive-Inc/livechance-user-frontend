@@ -169,7 +169,7 @@ export const BetSidebar = (props) => {
                         onClick={() => {
                           const minBetAmt = parseFloat(
                             diceGameSettings?.minBet?.[
-                            selectedWallet?.currency?.code
+                              selectedWallet?.currency?.code
                             ]
                           )
                           if (minBetAmt <= parseFloat(betAmount / 2)) {
@@ -190,7 +190,7 @@ export const BetSidebar = (props) => {
                         onClick={() => {
                           const maxBetAmt = parseFloat(
                             diceGameSettings?.maxBet?.[
-                            selectedWallet?.currency?.code
+                              selectedWallet?.currency?.code
                             ]
                           )
                           if (maxBetAmt >= parseFloat(betAmount * 2)) {
@@ -212,7 +212,7 @@ export const BetSidebar = (props) => {
                           onClick={() => {
                             const maxBetAmt = parseFloat(
                               diceGameSettings?.maxBet?.[
-                              selectedWallet?.currency?.code
+                                selectedWallet?.currency?.code
                               ]
                             )
                             setBetAmount(maxBetAmt || 1)
@@ -293,7 +293,7 @@ export const BetSidebar = (props) => {
                         onClick={() => {
                           const minBetAmt = parseFloat(
                             diceGameSettings?.minBet?.[
-                            selectedWallet?.currency?.code
+                              selectedWallet?.currency?.code
                             ]
                           )
                           if (minBetAmt <= parseFloat(betAmount / 2)) {
@@ -310,7 +310,7 @@ export const BetSidebar = (props) => {
                         onClick={() => {
                           const maxBetAmt = parseFloat(
                             diceGameSettings?.maxBet?.[
-                            selectedWallet?.currency?.code
+                              selectedWallet?.currency?.code
                             ]
                           )
                           if (maxBetAmt >= parseFloat(betAmount * 2)) {
@@ -328,7 +328,7 @@ export const BetSidebar = (props) => {
                           onClick={() => {
                             const maxBetAmt = parseFloat(
                               diceGameSettings?.maxBet?.[
-                              selectedWallet?.currency?.code
+                                selectedWallet?.currency?.code
                               ]
                             )
                             setBetAmount(maxBetAmt || 1)
@@ -483,12 +483,12 @@ export const BetSidebar = (props) => {
                                 <span className='d-block'>{t('inputs.cancel')}</span>
                                 {/* <p>{`(${betCount} ${t('bets')})`}</p> */}
                               </div>
-                            )
+                              )
                             : (
                               <div>
                                 {t('buttons.startAutoBet')}
                               </div>
-                            )}
+                              )}
                         </button>)
                       : <button type='button' className='btn btn-bet dice-bet w-100' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.startAutoBet')}</button>}
                   </div>
@@ -523,7 +523,7 @@ export const BetSidebar = (props) => {
                         onClick={() => {
                           const minBetAmt = parseFloat(
                             diceGameSettings?.minBet?.[
-                            selectedWallet?.currency?.code
+                              selectedWallet?.currency?.code
                             ]
                           )
                           if (minBetAmt <= parseFloat(betAmount / 2)) {
@@ -540,7 +540,7 @@ export const BetSidebar = (props) => {
                         onClick={() => {
                           const maxBetAmt = parseFloat(
                             diceGameSettings?.maxBet?.[
-                            selectedWallet?.currency?.code
+                              selectedWallet?.currency?.code
                             ]
                           )
                           if (maxBetAmt >= parseFloat(betAmount * 2)) {
@@ -558,7 +558,7 @@ export const BetSidebar = (props) => {
                           onClick={() => {
                             const maxBetAmt = parseFloat(
                               diceGameSettings?.maxBet?.[
-                              selectedWallet?.currency?.code
+                                selectedWallet?.currency?.code
                               ]
                             )
                             setBetAmount(maxBetAmt || 1)
@@ -688,12 +688,12 @@ export const BetSidebar = (props) => {
                                 <span className='d-block'>{t('inputs.cancel')}</span>
                                 {/* <p>{`(${betCount} ${t('bets')})`}</p> */}
                               </div>
-                            )
+                              )
                             : (
                               <div>
                                 {t('buttons.startAutoBet')}
                               </div>
-                            )}
+                              )}
                         </button>)
                       : <button type='button' className='btn btn-bet dice-bet w-100' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.startAutoBet')}</button>}
                   </div>

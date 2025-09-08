@@ -39,6 +39,7 @@ const LiveWins = () => {
     cssEase: 'linear',
     arrows: false,
     pauseOnHover: true,
+    rtl: true,
     responsive: [
       {
         breakpoint: 1280,

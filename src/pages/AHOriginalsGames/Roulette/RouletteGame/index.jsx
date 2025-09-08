@@ -560,38 +560,38 @@ const RouletteGame = (props) => {
           )} ${t('notAchieved')}`
         )
       } else
-        if (autoBetCounter >= 0) {
-          setAutoBetPlaced(true)
-          if (autoBetCounter === 0) setAutoBetStart(prev => prev + 1)
-          try {
-            const payload = {
-              betDetails,
-              clientSeed,
-              currencyId: selectedWallet?.currency?.id
-            }
-            const isAutoBet = true
-            const res = await dispatch(placedBetRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet, startBetAudio }))
-            if (res?.payload?.result && autoBetCounter !== 0) setAutoBetCounter(prev => prev - 1)
-            if (res?.payload?.result) {
-              setIsGameRunning(true)
-              //   const { winningAmount, betAmount } = res?.payload || {}
-              //   const netGain = parseFloat(winningAmount) - parseFloat(betAmount)
-              //   console.log('netGain', winningAmount, betAmount, netGain)
-              //   setCurrentRoundWinLoss(prev => {
-              //     const currentWinLoss = {...prev}
-              //     if (netGain > 0) currentWinLoss.win += netGain
-              //     else currentWinLoss.loss += (netGain * -1)
-              //     return currentWinLoss
-              //   })
-            }
-          } catch (e) {
-            startBetAudio.stop()
-            setAutoBetCounter(0)
-            setAutoBetPlaced(false)
-            setAutoBetStart(0)
-            setIsGameRunning(false)
+      if (autoBetCounter >= 0) {
+        setAutoBetPlaced(true)
+        if (autoBetCounter === 0) setAutoBetStart(prev => prev + 1)
+        try {
+          const payload = {
+            betDetails,
+            clientSeed,
+            currencyId: selectedWallet?.currency?.id
           }
+          const isAutoBet = true
+          const res = await dispatch(placedBetRouletteGame({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet, startBetAudio }))
+          if (res?.payload?.result && autoBetCounter !== 0) setAutoBetCounter(prev => prev - 1)
+          if (res?.payload?.result) {
+            setIsGameRunning(true)
+            //   const { winningAmount, betAmount } = res?.payload || {}
+            //   const netGain = parseFloat(winningAmount) - parseFloat(betAmount)
+            //   console.log('netGain', winningAmount, betAmount, netGain)
+            //   setCurrentRoundWinLoss(prev => {
+            //     const currentWinLoss = {...prev}
+            //     if (netGain > 0) currentWinLoss.win += netGain
+            //     else currentWinLoss.loss += (netGain * -1)
+            //     return currentWinLoss
+            //   })
+          }
+        } catch (e) {
+          startBetAudio.stop()
+          setAutoBetCounter(0)
+          setAutoBetPlaced(false)
+          setAutoBetStart(0)
+          setIsGameRunning(false)
         }
+      }
       // }
     }
   }
@@ -753,7 +753,7 @@ const RouletteGame = (props) => {
                               >
                                 {t('labels.play')}
                               </button>
-                            )
+                              )
                             : <button type='button' className='btn optional-btn-color w-100 play-btn' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('labels.play')}</button>}
                         </div>
                       </div>
@@ -869,24 +869,24 @@ const RouletteGame = (props) => {
                         <div className='col-sm-12 main-column order-1 order-lg-2'>
                           {token
                             ? autoBetPlaced
-                              ? (
-                                <button
-                                  className='btn optional-btn-color w-100 play-btn'
-                                  onClick={cancelAutoBetHandler}
-                                >
-                                  {t('labels.stopAutoBet')}
-                                  {/* Cancel ({autoBetCounter} Bet(s)) */}
-                                </button>
-                              )
-                              : (
-                                <button
-                                  disabled={betLock || !betAmount}
-                                  className='btn optional-btn-color w-100 play-btn'
-                                  onClick={handleAutoBetPlace}
-                                >
-                                  {t('labels.startAutoBet')}
-                                </button>
-                              )
+                                ? (
+                                  <button
+                                    className='btn optional-btn-color w-100 play-btn'
+                                    onClick={cancelAutoBetHandler}
+                                  >
+                                    {t('labels.stopAutoBet')}
+                                    {/* Cancel ({autoBetCounter} Bet(s)) */}
+                                  </button>
+                                  )
+                                : (
+                                  <button
+                                    disabled={betLock || !betAmount}
+                                    className='btn optional-btn-color w-100 play-btn'
+                                    onClick={handleAutoBetPlace}
+                                  >
+                                    {t('labels.startAutoBet')}
+                                  </button>
+                                  )
                             : <button type='button' className='btn optional-btn-color w-100 play-btn' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('labels.play')}</button>}
                         </div>
                       </div>

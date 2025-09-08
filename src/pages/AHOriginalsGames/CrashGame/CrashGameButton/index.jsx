@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux'
 import { setShowLoginPopup } from '../../../../redux-store/redux-slices/gameSetting'
 import { getAuthToken } from '../../../../utils/common-services/cookie.services'
 import { MIN_PAYOUT } from '../../../../utils/constants'
-import LobbyWin from '../../CommonComponents/LobbyWins/LobbyWin'
+import LobbyWin from '../../../../components/LobbyWins/LobbyWin'
 
 const CrashGameButton = props => {
   const {
@@ -155,50 +155,50 @@ const CrashGameButton = props => {
       {isVisibleplacedBet && // BetMode manual
         ((showCancelBet)
           ? (
-            (gameTimerRunning || placeBetInAdvance)
-              ? (
-                <button
-                  disabled={betPlaceDisabled}
-                  className='game-button'
-                  onClick={() => {
-                    if (user) {
-                      cancelManualBetOnClick()
-                    }
-                    // else if (isDemoGame) {
-                    //   handleCancelDemoBet()
-                    // }
-                    setIsCashOut(false)
-                  }}
-                >
-                  <div>
-                    {(placeBetInAdvance && launched) ? t('buttonText.cancelNext') : t('buttonText.cancelBet')}
-                  </div>
-                </button>
-              )
-              : showLoading
+              (gameTimerRunning || placeBetInAdvance)
                 ? (
-                  <button disabled className='game-button'>
-                    {t('buttonText.loading')}
-                  </button>
-                )
-                : (
                   <button
+                    disabled={betPlaceDisabled}
                     className='game-button'
-                    id='cashout-btn'
-                    disabled={isCashOut}
                     onClick={() => {
                       if (user) {
-                        cashOutOnClick()
+                        cancelManualBetOnClick()
                       }
-                      setIsCashOut(true)
+                      // else if (isDemoGame) {
+                      //   handleCancelDemoBet()
+                      // }
+                      setIsCashOut(false)
                     }}
                   >
                     <div>
-                      {t('buttonText.escapeBet')}
+                      {(placeBetInAdvance && launched) ? t('buttonText.cancelNext') : t('buttonText.cancelBet')}
                     </div>
                   </button>
-                )
-          )
+                  )
+                : showLoading
+                  ? (
+                    <button disabled className='game-button'>
+                      {t('buttonText.loading')}
+                    </button>
+                    )
+                  : (
+                    <button
+                      className='game-button'
+                      id='cashout-btn'
+                      disabled={isCashOut}
+                      onClick={() => {
+                        if (user) {
+                          cashOutOnClick()
+                        }
+                        setIsCashOut(true)
+                      }}
+                    >
+                      <div>
+                        {t('buttonText.escapeBet')}
+                      </div>
+                    </button>
+                    )
+            )
           : (
             <>
               <button
@@ -223,38 +223,38 @@ const CrashGameButton = props => {
                 </div>
               </button>
             </>
-          ))}
+            ))}
 
       {isVisibleAutoBet && // BetMode Auto
         (betPlaceDisabled
           ? (!!currentRunningBet && !gameTimerRunning && !placeBetInAdvance)
-            ? (
-              <button
-                className='game-button'
-                onClick={(e) => {
-                  cashOutOnClick()
-                  setIsCashOut(true)
-                }}
-              >
-                <div>
-                  {t('buttonText.escapeBet')}
-                </div>
-              </button>
-            )
-            : (
-              <button
-                className='game-button'
-                onClick={(e) => {
-                  cancelAutoBetClick(e)
-                  setIsCashOut(false)
-                }}
-              >
-                <div>
-                  {t('buttonText.cancelAutoBet')}
-                  {(autoBetCounter - rollCounting) > 0 ? `( ${(autoBetCounter - rollCounting)} )` : ''}
-                </div>
-              </button>
-            )
+              ? (
+                <button
+                  className='game-button'
+                  onClick={(e) => {
+                    cashOutOnClick()
+                    setIsCashOut(true)
+                  }}
+                >
+                  <div>
+                    {t('buttonText.escapeBet')}
+                  </div>
+                </button>
+                )
+              : (
+                <button
+                  className='game-button'
+                  onClick={(e) => {
+                    cancelAutoBetClick(e)
+                    setIsCashOut(false)
+                  }}
+                >
+                  <div>
+                    {t('buttonText.cancelAutoBet')}
+                    {(autoBetCounter - rollCounting) > 0 ? `( ${(autoBetCounter - rollCounting)} )` : ''}
+                  </div>
+                </button>
+                )
           : (
             <>
               <button
@@ -288,7 +288,7 @@ const CrashGameButton = props => {
                 </div>
               </button>
             </>
-          ))}
+            ))}
 
       <LobbyWin />
     </div>

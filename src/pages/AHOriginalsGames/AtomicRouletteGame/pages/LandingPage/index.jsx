@@ -62,7 +62,8 @@ const LandingPage = () => {
       <div className='d-flex gap-2 flex-column button-group'>
         <div className='play-now-btn w-100'>
           <button
-            className='border-0' onClick={() => {
+            className='border-0'
+            onClick={() => {
               if (isAuthenticated) history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
               else history.push(ROUTE_PATHS.ATOMIC_ROULETTE_LANDING)
             }}

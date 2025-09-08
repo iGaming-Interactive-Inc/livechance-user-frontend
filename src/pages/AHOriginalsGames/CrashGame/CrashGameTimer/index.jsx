@@ -41,7 +41,7 @@ const CrashGameTimer = (props) => {
   }
 
   // Calculate crash rate from time to show on current payout in game section
-  function calculateCrashRate(time) {
+  function calculateCrashRate (time) {
     if (systemGameData?.length) {
       const { maxOdd } = systemGameData[0]
       return Math.min(+Math.pow(2, time * 0.09).toFixed(2), maxOdd)

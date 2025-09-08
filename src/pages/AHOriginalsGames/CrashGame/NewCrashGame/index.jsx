@@ -3,7 +3,6 @@ import { useHistory } from 'react-router-dom'
 import currencyList from '../../../../utils/currency.json'
 
 import { Howl } from 'howler'
-import Tooltip from 'rc-tooltip'
 import 'rc-tooltip/assets/bootstrap_white.css'
 import { isMobile } from 'react-device-detect'
 import { useTranslation } from 'react-i18next'
@@ -19,6 +18,7 @@ import GameRuleContent from '../../../../components/GamePopupContent/GameRuleCon
 import { assetsLoaded, startLoadingAssets } from '../../../../GamePixiLogic/CrashGame/scripts/assetsLoad'
 import { createCashout } from '../../../../GamePixiLogic/CrashGame/scripts/gameManager'
 import useAsyncState from '../../../../Hooks/useAsyncState'
+import { NoteIcon } from '../../../../icons'
 import { setLiveStatsData } from '../../../../redux-store/redux-slices/games'
 import { setPlacedCrashBetId, setRoundBetResult } from '../../../../redux-store/redux-slices/Games/crashGame'
 import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
@@ -33,7 +33,6 @@ import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import CrashGamePlacedBets from '../CrashGamePlacedBets'
 import './crashGame.scss'
 import useCrashGameSocketNameSpace from './socket/useCrashGameSocketNameSpace'
-import { NoteIcon } from '../../../../icons'
 
 // const CrashGameAllBets = lazy(() => import('../AllBets/index'))
 const CrashGameResultSection = lazy(() => import('../CrashGameResultSection'))
@@ -686,8 +685,8 @@ const CrashGame = () => {
     const currentWalletBalance =
       user && user.wallets
         ? user.wallets.find(
-          wallet => wallet.currencyId === selectedWallet.currencyId
-        ).amount
+            wallet => wallet.currencyId === selectedWallet.currencyId
+          ).amount
         : 0
     const maxCurrentUnitAmount = crashGameSetting?.maxBetData
     const currentWalletBalanceUnit = currentWalletBalance
@@ -826,8 +825,8 @@ const CrashGame = () => {
 
   const tooltipContent = (betAmount > 0)
     ? (betAmount > (user ? selectedWallet?.amount : demoWallet))
-      ? t('toolTip.noBalance')
-      : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
+        ? t('toolTip.noBalance')
+        : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
     : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
 
   // const isOnGame = useMemo(() => {
@@ -1171,9 +1170,7 @@ const CrashGame = () => {
                                     setBetAmountFocus(false)
                                   }}
                                 />
-                                <div>
-
-                                </div>
+                                <div />
 
                                 {betAmountError !== '' && (
                                   <ErrorMessage
@@ -1416,7 +1413,7 @@ const CrashGame = () => {
                               </div>
                             </div>
                           </>
-                        )
+                          )
                         : (
                           <div className='auto-leaderboard-tab order-1 order-md-0'>
                             <CrashGamePlacedBets
@@ -1442,7 +1439,7 @@ const CrashGame = () => {
                               </div>
                             </div>
                           </div>
-                        )}
+                          )}
                       <div className='order-0 order-md-2'>
                         <CrashGameButton
                           isVisibleAutoBet
@@ -1495,7 +1492,6 @@ const CrashGame = () => {
                 </div>
               </div>
             </div>
-
 
             <div className='game-section'>
               <section className='crash-game-section h-100'>
