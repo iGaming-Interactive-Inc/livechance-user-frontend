@@ -8,19 +8,15 @@ textarea::placeholder {
 }
 
 .roulette-wrapper {
-  max-width: calc(100% - 20rem);
+  width: 100%;
+  max-width: 1350px;
+  padding: 0 2rem;
   margin: 0 auto;
 
-  @media screen and (max-width: 1536px) {
-    max-width: calc(100% - 3rem);
-  }
-
-  @media screen and (max-width: 1024px) {
-    max-width: calc(100% - 3rem);
-  }
-
-  @media screen and (max-width: 768px) {
-    max-width: calc(100% - 2rem);
+  @media screen and (max-width: 576px) {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 1rem;
   }
 }
 
@@ -92,6 +88,10 @@ textarea::placeholder {
           color: #E8EDFF;
           margin-left: 0.5rem;
           font-variant-numeric: tabular-nums;
+
+          @media screen and (max-width: 768px) {
+            font-size: 1rem;
+          }
         }
 
         .leader-board-section {
@@ -126,7 +126,8 @@ textarea::placeholder {
         max-width: 100%
       }
 
-      h3, label {
+      h3,
+      label {
         font-weight: 600;
         font-size: 0.75rem;
         line-height: 1.3125rem;

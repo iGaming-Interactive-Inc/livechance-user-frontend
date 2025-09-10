@@ -1,18 +1,22 @@
 .feedback-wrapper {
-    width: 100%;    
-    max-width: calc(100% - 5rem);
-    padding: 0 5rem;
+    width: 100%;
+    max-width: 1390px;
+    padding: 0 2rem;
     margin: 0 auto;
 
-    @media screen and (max-width:1440px) {
-        padding: 2rem;
+
+    @media screen and (max-width: 1536px) {
         width: 100%;
         max-width: 100%;
+        padding: 0 2rem;
+        margin: 0 auto;
     }
 
-    @media screen and (max-width:991px) {
-        padding: 0.5rem 0;
+    @media screen and (max-width: 768px) {
+        width: 100%;
         max-width: 100%;
+        padding: 0 1rem;
+        margin: 0 auto;
     }
 
     .feedback-form-wrapper {

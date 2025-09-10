@@ -109,7 +109,7 @@ const HomeBanner = () => {
               <p>itsMikeDDD</p>
               <p>Atomic Roulette</p>
             </div>
-            <div className='item d-none d-sm-block'>
+            <div className='item d-none d-sm-flex'>
               <div className='img-box'>
                 <img src='/assets/images/crash-game/user.png' alt='' />
               </div>

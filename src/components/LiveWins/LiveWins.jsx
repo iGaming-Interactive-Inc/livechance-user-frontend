@@ -31,7 +31,7 @@ const LiveWins = () => {
 
   const settings = {
     infinite: true,
-    slidesToShow: 11,
+    slidesToShow: 14,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 0,

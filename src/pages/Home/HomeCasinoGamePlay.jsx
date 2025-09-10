@@ -155,7 +155,7 @@ const HomeCasinoGamePlay = () => {
             </div>
 
             <div className='logo-box'>
-              <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
+              <img src='/assets/images/logo/logo-icon.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
             </div>
           </div>
         </div>

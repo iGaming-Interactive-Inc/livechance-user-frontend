@@ -123,7 +123,7 @@ const StreamerGamePage = () => {
                     </div>
                     <ChatSection />
                     <div className='mt-3 d-flex justify-content-between host-footer align-items-center'>
-                      <div className='w-100'>
+                      <div className=''>
                         <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
                           <li>
                             {!mute
