@@ -12,6 +12,7 @@ export const app = new PIXI.Application({
 
 globalThis.__PIXI_APP__ = app
 
+
 function appTransform (x, y) {
   // app.view.style.width = x + "px";
   // app.view.style.height = y + "px";

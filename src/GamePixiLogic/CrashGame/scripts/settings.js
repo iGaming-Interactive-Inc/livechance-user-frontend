@@ -56,7 +56,7 @@ export const settings = {
   },
 
   topGraphColor: 0xFFFFFF,
-  bottomGraphColor: 0x0048FF,
+  bottomGraphColor: 0x016e80,
 
   crashBottomGraphColor: 0x253742,
   crashTopGraphColor: 0x253742

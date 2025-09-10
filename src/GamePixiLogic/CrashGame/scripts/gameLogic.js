@@ -43,18 +43,18 @@ let boolIsCashoutActive = false
 
 //= ============Methods==============================================================
 
-function loadGame (time = 480) {
+function loadGame(time = 480) {
   loaderCounter = UI.loaderWidth / time
   isloading = true
   copyLoaderWidth = UI.loaderWidth
 }
 
-function startGame () {
+function startGame() {
   boolLaunch = true
   UI.containers.loadingContainer.visible = false
 }
 
-function crashGame () {
+function crashGame() {
   cacheTopGraphColor = settings.crashTopGraphColor
   cacheBottonGraphColor = settings.crashBottomGraphColor
 
@@ -77,7 +77,7 @@ function crashGame () {
   UI.gameAssets.LineGraphInitialCurve.endFill()
 }
 
-function setValuesToInitial () {
+function setValuesToInitial() {
   boolLaunch = false
   isloading = false
 
@@ -111,7 +111,8 @@ function setValuesToInitial () {
   cacheBottonGraphColor = settings.bottomGraphColor
 
   UI.gameAssets.player.clear()
-  UI.gameAssets.player.beginFill(settings.topGraphColor, 1)
+  UI.gameAssets.player.lineStyle(2, 0x016e80, 1);
+  UI.gameAssets.player.beginFill(0x00E0EA, 1)
   UI.gameAssets.player.drawCircle(0, 0, 30 * appAspectRatioX)
   UI.gameAssets.player.endFill()
 
@@ -135,14 +136,14 @@ function setValuesToInitial () {
   UI.gameAssets.totalAxisText.text = 'Total 0s'
 }
 
-function divideOnXaxis (num) {
+function divideOnXaxis(num) {
   const Div = num / UI.numOfXaxisDivision
   for (let index = 0; index < UI.gameAssets.xAxis.length; index++) {
     UI.gameAssets.xAxis[index].text = (Div * index).toFixed(0) + 's'
   }
 }
 
-function divideOnYaxis (num) {
+function divideOnYaxis(num) {
   num = num - 1
   const Div = num / UI.numOfYaxisDivision
   for (let index = 0; index < UI.gameAssets.yAxis.length; index++) {
@@ -154,11 +155,11 @@ function divideOnYaxis (num) {
   }
 }
 
-function setCenterText (num) {
+function setCenterText(num) {
   UI.gameAssets.centerBigText.text = num + 'x'
 }
 
-function setCashoutAmount (num) {
+function setCashoutAmount(num) {
   if (!boolLaunch) return
   boolIsCashoutActive = true
   UI.gameAssets.cashoutAmountText.text = num + 'x'
@@ -193,11 +194,11 @@ app.ticker.add((delta) => {
   UI.gameAssets.loaderFront.endFill()
 })
 
-function speedCalculator (speedReductor) {
+function speedCalculator(speedReductor) {
   speed -= (speed - (maxWidth - playerPosition.x) * speedReductor)
 }
 
-function defineGraph (delta) {
+function defineGraph(delta) {
   if (playerPosition.x > maxWidth * 0.2 && playerPosition.x < maxWidth * 0.7) {
     speedCalculator(0.002)
     yCurveFactor = UI.containers.playerContainer.position.y + (UI.gameAssets.LineGraphInitialCurve.y - UI.containers.playerContainer.position.y) / 2
@@ -258,7 +259,7 @@ function defineGraph (delta) {
   UI.gameAssets.bottomGraph.endFill()
 }
 
-function beepSignal (delta) {
+function beepSignal(delta) {
   if (beepSignalWidth > 40) {
     beepSignalWidth = -1
   } else if (beepSignalWidth >= 0) {
@@ -272,11 +273,11 @@ function beepSignal (delta) {
   UI.gameAssets.networkSignal.endFill()
 }
 
-function getSignal () {
+function getSignal() {
   beepSignalWidth = 0
 }
 
-function changeSignalStatus (status) { // online or offline
+function changeSignalStatus(status) { // online or offline
   if (status) {
     currentSignalColor = '0x00E349'
   } else {
@@ -286,7 +287,7 @@ function changeSignalStatus (status) { // online or offline
   // console.log(currentSignalColor)
 }
 
-function displayTotalOnXAxis () {
+function displayTotalOnXAxis() {
   if (UI.gameAssets.xAxis.length > 0) {
     const xInitialPos = UI.gameAssets.xAxis[0].position.x
     // const xInitialVal = parseInt(UI.gameAssets.xAxis[0].text)
