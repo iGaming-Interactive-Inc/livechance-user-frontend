@@ -11,10 +11,16 @@ import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
 
 import { useToast } from '../CustomAddToast'
+import { setLoader } from '../../redux-store/redux-slices/Users/user'
+import { useDispatch, useSelector } from 'react-redux'
 
-const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC }) => {
-  const { t } = useTranslation('home')
+const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC }) => {
+  const dispatch = useDispatch()
   const { addToast } = useToast()
+  const { t } = useTranslation('home')
+
+  const { loading } = useSelector(state => state.user)
+  const { signInLoading } = useSelector(state => state.authSlice)
 
   const userNameOrEmailRef = useRef(null) // Create a ref for the input field
   const [showPassword, setShowPassword] = useState(false)
@@ -86,6 +92,7 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
   }, [setValue])
 
   const handleLocationCheckBeforeLogin = async (formData) => {
+    dispatch(setLoader(true))
     try {
       const isAllowed = await checkIfLocationInGeoFence()
       if (!isAllowed) {
@@ -173,7 +180,11 @@ const LoginPopupContent = ({ id, handleLoginSubmit, loading, handleRedirectToTnC
           </div>
           <div className='col-sm-12'>
             <div className='btn-box mt-2'>
-              <button type='submit' className='w-100 common-btn' disabled={loading}>
+              <button
+                type='submit'
+                className='w-100 common-btn'
+                disabled={loading || signInLoading}
+              >
                 {loading
                   ? (
                     <Loader component={LOADER.BUTTON} />

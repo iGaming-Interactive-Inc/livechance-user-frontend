@@ -6,7 +6,8 @@ import { LANGUAGES, LANGUAGE_LIST } from '../../../utils/constants/index'
 const defaultAuthState = {
   loginData: null,
   operatorInformationData: null,
-  language: getLocalLanguage() || LANGUAGE_LIST[0].code
+  language: getLocalLanguage() || LANGUAGE_LIST[0].code,
+  signInLoading: false
 }
 
 const authSlice = createSlice({
@@ -28,7 +29,8 @@ const authSlice = createSlice({
           ...state,
           loginData: action.payload,
           language: action.payload?.additionalInfo?.languageCode || LANGUAGES[0].languageCode,
-          isLoggedIn: true
+          isLoggedIn: true,
+          signInLoading: false
         }
       })
 
@@ -36,7 +38,8 @@ const authSlice = createSlice({
         const { password, userNameOrEmail } = action.meta.arg
         return {
           ...state,
-          loginData: { password, userNameOrEmail }
+          loginData: { password, userNameOrEmail },
+          signInLoading: true
         }
       })
       .addCase(userLogout.fulfilled, (state, action) => {

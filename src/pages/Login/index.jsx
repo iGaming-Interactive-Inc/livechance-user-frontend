@@ -15,7 +15,7 @@ import './login.scss'
 
 const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
   const { t } = useTranslation('home')
-  const { loading } = useSelector(state => state.user)
+
   const { siteInfo } = useSelector(state => state.gameSetting)
 
   const location = useLocation()
@@ -77,7 +77,6 @@ const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
         <LoginPopupContent
           id='loginModal'
           handleLoginSubmit={handleLoginSubmit}
-          loading={loading}
           handleRedirectToTnC={handleRedirectToTnC}
         />
       </GamePopup>
