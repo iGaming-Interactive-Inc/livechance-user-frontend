@@ -29,21 +29,21 @@ let destroy = false
 
 let boolSplitServing = false
 
-function startGame (deck, initialTotals) { // or Serve a card
+function startGame(deck, initialTotals) { // or Serve a card
   serveCards(deck, initialTotals)
 }
 
-function toggleAnimationFn (bool) {
+function toggleAnimationFn(bool) {
   boolAnimation = bool
   timeToHighlight = boolAnimation ? 1000 : 500
 }
 
-function toggleInstantBetFn (bool) {
+function toggleInstantBetFn(bool) {
   boolInstantbet = bool
   timeToHighlight = boolInstantbet ? 0 : 1000
 }
 
-function serveCards (deck, totals) {
+function serveCards(deck, totals) {
   console.log('Serve Card =', totals)
   if (!boolInstantbet) {
     let callCount = 0
@@ -129,7 +129,7 @@ function serveCards (deck, totals) {
   }
 }
 
-function lateEntry (deck, isCardSplit, playerDeck) {
+function lateEntry(deck, isCardSplit, playerDeck) {
   // boolAnimation = false
   // boolInstantbet = true
   // setValuesToInitial()
@@ -168,7 +168,7 @@ function lateEntry (deck, isCardSplit, playerDeck) {
   //   boolInstantbet = false
 }
 
-function hitCard (ID, turnM = turnManager) {
+function hitCard(ID, turnM = turnManager) {
   const card = UI.generateNewCard(ID, true)
   UI.serve.play()
 
@@ -183,17 +183,17 @@ function hitCard (ID, turnM = turnManager) {
       UI.gameAssets.splitPlayerCardR.Deck.push(card)
       if (!boolSplitServing) {
         highlightCards(UI.gameAssets.splitPlayerCardR.Deck, settings.Color.Blue)
-        UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = settings.Color.Blue
+        // UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = settings.Color.Blue
         removeHighlightCards(UI.gameAssets.splitPlayerCardL.Deck)
-        UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = '0x44475F'
+        // UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = '0x44475F'
       }
     } else if (turnM === 0) {
       UI.gameAssets.splitPlayerCardL.Deck.push(card)
       if (!boolSplitServing) {
         highlightCards(UI.gameAssets.splitPlayerCardL.Deck, settings.Color.Blue)
-        UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = settings.Color.Blue
+        // UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = settings.Color.Blue
         removeHighlightCards(UI.gameAssets.splitPlayerCardR.Deck)
-        UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = '0x44475F'
+        // UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = '0x44475F'
       }
     } else if (turnM === 2) {
       UI.gameAssets.dealerCard.push(card)
@@ -208,7 +208,7 @@ function hitCard (ID, turnM = turnManager) {
   }
 }
 
-function playerStand () {
+function playerStand() {
   boolPlayerStand = true
   if (isCardSplitted) {
     if (turnManager) {
@@ -217,18 +217,18 @@ function playerStand () {
       if (!UI.gameAssets.splitPlayerCardL.Stand) {
         highlightCards(UI.gameAssets.splitPlayerCardL.Deck, settings.Color.Blue)
       }
-      UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = settings.Color.Blue
+      // UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = settings.Color.Blue
       removeHighlightCards(UI.gameAssets.splitPlayerCardR.Deck)
-      UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = '0x44475F'
+      // UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = '0x44475F'
     } else {
       UI.gameAssets.splitPlayerCardL.Stand = true
       turnManager = 1
       if (!UI.gameAssets.splitPlayerCardR.Stand) {
         highlightCards(UI.gameAssets.splitPlayerCardR.Deck, settings.Color.Blue)
       }
-      UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = settings.Color.Blue
+      // UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = settings.Color.Blue
       removeHighlightCards(UI.gameAssets.splitPlayerCardL.Deck)
-      UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = '0x44475F'
+      // UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = '0x44475F'
     }
     boolPlayerStand = false
   }
@@ -238,20 +238,20 @@ function playerStand () {
   }
 }
 
-function stopGame () {
+function stopGame() {
   // UI.gameAssets.dealerCard
 }
 
-function addBordertoCards (deck, color) {
+function addBordertoCards(deck, color) {
   if (deck === 'player') {
     setTimeout(() => {
       highlightCards(UI.gameAssets.playerCard, color)
-      UI.gameAssets.totalDisplay.player.graphic.tint = color
+      // UI.gameAssets.totalDisplay.player.graphic.tint = color
       if (color === '2096928') { UI.gameAssets.totalDisplay.player.text.tint = '0x000000' } else { UI.gameAssets.totalDisplay.player.text.tint = '0xFFFFFF' }
     }, timeToHighlight * 0.4)
   } else if (deck === 'dealer') {
     highlightCards(UI.gameAssets.dealerCard, color)
-    UI.gameAssets.totalDisplay.dealer.graphic.tint = color
+    // UI.gameAssets.totalDisplay.dealer.graphic.tint = color
     if (color === '2096928') { UI.gameAssets.totalDisplay.dealer.text.tint = '0x000000' } else { UI.gameAssets.totalDisplay.dealer.text.tint = '0xFFFFFF' }
   } else if (deck === 'splitLeft') {
     setTimeout(() => {
@@ -261,7 +261,7 @@ function addBordertoCards (deck, color) {
         UI.gameAssets.arrows.rightArrow.visible = true
         UI.gameAssets.arrows.leftArrow.visible = true
       }
-      UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = color
+      // UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = color
       if (color === '2096928') { UI.gameAssets.totalDisplay.splittedPlayerL.text.tint = '0x000000' } else { UI.gameAssets.totalDisplay.splittedPlayerL.text.tint = '0xFFFFFF' }
     }, timeToHighlight * 0.4)
   } else if (deck === 'splitRight') {
@@ -271,35 +271,35 @@ function addBordertoCards (deck, color) {
         UI.gameAssets.arrows.rightArrow.visible = true
         UI.gameAssets.arrows.leftArrow.visible = true
       }
-      UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = color
+      // UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = color
       if (color === '2096928') { UI.gameAssets.totalDisplay.splittedPlayerR.text.tint = '0x000000' } else { UI.gameAssets.totalDisplay.splittedPlayerR.text.tint = '0xFFFFFF' }
     }, timeToHighlight * 0.4)
   }
 }
 
-function removeBordertoCards (deck) {
+function removeBordertoCards(deck) {
   if (deck === 'player') {
     removeHighlightCards(UI.gameAssets.playerCard)
-    UI.gameAssets.totalDisplay.player.graphic.tint = 0x44475F
+    // UI.gameAssets.totalDisplay.player.graphic.tint = 0x44475F
   } else if (deck === 'dealer') {
     removeHighlightCards(UI.gameAssets.dealerCard)
-    UI.gameAssets.totalDisplay.dealer.graphic.tint = 0x44475F
+    // UI.gameAssets.totalDisplay.dealer.graphic.tint = 0x44475F
   } else if (deck === 'splitLeft') {
     removeHighlightCards(UI.gameAssets.splitPlayerCardL.Deck)
-    UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = 0x44475F
+    // UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = 0x44475F
 
     UI.gameAssets.arrows.rightArrow.visible = false
     UI.gameAssets.arrows.leftArrow.visible = false
   } else if (deck === 'splitRight') {
     removeHighlightCards(UI.gameAssets.splitPlayerCardR.Deck)
-    UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = 0x44475F
+    // UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = 0x44475F
 
     UI.gameAssets.arrows.rightArrow.visible = false
     UI.gameAssets.arrows.leftArrow.visible = false
   }
 }
 
-function highlightCards (deck, color) {
+function highlightCards(deck, color) {
   const cardArray = deck
 
   for (let index = 0; index < cardArray?.length; index++) {
@@ -308,14 +308,14 @@ function highlightCards (deck, color) {
   }
 }
 
-function removeHighlightCards (deck) {
+function removeHighlightCards(deck) {
   const cardArray = deck
   for (let index = 0; index < cardArray.length; index++) {
     cardArray[index].highlighter.visible = false
   }
 }
 
-function setValuesToInitial (isPlaySound) {
+function setValuesToInitial(isPlaySound) {
   if (UI.gameAssets.dealerCard.length > 0) {
     destroy = true
     if (isPlaySound) UI.vanish.play()
@@ -379,7 +379,7 @@ function setValuesToInitial (isPlaySound) {
   }
 }
 
-function resetCards () {
+function resetCards() {
   // UI.containers.cardsContainer.alpha = 1
   // UI.containers.cardsContainer.position.set(0)
   // UI.containers.HUDContainer.alpha = 1
@@ -402,15 +402,15 @@ function resetCards () {
   UI.gameAssets.splitPlayerCardL.Stand = false
   UI.gameAssets.splitPlayerCardR.Stand = false
 
-  UI.gameAssets.totalDisplay.player.text.tint = '0xFFFFFF'
-  UI.gameAssets.totalDisplay.dealer.text.tint = '0xFFFFFF'
-  UI.gameAssets.totalDisplay.splittedPlayerL.text.tint = '0xFFFFFF'
-  UI.gameAssets.totalDisplay.splittedPlayerR.text.tint = '0xFFFFFF'
+  // UI.gameAssets.totalDisplay.player.text.tint = '0xFFFFFF'
+  // UI.gameAssets.totalDisplay.dealer.text.tint = '0xFFFFFF'
+  // UI.gameAssets.totalDisplay.splittedPlayerL.text.tint = '0xFFFFFF'
+  // UI.gameAssets.totalDisplay.splittedPlayerR.text.tint = '0xFFFFFF'
 
-  UI.gameAssets.totalDisplay.player.graphic.tint = '0x44475F'
-  UI.gameAssets.totalDisplay.dealer.graphic.tint = '0x44475F'
-  UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = '0x44475F'
-  UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = '0x44475F'
+  // UI.gameAssets.totalDisplay.player.graphic.tint = '0x44475F'
+  // UI.gameAssets.totalDisplay.dealer.graphic.tint = '0x44475F'
+  // UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = '0x44475F'
+  // UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = '0x44475F'
 
   UI.gameAssets.totalDisplay.player.graphic.alpha = 1
   UI.gameAssets.totalDisplay.dealer.graphic.alpha = 1
@@ -428,20 +428,20 @@ function resetCards () {
   // removeBordertoCards('splitRight')
 }
 
-function showCardID (id) {
+function showCardID(id) {
   // UI.gameAssets.dealerCard[1].ID.textures.
 
   UI.gameAssets.dealerCard[1].ID.texture = UI.gameAssets.cachedCardTexture[id]
   UI.gameAssets.dealerCard[1].show = true
 }
 
-function distance (currentPos, targetPos) {
+function distance(currentPos, targetPos) {
   let distance = Math.pow((targetPos.x - currentPos.x), 2) + Math.pow((targetPos.y - currentPos.y), 2)
   distance = Math.sqrt(distance)
   return distance
 }
 
-function moveTowards (currentPos, targetPos, speed) {
+function moveTowards(currentPos, targetPos, speed) {
   if (boolAnimation && !boolInstantbet) {
     const xDirection = targetPos.x - currentPos.x
     const yDirection = targetPos.y - currentPos.y
@@ -454,7 +454,7 @@ function moveTowards (currentPos, targetPos, speed) {
   return currentPos
 }
 
-function setAudioVolume (i) {
+function setAudioVolume(i) {
   UI.serve.volume = parseFloat(i)
   UI.flip.volume = parseFloat(i)
   UI.vanish.volume = parseFloat(i)
@@ -462,7 +462,7 @@ function setAudioVolume (i) {
   console.log('audio=' + i)
 }
 
-function rotateCard (cardObj, speed) {
+function rotateCard(cardObj, speed) {
   if (!cardObj.ID.visible && UI.flip && !UI.flip.isPlaying) { UI.flip.play() }
   if (!boolInstantbet && boolAnimation) {
     if (cardObj.cover.scale.x >= 0) {
@@ -494,7 +494,7 @@ function rotateCard (cardObj, speed) {
   }
 }
 
-function splitCards () {
+function splitCards() {
   for (let index = 0; index < UI.gameAssets.playerCard.length; index++) {
     // UI.gameAssets.playerCard[index].ID.interactive = true
     // UI.gameAssets.playerCard[index].ID.cursor = 'pointer'
@@ -517,20 +517,20 @@ function splitCards () {
   isCardSplitted = true
 }
 
-function onCardClick (s) {
+function onCardClick(s) {
   turnManager = s
   if (s) {
     highlightCards(UI.gameAssets.splitPlayerCardR.Deck, settings.Color.Blue)
-    UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = settings.Color.Blue
+    // UI.gameAssets.totalDisplay.splittedPlayerR.graphic.tint = settings.Color.Blue
   } else {
     highlightCards(UI.gameAssets.splitPlayerCardL.Deck, settings.Color.Blue)
-    UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = settings.Color.Blue
+    // UI.gameAssets.totalDisplay.splittedPlayerL.graphic.tint = settings.Color.Blue
   }
   UI.gameAssets.arrows.leftArrow.visible = true
   UI.gameAssets.arrows.rightArrow.visible = true
 }
 
-function updateTotalOfCards (deck, text) {
+function updateTotalOfCards(deck, text) {
   if (deck === 'player') {
     UI.gameAssets.totalDisplay.player.text.text = text
   } else if (deck === 'dealer') {
@@ -542,7 +542,7 @@ function updateTotalOfCards (deck, text) {
   }
 }
 
-function updatedSplitServing (bool) {
+function updatedSplitServing(bool) {
   boolSplitServing = bool
 }
 
@@ -654,8 +654,8 @@ app.ticker.add((delta) => {
     } else {
       UI.gameAssets.totalDisplay.player.graphic.visible = false
     }
-    const x = playerCardTranformSetting[UI.gameAssets.playerCard.length - 1][UI.gameAssets.playerCard.length - 1].x - 150 * UI.CardXScale
-    const y = UI.gameAssets.playerCard[0].ID.position.y - UI.gameAssets.playerCard[0].ID.height * 0.7
+    const x = playerCardTranformSetting[UI.gameAssets.playerCard.length - 1][UI.gameAssets.playerCard.length - 1].x - 220 * UI.CardXScale
+    const y = UI.gameAssets.playerCard[0].ID.position.y - UI.gameAssets.playerCard[0].ID.height * 0.5
     const pos = {
       x,
       y
@@ -674,8 +674,8 @@ app.ticker.add((delta) => {
     } else {
       UI.gameAssets.totalDisplay.dealer.graphic.visible = false
     }
-    const x = dealerCardTranformSetting[UI.gameAssets.dealerCard.length - 1][UI.gameAssets.dealerCard.length - 1].x - 150 * UI.CardXScale
-    const y = UI.gameAssets.dealerCard[0].ID.position.y - UI.gameAssets.dealerCard[0].ID.height * 0.7
+    const x = dealerCardTranformSetting[UI.gameAssets.dealerCard.length - 1][UI.gameAssets.dealerCard.length - 1].x - 220 * UI.CardXScale
+    const y = UI.gameAssets.dealerCard[0].ID.position.y - UI.gameAssets.dealerCard[0].ID.height * 0.5
     const pos = {
       x,
       y
@@ -694,7 +694,7 @@ app.ticker.add((delta) => {
     } else {
       UI.gameAssets.totalDisplay.splittedPlayerL.graphic.visible = false
     }
-    const x = splitLeftCardTranformSetting[UI.gameAssets.splitPlayerCardL.Deck.length - 1][UI.gameAssets.splitPlayerCardL.Deck.length - 1].x - 150 * UI.CardXScale
+    const x = splitLeftCardTranformSetting[UI.gameAssets.splitPlayerCardL.Deck.length - 1][UI.gameAssets.splitPlayerCardL.Deck.length - 1].x - 220 * UI.CardXScale
     const y = UI.gameAssets.splitPlayerCardL.Deck[0].ID.position.y - UI.gameAssets.splitPlayerCardL.Deck[0].ID.height * 0.7
     const pos = {
       x,
@@ -714,8 +714,8 @@ app.ticker.add((delta) => {
     } else {
       UI.gameAssets.totalDisplay.splittedPlayerR.graphic.visible = false
     }
-    const x = splitRightCardTranformSetting[UI.gameAssets.splitPlayerCardR.Deck.length - 1][UI.gameAssets.splitPlayerCardR.Deck.length - 1].x - 150 * UI.CardXScale
-    const y = UI.gameAssets.splitPlayerCardR.Deck[0].ID.position.y - UI.gameAssets.splitPlayerCardR.Deck[0].ID.height * 0.7
+    const x = splitRightCardTranformSetting[UI.gameAssets.splitPlayerCardR.Deck.length - 1][UI.gameAssets.splitPlayerCardR.Deck.length - 1].x - 220 * UI.CardXScale
+    const y = UI.gameAssets.splitPlayerCardR.Deck[0].ID.position.y - UI.gameAssets.splitPlayerCardR.Deck[0].ID.height * 0.5
     const pos = {
       x,
       y

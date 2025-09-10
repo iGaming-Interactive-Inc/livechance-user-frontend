@@ -51,7 +51,7 @@ const gameAssets = {
     Deck: [],
     Stand: false
   },
-  ribbon: new PIXI.Sprite(),
+  ribbon: new PIXI.Graphics(),
   ribbonText1: '',
   ribbonText2: '',
   totalDisplay: {
@@ -93,7 +93,7 @@ const fonts = {
   myriadproFont: {}
 }
 
-function createUI (setIsGameUILoaded) {
+function createUI(setIsGameUILoaded) {
   if (!uiCreated) {
     setupFonts()
     setupContainers()
@@ -104,38 +104,43 @@ function createUI (setIsGameUILoaded) {
   setIsGameUILoaded(true)
 }
 
-function setupFonts () {
+function setupFonts() {
   fonts.myriadproFont.fontFamily = promiseAssets.myriadpro.family
 }
 
-function setupContainers () {
+function setupContainers() {
   app.stage.addChild(containers.rootContainer)
   containers.rootContainer.addChild(containers.bgContainer)
   containers.rootContainer.addChild(containers.cardsContainer)
   containers.rootContainer.addChild(containers.HUDContainer)
 }
 
-function setupGameAssets () {
+function setupGameAssets() {
   cacheCards()
   createBG()
   createTotalIndex()
   arrowHighlighter()
 }
 
-function createBG () {
-  gameAssets.Background = spriteSettings(gameAssets.Background, PIXI.Assets.get('completeAssets').textures.Background, containers.bgContainer)
-  gameAssets.Background.width = appWidth
-  gameAssets.Background.height = appHeight
-  gameAssets.Background.position.set(appWidth / 2, appHeight / 2)
+function createBG() {
+  // gameAssets.Background = spriteSettings(gameAssets.Background, PIXI.Assets.get('completeAssets').textures.Background, containers.bgContainer)
+  // gameAssets.Background.width = appWidth
+  // gameAssets.Background.height = appHeight
+  // gameAssets.Background.position.set(appWidth / 2, appHeight / 2)
 
-  if (window.innerWidth < 450) {
-    gameAssets.Background.visible = false
-  } else {
-    gameAssets.Background.visible = true
-  }
+  // if (window.innerWidth < 450) {
+  //   gameAssets.Background.visible = false
+  // } else {
+  //   gameAssets.Background.visible = true
+  // }
 
-  gameAssets.ribbon = spriteSettings(gameAssets.ribbon, PIXI.Assets.get('completeAssets').textures.ribbon, containers.bgContainer)
-  gameAssets.ribbon.position.set(appWidth / 2, appHeight * 0.45)
+
+  gameAssets.ribbon.lineStyle(2, 0xFFFFFF, 5);
+  gameAssets.ribbon.drawRoundedRect(0, 0, 600, 300, 12);
+  gameAssets.ribbon.moveTo(0, 150);
+  gameAssets.ribbon.lineTo(600, 150);
+  gameAssets.ribbon.position.set(appWidth / 2.66, appHeight * 0.4)
+  containers.bgContainer.addChild(gameAssets.ribbon);
   gameAssets.ribbon.scale.set(appAspectRatioX * 0.7)
 
   gameAssets.ribbonText1 = new PIXI.Text('BLACKJACK PAYS 3 TO 2', new PIXI.TextStyle({
@@ -145,8 +150,9 @@ function createBG () {
   }))
   gameAssets.ribbonText1.anchor.set(0.5)
   gameAssets.ribbonText1.scale.set(2.5)
-  gameAssets.ribbonText1.tint = '0xa8b1be'
+  // gameAssets.ribbonText1.tint = '0xa8b1be'
   gameAssets.ribbon.addChild(gameAssets.ribbonText1)
+  gameAssets.ribbonText1.position.set(appWidth / 2.73, appHeight * 0.13)
 
   gameAssets.ribbonText2 = new PIXI.Text('INSURANCE PAYS 2 TO 1', new PIXI.TextStyle({
     fontFamily: fonts.myriadproFont.fontFamily,
@@ -157,8 +163,9 @@ function createBG () {
   gameAssets.ribbonText2.position.set(0, gameAssets.ribbon.height + gameAssets.ribbonText2.height * 2)
 
   gameAssets.ribbonText2.scale.set(2.5)
-  gameAssets.ribbonText2.tint = '0xa8b1be'
+  // gameAssets.ribbonText2.tint = '0xa8b1be'
   gameAssets.ribbon.addChild(gameAssets.ribbonText2)
+  gameAssets.ribbonText2.position.set(appWidth / 2.73, appHeight * 0.38)
 
   // containers.bgContainer.addChild(gameAssets.ribbonText2)
   // gameAssets.ribbonText2.scale.set(appAspectRatioX * 0.9)
@@ -169,111 +176,111 @@ function createBG () {
   // Setting Up Deck at top
   for (let index = 0; index < 4; index++) {
     const cardDeck = new PIXI.Sprite(gameAssets.cachedCardTexture[54])
-    cardDeck.scale.set(CardXScale)
+    cardDeck.scale.set(CardXScale * 2.5)
     cardDeck.position.set(appWidth * 0.8, (index * -3) - cardDeck.height * 0.6)
     containers.bgContainer.addChild(cardDeck)
   }
 }
 
-function createTotalIndex () {
+function createTotalIndex() {
   //= ============Player======================================
-  gameAssets.totalDisplay.player.graphic.lineStyle(0)
-  gameAssets.totalDisplay.player.graphic.beginFill(0xFFFFFF, 0.9)
-  gameAssets.totalDisplay.player.graphic.tint = '0x44475F'
-  gameAssets.totalDisplay.player.graphic.drawRoundedRect(0, 0, 40, 15, 16)
-  gameAssets.totalDisplay.player.graphic.endFill()
+  gameAssets.totalDisplay.player.graphic.clear();
+  gameAssets.totalDisplay.player.graphic.lineStyle(1, 0x00e0ea, 1);
+  gameAssets.totalDisplay.player.graphic.beginFill(0x0D1A46, 1);
+  gameAssets.totalDisplay.player.graphic.drawCircle(0, 0, 10);
+  gameAssets.totalDisplay.player.graphic.endFill();
   containers.HUDContainer.addChild(gameAssets.totalDisplay.player.graphic)
   gameAssets.totalDisplay.player.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.player.graphic.position.set(appWidth / 2, appHeight / 2)
 
   gameAssets.totalDisplay.player.text = new PIXI.Text('', new PIXI.TextStyle({
     fontFamily: fonts.myriadproFont.fontFamily,
-    fill: ['#FFFFFF'],
+    fill: ['#00e0ea'],
     fontSize: 50,
     fontWeight: 'bold'
   }))
   gameAssets.totalDisplay.player.text.anchor.set(0.5)
   gameAssets.totalDisplay.player.text.scale.set(0.6 * appAspectRatioX)
-  gameAssets.totalDisplay.player.text.position.set(gameAssets.totalDisplay.player.graphic.width / 2.5, gameAssets.totalDisplay.player.graphic.height / 2.5)
+  gameAssets.totalDisplay.player.text.position.set(0, 0)
   gameAssets.totalDisplay.player.graphic.addChild(gameAssets.totalDisplay.player.text)
   gameAssets.totalDisplay.player.graphic.visible = false
 
   //= ===========dealer=============================
-  gameAssets.totalDisplay.dealer.graphic.lineStyle(0)
-  gameAssets.totalDisplay.dealer.graphic.beginFill(0xFFFFFF, 1)
-  gameAssets.totalDisplay.dealer.graphic.tint = '0x44475F'
-  gameAssets.totalDisplay.dealer.graphic.drawRoundedRect(0, 0, 40, 15, 16)
-  gameAssets.totalDisplay.dealer.graphic.endFill()
+  gameAssets.totalDisplay.dealer.graphic.clear();
+  gameAssets.totalDisplay.dealer.graphic.lineStyle(1, 0x00e0ea, 1);
+  gameAssets.totalDisplay.dealer.graphic.beginFill(0x0D1A46, 1);
+  gameAssets.totalDisplay.dealer.graphic.drawCircle(0, 0, 10);
+  gameAssets.totalDisplay.dealer.graphic.endFill();
   containers.HUDContainer.addChild(gameAssets.totalDisplay.dealer.graphic)
   gameAssets.totalDisplay.dealer.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.dealer.graphic.position.set(appWidth / 2, 0)
 
   gameAssets.totalDisplay.dealer.text = new PIXI.Text('', new PIXI.TextStyle({
     fontFamily: fonts.myriadproFont.fontFamily,
-    fill: ['#FFFFFF'],
+    fill: ['#00e0ea'],
     fontSize: 50,
     fontWeight: 'bold'
   }))
   gameAssets.totalDisplay.dealer.text.anchor.set(0.5)
   gameAssets.totalDisplay.dealer.text.scale.set(0.6 * appAspectRatioX)
-  gameAssets.totalDisplay.dealer.text.position.set(gameAssets.totalDisplay.dealer.graphic.width / 2.5, gameAssets.totalDisplay.dealer.graphic.height / 2.5)
+  gameAssets.totalDisplay.dealer.text.position.set(0, 0)
   gameAssets.totalDisplay.dealer.graphic.addChild(gameAssets.totalDisplay.dealer.text)
 
   gameAssets.totalDisplay.dealer.graphic.visible = false
 
   //= ===Splitted Player L==============================================
-  gameAssets.totalDisplay.splittedPlayerL.graphic.lineStyle(0)
-  gameAssets.totalDisplay.splittedPlayerL.graphic.beginFill(0xFFFFFF, 1)
-  gameAssets.totalDisplay.splittedPlayerL.graphic.tint = '0x44475F'
-  gameAssets.totalDisplay.splittedPlayerL.graphic.drawRoundedRect(0, 0, 40, 15, 16)
-  gameAssets.totalDisplay.splittedPlayerL.graphic.endFill()
+  gameAssets.totalDisplay.splittedPlayerL.graphic.clear();
+  gameAssets.totalDisplay.splittedPlayerL.graphic.lineStyle(1, 0x00e0ea, 1);
+  gameAssets.totalDisplay.splittedPlayerL.graphic.beginFill(0x0D1A46, 1);
+  gameAssets.totalDisplay.splittedPlayerL.graphic.drawCircle(0, 0, 10);
+  gameAssets.totalDisplay.splittedPlayerL.graphic.endFill();
   containers.HUDContainer.addChild(gameAssets.totalDisplay.splittedPlayerL.graphic)
   gameAssets.totalDisplay.splittedPlayerL.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.splittedPlayerL.graphic.position.set(appWidth / 2, appHeight / 2)
 
   gameAssets.totalDisplay.splittedPlayerL.text = new PIXI.Text('', new PIXI.TextStyle({
     fontFamily: fonts.myriadproFont.fontFamily,
-    fill: ['#FFFFFF'],
+    fill: ['#00e0ea'],
     fontSize: 50,
     fontWeight: 'bold'
   }))
   gameAssets.totalDisplay.splittedPlayerL.text.anchor.set(0.5)
   gameAssets.totalDisplay.splittedPlayerL.text.scale.set(0.6 * appAspectRatioX)
-  gameAssets.totalDisplay.splittedPlayerL.text.position.set(gameAssets.totalDisplay.splittedPlayerL.graphic.width / 2.5, gameAssets.totalDisplay.splittedPlayerL.graphic.height / 2.5)
+  gameAssets.totalDisplay.splittedPlayerL.text.position.set(0, 0)
   gameAssets.totalDisplay.splittedPlayerL.graphic.addChild(gameAssets.totalDisplay.splittedPlayerL.text)
   gameAssets.totalDisplay.splittedPlayerL.graphic.visible = false
 
   //= ==========Splitted Player R ================================================
-  gameAssets.totalDisplay.splittedPlayerR.graphic.lineStyle(0)
-  gameAssets.totalDisplay.splittedPlayerR.graphic.beginFill(0xFFFFFF, 1)
-  gameAssets.totalDisplay.splittedPlayerR.graphic.tint = '0x44475F'
-  gameAssets.totalDisplay.splittedPlayerR.graphic.drawRoundedRect(0, 0, 40, 15, 16)
-  gameAssets.totalDisplay.splittedPlayerR.graphic.endFill()
+  gameAssets.totalDisplay.splittedPlayerR.graphic.clear();
+  gameAssets.totalDisplay.splittedPlayerR.graphic.lineStyle(1, 0x00e0ea, 1);
+  gameAssets.totalDisplay.splittedPlayerR.graphic.beginFill(0x0D1A46, 1);
+  gameAssets.totalDisplay.splittedPlayerR.graphic.drawCircle(0, 0, 10);
+  gameAssets.totalDisplay.splittedPlayerR.graphic.endFill();
   containers.HUDContainer.addChild(gameAssets.totalDisplay.splittedPlayerR.graphic)
   gameAssets.totalDisplay.splittedPlayerR.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.splittedPlayerR.graphic.position.set(appWidth / 2, appHeight / 2)
 
   gameAssets.totalDisplay.splittedPlayerR.text = new PIXI.Text('', new PIXI.TextStyle({
     fontFamily: fonts.myriadproFont.fontFamily,
-    fill: ['#FFFFFF'],
+    fill: ['#00e0ea'],
     fontSize: 50,
     fontWeight: 'bold'
   }))
   gameAssets.totalDisplay.splittedPlayerR.text.anchor.set(0.5)
   gameAssets.totalDisplay.splittedPlayerR.text.scale.set(0.6 * appAspectRatioX)
-  gameAssets.totalDisplay.splittedPlayerR.text.position.set(gameAssets.totalDisplay.splittedPlayerR.graphic.width / 2.5, gameAssets.totalDisplay.splittedPlayerR.graphic.height / 2.5)
+  gameAssets.totalDisplay.splittedPlayerR.text.position.set(0, 0)
   gameAssets.totalDisplay.splittedPlayerR.graphic.addChild(gameAssets.totalDisplay.splittedPlayerR.text)
   gameAssets.totalDisplay.splittedPlayerR.graphic.visible = false
 }
 
-function cacheCards () {
+function cacheCards() {
   const variab = sortFrames(Object.keys((PIXI.Assets.get('completeAssets').data.frames)))
   for (const val of variab) {
     gameAssets.cachedCardTexture.push(PIXI.Assets.get('completeAssets').textures[val])
   }
 }
 
-function generateNewCard (ID, boolShow) {
+function generateNewCard(ID, boolShow) {
   serve.play()
   const card = {
     cover: new PIXI.Sprite(gameAssets.cachedCardTexture[54]),
@@ -286,7 +293,7 @@ function generateNewCard (ID, boolShow) {
   card.cover.anchor.set(0.5)
   card.ID.anchor.set(0.5)
 
-  card.cover.scale.set(CardXScale)
+  card.cover.scale.set(CardXScale * 2.5)
   // card.cover.scale.set(2 * appAspectRatioX, 1.8 * appAspectRatioX)
   card.ID.scale.set(CardXScale)
 
@@ -319,7 +326,7 @@ function generateNewCard (ID, boolShow) {
   return card
 }
 
-function arrowHighlighter () {
+function arrowHighlighter() {
   gameAssets.arrows.rightArrow.lineStyle(4, settings.Color.Blue)
   gameAssets.arrows.rightArrow.moveTo(0, 0)
   gameAssets.arrows.rightArrow.lineTo(10, 10)
@@ -341,13 +348,13 @@ function arrowHighlighter () {
   gameAssets.arrows.leftArrow.position.set(-100, -100)
 }
 
-function loadAudios () {
+function loadAudios() {
   serve = PIXI.sound.Sound.from('/music/Game/BlackJack/serve.mp3')
   flip = PIXI.sound.Sound.from('/music/Game/BlackJack/flip.mp3')
   vanish = PIXI.sound.Sound.from('/music/Game/BlackJack/vanish.mp3')
 }
 
-function sortFrames (unsortedArray) {
+function sortFrames(unsortedArray) {
   unsortedArray.sort((a, b) => {
     if (a < b) {
       return -1
