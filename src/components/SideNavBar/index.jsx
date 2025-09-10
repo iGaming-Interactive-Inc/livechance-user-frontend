@@ -256,7 +256,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
 
                 {/* Atomic Roulette Game */}
                 <NavLink
-                  to={ROUTE_PATHS.ATOMIC_ROULETTE_LANDING}
+                  to={ROUTE_PATHS.LOBBY_STREAMS_LIST}
                   className='list-item'
                   data-placement='top'
                   data-toggle='atomic_roulette'
