@@ -128,11 +128,11 @@ function createBG() {
   gameAssets.Background.height = appHeight
   gameAssets.Background.position.set(appWidth / 2, appHeight / 2)
 
-  // if (window.innerWidth < 450) {
-  //   gameAssets.Background.visible = false
-  // } else {
-  //   gameAssets.Background.visible = true
-  // }
+  if (window.innerWidth < 450) {
+    gameAssets.Background.visible = false
+  } else {
+    gameAssets.Background.visible = true
+  }
 
 
   gameAssets.ribbon.lineStyle(2, 0xFFFFFF, 5);
