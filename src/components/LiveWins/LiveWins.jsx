@@ -1,8 +1,10 @@
-import React from 'react'
+import { useEffect } from 'react'
 import Slider from 'react-slick'
-import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
+import 'slick-carousel/slick/slick.css'
+import useLiveWinsSocketNameSpace from '../../socket-resources/hooks/useLiveWinsSocketNameSpace'
 import './livewins.scss'
+import { getAuthToken } from '../../utils/common-services/cookie.services'
 
 const LiveWins = () => {
   // Dummy Data (replace with API / real data)
@@ -67,6 +69,22 @@ const LiveWins = () => {
       }
     ]
   }
+
+  const handleLiveWinsData = (winData) => {
+    console.log('✌️winData --->', winData)
+  }
+
+  const token = getAuthToken()
+
+  const listenLiveWinsMainPage = useLiveWinsSocketNameSpace()
+
+  useEffect(() => {
+    const cleanLiveWins = listenLiveWinsMainPage(handleLiveWinsData, token)
+
+    return () => {
+      cleanLiveWins()
+    }
+  }, [])
 
   return (
     <div className='live-wins-wrapper'>
