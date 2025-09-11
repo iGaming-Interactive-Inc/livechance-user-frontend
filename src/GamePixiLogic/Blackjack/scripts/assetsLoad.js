@@ -9,7 +9,7 @@ const { PIXI } = window
 // let assetsLoaded = false
 export let promiseAssets
 
-export function startLoadingAssets (setIsGameAssetLoaded, setIsGameUILoaded) {
+export function startLoadingAssets(setIsGameAssetLoaded, setIsGameUILoaded) {
   // assetsLoaded = false
   console.log('isGameAssetLoadedaaaaaaaaaaaaaaaa')
   loadAssets()
@@ -22,18 +22,20 @@ export function startLoadingAssets (setIsGameAssetLoaded, setIsGameUILoaded) {
     })
 }
 
-async function loadAssets () {
+async function loadAssets() {
   PIXI.Assets.addBundle('Images', {
     completeAssets: path.spriteSheetsPath + 'sprite.json',
     myriadpro: '/pixiGameAssets/Blackjack/assets/fonts/MyriadPro-Regular.otf',
-    textBg: '/pixiGameAssets/Blackjack/assets/images/textBg.png'
+    textBg: '/pixiGameAssets/Blackjack/assets/images/textBg.png',
+    card_cover: '/pixiGameAssets/Blackjack/assets/images/card_cover.png',
+    Background: '/pixiGameAssets/Blackjack/assets/images/Background.png',
 
   })
 
   promiseAssets = await PIXI.Assets.loadBundle('Images')
 }
 
-function onAssetsLoaded (setIsGameUILoaded) {
+function onAssetsLoaded(setIsGameUILoaded) {
   // assetsLoaded = true
   gameManager(setIsGameUILoaded)
   // console.log("pixi assets loaded=",PIXI.Assets.get('serveSound'))
