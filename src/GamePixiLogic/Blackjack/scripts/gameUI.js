@@ -123,16 +123,16 @@ function setupGameAssets() {
 }
 
 function createBG() {
-  // gameAssets.Background = spriteSettings(gameAssets.Background, PIXI.Assets.get('completeAssets').textures.Background, containers.bgContainer)
-  // gameAssets.Background.width = appWidth
-  // gameAssets.Background.height = appHeight
-  // gameAssets.Background.position.set(appWidth / 2, appHeight / 2)
+  gameAssets.Background = spriteSettings(gameAssets.Background, PIXI.Assets.get('Background'), containers.bgContainer)
+  gameAssets.Background.width = appWidth
+  gameAssets.Background.height = appHeight
+  gameAssets.Background.position.set(appWidth / 2, appHeight / 2)
 
-  // if (window.innerWidth < 450) {
-  //   gameAssets.Background.visible = false
-  // } else {
-  //   gameAssets.Background.visible = true
-  // }
+  if (window.innerWidth < 450) {
+    gameAssets.Background.visible = false
+  } else {
+    gameAssets.Background.visible = true
+  }
 
 
   gameAssets.ribbon.lineStyle(2, 0xFFFFFF, 5);
@@ -175,8 +175,8 @@ function createBG() {
 
   // Setting Up Deck at top
   for (let index = 0; index < 4; index++) {
-    const cardDeck = new PIXI.Sprite(gameAssets.cachedCardTexture[54])
-    cardDeck.scale.set(CardXScale * 2.5)
+    const cardDeck = new PIXI.Sprite(PIXI.Assets.get('card_cover'))
+    cardDeck.scale.set(CardXScale *0.81)
     cardDeck.position.set(appWidth * 0.8, (index * -3) - cardDeck.height * 0.6)
     containers.bgContainer.addChild(cardDeck)
   }
@@ -283,7 +283,7 @@ function cacheCards() {
 function generateNewCard(ID, boolShow) {
   serve.play()
   const card = {
-    cover: new PIXI.Sprite(gameAssets.cachedCardTexture[54]),
+    cover: new PIXI.Sprite(PIXI.Assets.get('card_cover')),
     ID: new PIXI.Sprite(gameAssets.cachedCardTexture[ID]),
     highlighter: new PIXI.Graphics(),
     show: boolShow,
@@ -293,7 +293,7 @@ function generateNewCard(ID, boolShow) {
   card.cover.anchor.set(0.5)
   card.ID.anchor.set(0.5)
 
-  card.cover.scale.set(CardXScale * 2.5)
+  card.cover.scale.set(CardXScale * 0.81)
   // card.cover.scale.set(2 * appAspectRatioX, 1.8 * appAspectRatioX)
   card.ID.scale.set(CardXScale)
 

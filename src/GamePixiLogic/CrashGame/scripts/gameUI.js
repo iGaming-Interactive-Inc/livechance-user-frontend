@@ -323,7 +323,7 @@ function createCenterText() {
   gameAssets.centerBigText.anchor.set(0.5);
   gameAssets.centerBigText.position.set(gameAssets.bg.width / 2, gameAssets.bg.height / 2)
   centerContainer.addChild(gameAssets.centerBigText);
-  centerContainer.position.set(app.screen.width / 2, (app.screen.height / 2) * 0.90)
+  centerContainer.position.set(app.screen.width / 2.9, app.screen.height / 2.5)
   centerContainer.scale.set(1.2 * appAspectRatioX)
 }
 
