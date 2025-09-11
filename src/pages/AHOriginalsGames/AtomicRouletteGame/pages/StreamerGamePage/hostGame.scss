@@ -379,7 +379,7 @@ video {
     }
   }
 
-  .roulette-game-bg {
+  .atomic-roulette-game-bg {
     max-width: 16.875rem;
     min-width: 16.875rem;
     margin: 0 auto;
@@ -436,7 +436,7 @@ video {
           background: rgba(13, 26, 70, 0.50);
           padding: 0.6rem 1.25rem;
 
-          @media screen and (max-width: 768px) {            
+          @media screen and (max-width: 768px) {
             padding: 0.5rem 1rem;
             font-size: 14px;
           }

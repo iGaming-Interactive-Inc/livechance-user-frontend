@@ -235,9 +235,9 @@ const StreamerGamePage = () => {
           <div className='d-flex gap-3 position-relative flex-column flex-xxl-row'>
             <div className='d-flex gap-3 w-100 flex-column'>
               <div className='d-flex gap-3 w-100'>
-                <div className={`roulette-game-bg ${betLock && shouldShowWheel.current ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
+                <div className={`atomic-roulette-game-bg ${betLock && shouldShowWheel.current ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
                   <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0'>
-                    <div className={`${betLock && shouldShowWheel.current ? 'roulette-show' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center roulette-pixi-box d-lg-grid mx-auto`}>
+                    <div className={`${betLock && shouldShowWheel.current ? 'roulette-show' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center d-lg-grid mx-auto`}>
                       <div id='pixi-atomic-roulette-game' ref={loadPixiDivRef} className='roulette-pixi-container ratio ratio-1x1' />
                     </div>
                   </div>

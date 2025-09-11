@@ -267,7 +267,13 @@ const useAtomicRouletteGameHooks = () => {
     if (loadPixiDiv) {
       loadPixiDiv.appendChild(app.view)
       startLoadingAssets(setIsPixiAssetsLoaded)
-      return () => stopStartBetSound()
+
+      return () => {
+        stopStartBetSound()
+        if (loadPixiDiv.contains(app.view)) {
+          loadPixiDiv.removeChild(app.view)
+        }
+      }
     }
   }, [loadPixiDiv])
 

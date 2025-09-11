@@ -1,16 +1,17 @@
-import React, { useRef, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 // import { useSelector } from 'react-redux'
 
-import { v4 as uuid } from 'uuid'
 import { divide, plus } from 'number-precision'
+import { v4 as uuid } from 'uuid'
 
 import './style.scss'
 
+import { ChipsIcon } from '../../../../../icons'
+import { getCurrentSelectedCurrency } from '../../../../../utils/common-services/cookie.services'
 import { defaultBetDetails, DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_COLORS_INDICES, showChipsInFormat } from '../../game-helper'
+import { playPlaceChipSound } from '../../game-helper/soundManagerHook'
 import { ROULETTE_BET_TYPES } from '../../utils/constants'
 import UtcClock from '../UtcClock'
-import { playPlaceChipSound } from '../../game-helper/soundManagerHook'
-import { ChipsIcon } from '../../../../../icons'
 
 const AtomicRouletteTable = ({
   betLock,
@@ -62,7 +63,10 @@ const AtomicRouletteTable = ({
 
   const shouldShowTimer = useRef(true)
 
-  // const scorePopup = true
+  const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
+  const chipIcon = currentSelectedCurrency === 1
+    ? '/assets/images/chips.svg'
+    : '/assets/images/greenChips.svg'
 
   useEffect(() => {
     if (timeLeft === 26 && betLock) {
@@ -267,7 +271,7 @@ const AtomicRouletteTable = ({
                           betDetailsMap[item].chips === 0
                             ? ''
                             : (
-                              <div className='chips-coin'>
+                              <div className='chips-coin' style={{ '--chip-icon': `url(${chipIcon})` }}>
                                 {showChipsInFormat(betDetailsMap[item].chips)}
                               </div>
                               )

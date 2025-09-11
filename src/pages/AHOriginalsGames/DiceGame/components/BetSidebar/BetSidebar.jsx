@@ -7,8 +7,8 @@ import { DEFAULT_DICE_GAME_STRATEGIES } from '../../DiceGameConstants'
 import './BetSidebar.scss'
 import CreateStrategy from './CreateStrategyModal'
 import UserDisclaimer from './UsageDisclaimer/UserDisclaimer'
-import { NoteIcon } from '../../../../../icons'
 import LobbyWin from '../../../../../components/LobbyWins/LobbyWin'
+import { getCurrentSelectedCurrencyIcon } from '../../../../../utils/common-functions'
 
 export const BetSidebar = (props) => {
   const {
@@ -156,7 +156,7 @@ export const BetSidebar = (props) => {
                 <label className='form-label'><span>{t('labels.amount')}</span></label>
                 <div className='input-wrapper'>
                   <div className='currency-icon'>
-                    <NoteIcon />
+                    {getCurrentSelectedCurrencyIcon()}
                   </div>
 
                   <input
@@ -177,7 +177,7 @@ export const BetSidebar = (props) => {
                         onClick={() => {
                           const minBetAmt = parseFloat(
                             diceGameSettings?.minBet?.[
-                            selectedWallet?.currency?.code
+                              selectedWallet?.currency?.code
                             ]
                           )
                           if (minBetAmt <= parseFloat(betAmount / 2)) {
@@ -195,7 +195,7 @@ export const BetSidebar = (props) => {
                         onClick={() => {
                           const maxBetAmt = parseFloat(
                             diceGameSettings?.maxBet?.[
-                            selectedWallet?.currency?.code
+                              selectedWallet?.currency?.code
                             ]
                           )
                           if (maxBetAmt >= parseFloat(betAmount * 2)) {
@@ -214,7 +214,7 @@ export const BetSidebar = (props) => {
                           onClick={() => {
                             const maxBetAmt = parseFloat(
                               diceGameSettings?.maxBet?.[
-                              selectedWallet?.currency?.code
+                                selectedWallet?.currency?.code
                               ]
                             )
                             setBetAmount(maxBetAmt || 1)
@@ -233,7 +233,7 @@ export const BetSidebar = (props) => {
 
                 <div className='input-wrapper'>
                   <div className='currency-icon'>
-                    <NoteIcon />
+                    {getCurrentSelectedCurrencyIcon()}
                   </div>
                   <input
                     type='text'
@@ -266,13 +266,13 @@ export const BetSidebar = (props) => {
           </div>
 
           {/* AUTO BET */}
-          <div className={`tab-pane ${betMode === BET_MODES.AUTO ? 'show active' : ''} fade`} id='pills-auto' >
+          <div className={`tab-pane ${betMode === BET_MODES.AUTO ? 'show active' : ''} fade`} id='pills-auto'>
             <div className=''>
               <div className='mb-2 order-1 order-lg-0'>
                 <label className='form-label'><span>{t('labels.amount')}</span></label>
                 <div className='input-wrapper'>
                   <div className='currency-icon'>
-                    <NoteIcon />
+                    {getCurrentSelectedCurrencyIcon()}
                   </div>
                   <input
                     type='number'
@@ -347,7 +347,7 @@ export const BetSidebar = (props) => {
                 <label className='form-label'>{t('inputs.noOfBets')}</label>
                 <div className='input-wrapper'>
                   <div className='currency-icon'>
-                    <NoteIcon />
+                    {getCurrentSelectedCurrencyIcon()}
                   </div>
                   <input
                     type='text'
@@ -495,12 +495,12 @@ export const BetSidebar = (props) => {
                           <div>
                             <span className='d-block'>{t('inputs.cancel')}</span>
                           </div>
-                        )
+                          )
                         : (
                           <div>
                             {t('buttons.startAutoBet')}
                           </div>
-                        )}
+                          )}
                     </button>)
                   : <button type='button' className='game-button w-100' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.startAutoBet')}</button>}
               </div>
@@ -518,7 +518,7 @@ export const BetSidebar = (props) => {
                 <label className='form-label d-flex justify-content-between'><span>Amount</span></label>
                 <div className='input-wrapper'>
                   <div className='currency-icon'>
-                    <NoteIcon />
+                    {getCurrentSelectedCurrencyIcon()}
                   </div>
                   <input
                     type='number'
@@ -593,7 +593,7 @@ export const BetSidebar = (props) => {
                 <label className='form-label'>{t('inputs.noOfBets')}</label>
                 <div className='input-wrapper'>
                   <div className='currency-icon'>
-                    <NoteIcon />
+                    {getCurrentSelectedCurrencyIcon()}
                   </div>
                   <input
                     type='text'
@@ -702,12 +702,12 @@ export const BetSidebar = (props) => {
                           <div>
                             <span className='d-block'>{t('inputs.cancel')}</span>
                           </div>
-                        )
+                          )
                         : (
                           <div>
                             {t('buttons.startAutoBet')}
                           </div>
-                        )}
+                          )}
                     </button>)
                   : <button type='button' className='game-button w-100' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.startAutoBet')}</button>}
               </div>

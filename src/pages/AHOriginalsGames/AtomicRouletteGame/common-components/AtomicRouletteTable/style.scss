@@ -140,7 +140,7 @@
         height: 2rem;
         line-height: 2rem;
         overflow: hidden;
-        background-image: url("../../../../../../src/icons/chips.svg");
+        background-image: var(--chip-icon);
 
         @media screen and (max-width: 767.98px) {
           min-width: 1.5rem;

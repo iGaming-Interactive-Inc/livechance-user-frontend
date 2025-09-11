@@ -3,6 +3,7 @@ import RadioTabs from '../../../../../components/RadioTabs'
 import { convertToNumber, showChipsInFormat } from '../../game-helper'
 import { MANUAL_AUTO_BET } from '../../utils/constants'
 import './HostBet.scss'
+import { getCurrentSelectedCurrency } from '../../../../../utils/common-services/cookie.services'
 
 const ChipAmount = [
   1, 10, 100, 1000, 10000, 100000]
@@ -45,6 +46,10 @@ const HostBet = ({
     }
   }, [numberOfBets])
 
+  const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
+  const chipIcon = currentSelectedCurrency === 1
+    ? '/assets/images/chips.svg'
+    : '/assets/images/greenChips.svg'
   return (
     <>
       <section className='my-lg-3 mt-0 mb-3 bet-section-parent'>
@@ -69,6 +74,7 @@ const HostBet = ({
                   key={index}
                   className={`d-flex justify-content-center align-items-center ${selectedChip === chip ? 'active' : ''}`}
                   onClick={handleChipSelected}
+                  style={{ '--chip-icon': `url(${chipIcon})` }}
                 >
                   <span className='chip-value'>
                     {showChipsInFormat(chip)}

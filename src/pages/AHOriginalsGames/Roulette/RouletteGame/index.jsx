@@ -258,9 +258,18 @@ const RouletteGame = (props) => {
   )), [chips, setSelectedChip, selectedChip, betAmount, rouletteGameSetting?.maxBetData, user])
 
   useEffect(() => {
-    document.getElementById('pixi-roulette-game').appendChild(app.view)
-    startLoadingAssets(setIsPixiAssetsLoaded)
-    return () => startBetAudio.stop()
+    const container = document.getElementById('pixi-roulette-game')
+    if (container) {
+      container.appendChild(app.view)
+      startLoadingAssets(setIsPixiAssetsLoaded)
+    }
+
+    return () => {
+      startBetAudio.stop()
+      if (container && container.contains(app.view)) {
+        container.removeChild(app.view)
+      }
+    }
   }, [])
 
   useEffect(() => {

@@ -150,10 +150,10 @@
   background-image: url("/public/assets/images/x-roulette-game/casino-chip-100k.svg");
 }
 @media screen and (min-width: 767px) {
-  .roulette-game-bg {
+  .atomic-roulette-game-bg {
     background: radial-gradient(#00175a 20%, #000320 70%, #000320 100%);
   }
-  .roulette-game-bg .row {
+  .atomic-roulette-game-bg .row {
     background-image: none;
     background-size: 98% 98%;
     background-repeat: no-repeat;

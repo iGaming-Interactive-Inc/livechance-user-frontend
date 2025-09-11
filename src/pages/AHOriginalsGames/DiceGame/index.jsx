@@ -3,7 +3,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useLocalStorage, usePrevious } from 'react-use'
 
-import Tooltip from 'rc-tooltip'
 import { useTranslation } from 'react-i18next'
 
 import 'rc-tooltip/assets/bootstrap_white.css'
@@ -13,6 +12,7 @@ import GamePopup from '../../../components/GamePopup'
 import EnableMaxBet from '../../../components/GamePopupContent/EnableMaxBet'
 import FairnessContent from '../../../components/GamePopupContent/FairnessContent'
 import GameRuleContent from '../../../components/GamePopupContent/GameRuleContent'
+import { CloseIcon, RollIcon } from '../../../icons'
 import { resetDiceGameResult, setDiceBetHistory, setDiceLossCount, setDiceWinsCount, setProfit, setWagered } from '../../../redux-store/redux-slices/Games/diceGame'
 import { setGameWiseSounds, setIsDemoGame, setNewSeed } from '../../../redux-store/redux-slices/gameSetting'
 import { setShowSideNav } from '../../../redux-store/redux-slices/settings'
@@ -32,10 +32,9 @@ import { BetSidebar } from './components/BetSidebar/BetSidebar'
 import DiceSlider from './components/DiceSlider'
 import './DiceGame.scss'
 import DiceGameResultSection from './DiceGameResultSection'
-import { CloseIcon, RollIcon } from '../../../icons'
 // import { delay } from '../../utils/helper'
 
-function debounce(func, wait) {
+function debounce (func, wait) {
   let timeout
   return function () {
     const context = this
@@ -107,9 +106,9 @@ const DiceGame = () => {
     return !isDemoGame
       ? selectedWallet
       : ({
-        currency: { code: diceGameSettings && Object.keys(diceGameSettings?.minBet)?.[0] },
-        amount: demoWallet
-      })
+          currency: { code: diceGameSettings && Object.keys(diceGameSettings?.minBet)?.[0] },
+          amount: demoWallet
+        })
   }, [selectedWallet, demoWallet])
 
   // const [tab, setTab] = useState(TABLE_TABS.AFTER_HOURS_ORIGINALS)
@@ -1133,7 +1132,6 @@ const DiceGame = () => {
           setShowBetConditionModal={setShowBetConditionModal}
         />}
 
-
       <GamePopup id='fairnessModal' title={t('labels.fairness')}>
         <FairnessContent
           currentClientSeed={clientSeed || ''}
@@ -1146,7 +1144,6 @@ const DiceGame = () => {
           generateClientSeed={generateClientSeed}
         />
       </GamePopup>
-
 
       <GamePopup id='maxBetModal' title={t('labels.maxBet')}>
         <EnableMaxBet handleMaxBtnEnable={handleMaxBtnEnable} />

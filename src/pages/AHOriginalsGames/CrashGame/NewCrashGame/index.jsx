@@ -18,7 +18,6 @@ import GameRuleContent from '../../../../components/GamePopupContent/GameRuleCon
 import { assetsLoaded, startLoadingAssets } from '../../../../GamePixiLogic/CrashGame/scripts/assetsLoad'
 import { createCashout } from '../../../../GamePixiLogic/CrashGame/scripts/gameManager'
 import useAsyncState from '../../../../Hooks/useAsyncState'
-import { NoteIcon } from '../../../../icons'
 import { setLiveStatsData } from '../../../../redux-store/redux-slices/games'
 import { setPlacedCrashBetId, setRoundBetResult } from '../../../../redux-store/redux-slices/Games/crashGame'
 import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
@@ -33,6 +32,7 @@ import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import CrashGamePlacedBets from '../CrashGamePlacedBets'
 import './crashGame.scss'
 import useCrashGameSocketNameSpace from './socket/useCrashGameSocketNameSpace'
+import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 
 // const CrashGameAllBets = lazy(() => import('../AllBets/index'))
 const CrashGameResultSection = lazy(() => import('../CrashGameResultSection'))
@@ -102,9 +102,9 @@ const CrashGame = () => {
   const [lossCount, setLossCount] = useState(0)
   const [wagered, setWagered] = useState(0)
   const [placeBetInAdvance, setPlaceBetInAdvance] = useState(false)
-  const [betAmountFocus, setBetAmountFocus] = useState(false)
-  const [betCountFocus, setBetCountFocus] = useState(false)
-  const [targetPayoutFocus, setTargetPayoutFocus] = useState(false)
+  // const [betAmountFocus, setBetAmountFocus] = useState(false)
+  // const [betCountFocus, setBetCountFocus] = useState(false)
+  // const [targetPayoutFocus, setTargetPayoutFocus] = useState(false)
   const [isCashOut, setIsCashOut] = useState(false)
   const [showPlayerResult, setShowPlayerResult] = useState(true)
   const [currentRunningBet, setCurrentRunningBet] = useState(null)
@@ -809,13 +809,13 @@ const CrashGame = () => {
     return (Math.min(betAmount * targetPayout, crashGameSetting?.maxProfitData) - betAmount).toFixed(2)
   }, [betAmount, crashGameSetting?.maxProfitData, targetPayout])
 
-  const showTooltip =
-    betAmountFocus
-      ? (betAmount > (selectedWallet?.amount)) ||
-      (betAmount > crashGameSetting?.maxBetData) ||
-      (betAmount < crashGameSetting?.minBetData) ||
-      !betAmount
-      : false
+  // const showTooltip =
+  //   betAmountFocus
+  //     ? (betAmount > (selectedWallet?.amount)) ||
+  //     (betAmount > crashGameSetting?.maxBetData) ||
+  //     (betAmount < crashGameSetting?.minBetData) ||
+  //     !betAmount
+  //     : false
 
   const isInvalidBetAmount =
     (betAmount > (user ? selectedWallet?.amount : demoWallet)) ||
@@ -823,11 +823,11 @@ const CrashGame = () => {
     (betAmount < crashGameSetting?.minBetData) ||
     !betAmount
 
-  const tooltipContent = (betAmount > 0)
-    ? (betAmount > (user ? selectedWallet?.amount : demoWallet))
-        ? t('toolTip.noBalance')
-        : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
-    : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
+  // const tooltipContent = (betAmount > 0)
+  //   ? (betAmount > (user ? selectedWallet?.amount : demoWallet))
+  //       ? t('toolTip.noBalance')
+  //       : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
+  //   : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
 
   // const isOnGame = useMemo(() => {
   //   const isPlacedBet = !!betHistoryData?.find(bet => bet.userId === user?.id && !bet.result)
@@ -919,7 +919,7 @@ const CrashGame = () => {
                         <div className=''>
                           <div className='input-wrapper'>
                             <div className='currency-icon'>
-                              <NoteIcon />
+                              {getCurrentSelectedCurrencyIcon()}
                             </div>
                             <input
                               id='betAmountInput'
@@ -933,12 +933,12 @@ const CrashGame = () => {
                               placeholder={t('inputField.betAmount')}
                               aria-describedby='button-addon1'
                               onKeyDown={blockInvalidChar}
-                              onFocus={() => {
-                                setBetAmountFocus(true)
-                              }}
-                              onBlur={() => {
-                                setBetAmountFocus(false)
-                              }}
+                              // onFocus={() => {
+                              //   setBetAmountFocus(true)
+                              // }}
+                              // onBlur={() => {
+                              //   setBetAmountFocus(false)
+                              // }}
                             />
                             <div className='action-group'>
                               <div className='d-flex align-items-center gap-2'>
@@ -981,7 +981,7 @@ const CrashGame = () => {
                           <div className=''>
                             <div className='input-wrapper'>
                               <div className='currency-icon'>
-                                <NoteIcon />
+                                {getCurrentSelectedCurrencyIcon()}
                               </div>
                               <input
                                 id='cashoutAtInput'
@@ -997,13 +997,13 @@ const CrashGame = () => {
                                 value={targetPayout}
                                 onChange={handleTargetPayoutChange}
                                 onKeyDown={blockInvalidCharWithDecimal}
-                                onFocus={() => {
-                                  setTargetPayoutFocus(true)
-                                }}
-                                onBlur={() => {
-                                  setTargetPayoutFocus(false)
-                                  setTargetPayout(prevValue => parseFloat(prevValue).toFixed(2))
-                                }}
+                                // onFocus={() => {
+                                //   setTargetPayoutFocus(true)
+                                // }}
+                                // onBlur={() => {
+                                //   setTargetPayoutFocus(false)
+                                //   setTargetPayout(prevValue => parseFloat(prevValue).toFixed(2))
+                                // }}
                               />
                               <div className='action-group'>
                                 <div className='d-flex align-items-center gap-2'>
@@ -1039,7 +1039,7 @@ const CrashGame = () => {
                         <label className='form-label'>{t('inputField.netGain')}</label>
                         <div className='input-wrapper'>
                           <div className='currency-icon'>
-                            <NoteIcon />
+                            {getCurrentSelectedCurrencyIcon()}
                           </div>
                           <input
                             id='netGain'
@@ -1149,7 +1149,7 @@ const CrashGame = () => {
                               )}
                               <div className='input-wrapper'>
                                 <div className='currency-icon'>
-                                  <NoteIcon />
+                                  {getCurrentSelectedCurrencyIcon()}
                                 </div>
                                 <input
                                   id='betAmountInput1'
@@ -1163,12 +1163,12 @@ const CrashGame = () => {
                                   placeholder={t('inputField.betAmount')}
                                   aria-describedby='button-addon1'
                                   onKeyDown={blockInvalidChar}
-                                  onFocus={() => {
-                                    setBetAmountFocus(true)
-                                  }}
-                                  onBlur={() => {
-                                    setBetAmountFocus(false)
-                                  }}
+                                  // onFocus={() => {
+                                  //   setBetAmountFocus(true)
+                                  // }}
+                                  // onBlur={() => {
+                                  //   setBetAmountFocus(false)
+                                  // }}
                                 />
                                 <div />
 
@@ -1226,12 +1226,12 @@ const CrashGame = () => {
                                     value={targetPayout}
                                     onChange={handleTargetPayoutChange}
                                     onKeyDown={blockInvalidChar}
-                                    onFocus={() => {
-                                      setTargetPayoutFocus(true)
-                                    }}
-                                    onBlur={() => {
-                                      setTargetPayoutFocus(false)
-                                    }}
+                                    // onFocus={() => {
+                                    //   setTargetPayoutFocus(true)
+                                    // }}
+                                    // onBlur={() => {
+                                    //   setTargetPayoutFocus(false)
+                                    // }}
                                   />
                                   <div className='action-group'>
                                     <div className='d-flex align-items-center gap-2'>
@@ -1271,12 +1271,12 @@ const CrashGame = () => {
                                     const validatedCount = validateBetCount(parseInt(e?.target?.value))
                                     setRollOverCount(validatedCount)
                                   }}
-                                  onFocus={() => {
-                                    setBetCountFocus(true)
-                                  }}
-                                  onBlur={() => {
-                                    setBetCountFocus(false)
-                                  }}
+                                  // onFocus={() => {
+                                  //   setBetCountFocus(true)
+                                  // }}
+                                  // onBlur={() => {
+                                  //   setBetCountFocus(false)
+                                  // }}
                                 />
                               </div>
                             </div>
@@ -1377,7 +1377,7 @@ const CrashGame = () => {
                                 <label className='form-label small mb-1'>{t('inputField.stopOnProfit')}</label>
                                 <div className='input-wrapper'>
                                   <div className='currency-icon'>
-                                    <NoteIcon />
+                                    {getCurrentSelectedCurrencyIcon()}
                                   </div>
                                   <input
                                     type='number'
@@ -1396,7 +1396,7 @@ const CrashGame = () => {
                                 <label className='form-label small mb-1'>{t('inputField.stopOnLoss')}</label>
                                 <div className='input-wrapper'>
                                   <div className='currency-icon'>
-                                    <NoteIcon />
+                                    {getCurrentSelectedCurrencyIcon()}
                                   </div>
                                   <input
                                     type='number'
