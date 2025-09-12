@@ -173,7 +173,11 @@ function createYaxis() {
     const gradientFilter = new ColorGradientFilter({
       type: ColorGradientFilter.LINEAR,
       stops: [
+<<<<<<< HEAD
         { offset: 0.6, color: '#0D1A46', alpha: 1.0 },
+=======
+        { offset: 0.0, color: '#0D1A46', alpha: 1.0 },
+>>>>>>> cd5fe24 (crash reskin)
         { offset: 1.0, color: '#0A6C91', alpha: 1.0 },
       ],
       angle: 135,
@@ -184,8 +188,13 @@ function createYaxis() {
 
     const yAxisText = new PIXI.Text(index, new PIXI.TextStyle({
       fontFamily: fonts.Montserrat.fontFamily,
+<<<<<<< HEAD
       fontWeight: "400",
       fontSize: 35,
+=======
+      fontWeight: "900",
+      fontSize: 45,
+>>>>>>> cd5fe24 (crash reskin)
       fill: "#00E0EA",
       align: "center",
       letterSpacing: 0,
@@ -195,7 +204,14 @@ function createYaxis() {
     yAxisText.scale.set(appAspectRatioX * 1.2);
     yAxisText.position.set(xPos + width / 2, yPos + height / 2);
 
+<<<<<<< HEAD
     containers.axisContainer.addChild(yAxisText);
+=======
+    // Add text on top of axis container (not inside rect)
+    containers.axisContainer.addChild(yAxisText);
+
+    // Save reference to text
+>>>>>>> cd5fe24 (crash reskin)
     gameAssets.yAxis.push(yAxisText);
   }
 }
@@ -209,8 +225,13 @@ function createXaxis() {
   for (let index = 0; index <= numOfXaxisDivision; index++) {
     const xAxisText = new PIXI.Text('', new PIXI.TextStyle(new PIXI.TextStyle({
       fontFamily: fonts.Montserrat.fontFamily,
+<<<<<<< HEAD
       fontWeight: 100,
       fontSize: 35,
+=======
+      fontWeight: "700",
+      fontSize: 50,
+>>>>>>> cd5fe24 (crash reskin)
       fill: "#C0CEFF",
       align: "center",
       letterSpacing: 0,
@@ -292,6 +313,7 @@ function createNetworkStatus() {
 }
 
 function createCenterText() {
+<<<<<<< HEAD
   const textValue = '1.0x';
   const centerContainer = containers.centerTextContainer;
   centerContainer.position.set(app.screen.width / 2, (app.screen.height / 2) * 0.90);
@@ -316,6 +338,10 @@ function createCenterText() {
 
   gameAssets.centerBigText = new PIXI.Text(textValue, new PIXI.TextStyle({
     fontFamily: fonts.Montserrat.fontFamily,
+=======
+  gameAssets.centerBigText = new PIXI.Text('1.0x', new PIXI.TextStyle({
+    fontFamily: fonts.proximaFont.fontFamily,
+>>>>>>> cd5fe24 (crash reskin)
     fill: ['#FFFFFF'],
     fontSize: 130,
     fontWeight: 'bold'
@@ -327,8 +353,11 @@ function createCenterText() {
   centerContainer.scale.set(1.2 * appAspectRatioX)
 }
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> cd5fe24 (crash reskin)
 function createCrashScreen() {
   gameAssets.crashBGShadow.lineStyle()
   gameAssets.crashBGShadow.beginFill(0x000000, 0.05)
