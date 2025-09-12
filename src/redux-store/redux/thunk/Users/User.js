@@ -22,7 +22,8 @@ import {
   createUserPartner,
   getBonusTransactionsService,
   togglePrimaryWalletService,
-  joinStreamService
+  joinStreamService,
+  getLiveWinsService
 } from '../../../../network/services/users.service'
 // import setUserData from '../../user'
 import { getMetaUser, loginWithOtpService, verifyMetaSignature } from '../../../../network/services/auth.service'
@@ -443,6 +444,15 @@ export const togglePrimaryWallet = createAsyncThunk('user/toggle-primary-wallet'
 export const joinStream = createAsyncThunk('user/join-stream', async ({ payload }, thunkApi) => {
   try {
     const res = await joinStreamService(payload)
+    return res
+  } catch (error) {
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const getLiveWins = createAsyncThunk('user/get-live-wins', async (data, thunkApi) => {
+  try {
+    const res = await getLiveWinsService(data)
     return res
   } catch (error) {
     return thunkApi.rejectWithValue(error[0].description)

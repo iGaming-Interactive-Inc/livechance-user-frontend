@@ -1,5 +1,5 @@
 import { io } from 'socket.io-client'
-// import { LIVE_WINS_MAIN_PAGE } from '../namespaces'
+import { LIVE_WINS_MAIN_PAGE } from '../namespaces'
 
 const useLiveWinsSocketNameSpace = () => {
   const listenLiveWinsMainPage = (cb) => {
@@ -8,10 +8,10 @@ const useLiveWinsSocketNameSpace = () => {
       reconnectionAttempts: 2
     })
     if (cb) {
-      liveWinsSocketInstance.on('/viewLiveWin', cb)
+      liveWinsSocketInstance.on(LIVE_WINS_MAIN_PAGE, cb)
     }
     return () => {
-      liveWinsSocketInstance.off('/viewLiveWin', cb)
+      liveWinsSocketInstance.off(LIVE_WINS_MAIN_PAGE, cb)
     }
   }
 

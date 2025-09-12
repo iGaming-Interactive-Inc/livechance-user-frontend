@@ -1,35 +1,18 @@
 import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
+import { getLiveWins } from '../../redux-store/redux/thunk/Users/User'
 import useLiveWinsSocketNameSpace from '../../socket-resources/hooks/useLiveWinsSocketNameSpace'
+import { mergeLiveWinsArrayObjectsToOne } from '../../utils/common-functions'
 import './livewins.scss'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
 
 const LiveWins = () => {
-  // Dummy Data (replace with API / real data)
-  const wins = [
-    { id: 1, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
-    { id: 2, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 3, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 4, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
-    { id: 5, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 6, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 7, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
-    { id: 8, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 9, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 10, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
-    { id: 11, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 12, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 14, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
-    { id: 13, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 15, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 16, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
-    { id: 17, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 18, img: '/assets/images/live-wins.png', amount: '81.000', className: '' },
-    { id: 19, img: '/assets/images/live-wins.png', amount: '81.000', className: 'win-amount-green' },
-    { id: 20, img: '/assets/images/live-wins.png', amount: '81.000', className: '' }
-  ]
+  const dispatch = useDispatch()
+  const { liveWins } = useSelector((state) => state.user)
+
+  const wins = mergeLiveWinsArrayObjectsToOne(liveWins)
 
   const settings = {
     infinite: true,
@@ -70,19 +53,33 @@ const LiveWins = () => {
     ]
   }
 
-  const handleLiveWinsData = (winData) => {
-    console.log('✌️winData --->', winData)
-  }
-
-  const token = getAuthToken()
-
   const listenLiveWinsMainPage = useLiveWinsSocketNameSpace()
 
   useEffect(() => {
-    const cleanLiveWins = listenLiveWinsMainPage(handleLiveWinsData, token)
+    const cleanLiveWins = listenLiveWinsMainPage(handleLiveWinsData)
 
     return () => {
       cleanLiveWins()
+    }
+  }, [])
+  const handleLiveWinsData = ({ data }) => {
+    if (data) {
+      console.log('✌️winData --->', data)
+    }
+  }
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = { dateOptions: 'day' }
+      await dispatch(getLiveWins(data))
+    }
+
+    fetchData()
+
+    const intervalId = setInterval(fetchData, 60000)
+
+    return () => {
+      clearInterval(intervalId)
     }
   }, [])
 

@@ -50,3 +50,24 @@ export const formatWalletAmount = (amount) => {
   }
   return amount.toString()
 }
+
+export const mergeLiveWinsArrayObjectsToOne = (data) => {
+  if (data.length === 0) return []
+  // merge both casinoWinners + transactions
+  const combined = [...data.casinoWinners.rows, ...data.transactions.rows]
+
+  // map to new format
+  const mapped = combined.map((item, index) => ({
+    id: index + 1,
+    img: '/assets/images/live-wins.png',
+    amount: item.amount.toFixed(3), // ensures '81.000' format
+    className: item.transactionType === 'win' ? 'win-amount-green' : '',
+    gameId: item.gameId,
+    createdAt: item.createdAt
+  }))
+
+  // sort descending by createdAt
+  return mapped.sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+  )
+}

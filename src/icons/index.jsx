@@ -141,7 +141,7 @@ import { ReactComponent as RollIcon } from './rollIcon.svg'
 import { ReactComponent as RepeatIcon } from './repeat.svg'
 
 export {
-  RepeatIcon,RollIcon, AgeGroupIcon, AllGamesIcon, AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
+  RepeatIcon, RollIcon, AgeGroupIcon, AllGamesIcon, AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowTopIcon, AtomicRouletteIcon,

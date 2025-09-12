@@ -181,3 +181,11 @@ export const joinStreamService = (data) => {
     loader: LOADER_HANDLER_TYPES.submit
   })
 }
+
+export const getLiveWinsService = (data) => {
+  return axiosInstance(METHOD_TYPES.get, 'system/wins', data, {
+    server: microServices.USER,
+    loader: LOADER_HANDLER_TYPES.submit,
+    params: data
+  })
+}
