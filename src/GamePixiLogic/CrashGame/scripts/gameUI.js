@@ -315,10 +315,11 @@ function createCenterText() {
   gameAssets.bg.filters = [gradientFilter];
 
   gameAssets.centerBigText = new PIXI.Text(textValue, new PIXI.TextStyle({
-    fontFamily: fonts.Montserrat.fontFamily,
     fill: ['#FFFFFF'],
-    fontSize: 130,
-    fontWeight: 'bold'
+    fontSize: 120,
+    fontWeight: 'bold',
+    lineHeight: 48,
+    align: 'center'
   }));
   gameAssets.centerBigText.anchor.set(0.5);
   gameAssets.centerBigText.position.set(gameAssets.bg.width / 2, gameAssets.bg.height / 2)
