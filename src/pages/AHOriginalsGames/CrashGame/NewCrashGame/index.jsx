@@ -4,7 +4,6 @@ import currencyList from '../../../../utils/currency.json'
 
 import { Howl } from 'howler'
 import 'rc-tooltip/assets/bootstrap_white.css'
-import { isMobile } from 'react-device-detect'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useDeepCompareEffect, useLocalStorage } from 'react-use'
@@ -24,6 +23,7 @@ import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSett
 import { setShowSideNav } from '../../../../redux-store/redux-slices/settings'
 import { setRedirectToAfterLogin } from '../../../../redux-store/redux-slices/Users/user'
 import { cancelCrashBet, escapeCrashBet, getAllRoundHistory, placedBetCrashGame } from '../../../../redux-store/redux/thunk/Games/crashGame'
+import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 import { BET_RESULT, DEFAULT_GAME_ID, MAX_BET_COUNT, MAX_INCREASED_BY_PERCENTAGE, MIN_PAYOUT, ROUTE_PATHS } from '../../../../utils/constants/index'
 import { blockInvalidChar, blockInvalidCharWithDecimal, cryptoToFiat } from '../../../../utils/helper'
 import loginState from '../../../../utils/userSession'
@@ -32,10 +32,9 @@ import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import CrashGamePlacedBets from '../CrashGamePlacedBets'
 import './crashGame.scss'
 import useCrashGameSocketNameSpace from './socket/useCrashGameSocketNameSpace'
-import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 
 // const CrashGameAllBets = lazy(() => import('../AllBets/index'))
-const CrashGameResultSection = lazy(() => import('../CrashGameResultSection'))
+// const CrashGameResultSection = lazy(() => import('../CrashGameResultSection'))
 const CrashGameTimer = lazy(() => import('../CrashGameTimer'))
 const CrashGameButton = lazy(() => import('../CrashGameButton'))
 

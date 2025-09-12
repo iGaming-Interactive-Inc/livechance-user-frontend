@@ -12,20 +12,20 @@ import EnableMaxBet from '../../../../components/GamePopupContent/EnableMaxBet'
 import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
 import HotKeysContent from '../../../../components/GamePopupContent/HotKeysContent'
 import { Hit, Stand, addTextToCardTotal, highlight, lateEntryCall, removeHighlight, resetGame, setVolume, showCard, split, splitServing, start, toggleAnimation, toggleInstantBet } from '../../../../GamePixiLogic/Blackjack/scripts/gameManager'
-import { AnimationIcon, BoltIcon, DoubleIcon, FireIcon, GameIcon, GraphIcon, HitIcon, MaximizeIcon, MinimizeIcon, SettingIcon, SplitIcon, StandIcon, StarFillIcon, StarIcon, VolumeIcon } from '../../../../icons'
+import { DoubleIcon, HitIcon, SplitIcon, StandIcon } from '../../../../icons'
 import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
 import { resetUnfinishedBet, setUpdateMyBet } from '../../../../redux-store/redux-slices/Games/blackjack'
 import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
 import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../../../redux-store/redux/thunk/game'
 import { doubleBetBlackjackGame, getMyBlackJackTransactions, hitBetBlackjackGame, placeInsuranceBlackjackGame, placedBetBlackjackGame, splitBetBlackjackGame, standBetBlackjackGame, unfinishedBetBlackjackGame, updateCurrentStatusBlackjackGame } from '../../../../redux-store/redux/thunk/Games/blackjack'
+import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 import { getAuthToken } from '../../../../utils/common-services/cookie.services'
 import { DEFAULT_GAME_ID } from '../../../../utils/constants'
-import { delay, generateString, getCardPoints, handleLiveStatsVisibilityChange } from '../../../../utils/helper'
+import { delay, generateString, getCardPoints } from '../../../../utils/helper'
+import GameSettingsFooter from '../../../GameSettingFooter'
 import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import BlackJackContainer from './BlackjackContainer'
 import { CARD_DECK_MAPPING } from './constant'
-import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
-import GameSettingsFooter from '../../../GameSettingFooter'
 
 const cardPointsText = (aceCardPoint, cardPoint) => aceCardPoint === cardPoint ? `${cardPoint}` : `${aceCardPoint}, ${cardPoint}`
 const defaultLateDeck = { dealer: [], player: [], splitLeft: [], splitRight: [] }
@@ -729,7 +729,6 @@ const BlackjackGame = () => {
                       </div>
                     </div>
 
-
                     <div className='d-flex flex-wrap gap-2 action-button-group'>
                       {!showInsurence
                         ? (
@@ -770,7 +769,7 @@ const BlackjackGame = () => {
                               </button>
                             </div>
                           </>
-                        )
+                          )
                         : (
                           <>
                             <div className='' style={{ marginBottom: '-1rem' }}>
@@ -789,9 +788,8 @@ const BlackjackGame = () => {
                               </button>
                             </div>
                           </>
-                        )}
+                          )}
                     </div>
-
 
                     <div className=''>
                       {token

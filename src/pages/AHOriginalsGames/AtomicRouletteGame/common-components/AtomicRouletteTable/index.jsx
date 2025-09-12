@@ -64,7 +64,7 @@ const AtomicRouletteTable = ({
   const shouldShowTimer = useRef(true)
 
   const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
-  const chipIcon = currentSelectedCurrency === 1
+  const chipIcon = currentSelectedCurrency === 2
     ? '/assets/images/chips.svg'
     : '/assets/images/greenChips.svg'
 

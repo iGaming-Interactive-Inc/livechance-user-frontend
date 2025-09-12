@@ -145,7 +145,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                     <span className='text fw-medium'>{item.gameCategory}</span>
                   </h1>
                   <NavLink to='/' className='see-more'>
-                    See Morezzzzzzzzzzzzzzzzzzzzzzzzzzzz
+                    See More
                     <LeftIcon />
                   </NavLink>
                 </div>
