@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { getAllCasinoGameFromProvider } from '../../redux-store/redux/thunk/Games/casinoGame'
 import HomeAllGameSliderSection from './HomeAllGameSliderSection'
-import HomeCasinoGamesSection from './HomeCasinoGamesSection'
 import HomeSliderSection from './HomeSliderSection'
 import { GameFilter } from './homeFilterList'
 
@@ -10,7 +9,7 @@ const offset = 0
 const limit = 20
 const HomeTabContentSection = ({ selectedFilter }) => {
   const dispatch = useDispatch()
-  const { casinoGameList, casinoListLoading } = useSelector(state => state.casinoGame)
+  const { casinoGameList } = useSelector(state => state.casinoGame)
 
   useEffect(() => {
     if (selectedFilter !== GameFilter[5].id && (!casinoGameList?.[selectedFilter]?.rows?.length)) dispatch(getAllCasinoGameFromProvider({ gameCategory: selectedFilter, offset, limit }))
@@ -31,9 +30,9 @@ const HomeTabContentSection = ({ selectedFilter }) => {
       {/* <HomeProviderSection /> */}
 
       {/* FOR SLOT */}
-      {(selectedFilter !== GameFilter[4].id && selectedFilter !== GameFilter[5].id) && (
+      {/* {(selectedFilter !== GameFilter[4].id && selectedFilter !== GameFilter[5].id) && (
         <HomeCasinoGamesSection casinoGameList={casinoGameList[selectedFilter] || []} selectedFilter={selectedFilter} casinoListLoading={casinoListLoading} />
-      )}
+      )} */}
     </>
   )
 }

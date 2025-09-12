@@ -1,8 +1,3 @@
-import {
-  faArrowLeft,
-  faArrowRight
-} from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { NavLink } from 'react-router-dom'
@@ -11,7 +6,7 @@ import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casinoGame'
 
 import { capitalize } from 'lodash'
-import { LeftIcon, SlotIcon, SlotsIcon } from '../../icons'
+import { LeftIcon, RightIcon, SlotIcon, SlotsIcon } from '../../icons'
 
 const gameSlider = {
   dots: false,
@@ -20,8 +15,8 @@ const gameSlider = {
   slidesToShow: 6,
   slidesToScroll: 6,
   initialSlide: 0,
-  prevArrow: <button type='button'><FontAwesomeIcon icon={faArrowLeft} /></button>,
-  nextArrow: <button type='button'><FontAwesomeIcon icon={faArrowRight} /></button>,
+  prevArrow: <button type='button'><RightIcon /></button>,
+  nextArrow: <button type='button'><LeftIcon /></button>,
   responsive: [
     {
       breakpoint: 1299,
@@ -150,7 +145,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                     <span className='text fw-medium'>{item.gameCategory}</span>
                   </h1>
                   <NavLink to='/' className='see-more'>
-                    See More
+                    See Morezzzzzzzzzzzzzzzzzzzzzzzzzzzz
                     <LeftIcon />
                   </NavLink>
                 </div>
@@ -195,19 +190,36 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                       </Slider>)
                     : (
                       <div className='casino-container'>
-                        {filteredGames?.map(game => (
-                          <div className='casino-game' type='button' key={game.id}>
-                            <ImageLazyLoad
-                              src={game?.image}
-                              placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                            />
-                            <div className='live-player'>
-                              {/* <span /> */}
-                              {/* <div className='mx-1 text-white fw-bold'> 10 </div> */}
-                              {/* <div className='text-white'>{game.gameName}</div> */}
+                        {filteredGames?.map(game => {
+                          return (
+                            <div className='casino-game' type='button' key={game.id}>
+                              <div key={game.id} className='theme-card-wrap'>
+                                <div className='theme-card'>
+                                  <div className='casino-img-wrap'>
+                                    <NavLink
+                                      key={game.id}
+                                      to={`/casino/play-game/${game.id}/${game.gameCode}`}
+                                      className='img-box'
+                                    >
+                                      <ImageLazyLoad
+                                        src={game?.image}
+                                        placeholderImg='/assets/images/stock-images/livechance-fallback.png'
+                                      />
+                                      <div className='card-overlay'>
+                                        <h4>{capitalize('play now')}</h4>
+                                      </div>
+                                    </NavLink>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className='live-player'>
+                                {/* <span /> */}
+                                {/* <div className='mx-1 text-white fw-bold'> 10 </div> */}
+                                {/* <div className='text-white'>{game.gameName}</div> */}
+                              </div>
                             </div>
-                          </div>
-                        ))}
+                          )
+                        })}
                       </div>)
                 }
               </div>

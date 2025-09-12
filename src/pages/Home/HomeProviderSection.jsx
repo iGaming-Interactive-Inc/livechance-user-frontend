@@ -1,15 +1,10 @@
-import React, { useEffect, useState } from 'react'
-import Slider from 'react-slick'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faArrowLeft,
-  faArrowRight
-} from '@fortawesome/free-solid-svg-icons'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { CircleRightArrow } from '../../icons'
-import { getCasinoProvidersList } from '../../redux-store/redux/thunk/Games/casinoGame'
-import { setShowSearchPopup } from '../../redux-store/redux-slices/settings'
+import Slider from 'react-slick'
 import SearchPopup from '../../components/SearchPopup'
+import { CircleRightArrow, LeftIcon, RightIcon } from '../../icons'
+import { setShowSearchPopup } from '../../redux-store/redux-slices/settings'
+import { getCasinoProvidersList } from '../../redux-store/redux/thunk/Games/casinoGame'
 
 const HomeProviderSection = () => {
   const dispatch = useDispatch()
@@ -31,8 +26,8 @@ const HomeProviderSection = () => {
     slidesToShow: providers?.rows?.filter(provider => provider?.status)?.length < 5 ? providers?.rows?.filter(provider => provider?.status)?.length : 5,
     slidesToScroll: providers?.rows?.filter(provider => provider?.status)?.length < 5 ? providers?.rows?.filter(provider => provider?.status)?.length : 5,
     initialSlide: 0,
-    prevArrow: <button type='button'><FontAwesomeIcon icon={faArrowLeft} /></button>,
-    nextArrow: <button type='button'><FontAwesomeIcon icon={faArrowRight} /></button>,
+    prevArrow: <button type='button'><LeftIcon /></button>,
+    nextArrow: <button type='button'><RightIcon /></button>,
     responsive: [
       {
         breakpoint: 1024,

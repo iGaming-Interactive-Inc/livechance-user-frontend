@@ -1,18 +1,13 @@
-import React, { useEffect } from 'react'
-import Slider from 'react-slick'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faArrowLeft,
-  faArrowRight
-} from '@fortawesome/free-solid-svg-icons'
-import { NavLink } from 'react-router-dom'
-import { ROUTE_PATHS } from '../../utils/constants'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { getGameImages } from '../../redux-store/redux/thunk/gameSetting'
+import { NavLink } from 'react-router-dom'
+import Slider from 'react-slick'
 import ImageLazyLoad from '../../components/ImageLazyLoad'
+import { getGameImages } from '../../redux-store/redux/thunk/gameSetting'
+import { ROUTE_PATHS } from '../../utils/constants'
 
-import { FireIcon } from '../../icons'
 import { capitalize } from 'lodash'
+import { FireIcon, LeftIcon, RightIcon } from '../../icons'
 
 const gameSlider = {
   dots: false,
@@ -22,8 +17,8 @@ const gameSlider = {
   slidesToScroll: 1,
   initialSlide: 0,
   variableWidth: true,
-  prevArrow: <button type='button'><FontAwesomeIcon icon={faArrowLeft} /></button>,
-  nextArrow: <button type='button'><FontAwesomeIcon icon={faArrowRight} /></button>,
+  prevArrow: <button type='button'><RightIcon /></button>,
+  nextArrow: <button type='button'><LeftIcon /></button>,
   responsive: [
     {
       breakpoint: 1299,

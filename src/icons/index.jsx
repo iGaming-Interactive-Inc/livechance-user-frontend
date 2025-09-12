@@ -139,6 +139,7 @@ import { ReactComponent as WhiteSearch } from './white-search.svg'
 import { ReactComponent as WidthdrawSuccessicn } from './WidthdrawSuccessicn.svg'
 import { ReactComponent as RollIcon } from './rollIcon.svg'
 import { ReactComponent as RepeatIcon } from './repeat.svg'
+import { ReactComponent as RightIcon } from './rightIcon.svg'
 
 export {
   RepeatIcon, RollIcon, AgeGroupIcon, AllGamesIcon, AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
@@ -180,5 +181,5 @@ export {
   SettingIcon, SettingMenuIcon, SIcon, SlotIcon, SlotsIcon, SplitIcon, SponsorshipIcon, SportsIcon, SquareClockIcn, StandIcon, StarFilledIcn, StarFillIcon,
   StarIcon, StarUnfilledIcn, StreamlineIcn, submitFeedbackIcon, TableGamesIcon, TickIcon, ToastErrorIcon,
   ToastInfoIcon, ToastSuccessIcon, ToastWarningIcon, TransactionIcon2, TransactionMenuIcon, TransactionsIcon, TrashIcn, TwitchIcon, UndoIcon, UpIcon, UserCircleIcn, UserIcon, VolumeIcon, VolumeMuteIcon,
-  VolumeUnmuteIcon, WalletIcon, WhiteSearch, WidthdrawSuccessicn
+  VolumeUnmuteIcon, WalletIcon, WhiteSearch, WidthdrawSuccessicn, RightIcon
 }
