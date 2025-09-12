@@ -144,36 +144,36 @@
 
 .chips-coin {
   background-color: transparent;
-  border-radius: 50em;
-  color: #230e2f;
-  font-size: 10px;
-  font-weight: 600;
-  /* background-color: #0a174b; */
+  /* border-radius: 50em; */
+  color: #020922;
+  font-size: 17px;
+  font-weight: 700;
   background-repeat: no-repeat;
-  background-size: contain;
-  /* box-shadow: rgb(101 61 2) 0px 0.2em 0px 0px; */
-  min-width: 2rem;
-  max-width: 2rem;
-  width: 2rem;
-  height: 2rem;
-  line-height: 2rem;
-  overflow: hidden;
+  background-size: cover;
+  min-width: 2.75rem;
+  max-width: 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid transparent;
   background-image: url("/public/assets/images/chipcoin.png");
+  &.active {
+    border: 2px solid #fff;
+    border-radius: 50%;
+  }
 
   @media screen and (max-width: 1370.99px) {
-    min-width: 1.5rem;
-    max-width: 1.5rem;
-    width: 1.5rem;
-    height: 1.5rem;
-    line-height: 24px;
+    min-width: 3.125rem;
+    max-width: 3.125rem;
+    width: 3.125rem;
+    height: 3.125rem;
   }
 
   @media screen and (max-width: 767.99px) {
-    min-width: 1.5rem;
-    max-width: 1.5rem;
-    width: 1.5rem;
-    height: 1.5rem;
-    line-height: 19px;
+    min-width: 3.125rem;
+    max-width: 3.125rem;
+    width: 3.125rem;
+    height: 3.125rem;
   }
 }
 
@@ -185,7 +185,7 @@
   background-image: url("/public/assets/images/x-roulette-game/casino-chip-100k.svg");
 } */
 
-@media screen and (min-width: 767px) {
+/* @media screen and (min-width: 767px) {
   .roulette-game-bg {
     background: radial-gradient(#00175a 20%, #000320 70%, #000320 100%);
   }
@@ -196,40 +196,62 @@
     background-repeat: no-repeat;
     background-position: bottom center;
   }
-}
+} */
 
 .game-control-slide-coin {
-  min-width: 2.3rem;
+
+  /* min-width: 2.3rem;
   width: 2.3rem;
   height: 2.3rem;
-  float: left;
-}
+  float: left; */
+  position: relative;
 
-.game-control-slide-coin.active {
-  box-shadow: #2a3c83 0px 0 0px 0.25rem;
-}
-
-@media screen and (max-width: 767px) {
-  .game-control-slide-coin.active {
-    box-shadow: #ffffff 0px 0 0px 0.125rem;
+  .chip-value {
+    color: #000000;
+    text-shadow: 1px 0px 0px rgb(6, 134, 140);
+    z-index: 9;
+    position: relative;
   }
+
+  /* .custom-shadow {
+    background: ;
+    opacity: 0.5;
+    filter: drop-shadow(30px 20px 10px #00E0EA);
+    position: absolute;
+    height: 2.75rem;
+    width: 2.75rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    border-radius: 50%;
+    z-index: 1;
+    top: 0;
+  } */
 }
+
+/* .game-control-slide-coin.active {
+  box-shadow: 0px 0px 0px 2px #D9EEFD;
+} */
+
 
 .scroll-content {
   width: 100%;
   overflow: auto;
-  padding: 10px;
+  display: flex;
+  column-gap: 0.7rem;
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
 }
 
-.scroll-wrapper .scroll-content {
+/* .scroll-wrapper .scroll-content {
   padding-left: 1.875rem;
   padding-right: 1.875rem;
-}
+} */
 
-.coins-sider .slick-list {
+/* .coins-sider .slick-list {
   padding-top: 5px !important;
   padding-bottom: 5px !important;
-}
+} */
 
 /* .coins-sider .slick-track {
   display: flex;
@@ -279,16 +301,6 @@
 
 body .container.wrapper {
   max-width: 1300px;
-}
-
-.dozen-bet,
-.odd-even-bet,
-.low-high-bet,
-.color-bet,
-.selected-row-1,
-.selected-row-2,
-.selected-row-3 {
-  box-shadow: 0 0 0.063rem 0.022rem var(--optionalColor);
 }
 
 @media screen and (max-width: 767px) {

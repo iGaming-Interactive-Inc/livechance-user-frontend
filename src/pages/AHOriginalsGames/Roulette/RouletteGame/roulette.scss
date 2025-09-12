@@ -3,7 +3,29 @@
 body {
   .roulette-section {
     .game-wrap {
-      background-color: #000324;
+      .roulette-game-section {
+        background:  rgba(2, 9, 34, 1);
+        position: relative;
+        border-radius: 8px;
+        @media screen and (max-width: 767px) {
+          background: transparent;
+        }
+
+        &::after {
+          content: " ";
+          position: absolute;
+          background-color: rgba(0, 224, 234, 0.12);
+          width: 100%;
+          height: 338px;
+          border-radius: 100%;
+          filter: blur(100px);
+          top: 50%;
+          transform: translateY(-50%);
+          left: 0;
+          right: 0;
+          z-index: 0;
+        }
+      }
 
       .game-controllers-box {
         .img-box {
@@ -41,16 +63,15 @@ body {
         height: 100%;
 
         .roulette-table-auto {
-          padding: 3rem 1rem !important;
+          padding: 3rem 0rem !important;
 
           @media screen and (max-width: 767.98px) {
-            padding: 1rem !important;
+            padding: 1rem 0 !important;
           }
         }
 
         .roulette-table {
           width: 100%;
-          max-width: 750px;
           display: grid;
           gap: 4px;
           grid-area: board;
@@ -58,7 +79,6 @@ body {
           grid-column: auto/span 2;
           grid-row: auto/span 2;
           grid-template-areas: 'straight_0 straight_3 straight_6 straight_9 straight_12 straight_15 straight_18 straight_21 straight_24 straight_27 straight_30 straight_33 straight_36 column_1' 'straight_0 straight_2 straight_5 straight_8 straight_11 straight_14 straight_17 straight_20 straight_23 straight_26 straight_29 straight_32 straight_35 column_2' 'straight_0 straight_1 straight_4 straight_7 straight_10 straight_13 straight_16 straight_19 straight_22 straight_25 straight_28 straight_31 straight_34 column_3' '. dozen_1 dozen_1 dozen_1 dozen_1 dozen_2 dozen_2 dozen_2 dozen_2 dozen_3 dozen_3 dozen_3 dozen_3 .' '. low-high_1 low-high_1 odd-even_2 odd-even_2 color_1 color_1 color_2 color_2 odd-even_1 odd-even_1 low-high_2 low-high_2 .';
-          padding: 1rem;
           margin: auto;
 
           @media screen and (max-width: 767.98px) {
@@ -82,7 +102,7 @@ body {
 
             height: 100%;
             min-height: 3.5ch;
-            background-color: var(--desktopBtnDark);
+            background-color: #14324E;
             border: 2px solid transparent;
             border-radius: 0.25rem;
             -webkit-border-radius: 0.25rem;
@@ -141,34 +161,19 @@ body {
             }
 
             &.zero-bet {
-              background-color: #12B356;
-              border: 2px solid #12B356;
-
-              @media screen and (max-width: 767.98px) {
-                background-color: #00FB65;
-                border: 2px solid #00FB65;
-              }
+              background-color: #239A8C;
+              border: 2px solid #239A8C;
+              border-radius: 0.25rem 0 0 0.25rem;
             }
 
             &.color-red {
-              background-color: var(--rouletteDesktopPinkCell);
-              border: 2px solid var(--rouletteDesktopPinkCell);
-
-              @media screen and (max-width: 767.98px) {
-                background-color: var(--rouletteMobilePinkCell);
-                border: 2px solid var(--rouletteMobilePinkCell);
-              }
+              background-color: #E14469;
+              border: 2px solid #E14469;
             }
 
             &.color-black {
-              background-color: #0f1f5b;
-              border: 2px solid #0f1f5b;
-              box-shadow: none;
-
-              @media screen and (max-width: 767.98px) {
-                background-color: #061373;
-                border: 2px solid #061373;
-              }
+              background-color: #0F1F5B;
+              border: 2px solid #0F1F5B;
             }
 
             .text {
@@ -283,21 +288,40 @@ body {
 
         .roulette-btn-box {
           display: flex;
-          justify-content: space-between;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: .6875rem;
 
-          @media screen and (min-width: 767px) {
-            padding: 0 1rem 1rem 1rem;
-          }
-
-          button.text-btn {
-            @media screen and (max-width: 767px) {
-              font-size: 14px;
+          button {
+            background-color: #020922;
+            border-radius: 0.25rem;
+            padding: 0.5rem 2rem;
+            color: #E8EDFF;
+            font-weight: 500;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            @media screen and (max-width: 768px) {
+              gap: 0.5rem;
+              padding: 0.5rem 0.9rem;
+              font-size: 0.9rem;
             }
 
-            svg {
-              @media screen and (max-width: 767px) {
-                height: 0.75rem;
-                width: 0.75rem;
+            &:nth-child(1) {
+              position: relative;
+
+              &:after {
+                content: "";
+                height: 25px;
+                width: 25px;
+                background-color: #020922;
+                rotate: 40deg;
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translate(-50%);
               }
             }
           }
@@ -333,6 +357,7 @@ body {
             border: 0;
             border-radius: 5px;
             color: #000;
+
             &[disabled] {
               opacity: 0.5;
             }
@@ -348,23 +373,23 @@ body {
           .coins-sider {
             button {
               &:disabled {
-                opacity: 0.5;
+                opacity: 1;
               }
             }
 
             .slick-slider {
-              .slick-list {
-                @media screen and (max-width: 767px) {
-                  background: radial-gradient(#8b4ccf9c 9%, #002d58 40%, #002d58 100%);
-                  border-radius: 0.2rem;
-                  box-shadow: 0.07rem 0.07rem 1px #07141e,
-                    -0.07rem -0.07rem 1px #5a84a7;
-                  border-left: 10px solid #002d58;
-                  border-right: 10px solid #002d58;
-                }
+              // .slick-list {
+              //   @media screen and (max-width: 767px) {
+              //     background: radial-gradient(#8b4ccf9c 9%, #002d58 40%, #002d58 100%);
+              //     border-radius: 0.2rem;
+              //     box-shadow: 0.07rem 0.07rem 1px #07141e,
+              //       -0.07rem -0.07rem 1px #5a84a7;
+              //     border-left: 10px solid #002d58;
+              //     border-right: 10px solid #002d58;
+              //   }
 
-                background: #00104b;
-              }
+              //   background: #00104b;
+              // }
 
               .slick-prev,
               .slick-next {
@@ -392,17 +417,17 @@ body {
             }
           }
 
-          .nav.nav-pills {
-            background-color: #0a174b;
+          // .nav.nav-pills {
+          //   background-color: #0a174b;
 
-            .nav-item {
-              .nav-link {
-                &.active {
-                  background-color: #1f3477;
-                }
-              }
-            }
-          }
+          //   .nav-item {
+          //     .nav-link {
+          //       &.active {
+          //         background-color: #1f3477;
+          //       }
+          //     }
+          //   }
+          // }
 
           .input-group {
             .form-control {
@@ -691,7 +716,21 @@ body {
       }
 
       .footer-controllers-box {
-        background-color: #000320;
+        background-color: rgb(0, 9, 27);
+        margin-top: 0.5rem;
+        border-radius: 10px;
+        padding: 10px 8px;
+        display: flex;
+
+        .grp-btn-box {
+          display: flex;
+        }
+
+        .logo-box {
+          img {
+            max-width: 150px;
+          }
+        }
       }
     }
   }

@@ -23,6 +23,12 @@
 	}
 }
 
+#pixi-crash-game {
+	canvas {
+		width: 100%;
+	}
+}
+
 @keyframes smoothScrollOne {
 	0% {
 		transform: translateY(-100%);

@@ -138,9 +138,10 @@ import { ReactComponent as ToastWarningIcon } from './warning-icn.svg'
 import { ReactComponent as WhiteSearch } from './white-search.svg'
 import { ReactComponent as WidthdrawSuccessicn } from './WidthdrawSuccessicn.svg'
 import { ReactComponent as RollIcon } from './rollIcon.svg'
+import { ReactComponent as RepeatIcon } from './repeat.svg'
 
 export {
-  RollIcon, AgeGroupIcon, AllGamesIcon, AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
+  RepeatIcon,RollIcon, AgeGroupIcon, AllGamesIcon, AnimationIcon, AnnouncementIcn, ArrowBottomIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowTopIcon, AtomicRouletteIcon,
