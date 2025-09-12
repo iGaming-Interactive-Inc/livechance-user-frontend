@@ -38,7 +38,7 @@ export const getWalletById = (wallets, id) => {
 
 export const getCurrentSelectedCurrencyIcon = () => {
   const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
-  return currentSelectedCurrency === 1 ? <ChipsIcon /> : <NoteIcon />
+  return currentSelectedCurrency === 2 ? <ChipsIcon /> : <NoteIcon />
 }
 
 export const formatWalletAmount = (amount) => {
