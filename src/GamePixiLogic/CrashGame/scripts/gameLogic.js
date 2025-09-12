@@ -87,7 +87,7 @@ function setValuesToInitial() {
   copyLoaderWidth = UI.loaderWidth
   UI.gameAssets.loaderFront.clear()
   UI.gameAssets.loaderFront.lineStyle(0, 0xFF9D00, 1)
-  UI.gameAssets.loaderFront.beginFill(settings.bottomGraphColor, 1)
+  UI.gameAssets.loaderFront.beginFill(0x00e0ea, 1)
   UI.gameAssets.loaderFront.drawRoundedRect(app.screen.width / 2 - UI.loaderWidth / 2, app.screen.height / 2 + UI.loaderHeight, copyLoaderWidth, UI.loaderHeight, 5)
   UI.gameAssets.loaderFront.endFill()
   UI.containers.loadingContainer.visible = true
@@ -189,7 +189,7 @@ app.ticker.add((delta) => {
 
   UI.gameAssets.loaderFront.clear()
   UI.gameAssets.loaderFront.lineStyle(0, 0xFF9D00, 1)
-  UI.gameAssets.loaderFront.beginFill(settings.bottomGraphColor, 1)
+  UI.gameAssets.loaderFront.beginFill(0x00e0ea, 1)
   UI.gameAssets.loaderFront.drawRoundedRect(app.screen.width / 2 - UI.loaderWidth / 2, app.screen.height / 2 + UI.loaderHeight, copyLoaderWidth, UI.loaderHeight, 5)
   UI.gameAssets.loaderFront.endFill()
 })
