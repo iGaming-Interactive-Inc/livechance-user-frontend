@@ -711,7 +711,7 @@ const RouletteGame = (props) => {
 
                   <div className='tab-content' id='pills-tabContent'>
                     <div className='tab-pane fade show active' id='pills-manual' role='tabpanel' aria-labelledby='pills-manual-tab'>
-                      <div className=''>
+                      <div className='d-flex flex-column'>
                         <div className=' order-1 order-lg-1 mb-2'>
                           <label className='form-label'>
                             {t('labels.chip')} 1.00
@@ -761,7 +761,7 @@ const RouletteGame = (props) => {
                           </div>
                         </div>
 
-                        <div className='order-1 order-lg-2 mb-2'>
+                        <div className='order-0 order-lg-2 mb-2'>
                           {token
                             ? (
                               <button
@@ -985,15 +985,13 @@ const RouletteGame = (props) => {
                         <span className=''>{t('labels.undo')}</span>
                       </button>
 
-                      <button
+                      {/* <button
                         type='button'
                         className='btn text-btn'
-                        // disabled={betDetailsUndoSequence.length === 0}
-                        onClick={handleUndoLastChip}
-                      >
+                        onClick={handleUndoLastChip}>
                         <RepeatIcon />
                         <span className=''>Repeat bet</span>
-                      </button>
+                      </button> */}
 
                       <button type='button' className='btn text-btn' onClick={handleClearBets}>
                         <ClearIcon />
@@ -1104,7 +1102,7 @@ const RouletteGame = (props) => {
                 </button>
               </div>
               <div className='logo-box'>
-                <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
+                <img src='/assets/images/logo/logo.svg' className='img-fluid d-none d-md-block mx-auto' alt='Brand Logo' />
               </div>
               <div className='btn-box'>
                 <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.fairness')}</button>

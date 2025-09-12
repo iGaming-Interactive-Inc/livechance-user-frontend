@@ -140,8 +140,8 @@ const HomeCasinoGamePlay = () => {
               />
             </div>
           </div>
-          <div className='footer-controllers-box justify-content-between'>
-            <div className='grp-btn-box'>
+          <div className='footer-controllers-box justify-content-between d-flex'>
+            <div className='col-auto align-self-center border-end border-dark border-2 d-flex align-items-center pe-3'>
               <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'>
                 {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
               </button>

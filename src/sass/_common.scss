@@ -67,22 +67,27 @@
     width: 100%;
   }
 
-  .game-border {
-    border: 2px solid rgba(0, 224, 234, 1);
-    border-radius: 1rem;
-    overflow: hidden;
-  }
+  // .game-border {
+  //   border: 2px solid rgba(0, 224, 234, 1);
+  //   border-radius: 1rem;
+  //   overflow: hidden;
+  // }
 
   .game-section {
     .footer-controllers-box {
       background-color: var(--headerBg);
       border-radius: 0 0 6px 6px;
       justify-content: space-between;
+      padding: 10px 8px;
 
       .logo-box {
         display: flex;
         flex-grow: 1;
         justify-content: center;
+        img {
+          width: 2rem;
+          opacity: 0.5;
+        }
       }
     }
   }
@@ -2162,10 +2167,6 @@ select {
     border-radius: 8px;
     padding: 6px 40px;
     width: 100%;
-
-    @media screen and (max-width: 991px) {
-      min-height: 3.75rem;
-    }
 
     &.light-input {
       background-color: rgba(10, 21, 60, 1);

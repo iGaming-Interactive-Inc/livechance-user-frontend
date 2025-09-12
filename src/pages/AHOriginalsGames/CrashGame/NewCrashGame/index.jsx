@@ -1500,7 +1500,7 @@ const CrashGame = () => {
                     }`}
                 >
                   <div className='content-box position-relative overflow-hidden'>
-                    <div className='game-history' id='expandContainer'>
+                    {/* <div className='game-history' id='expandContainer'>
                       <div
                         className={`game-btn-box ${isMobile ? 'd-none' : ''}`}
                       >
@@ -1517,7 +1517,7 @@ const CrashGame = () => {
                           />
                         </div>
                       )}
-                    </div>
+                    </div> */}
                     <div>
                       <CrashGameTimer
                         crashGameTimerData={crashGameTimerData}

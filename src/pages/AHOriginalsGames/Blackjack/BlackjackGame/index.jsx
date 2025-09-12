@@ -12,7 +12,7 @@ import EnableMaxBet from '../../../../components/GamePopupContent/EnableMaxBet'
 import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
 import HotKeysContent from '../../../../components/GamePopupContent/HotKeysContent'
 import { Hit, Stand, addTextToCardTotal, highlight, lateEntryCall, removeHighlight, resetGame, setVolume, showCard, split, splitServing, start, toggleAnimation, toggleInstantBet } from '../../../../GamePixiLogic/Blackjack/scripts/gameManager'
-import { AnimationIcon, BoltIcon, FireIcon, GameIcon, GraphIcon, MaximizeIcon, MinimizeIcon, SettingIcon, StarFillIcon, StarIcon, VolumeIcon } from '../../../../icons'
+import { AnimationIcon, BoltIcon, DoubleIcon, FireIcon, GameIcon, GraphIcon, HitIcon, MaximizeIcon, MinimizeIcon, SettingIcon, SplitIcon, StandIcon, StarFillIcon, StarIcon, VolumeIcon } from '../../../../icons'
 import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
 import { resetUnfinishedBet, setUpdateMyBet } from '../../../../redux-store/redux-slices/Games/blackjack'
 import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
@@ -24,6 +24,8 @@ import { delay, generateString, getCardPoints, handleLiveStatsVisibilityChange }
 import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import BlackJackContainer from './BlackjackContainer'
 import { CARD_DECK_MAPPING } from './constant'
+import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
+import GameSettingsFooter from '../../../GameSettingFooter'
 
 const cardPointsText = (aceCardPoint, cardPoint) => aceCardPoint === cardPoint ? `${cardPoint}` : `${aceCardPoint}, ${cardPoint}`
 const defaultLateDeck = { dealer: [], player: [], splitLeft: [], splitRight: [] }
@@ -691,102 +693,121 @@ const BlackjackGame = () => {
       <section className='game-section blackjack-section'>
         <div className={`${!isTheatreMode ? 'custom-wrapper' : ''}`}>
           <div className='game-border'>
-            <div className='game-wrap overflow-visible'>
-              <div className='game-controllers-box pb-4'>
+            <div className='game-box-wrapper'>
+              <div className='place-bet-section'>
                 <div className='form-box'>
-                  <div className='row main-row g-xl-3 g-2'>
-                    <div className='col-sm-12 main-column'>
-                      <label className='form-label game-input-heading'>{t('input.amount')}</label>
-                      <div className='input-group'>
-                        <input type='number' value={betAmount} onChange={handleBetAmountChange} disabled={gameOn} />
-                        <span className={`addon addon-right addon-double cursor-pointer ${isMaxBtnEnable ? 'addon-max' : ''}`}>
-                          <button type='button' className='input-btn' onClick={halfBetAmount} disabled={gameOn}>
-                            <span className='text'>{t('input.half')}</span>
-                          </button>
-                          <button type='button' className='input-btn' onClick={doubleBetAmount} disabled={gameOn}>
-                            <span className='text'>{t('input.double')}</span>
-                          </button>
-                          {isMaxBtnEnable && (
-                            <button type='button' className='input-btn' onClick={maxBetAmount} disabled={gameOn}>
-                              <span className='text'>{t('input.max')}</span>
+                  <div className=''>
+                    <div className='mb-2'>
+                      <label className='form-label'>{t('input.amount')}</label>
+                      <div className='input-wrapper'>
+                        <div className='currency-icon'>
+                          {getCurrentSelectedCurrencyIcon()}
+                        </div>
+                        <input
+                          type='number'
+                          value={betAmount}
+                          onChange={handleBetAmountChange}
+                          className='gameInput'
+                          disabled={gameOn}
+                        />
+
+                        <div className='action-group'>
+                          <div className='d-flex align-items-center gap-2'>
+                            <button type='button' className='bet-amount-btn border-0' onClick={halfBetAmount} disabled={gameOn}>
+                              <span className='text'>{t('input.half')}</span>
                             </button>
-                          )}
-                        </span>
-                      </div>
-                    </div>
-                    <div className='col-sm-12 main-column'>
-                      <div className='row g-xl-3 g-2'>
-                        {!showInsurence
-                          ? (
-                            <>
-                              <div className='col-6'>
-                                <button type='button' className='btn primary-btn w-100' disabled={!gameOn || onDealing} onClick={handleHitBet}>
-                                  <span className='text'>{t('buttons.hit')}</span>
-                                  {/* <span className='icon'>
-                                    <HitIcon />
-                                  </span> */}
-                                </button>
-                              </div>
-                              <div className='col-6'>
-                                <button type='button' className='btn primary-btn w-100' disabled={!gameOn || onDealing} onClick={handleStandBet}>
-                                  <span className='text'>{t('buttons.stand')}</span>
-                                  {/* <span className='icon'>
-                                    <StandIcon />
-                                  </span> */}
-                                </button>
-                              </div>
-                              <div className='col-6'>
-                                <button type='button' className='btn primary-btn w-100' disabled={!gameOn || !currentStateOfGame?.canSplit || advanceGame || !!currentStateOfSplitedGame?.splitBets?.length || onDealing || isInsurenceEnable} onClick={handleSplitBet}>
-                                  <span className='text'>{t('buttons.split')}</span>
-                                  {/* <span className='icon'>
-                                    <SplitIcon />
-                                  </span> */}
-                                </button>
-                              </div>
-                              <div className='col-6'>
-                                <button type='button' className='btn primary-btn w-100' disabled={!gameOn || !currentStateOfGame?.canDouble || advanceGame || !!currentStateOfSplitedGame?.splitBets?.length || onDealing || isInsurenceEnable} onClick={handleDoubleBet}>
-                                  <span className='text'>{t('buttons.double')}</span>
-                                  {/* <span className='icon'>
-                                    <DoubleIcon />
-                                  </span> */}
-                                </button>
-                              </div>
-                            </>
-                            )
-                          : (
-                            <>
-                              <div className='col-12' style={{ marginBottom: '-1rem' }}>
-                                <label className='form-label'>{t('buttons.insurance')}</label>
-                              </div>
-                              <div className='col-12'>
-                                <button type='button' className='btn primary-btn w-100' onClick={() => handleInsurance(true)}>
-                                  <span className='text'>{t('buttons.acceptInsurance')}</span>
-                                </button>
-                              </div>
-                              <div className='col-12'>
-                                <button type='button' className='btn primary-btn w-100' onClick={() => handleInsurance(false)}>
-                                  <span className='text'>{t('buttons.noInsurance')}</span>
-                                </button>
-                              </div>
-                            </>
+                            <button type='button' className='bet-amount-btn border-0' onClick={doubleBetAmount} disabled={gameOn}>
+                              <span className='text'>{t('input.double')}</span>
+                            </button>
+                            {isMaxBtnEnable && (
+                              <button type='button' className='bet-amount-btn border-0' onClick={maxBetAmount} disabled={gameOn}>
+                                <span className='text'>{t('input.max')}</span>
+                              </button>
                             )}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    <div className='col-sm-12 main-column'>
+
+
+                    <div className='d-flex flex-wrap gap-2 action-button-group'>
+                      {!showInsurence
+                        ? (
+                          <>
+                            <div className='flex-basis-49'>
+                              <button type='button' className='action-button' disabled={!gameOn || onDealing} onClick={handleHitBet}>
+                                <span className='text'>{t('buttons.hit')}</span>
+                                <span className='icon'>
+                                  <HitIcon />
+                                </span>
+                              </button>
+                            </div>
+
+                            <div className='flex-basis-49'>
+                              <button type='button' className='action-button' disabled={!gameOn || onDealing} onClick={handleStandBet}>
+                                <span className='text'>{t('buttons.stand')}</span>
+                                <span className='icon'>
+                                  <StandIcon />
+                                </span>
+                              </button>
+                            </div>
+
+                            <div className='flex-basis-49'>
+                              <button type='button' className='action-button' disabled={!gameOn || !currentStateOfGame?.canSplit || advanceGame || !!currentStateOfSplitedGame?.splitBets?.length || onDealing || isInsurenceEnable} onClick={handleSplitBet}>
+                                <span className='text'>{t('buttons.split')}</span>
+                                <span className='icon'>
+                                  <SplitIcon />
+                                </span>
+                              </button>
+                            </div>
+
+                            <div className='flex-basis-49'>
+                              <button type='button' className='action-button' disabled={!gameOn || !currentStateOfGame?.canDouble || advanceGame || !!currentStateOfSplitedGame?.splitBets?.length || onDealing || isInsurenceEnable} onClick={handleDoubleBet}>
+                                <span className='text'>{t('buttons.double')}</span>
+                                <span className='icon'>
+                                  <DoubleIcon />
+                                </span>
+                              </button>
+                            </div>
+                          </>
+                        )
+                        : (
+                          <>
+                            <div className='' style={{ marginBottom: '-1rem' }}>
+                              <label className='form-label'>{t('buttons.insurance')}</label>
+                            </div>
+
+                            <div className=''>
+                              <button type='button' className='btn primary-btn w-100' onClick={() => handleInsurance(true)}>
+                                <span className='text'>{t('buttons.acceptInsurance')}</span>
+                              </button>
+                            </div>
+
+                            <div className=''>
+                              <button type='button' className='btn primary-btn w-100' onClick={() => handleInsurance(false)}>
+                                <span className='text'>{t('buttons.noInsurance')}</span>
+                              </button>
+                            </div>
+                          </>
+                        )}
+                    </div>
+
+
+                    <div className=''>
                       {token
-                        ? <button type='button' className='w-100 common-btn game-play-button' onClick={handlePlaceBet} disabled={!isGameUILoaded || gameOn || showInsurence || onDealing}>{t('buttons.play')}</button>
-                        : <button type='button' className='w-100 common-btn game-play-button' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.play')}</button>}
+                        ? <button type='button' className='w-100 game-button' onClick={handlePlaceBet} disabled={!isGameUILoaded || gameOn || showInsurence || onDealing}>{t('buttons.play')}</button>
+                        : <button type='button' className='w-100 game-button' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.play')}</button>}
                     </div>
                   </div>
-                  {/* <WonderGirlSection altImg='/assets/images/stock-images/blackjack-girl-img.png' /> */}
                 </div>
               </div>
-              <div className='game-box'>
+
+              <div className=''>
                 <BlackJackContainer setIsGameAssetLoaded={setIsGameAssetLoaded} isGameAssetLoaded={isGameAssetLoaded} setIsGameUILoaded={setIsGameUILoaded} />
               </div>
             </div>
 
-            <div className='footer-controllers-box'>
+            {/* <div className='footer-controllers-box'>
               <div className='grp-btn-box'>
                 <div className='dropdown'>
                   <button type='button' className='btn text-btn' id='settingButton' data-bs-toggle='dropdown' aria-expanded='false' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.setting')}>
@@ -852,12 +873,14 @@ const BlackjackGame = () => {
                 </button>
               </div>
               <div className='logo-box'>
-                <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
+                <img src='/assets/images/logo/logo.svg' className='img-fluid d-none d-md-block mx-auto' alt='Brand Logo' />
               </div>
               <div className='btn-box'>
                 <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.fairness')}</button>
               </div>
-            </div>
+            </div> */}
+
+            <GameSettingsFooter />
           </div>
           <AboutCurrentGame currentGame='Blackjack' />
         </div>

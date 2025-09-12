@@ -164,6 +164,9 @@ body {
               background-color: #239A8C;
               border: 2px solid #239A8C;
               border-radius: 0.25rem 0 0 0.25rem;
+              @media screen and (max-width: 768px) {
+                border-radius: 0.25rem 0.25rem  0 0;
+              }
             }
 
             &.color-red {
@@ -471,7 +474,7 @@ body {
             .roulette-pixi-box {
               position: absolute;
               inset: 0;
-              background: radial-gradient(#00134e, #000320);
+              // background: radial-gradient(#00134e, #000320);
               z-index: 999;
               align-items: center;
               display: flex;
@@ -481,13 +484,13 @@ body {
                 display: flex;
               }
 
-              &::before {
-                content: "";
-                background: url("../../../../../public/assets/images/x-roulette-game/roulette-mobile-border.png") no-repeat center;
-                background-size: 95% 97%;
-                position: absolute;
-                inset: 0;
-              }
+              // &::before {
+              //   content: "";
+              //   background: url("../../../../../public/assets/images/x-roulette-game/roulette-mobile-border.png") no-repeat center;
+              //   background-size: 95% 97%;
+              //   position: absolute;
+              //   inset: 0;
+              // }
             }
           }
 
