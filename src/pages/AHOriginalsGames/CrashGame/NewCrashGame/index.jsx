@@ -32,9 +32,8 @@ import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import CrashGamePlacedBets from '../CrashGamePlacedBets'
 import './crashGame.scss'
 import useCrashGameSocketNameSpace from './socket/useCrashGameSocketNameSpace'
+import { LeftIcon } from '../../../../icons'
 
-// const CrashGameAllBets = lazy(() => import('../AllBets/index'))
-// const CrashGameResultSection = lazy(() => import('../CrashGameResultSection'))
 const CrashGameTimer = lazy(() => import('../CrashGameTimer'))
 const CrashGameButton = lazy(() => import('../CrashGameButton'))
 
@@ -101,9 +100,6 @@ const CrashGame = () => {
   const [lossCount, setLossCount] = useState(0)
   const [wagered, setWagered] = useState(0)
   const [placeBetInAdvance, setPlaceBetInAdvance] = useState(false)
-  // const [betAmountFocus, setBetAmountFocus] = useState(false)
-  // const [betCountFocus, setBetCountFocus] = useState(false)
-  // const [targetPayoutFocus, setTargetPayoutFocus] = useState(false)
   const [isCashOut, setIsCashOut] = useState(false)
   const [showPlayerResult, setShowPlayerResult] = useState(true)
   const [currentRunningBet, setCurrentRunningBet] = useState(null)
@@ -215,61 +211,6 @@ const CrashGame = () => {
       }
     }
   }, [crashGamePlacedBetData])
-
-  // useEffect(() => {
-  //   // subscribe to socket events
-  //   !assetsLoaded && startLoadingAssets()
-  //   manager
-  //     .socket('/crash-game')
-  //     .on('/crash-game/roundStarted', handleCrashGameRoundStartedData)
-
-  //   manager
-  //     .socket('/crash-game')
-  //     .on('/crash-game/roundStopped', handleCrashGameRoundStoppedData)
-
-  //   manager
-  //     .socket('/crash-game')
-  //     .on('/crash-game/roundBettingOnHold', handleCrashGameRoundOnHoldData)
-
-  //   manager
-  //     .socket('/crash-game')
-  //     .on('/crash-game/waitingTimer', handleCrashGameTimerData)
-
-  //   manager
-  //     .socket('/crash-game')
-  //     .on('/crash-game/graphTimer', handleCrashGameGraphTimerData)
-
-  //   manager
-  //     .socket('/crash-game')
-  //     .on('/crash-game/placedBets', handleCrashGamePlacedBetData)
-
-  //   return () => {
-  //     // before the component is destroyed, unbind all event handlers used in this component
-  //     manager
-  //       .socket('/crash-game')
-  //       .off('/crash-game/roundStarted', handleCrashGameRoundStartedData)
-
-  //     manager
-  //       .socket('/crash-game')
-  //       .off('/crash-game/roundStopped', handleCrashGameRoundStoppedData)
-
-  //     manager
-  //       .socket('/crash-game')
-  //       .off('/crash-game/roundBettingOnHold', handleCrashGameRoundOnHoldData)
-
-  //     manager
-  //       .socket('/crash-game')
-  //       .off('/crash-game/waitingTimer', handleCrashGameTimerData)
-
-  //     manager
-  //       .socket('/crash-game')
-  //       .off('/crash-game/graphTimer', handleCrashGameGraphTimerData)
-
-  //     manager
-  //       .socket('/crash-game')
-  //       .off('/crash-game/placedBets', handleCrashGamePlacedBetData)
-  //   }
-  // }, [manager])
 
   const { token } = loginState.userSession || {}
 
@@ -409,37 +350,6 @@ const CrashGame = () => {
       }
     }
   }
-
-  // const handleDemoBetPlace = async () => {
-  //   const currentCurrency = currentWallet?.currency.code.toUpperCase()
-  //   const realBetAmount = betAmount
-  //   if (realBetAmount > currentWallet?.amount) {
-  //     setBetAmountError(t('messages.noBalance'))
-  //   } else {
-  //     if (realBetAmount > crashGameSetting?.maxBetData) {
-  //       setBetAmountError(
-  //         `${t('messages.maxBetAmount')} ${crashGameSetting?.maxBetData
-  //         } ${currentCurrency} ${t('messages.limit')}`
-  //       )
-  //     } else if (realBetAmount < crashGameSetting?.minBetData) {
-  //       setBetAmountError(
-  //         `${t('messages.minBetAmount')} ${Number(crashGameSetting?.minBetData)?.toFixed(10)
-  //         } ${currentCurrency} ${t('messages.notAchieved')}`
-  //       )
-  //     } else if (!targetPayout || parseFloat(targetPayout) < 1.01) {
-  //       setAutoRateError(t('messages.autoRateWarning'))
-  //     } else {
-  //       // TODO DEDUCT BET AMOUNT FROM DEMO WALLET
-  //       dispatch(setDemoBetPlaced(true))
-  //       dispatch(setDemoBetAmount(realBetAmount))
-  //       dispatch(setDemoTargetPayout(Number(targetPayout)))
-  //       const updatedDemoWallet = demoWallet - Number(realBetAmount)
-  //       dispatch(setDemoWallet(updatedDemoWallet))
-  //       addToast({message: ('Bet Placed  successfully'), appearance: 'success' })
-  //       setPlaceBetInAdvance(false)
-  //     }
-  //   }
-  // }
 
   const confirmRollOver = async () => {
     if (!user) {
@@ -684,8 +594,8 @@ const CrashGame = () => {
     const currentWalletBalance =
       user && user.wallets
         ? user.wallets.find(
-            wallet => wallet.currencyId === selectedWallet.currencyId
-          ).amount
+          wallet => wallet.currencyId === selectedWallet.currencyId
+        ).amount
         : 0
     const maxCurrentUnitAmount = crashGameSetting?.maxBetData
     const currentWalletBalanceUnit = currentWalletBalance
@@ -808,35 +718,11 @@ const CrashGame = () => {
     return (Math.min(betAmount * targetPayout, crashGameSetting?.maxProfitData) - betAmount).toFixed(2)
   }, [betAmount, crashGameSetting?.maxProfitData, targetPayout])
 
-  // const showTooltip =
-  //   betAmountFocus
-  //     ? (betAmount > (selectedWallet?.amount)) ||
-  //     (betAmount > crashGameSetting?.maxBetData) ||
-  //     (betAmount < crashGameSetting?.minBetData) ||
-  //     !betAmount
-  //     : false
-
   const isInvalidBetAmount =
     (betAmount > (user ? selectedWallet?.amount : demoWallet)) ||
     (betAmount > crashGameSetting?.maxBetData) ||
     (betAmount < crashGameSetting?.minBetData) ||
     !betAmount
-
-  // const tooltipContent = (betAmount > 0)
-  //   ? (betAmount > (user ? selectedWallet?.amount : demoWallet))
-  //       ? t('toolTip.noBalance')
-  //       : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
-  //   : t('toolTip.minBetAmount', { minBetData: crashGameSetting?.minBetData })
-
-  // const isOnGame = useMemo(() => {
-  //   const isPlacedBet = !!betHistoryData?.find(bet => bet.userId === user?.id && !bet.result)
-  //   return isPlacedBet || placeBetInAdvance
-  // }, [betHistoryData, user?.id, placeBetInAdvance, autoBetCounter, betPlaceDisabled ])
-
-  // useEffect(() => {
-  //   console.log('isOnGame', isOnGame)
-  //   betMode === CRASH_BET_MODES.MANUAL && setDisableInput(isOnGame)
-  // }, [betMode ,isOnGame])
 
   useEffect(() => {
     const currentPlacedBet = !!betHistoryData?.find(bet => bet.userId === user?.id && !bet.result)
@@ -875,7 +761,6 @@ const CrashGame = () => {
         <div className='game-box'>
           <div className='game-box-wrapper'>
             <div className='place-bet-section'>
-              {/* <img src='/assets/images/crash-game/overlay-pink-img.png' alt='overlay-img' className='img-fluid d-lg-none mobile-overlay-img' /> */}
               <div className='content-box d-flex flex-column-reverse flex-lg-column'>
                 <div className='nav-box auto-manual-tab'>
                   <ul className='nav nav-pills nav-fill w-100 mb-1' role='tablist'>
@@ -932,12 +817,6 @@ const CrashGame = () => {
                               placeholder={t('inputField.betAmount')}
                               aria-describedby='button-addon1'
                               onKeyDown={blockInvalidChar}
-                              // onFocus={() => {
-                              //   setBetAmountFocus(true)
-                              // }}
-                              // onBlur={() => {
-                              //   setBetAmountFocus(false)
-                              // }}
                             />
                             <div className='action-group'>
                               <div className='d-flex align-items-center gap-2'>
@@ -996,13 +875,6 @@ const CrashGame = () => {
                                 value={targetPayout}
                                 onChange={handleTargetPayoutChange}
                                 onKeyDown={blockInvalidCharWithDecimal}
-                                // onFocus={() => {
-                                //   setTargetPayoutFocus(true)
-                                // }}
-                                // onBlur={() => {
-                                //   setTargetPayoutFocus(false)
-                                //   setTargetPayout(prevValue => parseFloat(prevValue).toFixed(2))
-                                // }}
                               />
                               <div className='action-group'>
                                 <div className='d-flex align-items-center gap-2'>
@@ -1012,7 +884,9 @@ const CrashGame = () => {
                                     className='bet-amount-btn border-0'
                                     disabled={disableInput}
                                   >
-                                    <i className='fa fa-chevron-up small' aria-hidden='true' />
+                                    <span className=' d-inline-block' style={{ rotate: '90deg' }}>
+                                      <LeftIcon />
+                                    </span>
                                   </button>
                                   <button
                                     disabled={!targetPayout || targetPayout <= 1.1 || disableInput || targetPayout - 1 < MIN_PAYOUT.CRASH}
@@ -1020,7 +894,9 @@ const CrashGame = () => {
                                     type='button'
                                     className='bet-amount-btn border-0'
                                   >
-                                    <i className='fa fa-chevron-down small' aria-hidden='true' />
+                                    <span className=' d-inline-block' style={{ rotate: '-90deg' }}>
+                                      <LeftIcon />
+                                    </span>
                                   </button>
                                 </div>
                               </div>
@@ -1034,6 +910,7 @@ const CrashGame = () => {
                           )}
                         </div>
                       </div>
+
                       <div className='mb-2 order-1 order-md-0'>
                         <label className='form-label'>{t('inputField.netGain')}</label>
                         <div className='input-wrapper'>
@@ -1044,7 +921,7 @@ const CrashGame = () => {
                             id='netGain'
                             aria-label='Username'
                             type='number'
-                            className='gameInput light-input'
+                            className='gameInput light-input pe-2'
                             style={{ '--input-coin-img': `url('/assets/images/currency/currency-${selectedWallet?.currency?.code.toLowerCase() || 'default'}.png')` }}
                             placeholder='0'
                             value={getNetGainValue}
@@ -1095,14 +972,6 @@ const CrashGame = () => {
                         />
                       </div>
                     </div>
-                    {/* <CrashGamePlacedBets
-                      crashGameTimerData={crashGameTimerData}
-                      crashGameGraphTimerData={crashGameGraphTimerData}
-                      crashGamePlacedBetData={crashGamePlacedBetData}
-                      user={user}
-                      cashoutBetAudio={cashoutBetAudio}
-                      selectedCurrencyCode={selectedWallet?.currency?.code.toLowerCase()}
-                    /> */}
                   </div>
 
                   <div id='autobet' className='tab-pane fade auto-bet-tab'>
@@ -1162,12 +1031,12 @@ const CrashGame = () => {
                                   placeholder={t('inputField.betAmount')}
                                   aria-describedby='button-addon1'
                                   onKeyDown={blockInvalidChar}
-                                  // onFocus={() => {
-                                  //   setBetAmountFocus(true)
-                                  // }}
-                                  // onBlur={() => {
-                                  //   setBetAmountFocus(false)
-                                  // }}
+                                // onFocus={() => {
+                                //   setBetAmountFocus(true)
+                                // }}
+                                // onBlur={() => {
+                                //   setBetAmountFocus(false)
+                                // }}
                                 />
                                 <div />
 
@@ -1225,12 +1094,6 @@ const CrashGame = () => {
                                     value={targetPayout}
                                     onChange={handleTargetPayoutChange}
                                     onKeyDown={blockInvalidChar}
-                                    // onFocus={() => {
-                                    //   setTargetPayoutFocus(true)
-                                    // }}
-                                    // onBlur={() => {
-                                    //   setTargetPayoutFocus(false)
-                                    // }}
                                   />
                                   <div className='action-group'>
                                     <div className='d-flex align-items-center gap-2'>
@@ -1240,7 +1103,9 @@ const CrashGame = () => {
                                         className='bet-amount-btn border-0'
                                         disabled={disableInput}
                                       >
-                                        <i className='fa fa-chevron-up small' aria-hidden='true' />
+                                        <span className=' d-inline-block' style={{ rotate: '90deg' }}>
+                                          <LeftIcon />
+                                        </span>
                                       </button>
                                       <button
                                         disabled={!targetPayout || targetPayout <= 1.1 || disableInput}
@@ -1248,7 +1113,9 @@ const CrashGame = () => {
                                         type='button'
                                         className='bet-amount-btn border-0'
                                       >
-                                        <i className='fa fa-chevron-down small' aria-hidden='true' />
+                                        <span className=' d-inline-block' style={{ rotate: '-90deg' }}>
+                                          <LeftIcon />
+                                        </span>
                                       </button>
                                     </div>
                                   </div>
@@ -1261,7 +1128,7 @@ const CrashGame = () => {
                                   aria-label='Username'
                                   type='number'
                                   disabled={disableInput}
-                                  className={`gameInput ps-3 ${(rollOverCount >= 0) ? '' : 'is-invalid'}`} // TO ADD PERCENTAGE ICON ADD THE FOLLOWING CLASS "percentage-icon"
+                                  className={`gameInput ps-3 pe-2 ${(rollOverCount >= 0) ? '' : 'is-invalid'}`} // TO ADD PERCENTAGE ICON ADD THE FOLLOWING CLASS "percentage-icon"
                                   placeholder='0'
                                   min={0}
                                   aria-describedby='button-addon1'
@@ -1270,12 +1137,12 @@ const CrashGame = () => {
                                     const validatedCount = validateBetCount(parseInt(e?.target?.value))
                                     setRollOverCount(validatedCount)
                                   }}
-                                  // onFocus={() => {
-                                  //   setBetCountFocus(true)
-                                  // }}
-                                  // onBlur={() => {
-                                  //   setBetCountFocus(false)
-                                  // }}
+                                // onFocus={() => {
+                                //   setBetCountFocus(true)
+                                // }}
+                                // onBlur={() => {
+                                //   setBetCountFocus(false)
+                                // }}
                                 />
                               </div>
                             </div>
@@ -1384,7 +1251,7 @@ const CrashGame = () => {
                                     aria-label='Username'
                                     id='stop_profit'
                                     placeholder='0.00000'
-                                    className='gameInput '
+                                    className='gameInput pe-2'
                                     min={0}
                                     value={autoBetStopAmountOnProfit}
                                     onChange={(e) => setAutoBetStopAmountOnProfit(e?.target?.value)}
@@ -1403,7 +1270,7 @@ const CrashGame = () => {
                                     aria-label='Username'
                                     id='stop_profit'
                                     placeholder='0.00000'
-                                    className='gameInput '
+                                    className='gameInput pe-2'
                                     min={0}
                                     value={autoBetStopAmountOnLoss}
                                     onChange={(e) => setAutoBetStopAmountOnLoss(e?.target?.value)}
@@ -1412,7 +1279,7 @@ const CrashGame = () => {
                               </div>
                             </div>
                           </>
-                          )
+                        )
                         : (
                           <div className='auto-leaderboard-tab order-1 order-md-0'>
                             <CrashGamePlacedBets
@@ -1438,7 +1305,7 @@ const CrashGame = () => {
                               </div>
                             </div>
                           </div>
-                          )}
+                        )}
                       <div className='order-0 order-md-2'>
                         <CrashGameButton
                           isVisibleAutoBet

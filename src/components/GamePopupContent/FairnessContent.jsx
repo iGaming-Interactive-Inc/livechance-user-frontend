@@ -354,7 +354,7 @@ const FairnessContent = ({ currentClientSeed, setCurrentClientSeed, lastMyBet, n
             </div>
           </div>
           <div className='body-footer-box'>
-            <div className='row justify-content-center'>
+            <div className='row justify-content-center w-100'>
               <div className='col-sm-12'>
                 <label className='form-label'>{t('fairnessContent.labels.game')}</label>
                 <div className='input-group mb-3'>

@@ -509,18 +509,6 @@ const BlackjackGame = () => {
 
   const handleSetLiveStateData = (result, betAmount, winningAmount) => {
     dispatch(setLiveStatsData({ result, betAmount, winningAmount }))
-
-    // const liveData = {...liveStatsData}
-    // if (result === 'won') {
-    //   liveData['wins'] = liveStatsData?.wins + 1
-    // } else if (result === 'lost') {
-    //   liveData['losses'] = liveStatsData?.losses + 1
-    // }
-    // if (betAmount) liveData.wagered = (+liveData.wagered + +betAmount).toFixed(2)
-    // if (winningAmount && betAmount && result !== 'push') liveData.profit += +(+winningAmount - +betAmount).toFixed(2)
-    // if (liveData.profit < 0) liveData.profit = 0
-
-    // dispatch(setLiveStatsData(liveData))
   }
 
   const handleBetAmountChange = useCallback((e) => {
@@ -804,79 +792,6 @@ const BlackjackGame = () => {
                 <BlackJackContainer setIsGameAssetLoaded={setIsGameAssetLoaded} isGameAssetLoaded={isGameAssetLoaded} setIsGameUILoaded={setIsGameUILoaded} />
               </div>
             </div>
-
-            {/* <div className='footer-controllers-box'>
-              <div className='grp-btn-box'>
-                <div className='dropdown'>
-                  <button type='button' className='btn text-btn' id='settingButton' data-bs-toggle='dropdown' aria-expanded='false' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.setting')}>
-                    <SettingIcon />
-                  </button>
-                  <ul className='dropdown-menu' aria-labelledby='settingButton'>
-                    <li>
-                      <div className='dropdown-item py-2 d-flex'>
-                        <VolumeIcon />
-                        <input
-                          type='range'
-                          className='volume-bar align-self-center'
-                          min={0}
-                          max={1}
-                          step={0.1}
-                          value={`${gameWiseSounds.blackjack}`}
-                          onChange={(e) => onGameVolumeChange(e?.target?.value)}
-                        />
-                      </div>
-                    </li>
-                    <li>
-                      <a onClick={handleToggleInstantBet} className={`dropdown-item ${isInstantBetEnable ? 'active' : ''}`}>
-                        <span className='icon'>
-                          <BoltIcon />
-                        </span>
-                        <span className='text'>{t('gameFooter.settingMenuList.instantBet')}</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a onClick={handleToggleAnimation} className={`dropdown-item ${isAnimationEnable ? 'active' : ''}`}>
-                        <span className='icon'>
-                          <AnimationIcon />
-                        </span>
-                        <span className='text'>{t('gameFooter.settingMenuList.animation')}</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a onClick={() => isMaxBtnEnable && setIsMaxBtnEnable(false)} className={`dropdown-item ${isMaxBtnEnable ? 'active' : ''}`} data-bs-toggle={isMaxBtnEnable ? '' : 'modal'} data-bs-target='#maxBetModal'>
-                        <span className='icon'>
-                          <FireIcon />
-                        </span>
-                        <span className='text'>{t('gameFooter.settingMenuList.maxBet')}</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a href='#' className='dropdown-item' data-bs-toggle='modal' data-bs-target='#gameInfoModal'>
-                        <span className='icon'>
-                          <GameIcon />
-                        </span>
-                        <span className='text'>{t('gameFooter.settingMenuList.gameInfo')}</span>
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-                <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.theater')}>
-                  {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
-                </button>
-                <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#liveStatsModal' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.liveStats')} onClick={() => handleLiveStatsVisibilityChange(true)}>
-                  <GraphIcon />
-                </button>
-                <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.favs')} onClick={favoriteGameHandler}>
-                  {isCurrentGameFav ? <StarFillIcon /> : <StarIcon />}
-                </button>
-              </div>
-              <div className='logo-box'>
-                <img src='/assets/images/logo/logo.svg' className='img-fluid d-none d-md-block mx-auto' alt='Brand Logo' />
-              </div>
-              <div className='btn-box'>
-                <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.fairness')}</button>
-              </div>
-            </div> */}
 
             <GameSettingsFooter />
           </div>

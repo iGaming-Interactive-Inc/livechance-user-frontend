@@ -778,7 +778,7 @@ const RouletteGame = (props) => {
                     </div>
 
                     <div className='tab-pane fade' id='pills-auto' role='tabpanel' aria-labelledby='pills-auto-tab'>
-                      <div className=''>
+                      <div className='d-flex flex-column'>
                         <div className='order-2 order-lg-1 mb-2'>
                           <label className='form-label'>
                             {t('labels.chip')} 1.00
@@ -881,7 +881,7 @@ const RouletteGame = (props) => {
                           <div className='input-wrapper'>
                             <input
                               type='number'
-                              className='ps-2 gameInput'
+                              className='gameInput ps-2'
                               placeholder='0'
                               aria-label='Username'
                               aria-describedby='basic-addon02'
@@ -899,22 +899,22 @@ const RouletteGame = (props) => {
                           </div>
                         </div>
 
-                        <div className='d-flex mb-2 gap-2'>
-                          <div className='flex-basis-1 order-2 order-lg-1'>
+                        <div className='order-2 order-lg-1 d-flex mb-2 gap-2'>
+                          <div className='flex-basis-1 order-2 order-lg-1 w-100'>
                             <div className='d-flex justify-content-between'>
                               <label className='form-label'>{t('labels.stopOnProfit')}</label>
                             </div>
                             <div className='input-wrapper'>
-                              <input type='number' className='gameInput ps-2' value={autoBetConditions?.stopOnProfit} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnProfit')} />
+                              <input type='number' className='gameInput ps-2 pe-2' value={autoBetConditions?.stopOnProfit} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnProfit')} />
                             </div>
                           </div>
 
-                          <div className='flex-basis-1 order-2 order-lg-1'>
+                          <div className='flex-basis-1 order-2 order-lg-1 w-100'>
                             <div className='d-flex justify-content-between'>
                               <label className='form-label'>{t('labels.stopOnLoss')}</label>
                             </div>
                             <div className='input-wrapper'>
-                              <input type='number' className='gameInput ps-2' value={autoBetConditions?.stopOnLoss} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnLoss')} />
+                              <input type='number' className='gameInput ps-2 pe-2' value={autoBetConditions?.stopOnLoss} onChange={(e) => handleAutoBetConditionChange(e, 'stopOnLoss')} />
                             </div>
                           </div>
                         </div>
