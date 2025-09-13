@@ -4,7 +4,7 @@ import Draggable from 'react-draggable'
 const DraggablePopup = ({ id, title, onClose, children }) => {
   return (
     <div className='modal fade' id={id} aria-hidden='true'>
-      <div className='modal-dialog modal-dialog-scrollable modal-sm'>
+      <div className='modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm'>
         <Draggable handle='.modal-header'>
           <div className='modal-content'>
             <div className='modal-header' style={{ cursor: 'all-scroll' }}>

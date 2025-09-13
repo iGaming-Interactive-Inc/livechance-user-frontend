@@ -4,7 +4,7 @@ const GamePopup = ({ id, handleClose, title, modalContentClass, handleCloseModal
   return (
     <div className={`modal fade ${className}`} id={id} aria-hidden='true' onClick={() => modalContentClass && handleCloseModal()}>
       <div
-        className='modal-dialog modal-fullscreen-sm-down modal-dialog-scrollable'
+        className='modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-scrollable'
       >
         <div className={`modal-content ${modalContentClass || ''}`}>
           <div className='modal-header'>

@@ -355,7 +355,7 @@ const FairnessContent = ({ currentClientSeed, setCurrentClientSeed, lastMyBet, n
           </div>
           <div className='body-footer-box'>
             <div className='row justify-content-center w-100'>
-              <div className='col-sm-12'>
+              <div className='col-sm-12 p-0'>
                 <label className='form-label'>{t('fairnessContent.labels.game')}</label>
                 <div className='input-group mb-3'>
                   <select className='form-select' value={selectedGame} onChange={(e) => setSelectedGame(e.target.value)}>
@@ -366,13 +366,13 @@ const FairnessContent = ({ currentClientSeed, setCurrentClientSeed, lastMyBet, n
                 </div>
               </div>
               {!(selectedGame === 'Crash') && (
-                <div className='col-sm-12'>
+                <div className='col-sm-12 p-0'>
                   <label className='form-label'>{t('fairnessContent.labels.clientSeed')}</label>
                   <div className='input-group mb-3'>
                     <input type='text' className='form-control' value={pfClientSeed} onChange={(e) => handlePfInputChange(e, 'clientSeed')} />
                   </div>
                 </div>)}
-              <div className='col-sm-12'>
+              <div className='col-sm-12 p-0'>
                 <label className='form-label'>{(selectedGame === 'Crash') ? t('fairnessContent.labels.roundHash') : t('fairnessContent.labels.serverSeed')}</label>
                 <div className='input-group mb-3'>
                   <input type='text' className='form-control' value={pfServerSeed} onChange={(e) => handlePfInputChange(e, 'serverSeed')} />

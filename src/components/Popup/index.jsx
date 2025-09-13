@@ -7,7 +7,7 @@ const Popup = ({ handleClose, content }) => {
   return (
 
     <div className='modal fade show' style={{ display: 'block' }} id='popup_modal'>
-      <div className='modal-dialog modal-lg'>
+      <div className='modal-dialog modal-lg modal-dialog-centered'>
         <div className='modal-content'>
           {/* <!-- MODAL BODY --> */}
           <div className='modal-body'>
