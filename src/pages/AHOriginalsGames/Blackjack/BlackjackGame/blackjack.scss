@@ -19,3 +19,11 @@
         gap: .625rem;
     }
 }
+
+.blackjack-game-container {
+    canvas {
+        width: 100% !important;
+        height: auto !important;
+        // aspect-ratio: 1;
+    }
+}

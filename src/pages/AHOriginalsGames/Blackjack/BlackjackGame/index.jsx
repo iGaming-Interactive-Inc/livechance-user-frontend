@@ -696,8 +696,8 @@ const BlackjackGame = () => {
             <div className='game-box-wrapper'>
               <div className='place-bet-section'>
                 <div className='form-box'>
-                  <div className=''>
-                    <div className='mb-2'>
+                  <div className='d-flex flex-column'>
+                    <div className='mb-2 order-2 order-lg-1'>
                       <label className='form-label'>{t('input.amount')}</label>
                       <div className='input-wrapper'>
                         <div className='currency-icon'>
@@ -729,7 +729,7 @@ const BlackjackGame = () => {
                       </div>
                     </div>
 
-                    <div className='d-flex flex-wrap gap-2 action-button-group'>
+                    <div className='d-flex flex-wrap gap-2 action-button-group order-0 order-lg-2'>
                       {!showInsurence
                         ? (
                           <>
@@ -771,27 +771,27 @@ const BlackjackGame = () => {
                           </>
                           )
                         : (
-                          <>
-                            <div className='' style={{ marginBottom: '-1rem' }}>
+                          <div className='d-flex flex-column w-100 action-button-group'>
+                            <div className=''>
                               <label className='form-label'>{t('buttons.insurance')}</label>
                             </div>
 
-                            <div className=''>
-                              <button type='button' className='btn primary-btn w-100' onClick={() => handleInsurance(true)}>
+                            <div className='flex-1 mb-2'>
+                              <button type='button' className='w-100 action-button' onClick={() => handleInsurance(true)}>
                                 <span className='text'>{t('buttons.acceptInsurance')}</span>
                               </button>
                             </div>
 
-                            <div className=''>
-                              <button type='button' className='btn primary-btn w-100' onClick={() => handleInsurance(false)}>
+                            <div className='flex-1'>
+                              <button type='button' className='w-100 action-button' onClick={() => handleInsurance(false)}>
                                 <span className='text'>{t('buttons.noInsurance')}</span>
                               </button>
                             </div>
-                          </>
+                          </div>
                           )}
                     </div>
 
-                    <div className=''>
+                    <div className='order-lg-3'>
                       {token
                         ? <button type='button' className='w-100 game-button' onClick={handlePlaceBet} disabled={!isGameUILoaded || gameOn || showInsurence || onDealing}>{t('buttons.play')}</button>
                         : <button type='button' className='w-100 game-button' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.play')}</button>}
@@ -800,7 +800,7 @@ const BlackjackGame = () => {
                 </div>
               </div>
 
-              <div className=''>
+              <div className='game-section'>
                 <BlackJackContainer setIsGameAssetLoaded={setIsGameAssetLoaded} isGameAssetLoaded={isGameAssetLoaded} setIsGameUILoaded={setIsGameUILoaded} />
               </div>
             </div>
