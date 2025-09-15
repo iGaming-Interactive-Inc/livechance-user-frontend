@@ -737,6 +737,7 @@ select {
 .table-wrap {
   margin-top: 1rem;
   background-color: #0A153C;
+  border-radius: 5px;
 
   .table-responsive {
     &::-webkit-scrollbar {
@@ -822,7 +823,9 @@ select {
           td {
             background-color: #012040;
             border-left: 5px solid rgba(0, 0, 0, 0.1);
-            border-left: 5px solid rgba(0, 0, 0, 0.1);
+            &:nth-child(1){
+              border-left: 0;
+            }
           }
         }
       }

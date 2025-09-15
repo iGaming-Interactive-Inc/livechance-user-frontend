@@ -378,6 +378,7 @@
                             td {
                                 font-size: 0.9rem;
                                 padding: 0.7rem 0.4rem;
+                                border-left: 0;
 
                                 .text-box {
                                     gap: 0.5rem;
@@ -411,13 +412,14 @@
 
                             &:nth-child(even) {
                                 td {
-                                    background-color: rgba(38, 55, 98, 0.70);
+                                    background-color: rgba(0, 33, 66, 1);
                                 }
                             }
 
                             &:nth-child(odd) {
                                 td {
                                    padding: 0.7rem 0.4rem;
+                                   background-color: rgba(10, 21, 60, 1);
                                 }
                             }
                         }

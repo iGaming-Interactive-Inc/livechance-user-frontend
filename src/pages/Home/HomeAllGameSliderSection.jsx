@@ -12,7 +12,7 @@ const gameSlider = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 6,
+  slidesToShow: 9,
   slidesToScroll: 6,
   initialSlide: 0,
   prevArrow: <button type='button'><RightIcon /></button>,
@@ -95,7 +95,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                   </h1>
                   <NavLink to='/' className='see-more'>
                     See More
-                    <LeftIcon />
+                    {/* <LeftIcon /> */}
                   </NavLink>
                 </div>
                 <div className='casino-container'>
@@ -146,7 +146,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                   </h1>
                   <NavLink to='/' className='see-more'>
                     See More
-                    <LeftIcon />
+                    {/* <LeftIcon /> */}
                   </NavLink>
                 </div>
                 {
