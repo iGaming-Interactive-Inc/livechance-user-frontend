@@ -39,7 +39,7 @@ const useStartAStreamController = () => {
 
   const [micOn, setMicOn] = useState(true)
   const [cameraOn, setCameraOn] = useState(true)
-  const [saveSetupForNextTime, setSaveSetupForNextTime] = useState(false)
+  // const [saveSetupForNextTime, setSaveSetupForNextTime] = useState(false)
   const [agreement, setAgreement] = useState(false)
 
   const [defaultBetError, setDefaultBetError] = useState('')
@@ -48,7 +48,7 @@ const useStartAStreamController = () => {
   const [lobbyPasswordError, setLobbyPasswordError] = useState('')
   const [lobbyDescriptionError, setLobbyDescriptionError] = useState('')
   const [defaultEntryFeesError, setDefaultEntryFeesError] = useState('')
-  const [setupNextError, setSetupNextError] = useState('')
+  // const [setupNextError, setSetupNextError] = useState('')
   const [agreementError, setAgreementError] = useState('')
 
   // zego cloud configurations
@@ -170,15 +170,12 @@ const useStartAStreamController = () => {
       lobbyPassword: lobbyPassword,
       micOn: micOn,
       cameraOn: cameraOn,
-      saveSetupForNextTime: saveSetupForNextTime,
       agreement: agreement,
       userId: user?.id,
       defaultEntryFees: defaultEntryFees
     }
     setDefaultBetDetailsForStreamer(defaultSettings)
-    if (saveSetupForNextTime) {
-      dispatch(saveAtomicRouletteDefaultGameDetails(defaultSettings))
-    }
+    dispatch(saveAtomicRouletteDefaultGameDetails(defaultSettings))
   }
 
   const handleValidate = () => {
@@ -204,9 +201,6 @@ const useStartAStreamController = () => {
     // if (!image) {
     //   setFileError('Please select a image')
     // }
-    if (!saveSetupForNextTime) {
-      setSetupNextError('Please select a checkbox')
-    }
     if (!agreement) {
       setAgreementError('Please select a checkbox')
     }
@@ -288,14 +282,12 @@ const useStartAStreamController = () => {
       setDefaultBetAmount(DEFAULT_BETS_AMOUNT_OPTIONS.find(opt => opt.value === defaultBetDetailsOfStreamer?.defaultBetAmount?.value))
       setMicOn(defaultBetDetailsOfStreamer?.micOn || true)
       setCameraOn(defaultBetDetailsOfStreamer?.cameraOn || true)
-      setSaveSetupForNextTime(defaultBetDetailsOfStreamer?.saveSetupForNextTime || false)
       setAgreement(defaultBetDetailsOfStreamer?.agreement || false)
     }
   }, [defaultBetDetailsOfStreamer])
 
   return {
     user,
-    // timeLeft,
     toggle,
     isOn,
     defaultBet,
@@ -309,14 +301,13 @@ const useStartAStreamController = () => {
     setLobbyName,
     setLobbyPassword,
     setLobbyDescription,
-    setSaveSetupForNextTime,
+    // setSaveSetupForNextTime,
     setAgreement,
     micOn,
     setMicOn,
     cameraOn,
     setCameraOn,
     handlePublishStream,
-    // disableGoLiveButton,
     preview,
     image,
     handleRemovePoster,
@@ -335,8 +326,8 @@ const useStartAStreamController = () => {
     lobbyDescription,
     lobbyPassword,
     fileError,
-    setupNextError,
-    setSetupNextError,
+    // setupNextError,
+    // setSetupNextError,
     agreementError,
     setAgreementError,
     hostAllRoundDetails,

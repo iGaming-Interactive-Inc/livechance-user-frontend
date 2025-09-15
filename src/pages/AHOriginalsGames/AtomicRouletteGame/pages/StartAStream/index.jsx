@@ -35,7 +35,7 @@ const StartAStream = () => {
     setLobbyName,
     setLobbyPassword,
     setLobbyDescription,
-    setSaveSetupForNextTime,
+    // setSaveSetupForNextTime,
     setAgreement,
     micOn,
     setMicOn,
@@ -60,8 +60,8 @@ const StartAStream = () => {
     lobbyDescription,
     lobbyPassword,
     fileError,
-    setupNextError,
-    setSetupNextError,
+    // setupNextError,
+    // setSetupNextError,
     agreementError,
     setAgreementError,
     hostAllRoundDetails,
@@ -475,7 +475,7 @@ const StartAStream = () => {
                 {fileError && <span className='error-message text-danger fs-large'>{fileError}</span>}
               </div>
 
-              <div className='check-box'>
+              {/* <div className='check-box'>
                 <label className='label-container mb-3' htmlFor='saveSetupForNextTime'>Save setup for next time
                   <input
                     type='checkbox' name='saveSetupForNextTime' id='saveSetupForNextTime'
@@ -484,7 +484,7 @@ const StartAStream = () => {
                   <span className='check-mark' />
                 </label>
                 {setupNextError && <span className='error-message text-danger fs-large'>{setupNextError}</span>}
-              </div>
+              </div> */}
 
               <div className='check-box'>
                 <label className='label-container mb-0' htmlFor='agreementId'>

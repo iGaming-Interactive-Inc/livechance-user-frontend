@@ -953,7 +953,7 @@ const RouletteGame = (props) => {
                   <div className='col-auto col-md-12 roulette-game-bg'>
                     <div className='row align-items-center h-100 mx-0 gx-0 gx-lg-0'>
                       <div className='col-12 col-md text-center order-lg-2 order-xl-1'>
-                        <div className={`roullete-result-box mx-auto ${showWin ? rouletteNumberColor(placedBetData?.winningNumber) : ''}`}>
+                        <div className={`roulette-result-box mx-auto ${showWin ? rouletteNumberColor(placedBetData?.winningNumber) : ''}`}>
                           {showWin ? placedBetData?.winningNumber : ''}
                         </div>
                       </div>

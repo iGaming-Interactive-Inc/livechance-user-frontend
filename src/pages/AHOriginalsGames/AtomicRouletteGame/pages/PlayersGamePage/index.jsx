@@ -239,7 +239,7 @@ const PlayersGamePage = (props) => {
                   <div className={`atomic-roulette-game-bg ${betLock && shouldShowWheel.current ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
                     <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0'>
                       <div className={`${betLock && shouldShowWheel.current ? 'roulette-show' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center d-lg-grid mx-auto`}>
-                        <div id='pixi-atomic-roulette-game' className='roulette-pixi-container ratio ratio-1x1' />
+                        <div id='pixi-atomic-roulette-game' className='atomic-roulette-pixi-container ratio ratio-1x1' />
                       </div>
                     </div>
                   </div>
