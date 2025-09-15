@@ -100,6 +100,9 @@ const PlayerLobbyGame = lazy(() =>
 const HostLobbyPage = lazy(() =>
   import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/StartAStream')
 )
+const CasinoGamesCategoryWise = lazy(() =>
+  import('../pages/Casino/CasinoGamesCategoryWise')
+)
 
 const routesList = [
   {
@@ -215,6 +218,12 @@ const routesList = [
   {
     path: ROUTE_PATHS.CASINO,
     component: CasinoLandingPage,
+    showHeader: true,
+    showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.GAME_CATEGORY,
+    component: CasinoGamesCategoryWise,
     showHeader: true,
     showFooter: true
   },

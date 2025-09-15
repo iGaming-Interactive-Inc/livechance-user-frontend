@@ -594,8 +594,8 @@ const CrashGame = () => {
     const currentWalletBalance =
       user && user.wallets
         ? user.wallets.find(
-          wallet => wallet.currencyId === selectedWallet.currencyId
-        ).amount
+            wallet => wallet.currencyId === selectedWallet.currencyId
+          ).amount
         : 0
     const maxCurrentUnitAmount = crashGameSetting?.maxBetData
     const currentWalletBalanceUnit = currentWalletBalance
@@ -1279,7 +1279,7 @@ const CrashGame = () => {
                               </div>
                             </div>
                           </>
-                        )
+                          )
                         : (
                           <div className='auto-leaderboard-tab order-1 order-md-0'>
                             <CrashGamePlacedBets
@@ -1305,7 +1305,7 @@ const CrashGame = () => {
                               </div>
                             </div>
                           </div>
-                        )}
+                          )}
                       <div className='order-0 order-md-2'>
                         <CrashGameButton
                           isVisibleAutoBet

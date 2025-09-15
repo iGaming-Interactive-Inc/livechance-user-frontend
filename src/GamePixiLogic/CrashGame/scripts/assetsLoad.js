@@ -4,7 +4,7 @@ const { PIXI } = window
 export let promiseAssets
 export let assetsLoaded = false
 
-export function startLoadingAssets() {
+export function startLoadingAssets () {
   assetsLoaded = false
 
   loadAssets()
@@ -16,7 +16,7 @@ export function startLoadingAssets() {
     })
 }
 
-async function loadAssets() {
+async function loadAssets () {
   PIXI.Assets.addBundle('Fonts', {
     proximaFont: '/pixiAssets/fonts/proxima-nova.otf',
     myriadpro: '/pixiGameAssets/Blackjack/assets/fonts/MyriadPro-Regular.otf',
@@ -25,7 +25,7 @@ async function loadAssets() {
   promiseAssets = await PIXI.Assets.loadBundle('Fonts')
 }
 
-function onAssetsLoaded() {
+function onAssetsLoaded () {
   assetsLoaded = true
   console.log('assetsLoaded')
 

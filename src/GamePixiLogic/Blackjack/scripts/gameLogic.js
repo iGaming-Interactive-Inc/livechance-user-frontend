@@ -29,21 +29,21 @@ let destroy = false
 
 let boolSplitServing = false
 
-function startGame(deck, initialTotals) { // or Serve a card
+function startGame (deck, initialTotals) { // or Serve a card
   serveCards(deck, initialTotals)
 }
 
-function toggleAnimationFn(bool) {
+function toggleAnimationFn (bool) {
   boolAnimation = bool
   timeToHighlight = boolAnimation ? 1000 : 500
 }
 
-function toggleInstantBetFn(bool) {
+function toggleInstantBetFn (bool) {
   boolInstantbet = bool
   timeToHighlight = boolInstantbet ? 0 : 1000
 }
 
-function serveCards(deck, totals) {
+function serveCards (deck, totals) {
   console.log('Serve Card =', totals)
   if (!boolInstantbet) {
     let callCount = 0
@@ -129,7 +129,7 @@ function serveCards(deck, totals) {
   }
 }
 
-function lateEntry(deck, isCardSplit, playerDeck) {
+function lateEntry (deck, isCardSplit, playerDeck) {
   // boolAnimation = false
   // boolInstantbet = true
   // setValuesToInitial()
@@ -168,7 +168,7 @@ function lateEntry(deck, isCardSplit, playerDeck) {
   //   boolInstantbet = false
 }
 
-function hitCard(ID, turnM = turnManager) {
+function hitCard (ID, turnM = turnManager) {
   const card = UI.generateNewCard(ID, true)
   UI.serve.play()
 
@@ -208,7 +208,7 @@ function hitCard(ID, turnM = turnManager) {
   }
 }
 
-function playerStand() {
+function playerStand () {
   boolPlayerStand = true
   if (isCardSplitted) {
     if (turnManager) {
@@ -238,11 +238,11 @@ function playerStand() {
   }
 }
 
-function stopGame() {
+function stopGame () {
   // UI.gameAssets.dealerCard
 }
 
-function addBordertoCards(deck, color) {
+function addBordertoCards (deck, color) {
   if (deck === 'player') {
     setTimeout(() => {
       highlightCards(UI.gameAssets.playerCard, color)
@@ -277,7 +277,7 @@ function addBordertoCards(deck, color) {
   }
 }
 
-function removeBordertoCards(deck) {
+function removeBordertoCards (deck) {
   if (deck === 'player') {
     removeHighlightCards(UI.gameAssets.playerCard)
     // UI.gameAssets.totalDisplay.player.graphic.tint = 0x44475F
@@ -299,7 +299,7 @@ function removeBordertoCards(deck) {
   }
 }
 
-function highlightCards(deck, color) {
+function highlightCards (deck, color) {
   const cardArray = deck
 
   for (let index = 0; index < cardArray?.length; index++) {
@@ -308,14 +308,14 @@ function highlightCards(deck, color) {
   }
 }
 
-function removeHighlightCards(deck) {
+function removeHighlightCards (deck) {
   const cardArray = deck
   for (let index = 0; index < cardArray.length; index++) {
     cardArray[index].highlighter.visible = false
   }
 }
 
-function setValuesToInitial(isPlaySound) {
+function setValuesToInitial (isPlaySound) {
   if (UI.gameAssets.dealerCard.length > 0) {
     destroy = true
     if (isPlaySound) UI.vanish.play()
@@ -379,7 +379,7 @@ function setValuesToInitial(isPlaySound) {
   }
 }
 
-function resetCards() {
+function resetCards () {
   // UI.containers.cardsContainer.alpha = 1
   // UI.containers.cardsContainer.position.set(0)
   // UI.containers.HUDContainer.alpha = 1
@@ -428,20 +428,20 @@ function resetCards() {
   // removeBordertoCards('splitRight')
 }
 
-function showCardID(id) {
+function showCardID (id) {
   // UI.gameAssets.dealerCard[1].ID.textures.
 
   UI.gameAssets.dealerCard[1].ID.texture = UI.gameAssets.cachedCardTexture[id]
   UI.gameAssets.dealerCard[1].show = true
 }
 
-function distance(currentPos, targetPos) {
+function distance (currentPos, targetPos) {
   let distance = Math.pow((targetPos.x - currentPos.x), 2) + Math.pow((targetPos.y - currentPos.y), 2)
   distance = Math.sqrt(distance)
   return distance
 }
 
-function moveTowards(currentPos, targetPos, speed) {
+function moveTowards (currentPos, targetPos, speed) {
   if (boolAnimation && !boolInstantbet) {
     const xDirection = targetPos.x - currentPos.x
     const yDirection = targetPos.y - currentPos.y
@@ -454,7 +454,7 @@ function moveTowards(currentPos, targetPos, speed) {
   return currentPos
 }
 
-function setAudioVolume(i) {
+function setAudioVolume (i) {
   UI.serve.volume = parseFloat(i)
   UI.flip.volume = parseFloat(i)
   UI.vanish.volume = parseFloat(i)
@@ -462,7 +462,7 @@ function setAudioVolume(i) {
   console.log('audio=' + i)
 }
 
-function rotateCard(cardObj, speed) {
+function rotateCard (cardObj, speed) {
   if (!cardObj.ID.visible && UI.flip && !UI.flip.isPlaying) { UI.flip.play() }
   if (!boolInstantbet && boolAnimation) {
     if (cardObj.cover.scale.x >= 0) {
@@ -494,7 +494,7 @@ function rotateCard(cardObj, speed) {
   }
 }
 
-function splitCards() {
+function splitCards () {
   for (let index = 0; index < UI.gameAssets.playerCard.length; index++) {
     // UI.gameAssets.playerCard[index].ID.interactive = true
     // UI.gameAssets.playerCard[index].ID.cursor = 'pointer'
@@ -517,7 +517,7 @@ function splitCards() {
   isCardSplitted = true
 }
 
-function onCardClick(s) {
+function onCardClick (s) {
   turnManager = s
   if (s) {
     highlightCards(UI.gameAssets.splitPlayerCardR.Deck, settings.Color.Blue)
@@ -530,7 +530,7 @@ function onCardClick(s) {
   UI.gameAssets.arrows.rightArrow.visible = true
 }
 
-function updateTotalOfCards(deck, text) {
+function updateTotalOfCards (deck, text) {
   if (deck === 'player') {
     UI.gameAssets.totalDisplay.player.text.text = text
   } else if (deck === 'dealer') {
@@ -542,7 +542,7 @@ function updateTotalOfCards(deck, text) {
   }
 }
 
-function updatedSplitServing(bool) {
+function updatedSplitServing (bool) {
   boolSplitServing = bool
 }
 

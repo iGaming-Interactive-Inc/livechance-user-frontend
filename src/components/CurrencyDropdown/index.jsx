@@ -71,15 +71,6 @@ const CurrencyDropdown = (props) => {
         <div className='wallet-section d-flex gap-2 align-items-center'>
           <ul className=' list-unstyled d-flex m-0 p-0'>
             <li
-              className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
-              onClick={() => handleWalletChange(1)}
-            >
-              {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : 0.00}
-              <div className='icon-bg'>
-                <NoteIcon />
-              </div>
-            </li>
-            <li
               className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(2)}
             >
@@ -88,6 +79,16 @@ const CurrencyDropdown = (props) => {
                 <ChipsIcon />
               </div>
             </li>
+            <li
+              className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
+              onClick={() => handleWalletChange(1)}
+            >
+              {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : 0.00}
+              <div className='icon-bg'>
+                <NoteIcon />
+              </div>
+            </li>
+
           </ul>
           <button className='plus-icon border-0' data-bs-toggle='modal' data-bs-target='#walletModal'>
             <PlusIcon />

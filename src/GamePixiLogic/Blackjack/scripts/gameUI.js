@@ -93,7 +93,7 @@ const fonts = {
   myriadproFont: {}
 }
 
-function createUI(setIsGameUILoaded) {
+function createUI (setIsGameUILoaded) {
   if (!uiCreated) {
     setupFonts()
     setupContainers()
@@ -104,25 +104,25 @@ function createUI(setIsGameUILoaded) {
   setIsGameUILoaded(true)
 }
 
-function setupFonts() {
+function setupFonts () {
   fonts.myriadproFont.fontFamily = promiseAssets.myriadpro.family
 }
 
-function setupContainers() {
+function setupContainers () {
   app.stage.addChild(containers.rootContainer)
   containers.rootContainer.addChild(containers.bgContainer)
   containers.rootContainer.addChild(containers.cardsContainer)
   containers.rootContainer.addChild(containers.HUDContainer)
 }
 
-function setupGameAssets() {
+function setupGameAssets () {
   cacheCards()
   createBG()
   createTotalIndex()
   arrowHighlighter()
 }
 
-function createBG() {
+function createBG () {
   gameAssets.Background = spriteSettings(gameAssets.Background, PIXI.Assets.get('Background'), containers.bgContainer)
   gameAssets.Background.width = appWidth
   gameAssets.Background.height = appHeight
@@ -134,13 +134,12 @@ function createBG() {
     gameAssets.Background.visible = true
   }
 
-
-  gameAssets.ribbon.lineStyle(2, 0xFFFFFF, 5);
-  gameAssets.ribbon.drawRoundedRect(0, 0, 600, 300, 12);
-  gameAssets.ribbon.moveTo(0, 150);
-  gameAssets.ribbon.lineTo(600, 150);
+  gameAssets.ribbon.lineStyle(2, 0xFFFFFF, 5)
+  gameAssets.ribbon.drawRoundedRect(0, 0, 600, 300, 12)
+  gameAssets.ribbon.moveTo(0, 150)
+  gameAssets.ribbon.lineTo(600, 150)
   gameAssets.ribbon.position.set(appWidth / 2.66, appHeight * 0.4)
-  containers.bgContainer.addChild(gameAssets.ribbon);
+  containers.bgContainer.addChild(gameAssets.ribbon)
   gameAssets.ribbon.scale.set(appAspectRatioX * 0.7)
 
   gameAssets.ribbonText1 = new PIXI.Text('BLACKJACK PAYS 3 TO 2', new PIXI.TextStyle({
@@ -176,19 +175,19 @@ function createBG() {
   // Setting Up Deck at top
   for (let index = 0; index < 4; index++) {
     const cardDeck = new PIXI.Sprite(PIXI.Assets.get('card_cover'))
-    cardDeck.scale.set(CardXScale *0.81)
+    cardDeck.scale.set(CardXScale * 0.81)
     cardDeck.position.set(appWidth * 0.8, (index * -3) - cardDeck.height * 0.6)
     containers.bgContainer.addChild(cardDeck)
   }
 }
 
-function createTotalIndex() {
+function createTotalIndex () {
   //= ============Player======================================
-  gameAssets.totalDisplay.player.graphic.clear();
-  gameAssets.totalDisplay.player.graphic.lineStyle(1, 0x00e0ea, 1);
-  gameAssets.totalDisplay.player.graphic.beginFill(0x0D1A46, 1);
-  gameAssets.totalDisplay.player.graphic.drawCircle(0, 0, 10);
-  gameAssets.totalDisplay.player.graphic.endFill();
+  gameAssets.totalDisplay.player.graphic.clear()
+  gameAssets.totalDisplay.player.graphic.lineStyle(1, 0x00e0ea, 1)
+  gameAssets.totalDisplay.player.graphic.beginFill(0x0D1A46, 1)
+  gameAssets.totalDisplay.player.graphic.drawCircle(0, 0, 10)
+  gameAssets.totalDisplay.player.graphic.endFill()
   containers.HUDContainer.addChild(gameAssets.totalDisplay.player.graphic)
   gameAssets.totalDisplay.player.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.player.graphic.position.set(appWidth / 2, appHeight / 2)
@@ -206,11 +205,11 @@ function createTotalIndex() {
   gameAssets.totalDisplay.player.graphic.visible = false
 
   //= ===========dealer=============================
-  gameAssets.totalDisplay.dealer.graphic.clear();
-  gameAssets.totalDisplay.dealer.graphic.lineStyle(1, 0x00e0ea, 1);
-  gameAssets.totalDisplay.dealer.graphic.beginFill(0x0D1A46, 1);
-  gameAssets.totalDisplay.dealer.graphic.drawCircle(0, 0, 10);
-  gameAssets.totalDisplay.dealer.graphic.endFill();
+  gameAssets.totalDisplay.dealer.graphic.clear()
+  gameAssets.totalDisplay.dealer.graphic.lineStyle(1, 0x00e0ea, 1)
+  gameAssets.totalDisplay.dealer.graphic.beginFill(0x0D1A46, 1)
+  gameAssets.totalDisplay.dealer.graphic.drawCircle(0, 0, 10)
+  gameAssets.totalDisplay.dealer.graphic.endFill()
   containers.HUDContainer.addChild(gameAssets.totalDisplay.dealer.graphic)
   gameAssets.totalDisplay.dealer.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.dealer.graphic.position.set(appWidth / 2, 0)
@@ -229,11 +228,11 @@ function createTotalIndex() {
   gameAssets.totalDisplay.dealer.graphic.visible = false
 
   //= ===Splitted Player L==============================================
-  gameAssets.totalDisplay.splittedPlayerL.graphic.clear();
-  gameAssets.totalDisplay.splittedPlayerL.graphic.lineStyle(1, 0x00e0ea, 1);
-  gameAssets.totalDisplay.splittedPlayerL.graphic.beginFill(0x0D1A46, 1);
-  gameAssets.totalDisplay.splittedPlayerL.graphic.drawCircle(0, 0, 10);
-  gameAssets.totalDisplay.splittedPlayerL.graphic.endFill();
+  gameAssets.totalDisplay.splittedPlayerL.graphic.clear()
+  gameAssets.totalDisplay.splittedPlayerL.graphic.lineStyle(1, 0x00e0ea, 1)
+  gameAssets.totalDisplay.splittedPlayerL.graphic.beginFill(0x0D1A46, 1)
+  gameAssets.totalDisplay.splittedPlayerL.graphic.drawCircle(0, 0, 10)
+  gameAssets.totalDisplay.splittedPlayerL.graphic.endFill()
   containers.HUDContainer.addChild(gameAssets.totalDisplay.splittedPlayerL.graphic)
   gameAssets.totalDisplay.splittedPlayerL.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.splittedPlayerL.graphic.position.set(appWidth / 2, appHeight / 2)
@@ -251,11 +250,11 @@ function createTotalIndex() {
   gameAssets.totalDisplay.splittedPlayerL.graphic.visible = false
 
   //= ==========Splitted Player R ================================================
-  gameAssets.totalDisplay.splittedPlayerR.graphic.clear();
-  gameAssets.totalDisplay.splittedPlayerR.graphic.lineStyle(1, 0x00e0ea, 1);
-  gameAssets.totalDisplay.splittedPlayerR.graphic.beginFill(0x0D1A46, 1);
-  gameAssets.totalDisplay.splittedPlayerR.graphic.drawCircle(0, 0, 10);
-  gameAssets.totalDisplay.splittedPlayerR.graphic.endFill();
+  gameAssets.totalDisplay.splittedPlayerR.graphic.clear()
+  gameAssets.totalDisplay.splittedPlayerR.graphic.lineStyle(1, 0x00e0ea, 1)
+  gameAssets.totalDisplay.splittedPlayerR.graphic.beginFill(0x0D1A46, 1)
+  gameAssets.totalDisplay.splittedPlayerR.graphic.drawCircle(0, 0, 10)
+  gameAssets.totalDisplay.splittedPlayerR.graphic.endFill()
   containers.HUDContainer.addChild(gameAssets.totalDisplay.splittedPlayerR.graphic)
   gameAssets.totalDisplay.splittedPlayerR.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.splittedPlayerR.graphic.position.set(appWidth / 2, appHeight / 2)
@@ -273,14 +272,14 @@ function createTotalIndex() {
   gameAssets.totalDisplay.splittedPlayerR.graphic.visible = false
 }
 
-function cacheCards() {
+function cacheCards () {
   const variab = sortFrames(Object.keys((PIXI.Assets.get('completeAssets').data.frames)))
   for (const val of variab) {
     gameAssets.cachedCardTexture.push(PIXI.Assets.get('completeAssets').textures[val])
   }
 }
 
-function generateNewCard(ID, boolShow) {
+function generateNewCard (ID, boolShow) {
   serve.play()
   const card = {
     cover: new PIXI.Sprite(PIXI.Assets.get('card_cover')),
@@ -326,7 +325,7 @@ function generateNewCard(ID, boolShow) {
   return card
 }
 
-function arrowHighlighter() {
+function arrowHighlighter () {
   gameAssets.arrows.rightArrow.lineStyle(4, settings.Color.Blue)
   gameAssets.arrows.rightArrow.moveTo(0, 0)
   gameAssets.arrows.rightArrow.lineTo(10, 10)
@@ -348,13 +347,13 @@ function arrowHighlighter() {
   gameAssets.arrows.leftArrow.position.set(-100, -100)
 }
 
-function loadAudios() {
+function loadAudios () {
   serve = PIXI.sound.Sound.from('/music/Game/BlackJack/serve.mp3')
   flip = PIXI.sound.Sound.from('/music/Game/BlackJack/flip.mp3')
   vanish = PIXI.sound.Sound.from('/music/Game/BlackJack/vanish.mp3')
 }
 
-function sortFrames(unsortedArray) {
+function sortFrames (unsortedArray) {
   unsortedArray.sort((a, b) => {
     if (a < b) {
       return -1

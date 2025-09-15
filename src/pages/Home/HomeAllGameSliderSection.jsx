@@ -8,7 +8,7 @@ import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casin
 import { capitalize } from 'lodash'
 import { LeftIcon, RightIcon, SlotIcon, SlotsIcon } from '../../icons'
 
-const gameSlider = {
+export const gameSlider = {
   dots: false,
   infinite: false,
   speed: 500,
@@ -93,7 +93,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                     </span>
                     <span className='text'>{item.gameCategory}</span>
                   </h1>
-                  <NavLink to='/' className='see-more'>
+                  <NavLink to={`/casino/games/${item.gameCategory}`} className='see-more'>
                     See More
                     {/* <LeftIcon /> */}
                   </NavLink>
@@ -144,9 +144,8 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                     </span>
                     <span className='text fw-medium'>{item.gameCategory}</span>
                   </h1>
-                  <NavLink to='/' className='see-more'>
+                  <NavLink to={`/casino/games/${item.gameCategory}`} className='see-more'>
                     See More
-                    {/* <LeftIcon /> */}
                   </NavLink>
                 </div>
                 {

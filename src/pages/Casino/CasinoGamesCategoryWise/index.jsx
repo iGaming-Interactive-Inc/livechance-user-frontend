@@ -1,0 +1,88 @@
+import { useCallback, useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useHistory, useLocation } from 'react-router-dom'
+import ContentNotFound from '../../../components/ContentNotFound'
+import AllGamesCard from '../../../components/GamesCard'
+import { setSelectedCasinoGame } from '../../../redux-store/redux-slices/Games/casinoGame'
+import { getAllCasinoPageGames } from '../../../redux-store/redux/thunk/Games/casinoGame'
+import { getAuthToken } from '../../../utils/common-services/cookie.services'
+
+const CasinoGamesCategoryWise = () => {
+  const dispatch = useDispatch()
+  const location = useLocation()
+  const history = useHistory()
+  const isLoggedIn = getAuthToken()
+
+  const parts = location.pathname.split('/').filter(Boolean)
+  const lastPart = parts[parts.length - 1]
+
+  const [games, setGames] = useState([])
+
+  const { casinoPageGamesList } = useSelector(state => state.casinoGame)
+
+  const filteredGames = games?.filter((game) => game.gameCategory.gameCategory === lastPart)
+
+  const goToPlayGamePage = useCallback(
+    async (gameData) => {
+      const { gameCode, hasDemo, id } = gameData
+      if (isLoggedIn || (!isLoggedIn && hasDemo)) {
+        dispatch(setSelectedCasinoGame(gameData))
+        history.push(`/casino/play-game/${id}/${gameCode}`)
+      }
+    },
+    [isLoggedIn]
+  )
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [lastPart])
+
+  useEffect(() => {
+    dispatch(getAllCasinoPageGames({ offset: 0 }))
+  }, [])
+
+  useEffect(() => {
+    if (games?.length === 0) {
+      // const enabledGame = [...casinoPageGamesList]?.sort((a, b) => +b.id - +a.id)
+      setGames(casinoPageGamesList?.rows)
+    }
+  }, [casinoPageGamesList])
+
+  return (
+    <>
+      <section className='main-section'>
+        <section className='home-filter-section'>
+          <div className='container'>
+            <h2 className='text-white mb-4'>{lastPart}</h2>
+            {filteredGames?.length &&
+              <section className='global-casino-section mb-2 pb-2'>
+                {filteredGames?.length === 0
+                  ? (
+                    <ContentNotFound message='No Result Found!!!' />
+                    )
+                  : (
+                    <div className='card-group d-grid'>
+                      {filteredGames?.map((game) => {
+                        return (
+                          <AllGamesCard
+                            key={game?.id}
+                            game={game}
+                            item={game}
+                            onGamePlayRedirect={goToPlayGamePage}
+                            cardClasses='casino-card'
+                            isLoggedIn={isLoggedIn}
+                          />
+                        )
+                      })}
+                    </div>
+                    )}
+              </section>}
+          </div>
+        </section>
+      </section>
+
+    </>
+  )
+}
+
+export default CasinoGamesCategoryWise

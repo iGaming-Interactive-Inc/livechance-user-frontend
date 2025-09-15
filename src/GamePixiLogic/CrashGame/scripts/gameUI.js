@@ -6,7 +6,7 @@ import { setValuesToInitial } from './gameLogic.js'
 import {
   settings
 } from './settings.js'
-import { ColorGradientFilter } from '@pixi/filter-color-gradient';
+import { ColorGradientFilter } from '@pixi/filter-color-gradient'
 
 let uiCreated = false
 
@@ -72,19 +72,19 @@ const fonts = {
   Montserrat: {}
 }
 
-function createUI() {
+function createUI () {
   setupFonts()
   setupContainers()
   setupGameAssets()
   uiCreated = true
 }
 
-function setupFonts() {
+function setupFonts () {
   fonts.proximaFont.fontFamily = promiseAssets.myriadpro.family
   fonts.Montserrat.fontFamily = promiseAssets.Montserrat.family
 }
 
-function setupContainers() {
+function setupContainers () {
   app.stage.addChild(containers.rootContainer)
 
   containers.rootContainer.addChild(containers.axisContainer)
@@ -97,7 +97,7 @@ function setupContainers() {
   containers.rootContainer.addChild(containers.networkStatusContainer)
 }
 
-function setupGameAssets() {
+function setupGameAssets () {
   createAxis()
   createLoadingScreen()
   createPlayer()
@@ -110,7 +110,7 @@ function setupGameAssets() {
   setValuesToInitial()
 }
 
-function createLoadingScreen() {
+function createLoadingScreen () {
   containers.loadingContainer.addChild(gameAssets.loaderBGShadow)
   containers.loadingContainer.addChild(gameAssets.loaderBG)
   containers.loadingContainer.addChild(gameAssets.loaderFront)
@@ -139,69 +139,68 @@ function createLoadingScreen() {
   containers.loadingContainer.addChild(gameAssets.loadingText)
 }
 
-function createAxis() {
+function createAxis () {
   createYaxis()
   createXaxis()
 }
 
-function createYaxis() {
-  const yaxisInitial = app.screen.height * settings.axisGapY * 0.96;
-  const yaxisFinal = app.screen.height * 0.1;
+function createYaxis () {
+  const yaxisInitial = app.screen.height * settings.axisGapY * 0.96
+  const yaxisFinal = app.screen.height * 0.1
 
-  const xPos = app.screen.width * settings.axisGapX * 0.1;
+  const xPos = app.screen.width * settings.axisGapX * 0.1
 
-  const width = 150 * appAspectRatioX;
-  const height = 80 * appAspectRatioY;
+  const width = 150 * appAspectRatioX
+  const height = 80 * appAspectRatioY
 
-  const yBehindGraphic = new PIXI.Graphics();
-  yBehindGraphic.lineStyle(10, 0x16745b);
-  yBehindGraphic.moveTo(xPos + width / 2, yaxisInitial);
-  yBehindGraphic.lineTo(xPos + width / 2, yaxisFinal);
-  yBehindGraphic.endFill();
-  containers.axisContainer.addChild(yBehindGraphic);
+  const yBehindGraphic = new PIXI.Graphics()
+  yBehindGraphic.lineStyle(10, 0x16745b)
+  yBehindGraphic.moveTo(xPos + width / 2, yaxisInitial)
+  yBehindGraphic.lineTo(xPos + width / 2, yaxisFinal)
+  yBehindGraphic.endFill()
+  containers.axisContainer.addChild(yBehindGraphic)
 
-  const yAxisDiff = (yaxisInitial - yaxisFinal) / numOfYaxisDivision;
+  const yAxisDiff = (yaxisInitial - yaxisFinal) / numOfYaxisDivision
 
   for (let index = 0; index <= numOfYaxisDivision; index++) {
-    const yPos = yaxisInitial - yAxisDiff * index;
+    const yPos = yaxisInitial - yAxisDiff * index
 
-    const rect = new PIXI.Graphics();
-    rect.beginFill(0x0D1A46);
-    rect.drawRoundedRect(xPos, yPos, width, height, 10);
-    rect.endFill();
+    const rect = new PIXI.Graphics()
+    rect.beginFill(0x0D1A46)
+    rect.drawRoundedRect(xPos, yPos, width, height, 10)
+    rect.endFill()
 
     const gradientFilter = new ColorGradientFilter({
       type: ColorGradientFilter.LINEAR,
       stops: [
         { offset: 0.6, color: '#0D1A46', alpha: 1.0 },
-        { offset: 1.0, color: '#0A6C91', alpha: 1.0 },
+        { offset: 1.0, color: '#0A6C91', alpha: 1.0 }
       ],
       angle: 135,
-      alpha: 1.0,
-    });
-    rect.filters = [gradientFilter];
-    containers.axisContainer.addChild(rect);
+      alpha: 1.0
+    })
+    rect.filters = [gradientFilter]
+    containers.axisContainer.addChild(rect)
 
     const yAxisText = new PIXI.Text(index, new PIXI.TextStyle({
       fontFamily: fonts.Montserrat.fontFamily,
-      fontWeight: "400",
+      fontWeight: '400',
       fontSize: 35,
-      fill: "#00E0EA",
-      align: "center",
+      fill: '#00E0EA',
+      align: 'center',
       letterSpacing: 0,
-      lineHeight: 72,
-    }));
-    yAxisText.anchor.set(0.5);
-    yAxisText.scale.set(appAspectRatioX * 1.2);
-    yAxisText.position.set(xPos + width / 2, yPos + height / 2);
+      lineHeight: 72
+    }))
+    yAxisText.anchor.set(0.5)
+    yAxisText.scale.set(appAspectRatioX * 1.2)
+    yAxisText.position.set(xPos + width / 2, yPos + height / 2)
 
-    containers.axisContainer.addChild(yAxisText);
-    gameAssets.yAxis.push(yAxisText);
+    containers.axisContainer.addChild(yAxisText)
+    gameAssets.yAxis.push(yAxisText)
   }
 }
 
-
-function createXaxis() {
+function createXaxis () {
   const xAxisInitial = app.screen.width * settings.axisGapX
   const xAxisFinal = app.screen.width * 0.9
   const xaxisDiff = (xAxisFinal - xAxisInitial) / numOfXaxisDivision
@@ -211,10 +210,10 @@ function createXaxis() {
       fontFamily: fonts.Montserrat.fontFamily,
       fontWeight: 100,
       fontSize: 35,
-      fill: "#C0CEFF",
-      align: "center",
+      fill: '#C0CEFF',
+      align: 'center',
       letterSpacing: 0,
-      lineHeight: 72,
+      lineHeight: 72
     })))
 
     xAxisText.anchor.set(0.5)
@@ -244,8 +243,8 @@ function createXaxis() {
   }
 }
 
-function createPlayer() {
-  gameAssets.player.lineStyle(40, 0x016e80, 1);
+function createPlayer () {
+  gameAssets.player.lineStyle(40, 0x016e80, 1)
   gameAssets.player.beginFill(0x00E0EA, 1)
   gameAssets.player.drawCircle(0, 0, 30 * appAspectRatioX)
   gameAssets.player.endFill()
@@ -254,7 +253,7 @@ function createPlayer() {
     app.screen.height * settings.axisGapY)
 }
 
-function createGraph() {
+function createGraph () {
   gameAssets.bottomGraph.lineStyle(0)
   gameAssets.bottomGraph.beginFill(settings.bottomGraphColor, 1)
   containers.graphContainer.addChild(gameAssets.bottomGraph)
@@ -273,8 +272,8 @@ function createGraph() {
   gameAssets.LineGraphInitialCurve.position.set(appWidth * settings.axisGapX, appHeight * settings.axisGapY)
 }
 
-function createNetworkStatus() {
-  return;
+function createNetworkStatus () {
+  return
   gameAssets.networkStatusText = new PIXI.Text('Network Status', new PIXI.TextStyle({
     fontFamily: fonts.proximaFont.fontFamily,
     fill: ['#FFFFFF'],
@@ -291,28 +290,28 @@ function createNetworkStatus() {
   containers.networkStatusContainer.addChild(gameAssets.networkSignal)
 }
 
-function createCenterText() {
-  const textValue = '1.0x';
-  const centerContainer = containers.centerTextContainer;
-  centerContainer.position.set(app.screen.width / 2, (app.screen.height / 2) * 0.90);
-  centerContainer.scale.set(1.2 * appAspectRatioX);
+function createCenterText () {
+  const textValue = '1.0x'
+  const centerContainer = containers.centerTextContainer
+  centerContainer.position.set(app.screen.width / 2, (app.screen.height / 2) * 0.90)
+  centerContainer.scale.set(1.2 * appAspectRatioX)
 
-  gameAssets.bg = new PIXI.Graphics();
-  centerContainer.addChild(gameAssets.bg);
+  gameAssets.bg = new PIXI.Graphics()
+  centerContainer.addChild(gameAssets.bg)
 
-  gameAssets.bg.beginFill(0x00355D);
-  gameAssets.bg.drawRoundedRect(0, 0, 500, 150, 25);
-  gameAssets.bg.endFill();
+  gameAssets.bg.beginFill(0x00355D)
+  gameAssets.bg.drawRoundedRect(0, 0, 500, 150, 25)
+  gameAssets.bg.endFill()
   gameAssets.bg.pivot.set(0.5)
   const gradientFilter = new ColorGradientFilter({
     type: ColorGradientFilter.RADIAL,
     stops: [
       { offset: 0.5, color: '#00355D', alpha: 1 },
-      { offset: 1.0, color: '#0D1A46', alpha: 1 },
+      { offset: 1.0, color: '#0D1A46', alpha: 1 }
     ],
-    alpha: 1.0,
-  });
-  gameAssets.bg.filters = [gradientFilter];
+    alpha: 1.0
+  })
+  gameAssets.bg.filters = [gradientFilter]
 
   gameAssets.centerBigText = new PIXI.Text(textValue, new PIXI.TextStyle({
     fill: ['#FFFFFF'],
@@ -320,17 +319,15 @@ function createCenterText() {
     fontWeight: 'bold',
     lineHeight: 48,
     align: 'center'
-  }));
-  gameAssets.centerBigText.anchor.set(0.5);
+  }))
+  gameAssets.centerBigText.anchor.set(0.5)
   gameAssets.centerBigText.position.set(gameAssets.bg.width / 2, gameAssets.bg.height / 2)
-  centerContainer.addChild(gameAssets.centerBigText);
+  centerContainer.addChild(gameAssets.centerBigText)
   centerContainer.position.set(app.screen.width / 2.9, app.screen.height / 2.5)
   centerContainer.scale.set(1.2 * appAspectRatioX)
 }
 
-
-
-function createCrashScreen() {
+function createCrashScreen () {
   gameAssets.crashBGShadow.lineStyle()
   gameAssets.crashBGShadow.beginFill(0x000000, 0.05)
   gameAssets.crashBGShadow.drawRoundedRect(app.screen.width / 2 - loaderWidth * 0.8 / 2, app.screen.height / 2 + loaderHeight * 0.9 + 10, loaderWidth * 0.8, loaderHeight * 0.9, 5)
@@ -355,7 +352,7 @@ function createCrashScreen() {
   containers.crashContainer.visible = false
 }
 
-function createCashoutScreen() {
+function createCashoutScreen () {
   gameAssets.cashoutBG.lineStyle()
   gameAssets.cashoutBG.beginFill(0x000000, 0.05)
   gameAssets.cashoutBG.drawRoundedRect(app.screen.width / 2 - loaderWidth * 1.1 / 2, app.screen.height / 2 + loaderHeight * 0.9 + 10, loaderWidth * 1.1, loaderHeight * 0.9, 5)

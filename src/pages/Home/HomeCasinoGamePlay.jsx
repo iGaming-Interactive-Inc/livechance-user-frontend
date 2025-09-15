@@ -124,6 +124,10 @@ const HomeCasinoGamePlay = () => {
     generateGameUrl(!isDemoMode)
   }
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
   return (
     <section className='custom-wrapper'>
       <div className='game-section blackjack-section mt-4'>
