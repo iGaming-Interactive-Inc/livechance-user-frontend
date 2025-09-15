@@ -12,7 +12,7 @@ const gameSlider = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 9,
+  slidesToShow: 8,
   slidesToScroll: 6,
   initialSlide: 0,
   prevArrow: <button type='button'><RightIcon /></button>,

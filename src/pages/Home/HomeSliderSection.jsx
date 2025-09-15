@@ -11,7 +11,7 @@ import { FireIcon, LeftIcon, RightIcon } from '../../icons'
 
 const gameSlider = {
   dots: false,
-  infinite: true,
+  infinite: false,
   speed: 500,
   slidesToShow: 6,
   slidesToScroll: 1,

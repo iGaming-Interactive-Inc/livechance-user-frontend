@@ -1,7 +1,6 @@
-import React from 'react'
 import { v4 as uuidv4 } from 'uuid'
+import { AllGamesIcon, BaccaratIcon, BlackJackIcon, FavoritesIcon, GameShowsIcon, RecentIcon, RouletteIcon, SlotIcon } from '../../icons'
 import './style.scss'
-import { AllGamesIcon, AtomicRouletteIcon, BaccaratIcon, BlackJackIcon, FavoritesIcon, GameShowsIcon, RecentIcon, RouletteIcon, SlotsIcon } from '../../icons'
 
 const searchBarOptions = [
   {
@@ -26,7 +25,7 @@ const searchBarOptions = [
     id: uuidv4(),
     value: 'slots',
     name: 'Slots',
-    icon: <SlotsIcon />
+    icon: <SlotIcon className='slot-icon' />
   },
   {
     id: uuidv4(),
@@ -51,13 +50,13 @@ const searchBarOptions = [
     value: 'gameShows',
     name: 'Game Shows',
     icon: <GameShowsIcon />
-  },
-  {
-    id: uuidv4(),
-    value: 'atomicRoulette',
-    name: 'Atomic Roulette',
-    icon: <AtomicRouletteIcon />
   }
+  // {
+  //   id: uuidv4(),
+  //   value: 'atomicRoulette',
+  //   name: 'Atomic Roulette',
+  //   icon: <AtomicRouletteIcon />
+  // }
 
 ]
 export const PopupFilter = ({ selectFilter, handleFilterSelection }) => {
