@@ -13,7 +13,7 @@ const gameSlider = {
   dots: false,
   infinite: true,
   speed: 500,
-  slidesToShow: 4,
+  slidesToShow: 6,
   slidesToScroll: 1,
   initialSlide: 0,
   variableWidth: true,
