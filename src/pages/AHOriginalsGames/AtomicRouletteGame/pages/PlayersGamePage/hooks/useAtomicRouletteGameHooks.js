@@ -73,7 +73,7 @@ const useAtomicRouletteGameHooks = () => {
   const hostId = getHostId()
   const meetingId = getLiveStreamingId()
 
-  const linkForUsers = `livechance.com/join-stream/${hostId}/${meetingId}`
+  const linkForUsers = `casino/game/atomic-roulette/join-stream/${hostId}/${meetingId}`
 
   const [betDetails, setBetDetails] = useAsyncState([])
   const [betDetailsMap, setBetDetailsMap] = useAsyncState(initialStateBetDetailsMap)

@@ -302,9 +302,9 @@ const StreamerGamePage = () => {
                     </label>
                     <div className='default-select'>
                       <CustomSelect
-                        value={currentDefaultBet?.label}
-                        options={DEFAULT_BETS_OPTIONS}
                         placeholder='Select Default Bet'
+                        options={DEFAULT_BETS_OPTIONS}
+                        value={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
                         defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
                         onChange={(e) => {
                           setCurrentDefaultBet(e)
@@ -320,10 +320,10 @@ const StreamerGamePage = () => {
                     </label>
                     <div className='default-select'>
                       <CustomSelect
-                        value={currentDefaultBetAmount?.label}
                         options={DEFAULT_BETS_AMOUNT_OPTIONS}
                         placeholder='Select Default Bet amount'
                         defaultIcon='true'
+                        value={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
                         defaultValue={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
                         onChange={(e) => {
                           setCurrentDefaultBetAmount(e)

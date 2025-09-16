@@ -265,7 +265,7 @@ const StartAStream = () => {
                       placeholder='Select'
                       defaultIcon='true'
                       className='w-100'
-                      value={defaultBetAmount?.label}
+                      value={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === defaultBetAmount?.label)}
                       defaultValue={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === defaultBetAmount?.label)}
                       onChange={(e) => {
                         setDefaultBetAmount(e)

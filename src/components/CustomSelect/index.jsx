@@ -2,9 +2,9 @@ import React, { useState, useRef, useEffect } from 'react'
 import './CustomSelect.scss'
 import { DownIcon, UpIcon } from '../../icons'
 
-const CustomSelect = ({ options, placeholder, onChange, icon, className }) => {
+const CustomSelect = ({ options, placeholder, value, onChange, icon, className, defaultValue }) => {
   const [isOpen, setIsOpen] = useState(false)
-  const [selectedOption, setSelectedOption] = useState(null)
+  const [selectedOption, setSelectedOption] = useState(defaultValue || null)
   const [isDropdownAbove, setIsDropdownAbove] = useState(false)
   const dropdownRef = useRef()
   const buttonRef = useRef()
@@ -61,6 +61,11 @@ const CustomSelect = ({ options, placeholder, onChange, icon, className }) => {
     return () => document.removeEventListener('click', handleClickOutside)
   }, [])
 
+  useEffect(() => {
+    if (value) {
+      setSelectedOption(value)
+    }
+  }, [value])
   return (
     <div className='custom-select w-100' ref={dropdownRef}>
       <button
