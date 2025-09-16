@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom'
 import Slider from 'react-slick'
 import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { getGameImages } from '../../redux-store/redux/thunk/gameSetting'
-import { ROUTE_PATHS } from '../../utils/constants'
+import { gameDefaultDetails } from '../../utils/constants'
 
 import { capitalize } from 'lodash'
 import { FireIcon, LeftIcon, RightIcon } from '../../icons'
@@ -59,39 +59,6 @@ const gameSlider = {
   ]
 }
 
-const gameDefaultDetails = [
-  {
-    nameUrl: '/assets/images/stock-images/blackjack-img.png',
-    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.BLACKJACK_GAME,
-    name: 'blackjack'
-  },
-  {
-    nameUrl: '/assets/images/stock-images/roulette-img.png',
-    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.ROULETTE,
-    name: 'roulette'
-  },
-  {
-    nameUrl: '/assets/images/stock-images/dice-img.png',
-    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.DICE_GAME,
-    name: 'dice'
-  },
-  {
-    nameUrl: '/assets/images/stock-images/crash-img.png',
-    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.CRASH_GAME,
-    name: 'crash'
-  }
-  // {
-  //   nameUrl: '/assets/images/stock-images/atomic-roulette.png',
-  //   altGameImgUrl: '/assets/images/stock-images/girl-2.png',
-  //   route: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
-  //   name: 'atomic_roulette'
-  // }
-]
-
 const HomeSilderSection = ({ allFilter = false }) => {
   const dispatch = useDispatch()
   const { allGameImages } = useSelector(state => state.gameSetting)
@@ -127,13 +94,13 @@ const HomeSilderSection = ({ allFilter = false }) => {
                     <div className='casino-img-wrap'>
                       <NavLink key={gameDetail.name} to={gameDetail.route} className='img-box'>
                         <ImageLazyLoad
-                          src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.altGameImgUrl}
+                          src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.nameUrl}
                           placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                           className='img-fluid'
                           alt='Img'
                         />
                         <div className='card-overlay'>
-                          <h4>{capitalize('play now')}</h4>
+                          {game?.enabled ? <h4>{capitalize('play now')}</h4> : <h4>{capitalize('coming soon')}</h4>}
                         </div>
                       </NavLink>
                     </div>
