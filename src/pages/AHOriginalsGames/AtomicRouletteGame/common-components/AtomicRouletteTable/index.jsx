@@ -68,6 +68,10 @@ const AtomicRouletteTable = ({
     ? '/assets/images/chips.svg'
     : '/assets/images/greenChips.svg'
 
+  const SelectedChipColor = currentSelectedCurrency === 2
+    ? 'green-active'
+    : 'blue-active'
+
   useEffect(() => {
     if (timeLeft === 26 && betLock) {
       shouldShowTimer.current = false
@@ -274,7 +278,7 @@ const AtomicRouletteTable = ({
                               <div className='chips-coin' style={{ '--chip-icon': `url(${chipIcon})` }}>
                                 {showChipsInFormat(betDetailsMap[item].chips)}
                               </div>
-                              )
+                            )
                         }
                       </div>
                     </button>)

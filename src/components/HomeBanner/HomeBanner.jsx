@@ -117,7 +117,7 @@ const HomeBanner = () => {
               <p>Atomic Roulette</p>
             </div>
             <div
-              className='item'
+              className='item cursor-pointer'
               onClick={() => {
                 if (isAuthenticated) history.push(ROUTE_PATHS.HOST_DEFAULT_SETTINGS_PAGE)
                 else history.push(ROUTE_PATHS.ATOMIC_ROULETTE_LANDING)

@@ -75,7 +75,7 @@ const CurrencyDropdown = (props) => {
               onClick={() => handleWalletChange(2)}
             >
               {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : 0.00}
-              <div className='icon-bg2'>
+              <div className='icon-bg'>
                 <ChipsIcon />
               </div>
             </li>

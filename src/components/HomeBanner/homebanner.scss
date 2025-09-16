@@ -125,7 +125,7 @@
             max-width: 280px;
 
             @media screen and (max-width: 768px) {
-                max-width: 250px;
+                max-width: 200px;
             }
         }
 
@@ -344,6 +344,10 @@
 
         h2 {
             font-size: 20px;
+
+            @media screen and (max-width: 575px) {
+                font-size: 1rem;
+            }
         }
 
         p:first-of-type {
@@ -354,6 +358,10 @@
             font-size: 12px;
             padding-bottom: 14px;
             max-width: 200px;
+
+            @media screen and (max-width: 575px) {
+                max-width: 160px;
+            }
         }
 
 
