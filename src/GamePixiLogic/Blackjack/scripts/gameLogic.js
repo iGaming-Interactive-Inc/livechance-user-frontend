@@ -534,22 +534,30 @@ function updateTotalOfCards (deck, text) {
   if (deck === 'player') {
     UI.gameAssets.totalDisplay.player.text.text = text
     if (text.length > 2) {
-      UI.gameAssets.totalDisplay.player.graphic.longerShape(UI.gameAssets.totalDisplay.player.text.text)
+      UI.gameAssets.totalDisplay.player.graphic.longerShape(UI.gameAssets.totalDisplay.player.text)
+    } else {
+      UI.gameAssets.totalDisplay.player.graphic.reset()
     }
   } else if (deck === 'dealer') {
     UI.gameAssets.totalDisplay.dealer.text.text = text
     if (text.length > 2) {
-      UI.gameAssets.totalDisplay.dealer.graphic.longerShape(UI.gameAssets.totalDisplay.dealer.text.text)
+      UI.gameAssets.totalDisplay.dealer.graphic.longerShape(UI.gameAssets.totalDisplay.dealer.text)
+    } else {
+      UI.gameAssets.totalDisplay.dealer.graphic.reset()
     }
   } else if (deck === 'splitLeft') {
     UI.gameAssets.totalDisplay.splittedPlayerL.text.text = text
     if (text.length > 2) {
-      UI.gameAssets.totalDisplay.splittedPlayerL.graphic.longerShape(UI.gameAssets.totalDisplay.splittedPlayerL.text.text)
+      UI.gameAssets.totalDisplay.splittedPlayerL.graphic.longerShape(UI.gameAssets.totalDisplay.splittedPlayerL.text)
+    } else {
+      UI.gameAssets.totalDisplay.splittedPlayerL.graphic.reset()
     }
   } else if (deck === 'splitRight') {
     UI.gameAssets.totalDisplay.splittedPlayerR.text.text = text
     if (text.length > 2) {
-      UI.gameAssets.totalDisplay.splittedPlayerR.graphic.longerShape(UI.gameAssets.totalDisplay.splittedPlayerR.text.text)
+      UI.gameAssets.totalDisplay.splittedPlayerR.graphic.longerShape(UI.gameAssets.totalDisplay.splittedPlayerR.text)
+    } else {
+      UI.gameAssets.totalDisplay.splittedPlayerR.graphic.reset()
     }
   }
 }
