@@ -1,14 +1,18 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { useHistory } from 'react-router-dom'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
 import { getLiveWins } from '../../redux-store/redux/thunk/Users/User'
 import useLiveWinsSocketNameSpace from '../../socket-resources/hooks/useLiveWinsSocketNameSpace'
 import { mergeLiveWinsArrayObjectsToOne } from '../../utils/common-functions'
+import { gameDefaultDetails } from '../../utils/constants'
 import './livewins.scss'
 
 const LiveWins = () => {
+  const history = useHistory()
+
   const dispatch = useDispatch()
   const { liveWins } = useSelector((state) => state.user)
 
@@ -90,13 +94,15 @@ const LiveWins = () => {
         {wins.map((win) => (
           <div key={win.id} className='win-content-section'>
             <img
-              src={win.img}
+              src={gameDefaultDetails.find(game => game.id === win.gameId)?.nameUrl || win.img}
               alt='Win'
               className='win-img'
+              onClick={() => history.push({ pathname: gameDefaultDetails.find(game => game.id === win.gameId)?.route })}
             />
             <p className='win-amount'>{win.amount}</p>
           </div>
-        ))}
+        )
+        )}
       </Slider>
     </div>
   )
