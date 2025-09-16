@@ -181,13 +181,49 @@ function createBG () {
   }
 }
 
+function createGraphicGlass () {
+  const glass = new PIXI.Graphics()
+  glass.lineStyle(1, 0x00e0ea, 1)
+  glass.beginFill(0x0D1A46, 1)
+  glass.drawCircle(0, 0, 10)
+  glass.endFill()
+
+  glass.longerShape = function (textElement) {
+    console.warn(textElement)
+    const textWidth = textElement.width * textElement.scale.x
+    const textHeight = textElement.height * textElement.scale.y
+    const minWidth = 80 * appAspectRatioX
+    const padding = 20
+    const width = Math.max(textWidth + padding * 2, minWidth)
+    const height = textHeight + padding
+    const cornerRadius = 15
+    glass.clear()
+    glass.lineStyle(2, 0x00e0ea, 1)
+    glass.beginFill(0x0D1A46, 0.9)
+    glass.drawRoundedRect(-width / 2, -height / 2, width, height, cornerRadius)
+    glass.endFill()
+  }
+  glass.reset = function () {
+    console.warn('skjdlfffffffffffffffff')
+    glass.clear()
+    glass.lineStyle(1, 0x00e0ea, 1)
+    glass.beginFill(0x0D1A46, 1)
+    glass.drawCircle(0, 0, 10)
+    glass.endFill()
+  }
+
+  return glass
+}
+
 function createTotalIndex () {
   //= ============Player======================================
-  gameAssets.totalDisplay.player.graphic.clear()
-  gameAssets.totalDisplay.player.graphic.lineStyle(1, 0x00e0ea, 1)
-  gameAssets.totalDisplay.player.graphic.beginFill(0x0D1A46, 1)
-  gameAssets.totalDisplay.player.graphic.drawCircle(0, 0, 10)
-  gameAssets.totalDisplay.player.graphic.endFill()
+  // gameAssets.totalDisplay.player.graphic.clear();
+  // gameAssets.totalDisplay.player.graphic.lineStyle(1, 0x00e0ea, 1);
+  // gameAssets.totalDisplay.player.graphic.beginFill(0x0D1A46, 1);
+  // gameAssets.totalDisplay.player.graphic.drawCircle(0, 0, 10);
+  // gameAssets.totalDisplay.player.graphic.endFill();
+
+  gameAssets.totalDisplay.player.graphic = createGraphicGlass()
   containers.HUDContainer.addChild(gameAssets.totalDisplay.player.graphic)
   gameAssets.totalDisplay.player.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.player.graphic.position.set(appWidth / 2, appHeight / 2)
@@ -205,11 +241,12 @@ function createTotalIndex () {
   gameAssets.totalDisplay.player.graphic.visible = false
 
   //= ===========dealer=============================
-  gameAssets.totalDisplay.dealer.graphic.clear()
-  gameAssets.totalDisplay.dealer.graphic.lineStyle(1, 0x00e0ea, 1)
-  gameAssets.totalDisplay.dealer.graphic.beginFill(0x0D1A46, 1)
-  gameAssets.totalDisplay.dealer.graphic.drawCircle(0, 0, 10)
-  gameAssets.totalDisplay.dealer.graphic.endFill()
+  // gameAssets.totalDisplay.dealer.graphic.clear();
+  // gameAssets.totalDisplay.dealer.graphic.lineStyle(1, 0x00e0ea, 1);
+  // gameAssets.totalDisplay.dealer.graphic.beginFill(0x0D1A46, 1);
+  // gameAssets.totalDisplay.dealer.graphic.drawCircle(0, 0, 10);
+  // gameAssets.totalDisplay.dealer.graphic.endFill();
+  gameAssets.totalDisplay.dealer.graphic = createGraphicGlass()
   containers.HUDContainer.addChild(gameAssets.totalDisplay.dealer.graphic)
   gameAssets.totalDisplay.dealer.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.dealer.graphic.position.set(appWidth / 2, 0)
@@ -228,11 +265,12 @@ function createTotalIndex () {
   gameAssets.totalDisplay.dealer.graphic.visible = false
 
   //= ===Splitted Player L==============================================
-  gameAssets.totalDisplay.splittedPlayerL.graphic.clear()
-  gameAssets.totalDisplay.splittedPlayerL.graphic.lineStyle(1, 0x00e0ea, 1)
-  gameAssets.totalDisplay.splittedPlayerL.graphic.beginFill(0x0D1A46, 1)
-  gameAssets.totalDisplay.splittedPlayerL.graphic.drawCircle(0, 0, 10)
-  gameAssets.totalDisplay.splittedPlayerL.graphic.endFill()
+  // gameAssets.totalDisplay.splittedPlayerL.graphic.clear();
+  // gameAssets.totalDisplay.splittedPlayerL.graphic.lineStyle(1, 0x00e0ea, 1);
+  // gameAssets.totalDisplay.splittedPlayerL.graphic.beginFill(0x0D1A46, 1);
+  // gameAssets.totalDisplay.splittedPlayerL.graphic.drawCircle(0, 0, 10);
+  // gameAssets.totalDisplay.splittedPlayerL.graphic.endFill();
+  gameAssets.totalDisplay.splittedPlayerL.graphic = createGraphicGlass()
   containers.HUDContainer.addChild(gameAssets.totalDisplay.splittedPlayerL.graphic)
   gameAssets.totalDisplay.splittedPlayerL.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.splittedPlayerL.graphic.position.set(appWidth / 2, appHeight / 2)
@@ -250,11 +288,12 @@ function createTotalIndex () {
   gameAssets.totalDisplay.splittedPlayerL.graphic.visible = false
 
   //= ==========Splitted Player R ================================================
-  gameAssets.totalDisplay.splittedPlayerR.graphic.clear()
-  gameAssets.totalDisplay.splittedPlayerR.graphic.lineStyle(1, 0x00e0ea, 1)
-  gameAssets.totalDisplay.splittedPlayerR.graphic.beginFill(0x0D1A46, 1)
-  gameAssets.totalDisplay.splittedPlayerR.graphic.drawCircle(0, 0, 10)
-  gameAssets.totalDisplay.splittedPlayerR.graphic.endFill()
+  // gameAssets.totalDisplay.splittedPlayerR.graphic.clear();
+  // gameAssets.totalDisplay.splittedPlayerR.graphic.lineStyle(1, 0x00e0ea, 1);
+  // gameAssets.totalDisplay.splittedPlayerR.graphic.beginFill(0x0D1A46, 1);
+  // gameAssets.totalDisplay.splittedPlayerR.graphic.drawCircle(0, 0, 10);
+  // gameAssets.totalDisplay.splittedPlayerR.graphic.endFill();
+  gameAssets.totalDisplay.splittedPlayerR.graphic = createGraphicGlass()
   containers.HUDContainer.addChild(gameAssets.totalDisplay.splittedPlayerR.graphic)
   gameAssets.totalDisplay.splittedPlayerR.graphic.scale.set(appAspectRatioX * 3)
   gameAssets.totalDisplay.splittedPlayerR.graphic.position.set(appWidth / 2, appHeight / 2)

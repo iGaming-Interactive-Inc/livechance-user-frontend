@@ -533,12 +533,24 @@ function onCardClick (s) {
 function updateTotalOfCards (deck, text) {
   if (deck === 'player') {
     UI.gameAssets.totalDisplay.player.text.text = text
+    if (text.length > 2) {
+      UI.gameAssets.totalDisplay.player.graphic.longerShape(UI.gameAssets.totalDisplay.player.text.text)
+    }
   } else if (deck === 'dealer') {
     UI.gameAssets.totalDisplay.dealer.text.text = text
+    if (text.length > 2) {
+      UI.gameAssets.totalDisplay.dealer.graphic.longerShape(UI.gameAssets.totalDisplay.dealer.text.text)
+    }
   } else if (deck === 'splitLeft') {
     UI.gameAssets.totalDisplay.splittedPlayerL.text.text = text
+    if (text.length > 2) {
+      UI.gameAssets.totalDisplay.splittedPlayerL.graphic.longerShape(UI.gameAssets.totalDisplay.splittedPlayerL.text.text)
+    }
   } else if (deck === 'splitRight') {
     UI.gameAssets.totalDisplay.splittedPlayerR.text.text = text
+    if (text.length > 2) {
+      UI.gameAssets.totalDisplay.splittedPlayerR.graphic.longerShape(UI.gameAssets.totalDisplay.splittedPlayerR.text.text)
+    }
   }
 }
 
