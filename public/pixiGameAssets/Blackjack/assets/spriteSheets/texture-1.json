@@ -1,7 +1,7 @@
 {
   "frames": [
     {
-      "filename": "5.png",
+      "filename": "50.png",
       "frame": {
         "x": 0,
         "y": 0,
@@ -26,7 +26,7 @@
       }
     },
     {
-      "filename": "50.png",
+      "filename": "51.png",
       "frame": {
         "x": 112,
         "y": 0,
@@ -51,7 +51,7 @@
       }
     },
     {
-      "filename": "51.png",
+      "filename": "52.png",
       "frame": {
         "x": 224,
         "y": 0,
@@ -76,7 +76,7 @@
       }
     },
     {
-      "filename": "52.png",
+      "filename": "6.png",
       "frame": {
         "x": 336,
         "y": 0,
@@ -101,7 +101,7 @@
       }
     },
     {
-      "filename": "6.png",
+      "filename": "7.png",
       "frame": {
         "x": 448,
         "y": 0,
@@ -126,7 +126,7 @@
       }
     },
     {
-      "filename": "7.png",
+      "filename": "8.png",
       "frame": {
         "x": 560,
         "y": 0,
@@ -151,34 +151,9 @@
       }
     },
     {
-      "filename": "8.png",
-      "frame": {
-        "x": 672,
-        "y": 0,
-        "w": 112,
-        "h": 174.5
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 0.5,
-        "y": 0,
-        "w": 112,
-        "h": 174.5
-      },
-      "sourceSize": {
-        "w": 113.5,
-        "h": 174.5
-      },
-      "pivot": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    {
       "filename": "9.png",
       "frame": {
-        "x": 784,
+        "x": 672,
         "y": 0,
         "w": 112,
         "h": 174.5
@@ -207,7 +182,7 @@
     "image": "texture-1.png",
     "format": "RGBA8888",
     "size": {
-      "w": 896,
+      "w": 784,
       "h": 175
     },
     "scale": 0.5
