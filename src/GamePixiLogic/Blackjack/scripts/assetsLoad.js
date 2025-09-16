@@ -24,7 +24,7 @@ export function startLoadingAssets (setIsGameAssetLoaded, setIsGameUILoaded) {
 
 async function loadAssets () {
   PIXI.Assets.addBundle('Images', {
-    completeAssets: path.spriteSheetsPath + 'texture-0.json',
+    completeAssets: path.spriteSheetsPath + 'cards.json',
     myriadpro: '/pixiGameAssets/Blackjack/assets/fonts/MyriadPro-Regular.otf',
     textBg: '/pixiGameAssets/Blackjack/assets/images/textBg.png',
     card_cover: '/pixiGameAssets/Blackjack/assets/images/card_cover.png',
