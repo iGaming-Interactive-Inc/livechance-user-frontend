@@ -54,7 +54,7 @@ const RoundHistoryModal = ({ roundDetails, crashGameRoundDetailsLoading }) => {
                                       </tr>
                                     )
                                   })
-                                : <tr><td colSpan='7' className='text-center'> {(crashGameRoundDetailsLoading) ? <img alt='' src='/Loader.gif' width='50' height='50' className='loader-effect' /> : t('roundHistory.messages.noBetHistory')} </td></tr>
+                                : <tr><td colSpan='7' className='text-center'> {(crashGameRoundDetailsLoading) ? <img alt='' src='/loader_1.gif' width='80' height='80' className='loader-effect' /> : t('roundHistory.messages.noBetHistory')} </td></tr>
                             }
                           </tbody>
                         </table>

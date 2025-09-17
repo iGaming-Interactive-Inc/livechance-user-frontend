@@ -1,5 +1,5 @@
 body.landing-wrap-styles {
-  background: url('../../../public/assets//landingPage/banner-image-bg.png') var(--mainColor) !important;
+  background:  var(--mainColor) !important;
   background-repeat: no-repeat;
   background-size: cover !important;
   .email-landing-img {
@@ -81,7 +81,7 @@ body.landing-wrap-styles {
   }
   // .landing-banner-girl-col {
   //   @media screen {
-      
+
   //   }
   // }
   .start-landing-container {

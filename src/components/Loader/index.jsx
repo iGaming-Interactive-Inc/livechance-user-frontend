@@ -19,28 +19,31 @@ const Loader = ({ component }) => {
 
     default:
       return (
-        // <div className='d-flex justify-content-center spinner-border show-loader' role='status' />
-        <div className='loader-wrap'>
-          <div className='loader'>
-            <div className='spin-blend' />
-            <div className='spin-blend' />
-            <div className='spin-blend' />
-            <div className='spin-blend' />
-            <div className='spin-blend' />
-          </div>
-          <div className='loading-text'>
-            <div className='letter'>L</div>
-            <div className='letter'>o</div>
-            <div className='letter'>a</div>
-            <div className='letter'>d</div>
-            <div className='letter'>i</div>
-            <div className='letter'>n</div>
-            <div className='letter'>g</div>
-            <div className='letter'>.</div>
-            <div className='letter'>.</div>
-            <div className='letter'>.</div>
-          </div>
+        <div className='vh-100 vw-100 d-flex justify-content-center align-items-center py-2'>
+          <img alt='' src='/loader_1.gif' width='150' height='150' className='loader-effect' />
         </div>
+      // <div className='d-flex justify-content-center spinner-border show-loader' role='status' />
+      // <div className='loader-wrap'>
+      //   <div className='loader'>
+      //     <div className='spin-blend' />
+      //     <div className='spin-blend' />
+      //     <div className='spin-blend' />
+      //     <div className='spin-blend' />
+      //     <div className='spin-blend' />
+      //   </div>
+      //   <div className='loading-text'>
+      //     <div className='letter'>L</div>
+      //     <div className='letter'>o</div>
+      //     <div className='letter'>a</div>
+      //     <div className='letter'>d</div>
+      //     <div className='letter'>i</div>
+      //     <div className='letter'>n</div>
+      //     <div className='letter'>g</div>
+      //     <div className='letter'>.</div>
+      //     <div className='letter'>.</div>
+      //     <div className='letter'>.</div>
+      //   </div>
+      // </div>
       )
   }
 }
