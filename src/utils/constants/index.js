@@ -337,6 +337,7 @@ export const gameDefaultDetails = [
   {
     id: '1',
     nameUrl: '/assets/images/banner/CrashGame.png',
+    gameSquareIcon: '/assets/images/banner/CrashGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.CRASH_GAME,
     name: 'crash',
@@ -346,6 +347,7 @@ export const gameDefaultDetails = [
   {
     id: '2',
     nameUrl: '/assets/images/banner/DiceGame.png',
+    gameSquareIcon: '/assets/images/banner/DiceGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.DICE_GAME,
     name: 'dice',
@@ -355,6 +357,7 @@ export const gameDefaultDetails = [
   {
     id: '3',
     nameUrl: '/assets/images/banner/BlackjackGame.png',
+    gameSquareIcon: '/assets/images/banner/BlackjackGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.BLACKJACK_GAME,
     name: 'blackjack',
@@ -364,6 +367,7 @@ export const gameDefaultDetails = [
   {
     id: '4',
     nameUrl: '/assets/images/banner/RouletteGame.png',
+    gameSquareIcon: '/assets/images/banner/RouletteGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.ROULETTE,
     name: 'roulette',
@@ -373,6 +377,7 @@ export const gameDefaultDetails = [
   {
     id: '5',
     nameUrl: '/assets/images/banner/AtomicRouletteGame.png',
+    gameSquareIcon: '/assets/images/banner/AtomicRouletteSquare.jpg',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
     name: 'atomic_roulette',
@@ -382,6 +387,7 @@ export const gameDefaultDetails = [
   {
     id: '6',
     nameUrl: '/assets/images/banner/KenoGame.png',
+    gameSquareIcon: '/assets/images/banner/KenoGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.COMING_SOON,
     name: 'keno',
@@ -390,6 +396,7 @@ export const gameDefaultDetails = [
   {
     id: '7',
     nameUrl: '/assets/images/banner/LimboGame.png',
+    gameSquareIcon: '/assets/images/banner/LimboGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.COMING_SOON,
     name: 'limbo',
@@ -398,6 +405,7 @@ export const gameDefaultDetails = [
   {
     id: '8',
     nameUrl: '/assets/images/banner/MinesGame.png',
+    gameSquareIcon: '/assets/images/banner/MinesGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.COMING_SOON,
     name: 'mines',
@@ -406,6 +414,7 @@ export const gameDefaultDetails = [
   {
     id: '9',
     nameUrl: '/assets/images/banner/PokerGame.png',
+    gameSquareIcon: '/assets/images/banner/PokerGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.COMING_SOON,
     name: 'poker',
@@ -414,6 +423,7 @@ export const gameDefaultDetails = [
   {
     id: '10',
     nameUrl: '/assets/images/banner/DiamondsGame.png',
+    gameSquareIcon: '/assets/images/banner/DiamondsGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.COMING_SOON,
     name: 'diamond',

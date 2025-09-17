@@ -94,7 +94,7 @@ const LiveWins = () => {
         {wins.map((win) => (
           <div key={win.id} className='win-content-section'>
             <img
-              src={gameDefaultDetails.find(game => game.id === win.gameId)?.nameUrl || win.img}
+              src={gameDefaultDetails.find(game => game.id === win.gameId)?.gameSquareIcon || win.img}
               alt='Win'
               className='win-img'
               onClick={() => history.push({ pathname: gameDefaultDetails.find(game => game.id === win.gameId)?.route })}
