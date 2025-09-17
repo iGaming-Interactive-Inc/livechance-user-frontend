@@ -92,17 +92,33 @@ const HomeSilderSection = ({ allFilter = false }) => {
                   <div key={game?.id} className='theme-card-wrap'>
                     <div className='theme-card'>
                       <div className='casino-img-wrap'>
-                        <NavLink key={gameDetail.name} to={gameDetail.route} className='img-box'>
-                          <ImageLazyLoad
-                            src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.nameUrl}
-                            placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                            className='img-fluid'
-                            alt='Img'
-                          />
-                          <div className='card-overlay'>
-                            {game?.enabled ? <h4>{capitalize('play now')}</h4> : <h4>{capitalize('coming soon')}</h4>}
-                          </div>
-                        </NavLink>
+                        {!gameDetail?.comingSoon
+                          ? (
+                            <NavLink key={gameDetail.name} to={gameDetail.route} className='img-box'>
+                              <ImageLazyLoad
+                                src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.nameUrl}
+                                placeholderImg='/assets/images/stock-images/livechance-fallback.png'
+                                className='img-fluid'
+                                alt='Img'
+                              />
+                              <div className='card-overlay'>
+                                <h4>{capitalize('play now')}</h4>
+                              </div>
+                            </NavLink>
+                            )
+                          : (
+                            <div className='img-box'>
+                              <ImageLazyLoad
+                                src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.nameUrl}
+                                placeholderImg='/assets/images/stock-images/livechance-fallback.png'
+                                className='img-fluid'
+                                alt='Img'
+                              />
+                              <div className='card-overlay coming-soon'>
+                                <h4>{capitalize('coming soon')}</h4>
+                              </div>
+                            </div>
+                            )}
                       </div>
                     </div>
                   </div>
