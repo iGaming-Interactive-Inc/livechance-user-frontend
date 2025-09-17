@@ -39,6 +39,14 @@ export const getRoomId = () => {
   return null
 }
 
+export const getHostStreamId = () => {
+  const pathParts = window.location.pathname.split('/')
+  if (pathParts) {
+    return pathParts[6]
+  }
+  return null
+}
+
 export const checkRouletteNumberColor = (number) => {
   if (RED_NUMBERS.includes(number)) {
     return 'red'

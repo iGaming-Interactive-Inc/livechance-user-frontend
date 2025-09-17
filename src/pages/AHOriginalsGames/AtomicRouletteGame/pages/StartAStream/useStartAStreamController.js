@@ -35,7 +35,7 @@ const useStartAStreamController = () => {
   const [lobbyPassword, setLobbyPassword] = useState('')
   const [defaultBet, setDefaultBet] = useState('')
   const [defaultBetAmount, setDefaultBetAmount] = useState('')
-  const [defaultEntryFees, setDefaultEntryFees] = useState('')
+  const [defaultEntryFees, setDefaultEntryFees] = useState({ id: 1, value: '0', label: 'Free' })
 
   const [micOn, setMicOn] = useState(true)
   const [cameraOn, setCameraOn] = useState(true)

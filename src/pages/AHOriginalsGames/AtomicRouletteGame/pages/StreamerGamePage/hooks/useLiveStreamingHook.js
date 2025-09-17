@@ -9,7 +9,7 @@ import { getZegoCloudToken } from '../../../../../../utils/common-services/cooki
 import { useToast } from '../../../../../../components/CustomAddToast'
 import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteGame.slice'
 import { hostStopPublishStream } from '../../../redux/thunk/atomicRouletteGame'
-import { getRoomId } from '../../../utils/common-functions'
+import { getHostStreamId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
 const useLiveStreamingHook = () => {
@@ -27,7 +27,7 @@ const useLiveStreamingHook = () => {
 
   const userID = user?.id
   const userName = user?.userName
-  const roomID = getRoomId()
+  const roomID = getHostStreamId()
   // const isMuted = getIsMuted()
   // const isHideVideo = getIsHideVideo()
   const streamData = getDefaultBetDetailsForStreamer()
@@ -44,6 +44,7 @@ const useLiveStreamingHook = () => {
   const [publishedStream, setPublishedStream] = useState(null)
 
   // const [numberOfUsers, setNumberOfUsers] = useState(0)
+  // console.log('✌️numberOfUsers --->', numberOfUsers)
 
   const enumDevices = async () => {
     const deviceInfo = await zg.enumDevices()
