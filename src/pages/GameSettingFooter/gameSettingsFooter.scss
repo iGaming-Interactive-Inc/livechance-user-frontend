@@ -3,7 +3,7 @@
     margin-top: 0.5rem;
     border-radius: 10px;
     padding: 10px 8px;
-    .doce-footer-logo {
+    .dice-footer-logo {
       max-width: 150px;
     }
     .dice-setting-list{
@@ -80,7 +80,7 @@
       border-radius: 50em;
       outline: none;
       -webkit-transition: .2s;
-      transition: opacity .2s;    
+      transition: opacity .2s;
       &::-webkit-slider-thumb {
         -webkit-appearance: none;
         appearance: none;
@@ -90,7 +90,7 @@
         background: var(--darkBlue);
         cursor: pointer;
       }
-      
+
       &::-moz-range-thumb {
         width: 16px;
         height: 16px;

@@ -1101,8 +1101,8 @@ const RouletteGame = (props) => {
                   {isCurrentGameFav ? <StarFillIcon /> : <StarIcon />}
                 </button>
               </div>
-              <div className='logo-box'>
-                <img src='/assets/images/logo/logo.svg' className='img-fluid d-none d-md-block mx-auto' alt='Brand Logo' />
+              <div className='col text-center d-none d-md-flex justify-content-center align-items-center'>
+                <img src='/assets/images/logo/logo.svg' className='img-fluid dice-footer-logo' alt='Brand Logo' />
               </div>
               <div className='btn-box'>
                 <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.fairness')}</button>
