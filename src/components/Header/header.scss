@@ -182,6 +182,12 @@ header {
           background-color: #34C77940;
           border-color: #00E0EA40;
         }
+
+        &.activeIndex-1 {
+          background-color: rgba(0, 183, 196, 0.25);
+          border-color: #00E0EA40;
+        }
+         
       }
     }
 

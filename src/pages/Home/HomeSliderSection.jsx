@@ -11,7 +11,7 @@ import { FireIcon, LeftIcon, RightIcon } from '../../icons'
 
 const gameSlider = {
   dots: false,
-  infinite: false,
+  // infinite: false,
   speed: 500,
   slidesToShow: 6,
   slidesToScroll: 1,
@@ -44,16 +44,18 @@ const gameSlider = {
     {
       breakpoint: 767,
       settings: {
-        slidesToShow: 2,
-        slidesToScroll: 2
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        rows: 2,
       }
     },
 
     {
       breakpoint: 575,
       settings: {
-        slidesToShow: 2,
-        slidesToScroll: 2
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        rows: 2,
       }
     }
   ]
@@ -105,7 +107,7 @@ const HomeSilderSection = ({ allFilter = false }) => {
                                 <h4>{capitalize('play now')}</h4>
                               </div>
                             </NavLink>
-                            )
+                          )
                           : (
                             <div className='img-box'>
                               <ImageLazyLoad
@@ -118,7 +120,7 @@ const HomeSilderSection = ({ allFilter = false }) => {
                                 <h4>{capitalize('coming soon')}</h4>
                               </div>
                             </div>
-                            )}
+                          )}
                       </div>
                     </div>
                   </div>

@@ -71,7 +71,7 @@ const CurrencyDropdown = (props) => {
         <div className='wallet-section d-flex gap-2 align-items-center'>
           <ul className=' list-unstyled d-flex m-0 p-0'>
             <li
-              className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex' : ''}`}
+              className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex-1' : ''}`}
               onClick={() => handleWalletChange(2)}
             >
               {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : 0.00}

@@ -306,7 +306,7 @@ body .container.wrapper {
   max-width: 1300px;
 }
 
-@media screen and (max-width: 767px) {
+/* @media screen and (max-width: 767px) {
 
   .dozen-bet,
   .odd-even-bet,
@@ -317,7 +317,7 @@ body .container.wrapper {
   .selected-row-3 {
     box-shadow: 0 0 0.1rem 0.021rem var(--optionalColor2);
   }
-}
+} */
 
 /* INFO: Hover styles for dozen bets */
 .roulette-board:hover .dozenBet.dozenBet-1:hover,

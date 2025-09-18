@@ -50,6 +50,10 @@ const HostBet = ({
   const chipIcon = currentSelectedCurrency === 2
     ? '/assets/images/chips.svg'
     : '/assets/images/greenChips.svg'
+
+  const SelectedChipColor = currentSelectedCurrency === 2
+    ? 'blue-active'
+    : 'green-active'
   return (
     <>
       <section className='my-lg-3 mt-0 mb-3 bet-section-parent'>
@@ -72,7 +76,7 @@ const HostBet = ({
               {ChipAmount.slice(0, 5).map((chip, index) => (
                 <li
                   key={index}
-                  className={`d-flex justify-content-center align-items-center ${selectedChip === chip ? 'active' : ''}`}
+                  className={`d-flex justify-content-center align-items-center ${selectedChip === chip ? 'active' : ''} ${SelectedChipColor}`}
                   onClick={handleChipSelected}
                   style={{ '--chip-icon': `url(${chipIcon})` }}
                 >

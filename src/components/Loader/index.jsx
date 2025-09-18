@@ -20,7 +20,7 @@ const Loader = ({ component }) => {
     default:
       return (
         <div className='vh-100 vw-100 d-flex justify-content-center align-items-center py-2'>
-          <img alt='' src='/loader_1.gif' width='150' height='150' className='loader-effect' />
+          <img alt='' src='/loader_1.gif' className='loader-effect' />
         </div>
       // <div className='d-flex justify-content-center spinner-border show-loader' role='status' />
       // <div className='loader-wrap'>

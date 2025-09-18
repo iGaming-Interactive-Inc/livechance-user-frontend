@@ -127,18 +127,19 @@
         // background-color: burlywood;
         border-radius: 50em;
         color: #230e2f;
-        font-size: 10px;
+        font-size: 1rem;        
+        text-shadow: 1px 0px 0px #B0FED3;
         letter-spacing: -0.03rem;
         font-weight: 600;
         // background-color: #0a174b;
         background-repeat: no-repeat;
         background-size: contain;
         /* box-shadow: rgb(101 61 2) 0px 0.2em 0px 0px; */
-        min-width: 2rem;
-        max-width: 2rem;
-        width: 2rem;
-        height: 2rem;
-        line-height: 2rem;
+        min-width: 2.5rem;
+        max-width: 2.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        line-height: 2.5rem;
         overflow: hidden;
         background-image: var(--chip-icon);
 
