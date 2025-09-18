@@ -10,6 +10,7 @@ const players = Array(12).fill({
 
 const LobbyWin = () => {
   const [activeTab, setActiveTab] = useState('Wins')
+  const [selectedCurrency, setSelectedCurrency] = useState('Chips')
 
   return (
     <>
@@ -22,12 +23,12 @@ const LobbyWin = () => {
 
           <div className='currency-tab'>
             <ul className='d-flex justify-content-center list-unstyled'>
-              <li className='active'>
+              <li className={`currency-item ${selectedCurrency === 'Chips' ? 'active' : ''}`} onClick={() => setSelectedCurrency('Chips')}>
                 <span className='icon-bg'>
                   <ChipsIcon />
                 </span>
               </li>
-              <li>
+              <li className={`currency-item ${selectedCurrency === 'Notes' ? 'active' : ''}`} onClick={() => setSelectedCurrency('Notes')}>
                 <span className='icon-bg2'>
                   <NoteIcon />
                 </span>

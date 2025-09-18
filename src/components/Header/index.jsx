@@ -295,7 +295,7 @@ const Header = (props) => {
                           </NavLink>
                         </li>
                         <li>
-                          <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
+                          <NavLink to='#' onClick={handleShowNotification} className='dropdown-item'>
                             <BellSolidIcon />
                             <span className='text'>Notification<span className='notification-number'>(2 New)</span></span>
                           </NavLink>
