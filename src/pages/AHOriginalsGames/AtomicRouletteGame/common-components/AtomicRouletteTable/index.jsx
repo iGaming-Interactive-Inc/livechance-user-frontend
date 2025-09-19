@@ -273,10 +273,11 @@ const AtomicRouletteTable = ({
                             : (
                               <div
                                 className='chips-coin'
-                                style={{ '--chip-icon': `url(${chipIcon})` }}>
+                                style={{ '--chip-icon': `url(${chipIcon})` }}
+                              >
                                 {showChipsInFormat(betDetailsMap[item].chips)}
                               </div>
-                            )
+                              )
                         }
                       </div>
                     </button>)

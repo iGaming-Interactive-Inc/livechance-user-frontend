@@ -93,6 +93,7 @@ const StreamerGamePage = () => {
   }, [timeLeft])
 
   const [activeTab, setActiveTab] = useState('Wins')
+  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState('Chips')
 
   return (
     <section className='bg-color'>
@@ -188,12 +189,18 @@ const StreamerGamePage = () => {
 
                 <div className='currency-tab'>
                   <ul className='d-flex justify-content-center list-unstyled'>
-                    <li className='active'>
+                    <li
+                      className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
+                      onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
+                    >
                       <span className='icon-bg'>
                         <ChipsIcon />
                       </span>
                     </li>
-                    <li>
+                    <li
+                      className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
+                      onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
+                    >
                       <span className='icon-bg2'>
                         <NoteIcon />
                       </span>
