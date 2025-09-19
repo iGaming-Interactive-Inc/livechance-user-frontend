@@ -17,15 +17,25 @@
   display: none;
 }
 
+.theme-card-wrap{
+  height: 100%;
+  .theme-card{
+    height: 100%;
+    .casino-img-wrap {
+      height: 100%;
+    }
+  }
+}
+
 .global-casino-section {
   padding-bottom: 1.5rem;
 
   .card-group {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
-    column-gap: 12px;
-    height: 500px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    // column-gap: 12px;
     overflow: auto;
+    min-height: 1000px;
 
     &::-webkit-scrollbar-thumb {
       background: var(--secondaryButtonColor);
