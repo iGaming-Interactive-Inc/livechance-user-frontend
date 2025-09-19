@@ -16,11 +16,10 @@ import soundManagerHook, { playWinSound, stopStartBetSound } from '../../../game
 import { setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound } from '../../../redux/slices/atomicRouletteGame.slice'
 import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
-import { getLiveStreamingId, getRoomId } from '../../../utils/common-functions'
+import { getLiveStreamingId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, setDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
 const useAtomicRouletteHooks = () => {
-  const roomID = getRoomId()
   const dispatch = useDispatch()
   const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
@@ -172,7 +171,8 @@ const useAtomicRouletteHooks = () => {
             betDetails: newBetDetail || betDetails,
             clientSeed,
             currencyId: selectedWallet?.currency?.id,
-            meetingId: roomID
+            meetingId: meetingId
+
           }
           const isAutoBet = false
           try {

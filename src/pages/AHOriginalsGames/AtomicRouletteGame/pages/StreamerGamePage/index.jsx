@@ -92,8 +92,34 @@ const StreamerGamePage = () => {
     }
   }, [timeLeft])
 
+  const userName = user?.userName
   const [activeTab, setActiveTab] = useState('Wins')
   const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState('Chips')
+
+  // Get filtered data depending on tab
+  const getFilteredData = () => {
+    if (activeTab === 'Me') {
+      return atomicRouletteTopWins?.rows?.filter(
+        bet =>
+          bet?.user?.userName === userName &&
+          Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
+      )
+    }
+
+    if (activeTab === 'Wins') {
+      return atomicRouletteTopWins?.rows?.filter(
+        bet => Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
+      )
+    }
+
+    if (activeTab === 'Totals') {
+      return atomicRouletteTopWins?.totalsRows || []
+    }
+
+    return []
+  }
+
+  const filteredData = getFilteredData()
 
   return (
     <section className='bg-color'>
@@ -221,14 +247,16 @@ const StreamerGamePage = () => {
                 ))}
               </div>
               <ul className=' list-unstyled p-0 mb-4'>
-                {atomicRouletteTopWins?.rows && atomicRouletteTopWins?.rows?.map((bet) => (
+                {filteredData?.length && filteredData?.map((bet) => (
                   <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
                     <span>
                       {bet?.user?.userName}
                     </span>
                     <span>
                       <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-3' />
-                      {bet?.winningAmount ? bet?.winningAmount : 0}
+                      {activeTab === 'Totals'
+                        ? bet?.user?.totalWinningAmount || 0
+                        : bet?.winningAmount || 'No Wins Yet'}
                     </span>
                   </li>
                 ))}
