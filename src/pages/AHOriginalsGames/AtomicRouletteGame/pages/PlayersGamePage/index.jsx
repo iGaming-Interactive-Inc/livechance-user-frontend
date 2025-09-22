@@ -235,7 +235,7 @@ const PlayersGamePage = (props) => {
                 </div>
 
                 <div className='d-flex justify-content-center gap-3 tabs-container'>
-                  {['Me', 'Wins'].map((tab) => (
+                  {['Me', 'Wins', 'Totals'].map((tab) => (
                     <button
                       key={tab}
                       className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
