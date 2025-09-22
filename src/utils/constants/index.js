@@ -428,6 +428,51 @@ export const gameDefaultDetails = [
     route: ROUTE_PATHS.COMING_SOON,
     name: 'diamond',
     comingSoon: true
+  },
+  {
+    id: '11',
+    nameUrl: '/assets/images/banner/BaccaratGame.png',
+    gameSquareIcon: '/assets/images/banner/BaccaratGame.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+    route: ROUTE_PATHS.COMING_SOON,
+    name: 'baccarat',
+    comingSoon: true
+  },
+  {
+    id: '12',
+    nameUrl: '/assets/images/banner/CoinFlipGame.png',
+    gameSquareIcon: '/assets/images/banner/CoinFlipGame.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+    route: ROUTE_PATHS.COMING_SOON,
+    name: 'coin-flip',
+    comingSoon: true
+  },
+  {
+    id: '13',
+    nameUrl: '/assets/images/banner/HiLoGame.png',
+    gameSquareIcon: '/assets/images/banner/HiLoGame.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+    route: ROUTE_PATHS.COMING_SOON,
+    name: 'hi-lo',
+    comingSoon: true
+  },
+  {
+    id: '14',
+    nameUrl: '/assets/images/banner/PlinkoGame.png',
+    gameSquareIcon: '/assets/images/banner/PlinkoGame.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+    route: ROUTE_PATHS.COMING_SOON,
+    name: 'plinko',
+    comingSoon: true
+  },
+  {
+    id: '15',
+    nameUrl: '/assets/images/banner/WheelGame.png',
+    gameSquareIcon: '/assets/images/banner/WheelGame.png',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+    route: ROUTE_PATHS.COMING_SOON,
+    name: 'wheel',
+    comingSoon: true
   }
 
 ]
