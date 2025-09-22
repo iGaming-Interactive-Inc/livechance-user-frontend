@@ -21,7 +21,7 @@ const TimeSpin = () => {
           alt='glow-roulette'
           className='me-2'
         />
-        {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} sec`}
+        {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
       </span>
     </div>
   )

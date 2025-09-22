@@ -149,7 +149,7 @@ const StartAStream = () => {
                       </p>
                       <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
                         <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-                        {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} sec`}
+                        {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
                       </label>
                     </div>
                   </div>
