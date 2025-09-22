@@ -278,7 +278,7 @@ const AtomicRouletteTable = ({
                               >
                                 {showChipsInFormat(betDetailsMap[item].chips)}
                               </div>
-                            )
+                              )
                         }
                       </div>
                     </button>)

@@ -722,12 +722,14 @@ const useAtomicRouletteGameHooks = () => {
     if (atomicRouletteRoundStoppedData) {
       if (atomicRouletteRoundResultData?.result >= 0) {
         const result = atomicRouletteRoundResultData?.result?.winningNumber
-        setTimeout(() => {
-          pixiStopRoulette(result)
-        }, 500)
-        setAtomicRouletteRoundWaitingTimerData(null)
-        setAtomicRouletteRoundStartedData(null)
-        setAtomicRouletteCurrentHostPlacedBetsData(null)
+        if (result) {
+          setTimeout(() => {
+            pixiStopRoulette(result)
+          }, 500)
+          setAtomicRouletteRoundWaitingTimerData(null)
+          setAtomicRouletteRoundStartedData(null)
+          setAtomicRouletteCurrentHostPlacedBetsData(null)
+        }
       }
       if (autoBet) {
         const removeHostBets = makeBetDetailsMapForHostBetsCompletionEnd(betDetailsMap, atomicRouletteCurrentHostPlacedBetsData?.data)
