@@ -12,6 +12,7 @@ import { defaultBetDetails, DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_COLORS_I
 import { playPlaceChipSound } from '../../game-helper/soundManagerHook'
 import { ROULETTE_BET_TYPES } from '../../utils/constants'
 import UtcClock from '../UtcClock'
+import { checkRouletteNumberColor } from '../../utils/common-functions'
 
 const AtomicRouletteTable = ({
   betLock,
@@ -99,7 +100,7 @@ const AtomicRouletteTable = ({
       {resultAnnounced &&
         <div className='position-absolute inset-0 winning-score-model'>
           <div className='score-popup'>
-            <p className='number'>
+            <p className={`number ${checkRouletteNumberColor(rouletteResult?.winningNumber)}`}>
               {rouletteResult?.winningNumber}
             </p>
             <p className='multiplier'>
@@ -277,7 +278,7 @@ const AtomicRouletteTable = ({
                               >
                                 {showChipsInFormat(betDetailsMap[item].chips)}
                               </div>
-                              )
+                            )
                         }
                       </div>
                     </button>)
