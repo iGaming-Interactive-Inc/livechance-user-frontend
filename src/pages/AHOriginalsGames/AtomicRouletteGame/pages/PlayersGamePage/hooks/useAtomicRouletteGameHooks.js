@@ -720,16 +720,14 @@ const useAtomicRouletteGameHooks = () => {
 
   useEffect(() => {
     if (atomicRouletteRoundStoppedData) {
-      if (atomicRouletteRoundResultData?.result) {
+      if (atomicRouletteRoundResultData?.result >= 0) {
         const result = atomicRouletteRoundResultData?.result?.winningNumber
-        if (result) {
-          setTimeout(() => {
-            pixiStopRoulette(result)
-          }, 500)
-          setAtomicRouletteRoundWaitingTimerData(null)
-          setAtomicRouletteRoundStartedData(null)
-          setAtomicRouletteCurrentHostPlacedBetsData(null)
-        }
+        setTimeout(() => {
+          pixiStopRoulette(result)
+        }, 500)
+        setAtomicRouletteRoundWaitingTimerData(null)
+        setAtomicRouletteRoundStartedData(null)
+        setAtomicRouletteCurrentHostPlacedBetsData(null)
       }
       if (autoBet) {
         const removeHostBets = makeBetDetailsMapForHostBetsCompletionEnd(betDetailsMap, atomicRouletteCurrentHostPlacedBetsData?.data)

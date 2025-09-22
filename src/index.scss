@@ -609,6 +609,11 @@ body.home-wrap-styles {
   min-width: 395px;
   align-items: flex-start;
   cursor: pointer;
+  @media screen and (max-width: 767.98px) {
+    max-width: 300px;
+    min-width: 300px;
+    padding: 10px 15px;
+  }
 
   .main-message {
     font-weight: 400;

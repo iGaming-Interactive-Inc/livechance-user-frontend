@@ -307,7 +307,9 @@
           &.green-active {
             &.active {
               // border: 4px solid #fff;
-              box-shadow: 0px 0px 0px 2px #1B8C64;
+              // box-shadow: 0px 0px 0px 2px #1B8C64;
+               border: 2px solid #1B8C64;
+
 
               .custom-shadow {
                 background: #156F47;
@@ -327,7 +329,8 @@
 
           &.blue-active {
             &.active {
-              box-shadow: 0px 0px 0px 2px #00B7C4;
+              // box-shadow: 0px 0px 0px 2px #00B7C4;
+               border: 2px solid #00B7C4;
 
               .custom-shadow {
                 background: #00B7C4;
@@ -341,6 +344,7 @@
                 margin: 0 auto;
                 border-radius: 100%;
                 z-index: 1;
+
               }
             }
           }
