@@ -206,13 +206,18 @@ const Header = (props) => {
 
   const handleLogoClick = useCallback(() => {
     // Logo click handler - no casino launch data to reset
+    history.push(ROUTE_PATHS.HOME)
   }, [])
 
   const handleSideBetListToggle = useCallback(() => {
+    dispatch(setShowSearchPopup(false))
+    dispatch(setShowNotification(false))
     dispatch(setShowSideBetList(!showSideBetList))
   }, [showSideBetList])
 
   const handleShowNotification = useCallback(() => {
+    dispatch(setShowSideBetList(false))
+    dispatch(setShowSearchPopup(false))
     dispatch(setShowNotification(!showNotification))
   }, [showNotification])
 
@@ -268,19 +273,37 @@ const Header = (props) => {
                   <>
                     <button
                       className={`border-0 bg-transparent d-none d-sm-block ${showSearchPopup ? 'active' : ''}`}
-                      onClick={() => dispatch(setShowSearchPopup(true))}
+                      onClick={() => {
+                        dispatch(setShowNotification(false))
+                        dispatch(setShowSideBetList(false))
+                        dispatch(setShowSearchPopup(true))
+                      }}
                     >
                       <WhiteSearch />
                     </button>
 
                     <div className='dropdown'>
-                      <button className='border-0 bg-transparent profile-menu position-relative' type='button' id='profileMenuButton' data-bs-toggle='dropdown' aria-expanded='false'>
+                      <button
+                        className='border-0 bg-transparent profile-menu position-relative'
+                        type='button'
+                        id='profileMenuButton'
+                        data-bs-toggle='dropdown'
+                        aria-expanded='false'
+                        onClick={() => {
+                          dispatch(setShowNotification(false))
+                          dispatch(setShowSideBetList(false))
+                          dispatch(setShowSearchPopup(false))
+                        }}
+                      >
                         <UserIcon />
                         <span className='count-number position-absolute'>
                           2
                         </span>
                       </button>
-                      <ul className='dropdown-menu dropdown-menu-end p-0 overflow-hidden' aria-labelledby='profileMenuButton'>
+                      <ul
+                        className='dropdown-menu dropdown-menu-end p-0 overflow-hidden'
+                        aria-labelledby='profileMenuButton'
+                      >
                         <li>
                           <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
                             <MyProfileMenuIcon />
