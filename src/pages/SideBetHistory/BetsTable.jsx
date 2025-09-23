@@ -1,17 +1,15 @@
 import React from 'react'
 
-import { UserIcon } from '../../icons'
+import { ChipsIcon, NoteIcon, UserIcon } from '../../icons'
 import { GameIconMapping } from '../../utils/gameIcon'
 import { capitalize } from 'lodash'
 import { LOADER } from '../../utils/constants'
 import Loader from '../../components/Loader'
-import { useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
 const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
   const isMyBet = currentTab === 'myBets'
   const { t } = useTranslation('home')
-  const { allCurrencies } = useSelector(state => state.gameSetting)
 
   return (
     <div
@@ -54,7 +52,6 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                 : betsToShow?.length
                   ? betsToShow
                       .map((bet) => {
-                        const coinObj = allCurrencies.find(coin => coin.id === bet.currencyId)?.code?.toLowerCase() || ''
                         return (
                           <tr id={bet.createdAt} key={bet.createdAt}>
                             {!isMyBet && (
@@ -82,12 +79,13 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                                     {bet?.insuranceResult ? parseFloat(bet?.insuranceBetAmount).toFixed(2) : (+bet?.betAmount).toFixed(2) || '0.00'}
                                   </span>
                                   <span className='icon'>
-                                    <img
+                                    {/* <img
                                       src={`/assets/images/currency/currency-${coinObj || 'default'}.png`}
                                       className='img-fluid'
                                       alt='Icon'
                                       style={{ width: '20px', height: '20px' }}
-                                    />
+                                    /> */}
+                                    {bet?.currencyId === '1' ? <ChipsIcon /> : <NoteIcon />}
                                   </span>
                                 </div>
                               </td>
@@ -105,12 +103,13 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                               <div className='text-box justify-content-center'>
                                 <span className='text'>{parseFloat(bet?.insuranceResult ? bet?.insuranceBetAmount : bet?.winningAmount).toFixed(2)}</span>
                                 <span className='icon'>
-                                  <img
+                                  {/* <img
                                     src={`/assets/images/currency/currency-${coinObj || 'default'}.png`}
                                     className='img-fluid'
                                     alt='Icon'
                                     style={{ width: '20px', height: '20px' }}
-                                  />
+                                  /> */}
+                                  {bet?.currencyId === '1' ? <ChipsIcon /> : <NoteIcon />}
                                 </span>
                               </div>
                             </td>
