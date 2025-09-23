@@ -181,7 +181,7 @@ const PlayersGamePage = (props) => {
                           )
                           )}
                           {showOlderWins?.map((item, index) => (
-                            <li key={index} className='h-auto '>
+                            <li key={index} className='h-auto history-winning-number'>
                               {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
                               <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
                             </li>

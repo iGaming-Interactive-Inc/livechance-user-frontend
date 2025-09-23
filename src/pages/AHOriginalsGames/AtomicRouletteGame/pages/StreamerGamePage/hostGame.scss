@@ -66,14 +66,17 @@ video {
       width: fit-content;
       padding: 0.1rem 1.35rem;
       margin: 0 auto 1.25rem auto;
+
       &.red {
         background-color: rgb(225 68 105);
         border-color: rgb(225 68 105);
       }
+
       &.blue {
         background-color: rgb(15 31 91);
         border-color: rgb(15 31 91);
       }
+
       &.green {
         background-color: #239a8c;
         border-color: #239a8c;
@@ -528,7 +531,17 @@ video {
             }
 
           }
+
+          @media screen and (max-width:767px) {
+            .history-winning-number:nth-child(5),
+            .history-winning-number:nth-child(6) {
+              display: none
+            }
+          }
+
         }
+
+
       }
 
       .leftSection-bg {
@@ -573,6 +586,10 @@ video {
         color: #E8EDFF;
         margin-left: 0.5rem;
         font-variant-numeric: tabular-nums;
+
+        @media screen and (max-width: 575px) {
+          font-size: 1rem;
+        }
       }
 
       .chat-section {
@@ -594,6 +611,7 @@ video {
           white-space: pre-wrap;
           word-break: break-word;
           text-shadow: 0 0 #efefef;
+
           .chat-user {
             color: #8796C2;
           }
