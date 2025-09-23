@@ -92,11 +92,11 @@ export const getAllFavoriteGames = createAsyncThunk(
 
 export const addFavouriteCustomGame = createAsyncThunk(
   'fetch/add-favourite-games',
-  async ({ game }, thunkApi) => {
+  async ({ game: data }, thunkApi) => {
     try {
-      const res = await addCustomFavouriteGameService({ customGameId: game?.id })
+      const res = await addCustomFavouriteGameService(data)
       const { favoriteGames } = thunkApi?.getState()?.games
-      const addFavGame = { ...favoriteGames, customGames: { count: favoriteGames?.customGames?.count + 1, rows: [{ Game: { ...game } }, ...favoriteGames.customGames.rows] } }
+      const addFavGame = { ...favoriteGames, customGames: { count: favoriteGames?.customGames?.count + 1, rows: [{ Game: { ...data } }, ...favoriteGames.customGames.rows] } }
       thunkApi?.dispatch(setFavouriteGame(addFavGame))
       return res
     } catch (error) {

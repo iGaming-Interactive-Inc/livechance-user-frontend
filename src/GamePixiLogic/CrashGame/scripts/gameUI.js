@@ -102,7 +102,7 @@ function setupGameAssets () {
   createLoadingScreen()
   createPlayer()
   createGraph()
-  createNetworkStatus()
+  // createNetworkStatus()
   createCenterText()
   createCrashScreen()
   createCashoutScreen()
@@ -272,23 +272,23 @@ function createGraph () {
   gameAssets.LineGraphInitialCurve.position.set(appWidth * settings.axisGapX, appHeight * settings.axisGapY)
 }
 
-function createNetworkStatus () {
-  return
-  gameAssets.networkStatusText = new PIXI.Text('Network Status', new PIXI.TextStyle({
-    fontFamily: fonts.proximaFont.fontFamily,
-    fill: ['#FFFFFF'],
-    fontSize: 100
-  }))
+// function createNetworkStatus () {
+//   return
+//   gameAssets.networkStatusText = new PIXI.Text('Network Status', new PIXI.TextStyle({
+//     fontFamily: fonts.proximaFont.fontFamily,
+//     fill: ['#FFFFFF'],
+//     fontSize: 100
+//   }))
 
-  const xAxisFinal = app.screen.width * 0.9
-  gameAssets.networkStatusText.tint = 0x97a1a8
-  gameAssets.networkStatusText.scale.set(0.5)
-  containers.networkStatusContainer.addChild(gameAssets.networkStatusText)
-  containers.networkStatusContainer.position.set(xAxisFinal - containers.networkStatusContainer.width * 0.33, appHeight * 0.95)
-  containers.networkStatusContainer.scale.set(0.3)
+//   const xAxisFinal = app.screen.width * 0.9
+//   gameAssets.networkStatusText.tint = 0x97a1a8
+//   gameAssets.networkStatusText.scale.set(0.5)
+//   containers.networkStatusContainer.addChild(gameAssets.networkStatusText)
+//   containers.networkStatusContainer.position.set(xAxisFinal - containers.networkStatusContainer.width * 0.33, appHeight * 0.95)
+//   containers.networkStatusContainer.scale.set(0.3)
 
-  containers.networkStatusContainer.addChild(gameAssets.networkSignal)
-}
+//   containers.networkStatusContainer.addChild(gameAssets.networkSignal)
+// }
 
 function createCenterText () {
   const textValue = '1.0x'

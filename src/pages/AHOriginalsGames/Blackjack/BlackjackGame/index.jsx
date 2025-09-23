@@ -15,8 +15,6 @@ import { Hit, Stand, addTextToCardTotal, highlight, lateEntryCall, removeHighlig
 import { DoubleIcon, HitIcon, SplitIcon, StandIcon } from '../../../../icons'
 import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
 import { resetUnfinishedBet, setUpdateMyBet } from '../../../../redux-store/redux-slices/Games/blackjack'
-import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
-import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../../../redux-store/redux/thunk/game'
 import { doubleBetBlackjackGame, getMyBlackJackTransactions, hitBetBlackjackGame, placeInsuranceBlackjackGame, placedBetBlackjackGame, splitBetBlackjackGame, standBetBlackjackGame, unfinishedBetBlackjackGame, updateCurrentStatusBlackjackGame } from '../../../../redux-store/redux/thunk/Games/blackjack'
 import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 import { getAuthToken } from '../../../../utils/common-services/cookie.services'
@@ -52,8 +50,10 @@ const BlackjackGame = () => {
   const [onSplitCurrentStatus, setOnSplitCurrentStatus] = useState(false) // selected player deck on split bet
   const [onDealing, setOnDealing] = useState(false) // is any dealing happening
   const [advanceGame, setAdvanceGame] = useState(false) // is any dealing happening
-  const [isInstantBetEnable, setIsInstantBetEnable] = useState(false) // is any dealing happening
-  const [isAnimationEnable, setIsAnimationEnable] = useState(true) // is any dealing happening
+  // const [isInstantBetEnable, setIsInstantBetEnable] = useState(false) // is any dealing happening
+  const isInstantBetEnable = false // We have disabled instant bet and removed toggle
+  // const [isAnimationEnable, setIsAnimationEnable] = useState(true) // is any dealing happening
+  const isAnimationEnable = true // We have enabled animation by default and removed toggle
   // const [isMaxBtnEnable, setIsMaxBtnEnable] = useState(false) // is any dealing happening
   const [isTheatreMode, setIsTheatreMode] = useState(false) // is any dealing happening
   const [currentClientSeed, setCurrentClientSeed] = useState('')
@@ -65,10 +65,9 @@ const BlackjackGame = () => {
   const { unFinishedBet } = useSelector((state) => state.blackjackGame)
   const { systemGameData, gameWiseSounds } = useSelector(state => state.gameSetting)
   const { myBlackjackTransactions } = useSelector(state => state.blackjackGame)
-  const { allCustomGames, favoriteGames } = useSelector(state => state.games)
+  const { allCustomGames } = useSelector(state => state.games)
 
   const currentGameId = useMemo(() => allCustomGames?.find(game => game.name === gameName)?.id || DEFAULT_GAME_ID?.BLACKJACK, [allCustomGames?.length])
-  const isCurrentGameFav = useMemo(() => favoriteGames?.customGames?.count && !!favoriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favoriteGames?.customGames?.count])
 
   useEffect(() => {
     // Add the class to the body when the component mounts
@@ -641,40 +640,40 @@ const BlackjackGame = () => {
     // setOnDealing(false)
   }
 
-  const handleToggleInstantBet = useCallback(() => {
-    toggleInstantBet(!isInstantBetEnable)
-    setIsInstantBetEnable(prev => !prev)
-  }, [isInstantBetEnable])
+  // const handleToggleInstantBet = useCallback(() => {
+  //   toggleInstantBet(!isInstantBetEnable)
+  //   setIsInstantBetEnable(prev => !prev)
+  // }, [isInstantBetEnable])
 
-  const handleToggleAnimation = useCallback(() => {
-    toggleAnimation(!isAnimationEnable)
-    setIsAnimationEnable(prev => !prev)
-  }, [isAnimationEnable])
+  // const handleToggleAnimation = useCallback(() => {
+  //   toggleAnimation(!isAnimationEnable)
+  //   setIsAnimationEnable(prev => !prev)
+  // }, [isAnimationEnable])
 
   const handleMaxBtnEnable = useCallback(() => {
     setIsMaxBtnEnable(true)
   })
 
-  const onGameVolumeChange = (volume) => {
-    setVolume(volume)
-    const soundInfo = { game: 'blackjack', volume }
-    dispatch(setGameWiseSounds(soundInfo))
-    sessionStorage.setItem('gameSounds', JSON.stringify({ ...gameWiseSounds, [soundInfo.game]: soundInfo.volume }))
-  }
+  // const onGameVolumeChange = (volume) => {
+  //   setVolume(volume)
+  //   const soundInfo = { game: 'blackjack', volume }
+  //   dispatch(setGameWiseSounds(soundInfo))
+  //   sessionStorage.setItem('gameSounds', JSON.stringify({ ...gameWiseSounds, [soundInfo.game]: soundInfo.volume }))
+  // }
 
   useEffect(() => {
     if (isGameAssetLoaded) setVolume(gameWiseSounds.blackjack)
   }, [isGameAssetLoaded])
 
-  const favoriteGameHandler = (e) => {
-    e?.stopPropagation()
-    const game = { id: currentGameId, name: gameName }
-    if (isCurrentGameFav) {
-      dispatch(removeFavouriteCustomGame({ game }))
-    } else {
-      dispatch(addFavouriteCustomGame({ game }))
-    }
-  }
+  // const favoriteGameHandler = (e) => {
+  //   e?.stopPropagation()
+  //   const game = { id: currentGameId, name: gameName }
+  //   if (isCurrentGameFav) {
+  //     dispatch(removeFavouriteCustomGame({ game }))
+  //   } else {
+  //     dispatch(addFavouriteCustomGame({ game }))
+  //   }
+  // }
 
   return (
     <main className='main-section'>
@@ -793,7 +792,9 @@ const BlackjackGame = () => {
               </div>
             </div>
 
-            <GameSettingsFooter />
+            <GameSettingsFooter
+              setEnableTheatreMode={setIsTheatreMode}
+            />
           </div>
           <AboutCurrentGame currentGame='Blackjack' />
         </div>

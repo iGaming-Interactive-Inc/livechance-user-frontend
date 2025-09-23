@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { getAllCustomFavouriteGames } from '../../redux-store/redux/thunk/Games/diceGame'
+import { useDispatch, useSelector } from 'react-redux'
+import { NavLink, useLocation } from 'react-router-dom'
 import { AgeGroupIcon, AnimationIcon, BoltIcon, FireIcon, GraphIcon, InfoIcon, MaximizeIcon, MinimizeIcon, SettingIcon, StarFillIcon, StarIcon, VolumeIcon } from '../../icons'
+import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../redux-store/redux/thunk/game'
+import { getAllCustomFavouriteGames } from '../../redux-store/redux/thunk/Games/diceGame'
+import { getAuthToken } from '../../utils/common-services/cookie.services'
 import { handleLiveStatsVisibilityChange } from '../../utils/helper'
 import './gameSettingsFooter.scss'
-import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../redux-store/redux/thunk/game'
+import { gameDefaultDetails } from '../../utils/constants'
 
 const GameSettingsFooter = (props) => {
   const {
@@ -24,21 +25,24 @@ const GameSettingsFooter = (props) => {
     showPlayerResult,
     isShowPlayerResultBtn,
     onGameVolumeChange,
-    currentGameVolume,
-    isCurrentGameFav,
-    customGameId,
-    gameName
+    currentGameVolume
   } = props
   const { t } = useTranslation('gameCommon')
   const [isTheatreMode, setIsTheatreMode] = useState(false) // is any dealing happening
   const dispatch = useDispatch()
   const isLoggedIn = getAuthToken()
+  const location = useLocation()
+  const gameName = location?.pathname?.split('/')?.[3]
 
-  // const { customfavorites } = useSelector((state) => state.games)
+  const { favoriteGames } = useSelector(state => state.games)
 
-  // const closeStats = () => {
-  //   document.getElementById('stats_dropdown').click()
-  // }
+  const currentGameId = gameDefaultDetails?.find(game => game?.name === gameName)?.id
+  const isCurrentGameFav = useMemo(() =>
+    favoriteGames?.customGames?.count &&
+  favoriteGames?.customGames?.rows?.find(game =>
+    game?.Game?.id === currentGameId),
+  [favoriteGames?.customGames?.count]
+  )
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -48,7 +52,7 @@ const GameSettingsFooter = (props) => {
 
   const favoriteGameHandler = (e) => {
     e?.stopPropagation()
-    const game = { id: customGameId, name: gameName }
+    const game = { customGameId: Number(currentGameId), name: gameName }
     if (isCurrentGameFav) {
       dispatch(removeFavouriteCustomGame({ game }))
     } else {
@@ -147,12 +151,19 @@ const GameSettingsFooter = (props) => {
                 <GraphIcon />
               </button>
             </div>
-            <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.favs')} onClick={favoriteGameHandler}>
+            <button
+              type='button'
+              className='btn text-btn'
+              data-placement='top'
+              data-toggle='tooltip'
+              title={t('gameFooter.titles.favs')}
+              onClick={() => favoriteGameHandler()}
+            >
               {isCurrentGameFav ? <StarFillIcon /> : <StarIcon />}
             </button>
           </div>
         </div>
-        <div className='col text-center d-none d-md-flex justify-content-center align-items-center'><img src='/assets/images/logo/logo.svg' className='img-fluid dice-footer-logo' alt='Beand-logo' /></div>
+        <div className='col text-center d-none d-md-flex justify-content-center align-items-center'><img src='/assets/images/logo/logo.svg' className='img-fluid dice-footer-logo' alt='Brand-logo' /></div>
         <div className='col-auto align-self-center text-white mx-auto text-muted small'>
           <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.buttons.fairness')}</button>
         </div>

@@ -19,7 +19,7 @@ const Footer = () => {
     <footer className='footer-section'>
       <div className='footer-wrapper'>
         <a href='#' className='footer-logo-box'>
-          <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Beand-logo' />
+          <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand-logo' />
         </a>
 
         <p className='pera-text text-center my-4'>&copy; {`${copyRightYear} ${t('footer.copyright')}`}</p>
