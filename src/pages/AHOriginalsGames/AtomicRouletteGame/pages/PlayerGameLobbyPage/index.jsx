@@ -259,9 +259,9 @@ const PlayerGameLobbyPage = () => {
                 className='label-container'
                 htmlFor='agreementId'
               >
-                I have read the <NavLink to='#'>Terms and Conditions</NavLink>
-                <br />
-                and the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}> LiveChance Rules</NavLink>
+                I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}> LiveChance Rules</NavLink>
+                {/* <NavLink to='#'>Terms and Conditions</NavLink> */}
+                {/* <br /> */}
                 <input
                   type='checkbox'
                   name='agreementOne'

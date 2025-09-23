@@ -73,13 +73,9 @@ const ChatSection = ({ timeLeft }) => {
           value={message}
           placeholder='Say something'
           onChange={handleMessageChange}
+          maxLength={60}
           onKeyDown={(e) => {
-            if (e.key === 'Backspace' || e.key === 'Delete') return
-            if (message.length >= 60) {
-              e.preventDefault()
-            }
             if (e.key === 'Enter') {
-              e.preventDefault()
               scrollToBottom()
               handleSendMessage(e)
             }

@@ -314,12 +314,7 @@ const StartAStream = () => {
                                 setLobbyDescriptionError('')
                               }
                             }}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Backspace' || e.key === 'Delete') return
-                              if (lobbyDescription.length >= 60) {
-                                e.preventDefault()
-                              }
-                            }}
+                            maxLength={60}
                           />
                           <p className='char-count'>
                             {`CHAR COUNT: ${lobbyDescription.length}/60`}
