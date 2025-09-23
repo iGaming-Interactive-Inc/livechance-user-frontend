@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ChipsIcon, NoteIcon, UserIcon } from '../../icons'
+import { ChipWithGlowIcon, LiveCashWithGlowIcon, UserIcon } from '../../icons'
 import { GameIconMapping } from '../../utils/gameIcon'
 import { capitalize } from 'lodash'
 import { LOADER } from '../../utils/constants'
@@ -85,7 +85,23 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                                       alt='Icon'
                                       style={{ width: '20px', height: '20px' }}
                                     /> */}
-                                    {bet?.currencyId === '1' ? <ChipsIcon /> : <NoteIcon />}
+                                    {bet?.currencyId === '1'
+                                      ? <ChipWithGlowIcon
+                                          style={{
+                                            width: '1.5rem',
+                                            minWidth: '1.5rem',
+                                            height: '1.5rem',
+                                            minHeight: '1.5rem'
+                                          }}
+                                        />
+                                      : <LiveCashWithGlowIcon
+                                          style={{
+                                            width: '1.5rem',
+                                            minWidth: '1.5rem',
+                                            height: '1.5rem',
+                                            minHeight: '1.5rem'
+                                          }}
+                                        />}
                                   </span>
                                 </div>
                               </td>
@@ -103,13 +119,23 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                               <div className='text-box justify-content-center'>
                                 <span className='text'>{parseFloat(bet?.insuranceResult ? bet?.insuranceBetAmount : bet?.winningAmount).toFixed(2)}</span>
                                 <span className='icon'>
-                                  {/* <img
-                                    src={`/assets/images/currency/currency-${coinObj || 'default'}.png`}
-                                    className='img-fluid'
-                                    alt='Icon'
-                                    style={{ width: '20px', height: '20px' }}
-                                  /> */}
-                                  {bet?.currencyId === '1' ? <ChipsIcon /> : <NoteIcon />}
+                                  {bet?.currencyId === '1'
+                                    ? <ChipWithGlowIcon
+                                        style={{
+                                          width: '1.5rem',
+                                          minWidth: '1.5rem',
+                                          height: '1.5rem',
+                                          minHeight: '1.5rem'
+                                        }}
+                                      />
+                                    : <LiveCashWithGlowIcon
+                                        style={{
+                                          width: '1.5rem',
+                                          minWidth: '1.5rem',
+                                          height: '1.5rem',
+                                          minHeight: '1.5rem'
+                                        }}
+                                      />}
                                 </span>
                               </div>
                             </td>

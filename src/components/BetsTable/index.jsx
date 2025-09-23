@@ -1,16 +1,14 @@
-import React from 'react'
 import { capitalize } from 'lodash'
 import { useTranslation } from 'react-i18next'
 
-import { DollarIcn, MenuIcons, UserIcon } from '../../icons'
+import { ChipWithGlowIcon, LiveCashWithGlowIcon, UserIcon } from '../../icons'
+import { LOADER } from '../../utils/constants'
 import { GameIconMapping } from '../../utils/gameIcon'
 import Loader from '../Loader'
-import { LOADER } from '../../utils/constants'
 
 const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
   const { t } = useTranslation('home')
   const isMyBet = currentTab === 'myBets'
-  // const { allCurrencies } = useSelector(state => state.gameSetting)
 
   return (
     <div
@@ -43,13 +41,11 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
               {betsToShow?.length
                 ? betsToShow
                     .map((bet) => {
-                      // const coinObj = allCurrencies.find(coin => coin.id === bet.currencyId)?.code?.toLowerCase() || ''
                       return (
-                        <tr id={bet.createdAt} key={bet.createdAt}>
+                        <tr id={bet.id} key={bet.id}>
                           <td>
                             <div className='text-box justify-content-start'>
                               <span className='icon'>
-                                <MenuIcons />
                                 {GameIconMapping(bet?.game?.name)}
                               </span>
                               <span className='text'>{capitalize(bet?.game?.name || '')}</span>
@@ -67,16 +63,24 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                           <td>
                             <div className='text-box justify-content-end'>
                               <span className='text'>{parseFloat(bet?.betAmount || 0).toFixed(2) || '0.00'}</span>
-                              {/* <img src={`/assets/images/currency/currency-${wallet?.currency?.code?.toLowerCase() || 'default'}.png`} className='img-fluid' alt='Icon' style={{ width: '20px', height: '20px'}}/> */}
-
                               <span className='icon'>
-                                {/* <img
-                                src={`/assets/images/currency/currency-${coinObj || 'default'}.png`}
-                                className='img-fluid'
-                                alt='Icon'
-                                style={{ width: '20px', height: '20px' }}
-                              /> */}
-                                <DollarIcn className='bet-amount-icn' />
+                                {bet?.currencyId === '1'
+                                  ? <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                                  : <LiveCashWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />}
                               </span>
                             </div>
                           </td>
@@ -91,14 +95,23 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                             <div className='text-box justify-content-end'>
                               <span className='text'>{parseFloat(bet?.winningAmount || 0).toFixed(2) || '0.00'}</span>
                               <span className='icon'>
-                                {/* <img
-                                src={`/assets/images/currency/currency-${coinObj || 'default'}.png`}
-                                className='img-fluid'
-                                alt='Icon'
-                                style={{ width: '20px', height: '20px' }}
-                              /> */}
-
-                                <DollarIcn className='bet-amount-icn' />
+                                {bet?.currencyId === '1'
+                                  ? <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                                  : <LiveCashWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />}
                               </span>
                             </div>
                           </td>
