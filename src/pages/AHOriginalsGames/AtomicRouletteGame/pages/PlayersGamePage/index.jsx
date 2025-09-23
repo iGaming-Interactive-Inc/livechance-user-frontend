@@ -19,7 +19,7 @@ import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import FairnessModal from './components/FairnessModal'
 import HostTipModal from './components/HostTipModal'
-import { ChipsIcon, NoteIcon } from '../../../../../icons'
+import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 
 const PlayersGamePage = (props) => {
   const {
@@ -247,19 +247,37 @@ const PlayersGamePage = (props) => {
                 </div>
 
                 <ul className=' list-unstyled p-0 mb-4'>
-                  {filteredData?.length && filteredData?.map((bet) => (
-                    <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
-                      <span>
-                        {bet?.user?.userName}
-                      </span>
-                      <span>
-                        <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-3' />
-                        {activeTab === 'Totals'
-                          ? bet?.user?.totalWinningAmount || 0
-                          : bet?.winningAmount || 'No Wins Yet'}
-                      </span>
-                    </li>
-                  ))}
+                  {filteredData?.length && filteredData?.map((bet) => {
+                    return (
+                      <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                        <span>
+                          {bet?.user?.userName}
+                        </span>
+                        <span>
+                          {bet?.currencyId === '1'
+                            ? <ChipWithGlowIcon
+                                style={{
+                                  width: '1.5rem',
+                                  minWidth: '1.5rem',
+                                  height: '1.5rem',
+                                  minHeight: '1.5rem'
+                                }}
+                              />
+                            : <LiveCashWithGlowIcon
+                                style={{
+                                  width: '1.5rem',
+                                  minWidth: '1.5rem',
+                                  height: '1.5rem',
+                                  minHeight: '1.5rem'
+                                }}
+                              />}
+                          {activeTab === 'Totals'
+                            ? bet?.user?.totalWinningAmount || 0
+                            : bet?.winningAmount || 'No Wins Yet'}
+                        </span>
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             </div>
