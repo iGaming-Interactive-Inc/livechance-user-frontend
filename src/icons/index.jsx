@@ -125,7 +125,6 @@ import { ReactComponent as TransactionIcon2 } from './transaction-icon.svg'
 import { ReactComponent as TransactionMenuIcon } from './transaction_menu_icon.svg'
 import { ReactComponent as TransactionsIcon } from './transactions.svg'
 import { ReactComponent as TrashIcn } from './trash-icn.svg'
-import { ReactComponent as TwitchIcon } from './twitch.svg'
 import { ReactComponent as UndoIcon } from './Undo.svg'
 import { ReactComponent as UpIcon } from './up.svg'
 import { ReactComponent as UserIcon } from './user.svg'
@@ -279,7 +278,6 @@ export {
   TransactionMenuIcon,
   TransactionsIcon,
   TrashIcn,
-  TwitchIcon,
   UndoIcon,
   UpIcon,
   UserCircleIcn,

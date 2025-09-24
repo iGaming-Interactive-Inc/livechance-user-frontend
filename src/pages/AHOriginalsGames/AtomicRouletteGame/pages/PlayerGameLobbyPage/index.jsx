@@ -5,7 +5,6 @@ import { useHistory, useLocation } from 'react-router-dom'
 import './streamingLobby.scss'
 
 import Tooltip from 'rc-tooltip'
-import { NavLink } from 'react-router-dom/cjs/react-router-dom.min'
 
 import CommonPopup from '../../../../../components/CommonPopup'
 import { CommonButton } from '../../../../../components/CustomButton'
@@ -31,10 +30,10 @@ const PlayerGameLobbyPage = () => {
   const [defaultBet, setDefaultBet] = useState('')
   const [defaultBetAmount, setDefaultBetAmount] = useState('')
   const [openRuleRegulationsPopUp, setOpenRuleRegulationsPopUp] = useState(false)
-  const [isChecked, setIsChecked] = useState(false)
   const [defaultBetError, setDefaultBetError] = useState('')
   const [defaultBetAmountError, setDefaultBetAmountError] = useState('')
-  const [checkedError, setCheckedError] = useState('')
+  // const [isChecked, setIsChecked] = useState(false)
+  // const [checkedError, setCheckedError] = useState('')
   const [lobbyPassword, setLobbyPassword] = useState('')
   const [lobbyPasswordError, setLobbyPasswordError] = useState('')
 
@@ -46,10 +45,10 @@ const PlayerGameLobbyPage = () => {
     if (!defaultBetAmount) {
       setDefaultBetAmountError('Please select amount.')
     }
-    if (!isChecked) {
-      setCheckedError('Please select above box')
-    }
-    if (defaultBet && defaultBetAmount && isChecked) {
+    // if (!isChecked) {
+    //   setCheckedError('Please select above box')
+    // }
+    if (defaultBet && defaultBetAmount) {
       isValid = true
     }
     return isValid
@@ -59,8 +58,8 @@ const PlayerGameLobbyPage = () => {
     if (handleValidate()) {
       const defaultSettings = {
         defaultBet: defaultBet,
-        defaultBetAmount: defaultBetAmount,
-        agreedToTNC: isChecked
+        defaultBetAmount: defaultBetAmount
+        // agreedToTNC: isChecked
       }
       setDefaultBetDetailsForPlayers(defaultSettings)
       history.push(`/casino/game/atomic-roulette/player-lobby/${state?.userId}/${state?.meetingId}/game`)
@@ -242,7 +241,7 @@ const PlayerGameLobbyPage = () => {
                 label='Play now'
                 variant='primary'
                 onClick={handleEnterGame}
-                disabled={!isChecked}
+                disabled={!defaultBet || !defaultBetAmount}
               />
 
               <CommonButton
@@ -254,14 +253,14 @@ const PlayerGameLobbyPage = () => {
               />
             </div>
 
-            <div className='stream-check-box'>
+            {/* <div className='stream-check-box'>
               <label
                 className='label-container'
                 htmlFor='agreementId'
               >
                 I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}> LiveChance Rules</NavLink>
-                {/* <NavLink to='#'>Terms and Conditions</NavLink> */}
-                {/* <br /> */}
+                <NavLink to='#'>Terms and Conditions</NavLink>
+                 <br />
                 <input
                   type='checkbox'
                   name='agreementOne'
@@ -274,7 +273,7 @@ const PlayerGameLobbyPage = () => {
                 <span className='check-mark' />
               </label>
               {checkedError && <span className='error-message text-danger fs-large'>{checkedError}</span>}
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
