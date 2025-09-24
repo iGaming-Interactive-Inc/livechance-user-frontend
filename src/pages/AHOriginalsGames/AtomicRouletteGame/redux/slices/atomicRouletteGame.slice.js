@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { getWinningBetTypes } from '../../game-helper'
 import { DEFAULT_PAGE_CALLS } from '../../utils/constants'
-import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, getAtomicRouletteLobbyListing, getLiveStreamingListing, getRoundTopWins, getUserTopBets, placedBetAtomicRouletteGame } from '../thunk/atomicRouletteGame'
+import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicRouletteDefaultGameDetailsForPlayer, getAtomicRouletteLastRoundsDetails, getAtomicRouletteLobbyListing, getLiveStreamingListing, getRoundTopWins, getUserTopBets, placedBetAtomicRouletteGame } from '../thunk/atomicRouletteGame'
 
 const initialState = {
   placedBetData: null,
@@ -23,7 +23,8 @@ const initialState = {
   atomicRouletteRunningRounds: [],
   likedStream: null,
   hostAllRoundDetails: null,
-  defaultGameDetails: null
+  defaultGameDetails: null,
+  defaultPlayerGameDetails: null
 }
 
 const {
@@ -245,6 +246,12 @@ const {
         return {
           ...state,
           defaultGameDetails: action?.payload?.AtomicRouletteBetSettings
+        }
+      })
+      .addCase(getAtomicRouletteDefaultGameDetailsForPlayer.fulfilled, (state, action) => {
+        return {
+          ...state,
+          defaultPlayerGameDetails: action?.payload
         }
       })
   }

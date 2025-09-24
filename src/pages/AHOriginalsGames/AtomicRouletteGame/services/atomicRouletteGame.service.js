@@ -87,6 +87,18 @@ export const saveAtomicRouletteDefaultGameDetailsService = (data) => {
   })
 }
 
+export const saveAtomicRouletteDefaultGameDetailsForPlayerService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.post, 'user/default-player-bet-setting', data, {
+    server: microServices.USER_URL
+  })
+}
+
+export const getAtomicRouletteDefaultGameDetailsForPlayerService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.get, 'user/player-bet-details', {}, {
+    server: microServices.USER_URL
+  })
+}
+
 /**
  * Service to add stream poster/ banner
  */

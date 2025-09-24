@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { pixiResetRoulette } from '../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
-import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService } from '../../services/atomicRouletteGame.service'
+import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService } from '../../services/atomicRouletteGame.service'
 import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
 import { setCurrentSelectedCurrency, setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
 import { delay } from '../../../../../utils/helper'
@@ -219,6 +219,33 @@ export const saveAtomicRouletteDefaultGameDetails = createAsyncThunk(
     try {
       const res = await saveAtomicRouletteDefaultGameDetailsService(data)
       addToast({ message: 'Default game details saved successfully', appearance: 'success' })
+      return res
+    } catch (error) {
+      console.log('❌ error --->', error)
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const saveAtomicRouletteDefaultGameForPlayerDetails = createAsyncThunk(
+  'atomic-roulette-game/save-default-game-for-player-details',
+  async (data, { addToast }, thunkApi) => {
+    try {
+      const res = await saveAtomicRouletteDefaultGameDetailsForPlayerService(data)
+      addToast({ message: 'Default game details saved successfully', appearance: 'success' })
+      return res
+    } catch (error) {
+      console.log('❌ error --->', error)
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const getAtomicRouletteDefaultGameDetailsForPlayer = createAsyncThunk(
+  'atomic-roulette-game/default-game-details-for-player',
+  async (data, _, thunkApi) => {
+    try {
+      const res = await getAtomicRouletteDefaultGameDetailsForPlayerService(data)
       return res
     } catch (error) {
       console.log('❌ error --->', error)

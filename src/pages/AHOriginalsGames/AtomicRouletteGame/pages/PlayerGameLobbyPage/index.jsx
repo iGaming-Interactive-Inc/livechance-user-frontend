@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useHistory, useLocation } from 'react-router-dom'
 import './streamingLobby.scss'
 
@@ -13,6 +13,7 @@ import CustomSelect from '../../../../../components/CustomSelect'
 import { joinStream } from '../../../../../redux-store/redux/thunk/Users/User'
 import { ROUTE_PATHS } from '../../../../../utils/constants'
 import TimeSpin from '../../common-components/CustomTimeSpin'
+import { getAtomicRouletteDefaultGameDetailsForPlayer, saveAtomicRouletteDefaultGameForPlayerDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, DEFAULT_MAX_SPINS_OPTIONS } from '../../utils/constants'
 import { setDefaultBetDetailsForPlayers, setMp4Setting } from '../../utils/sessionStorage'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
@@ -24,8 +25,7 @@ const PlayerGameLobbyPage = () => {
 
   const { state } = useLocation()
 
-  // const lobbyPassword = true
-
+  const { defaultPlayerGameDetails } = useSelector(state => state.atomicRouletteGame)
   const { t } = useTranslation('home')
   const [defaultBet, setDefaultBet] = useState('')
   const [defaultBetAmount, setDefaultBetAmount] = useState('')
@@ -34,6 +34,8 @@ const PlayerGameLobbyPage = () => {
   const [defaultBetAmountError, setDefaultBetAmountError] = useState('')
   // const [isChecked, setIsChecked] = useState(false)
   // const [checkedError, setCheckedError] = useState('')
+  const [maxSpins, setMaxSpins] = useState('')
+  const [maxSpinsError, setMaxSpinsError] = useState('')
   const [lobbyPassword, setLobbyPassword] = useState('')
   const [lobbyPasswordError, setLobbyPasswordError] = useState('')
 
@@ -58,9 +60,11 @@ const PlayerGameLobbyPage = () => {
     if (handleValidate()) {
       const defaultSettings = {
         defaultBet: defaultBet,
-        defaultBetAmount: defaultBetAmount
+        defaultBetAmount: defaultBetAmount,
+        maxSpins: maxSpins
         // agreedToTNC: isChecked
       }
+      dispatch(saveAtomicRouletteDefaultGameForPlayerDetails(defaultSettings))
       setDefaultBetDetailsForPlayers(defaultSettings)
       history.push(`/casino/game/atomic-roulette/player-lobby/${state?.userId}/${state?.meetingId}/game`)
     }
@@ -91,6 +95,18 @@ const PlayerGameLobbyPage = () => {
       history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
     }
   }, [state])
+
+  useEffect(() => {
+    dispatch(getAtomicRouletteDefaultGameDetailsForPlayer())
+  }, [])
+
+  useEffect(() => {
+    if (defaultPlayerGameDetails) {
+      setDefaultBet(DEFAULT_BETS_OPTIONS.find(item => item.betDetails === defaultPlayerGameDetails?.betDetails))
+      setDefaultBetAmount(DEFAULT_BETS_AMOUNT_OPTIONS.find(opt => opt.value === defaultPlayerGameDetails?.defaultBetAmount?.value))
+      setMaxSpins(DEFAULT_MAX_SPINS_OPTIONS.find(opt => Number(opt.value) === Number(defaultPlayerGameDetails?.maxSpins)))
+    }
+  }, [defaultPlayerGameDetails])
 
   return (
     <>
@@ -165,13 +181,15 @@ const PlayerGameLobbyPage = () => {
               <div className='w-100 default-bet-dropdown'>
                 <CustomSelect
                   options={DEFAULT_MAX_SPINS_OPTIONS}
+                  value={maxSpins}
+                  defaultValue={DEFAULT_MAX_SPINS_OPTIONS.find(obj => Number(obj.value) === Number(maxSpins))}
                   placeholder='Select'
                   onChange={(e) => {
-                    setDefaultBet(e)
-                    setDefaultBetError('')
+                    setMaxSpins(e)
+                    setMaxSpinsError('')
                   }}
                 />
-                {defaultBetError && <span className='error-message text-danger fs-large'>{defaultBetError}</span>}
+                {maxSpinsError && <span className='error-message text-danger fs-large'>{maxSpinsError}</span>}
               </div>
             </div>
 
@@ -182,6 +200,8 @@ const PlayerGameLobbyPage = () => {
               <div className='w-100 default-bet-dropdown'>
                 <CustomSelect
                   options={DEFAULT_BETS_OPTIONS}
+                  value={defaultBet}
+                  defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.betDetails === defaultBet?.betDetails)}
                   placeholder='Select'
                   onChange={(e) => {
                     setDefaultBet(e)
@@ -200,6 +220,8 @@ const PlayerGameLobbyPage = () => {
                 <CustomSelect
                   options={DEFAULT_BETS_AMOUNT_OPTIONS}
                   placeholder='Amount'
+                  value={defaultBetAmount}
+                  defaultValue={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.value === defaultBetAmount?.value)}
                   defaultIcon='true'
                   onChange={(e) => {
                     setDefaultBetAmount(e)
