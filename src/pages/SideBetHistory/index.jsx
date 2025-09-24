@@ -10,7 +10,6 @@ import { HighlightedBetsTabs } from '../HighlightedBetsSection/constant'
 import './bets.scss'
 import BetsTable from './BetsTable'
 
-const numberOfRecords = 10
 const SideBetHistory = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation('home')
@@ -18,7 +17,7 @@ const SideBetHistory = () => {
   const { showSideBetList, showNotification } = useSelector(state => state?.settings)
 
   const [betsToShow, setBetsToShow] = useState(null)
-  const [selectedtab, setSelectedTab] = useState('')
+  const [selectedTab, setSelectedTab] = useState('')
   const { customGameTransactions, myCustomGameTransactions, customGameHighRollerTransactions, loading: betLoading } = useSelector(state => state.games)
 
   const { announcements } = useSelector(state => state.announcement)
@@ -34,8 +33,8 @@ const SideBetHistory = () => {
   }, [announcements])
 
   useEffect(() => {
-    if (!selectedtab) setSelectedTab(HighlightedBetsTabs[1].id)
-  }, [selectedtab])
+    if (!selectedTab) setSelectedTab(HighlightedBetsTabs[1].id)
+  }, [selectedTab])
 
   useEffect(() => {
     if (!auth) setSelectedTab(HighlightedBetsTabs[1].id)
@@ -43,15 +42,15 @@ const SideBetHistory = () => {
   }, [auth?.id])
 
   useEffect(() => {
-    if (auth && selectedtab === 'myBets') {
-      if (!myCustomGameTransactions?.bets) dispatch(getMyCustomGameTransactions({ limit: numberOfRecords, offset: 0 }))
+    if (auth && selectedTab === 'myBets') {
+      if (!myCustomGameTransactions?.bets) dispatch(getMyCustomGameTransactions({ limit: 100, offset: 0 }))
     }
-  }, [auth?.id, selectedtab, myCustomGameTransactions?.count])
+  }, [auth?.id, selectedTab, myCustomGameTransactions?.count])
 
   useEffect(() => {
     if (showSideBetList) {
-      if (selectedtab === 'allBets') dispatch(getCustomGameTransactions({ limit: numberOfRecords, offset: 0 }))
-      else if (selectedtab === 'highRoller') dispatch(getCustomGameHighRollerTransactions({ limit: numberOfRecords, offset: 0 }))
+      if (selectedTab === 'allBets') dispatch(getCustomGameTransactions({ limit: 100, offset: 0 }))
+      else if (selectedTab === 'highRoller') dispatch(getCustomGameHighRollerTransactions({ limit: 100, offset: 0 }))
     } else if (showNotification) {
       dispatch(
         getAnnouncements({
@@ -61,10 +60,10 @@ const SideBetHistory = () => {
         })
       )
     }
-  }, [showSideBetList, selectedtab, showNotification])
+  }, [showSideBetList, selectedTab, showNotification])
 
   useEffect(() => {
-    switch (selectedtab) {
+    switch (selectedTab) {
       case 'myBets': {
         setBetsToShow(myCustomGameTransactions)
         break
@@ -79,7 +78,7 @@ const SideBetHistory = () => {
       }
       default: setBetsToShow({ count: 0, bets: [] })
     }
-  }, [selectedtab, customGameTransactions, myCustomGameTransactions, customGameHighRollerTransactions])
+  }, [selectedTab, customGameTransactions, myCustomGameTransactions, customGameHighRollerTransactions])
 
   const handleSideBetListClose = useCallback(() => {
     dispatch(setShowSideBetList(false))
@@ -109,7 +108,7 @@ const SideBetHistory = () => {
               HighlightedBetsTabs?.map((tab) => (
                 <li key={tab.id} className={`nav-item ${!auth && (tab.id === HighlightedBetsTabs[0].id) ? 'disabled' : ''}`} role='presentation'>
                   <button
-                    className={`nav-link ${selectedtab === tab.id ? 'active' : ''
+                    className={`nav-link ${selectedTab === tab.id ? 'active' : ''
                       } ${!auth && (tab.id === HighlightedBetsTabs[0].id) ? 'disabled' : ''}`}
                     id='pills-my-bets-tab'
                     data-bs-toggle='pill'
@@ -131,7 +130,7 @@ const SideBetHistory = () => {
 
           <div className='tab-content' id='pills-tabContent'>
             {HighlightedBetsTabs.map(tab => (
-              <BetsTable key={tab.id} selectedtab={selectedtab} currentTab={tab.id} betsToShow={betsToShow?.bets || []} betLoading={betLoading} />
+              <BetsTable key={tab.id} selectedTab={selectedTab} currentTab={tab.id} betsToShow={betsToShow?.bets || []} betLoading={betLoading} />
             ))}
           </div>
         </div>

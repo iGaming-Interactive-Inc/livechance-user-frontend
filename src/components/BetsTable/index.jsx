@@ -6,13 +6,13 @@ import { LOADER } from '../../utils/constants'
 import { GameIconMapping } from '../../utils/gameIcon'
 import Loader from '../Loader'
 
-const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
+const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
   const { t } = useTranslation('home')
   const isMyBet = currentTab === 'myBets'
 
   return (
     <div
-      className={`tab-pane fade show ${selectedtab === currentTab ? 'active' : ''
+      className={`tab-pane fade show ${selectedTab === currentTab ? 'active' : ''
         }`}
       id='lobby'
       role='tabpanel'

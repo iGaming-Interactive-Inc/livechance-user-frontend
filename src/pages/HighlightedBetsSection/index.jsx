@@ -28,13 +28,13 @@ const HighlightedBetsSection = () => {
 
   useEffect(() => {
     if (auth && selectedTab === 'myBets') {
-      dispatch(getMyCustomGameTransactions({ limit: numberOfRecords, offset: 0 }))
+      dispatch(getMyCustomGameTransactions({ limit: 100, offset: 0 }))
     }
   }, [auth?.id, selectedTab, numberOfRecords])
 
   useEffect(() => {
-    if (selectedTab === 'allBets') dispatch(getCustomGameTransactions({ limit: numberOfRecords, offset: 0 }))
-    else if (selectedTab === 'highRoller') dispatch(getCustomGameHighRollerTransactions({ limit: numberOfRecords, offset: 0 }))
+    if (selectedTab === 'allBets') dispatch(getCustomGameTransactions({ limit: 100, offset: 0 }))
+    else if (selectedTab === 'highRoller') dispatch(getCustomGameHighRollerTransactions({ limit: 100, offset: 0 }))
   }, [numberOfRecords, selectedTab])
 
   useEffect(() => {
@@ -108,7 +108,7 @@ const HighlightedBetsSection = () => {
           {/* <!-- Tabs content --> */}
           <div className='tab-content'>
             {HighlightedBetsTabs.map(tab => (
-              <BetsTable key={tab.id} selectedtab={selectedTab} currentTab={tab.id} betsToShow={betsToShow?.bets || []} betLoading={betLoading} />
+              <BetsTable key={tab.id} selectedTab={selectedTab} currentTab={tab.id} betsToShow={betsToShow?.bets || []} betLoading={betLoading} />
             )
             )}
           </div>

@@ -7,13 +7,13 @@ import { LOADER } from '../../utils/constants'
 import Loader from '../../components/Loader'
 import { useTranslation } from 'react-i18next'
 
-const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
+const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
   const isMyBet = currentTab === 'myBets'
   const { t } = useTranslation('home')
 
   return (
     <div
-      className={`tab-pane fade show ${selectedtab === currentTab ? 'active' : ''
+      className={`tab-pane fade show ${selectedTab === currentTab ? 'active' : ''
         }`}
       id='lobby'
       role='tabpanel'
@@ -69,7 +69,9 @@ const BetsTable = ({ selectedtab, currentTab, betsToShow, betLoading }) => {
                                 <span className='icon'>
                                   {GameIconMapping(bet?.game?.name)}
                                 </span>
-                                <span className='text'>AH {capitalize(bet?.game?.name || '')}</span>
+                                <span className='text'>
+                                  {bet?.game?.name === 'atomicRoulette' ? 'Atomic Roulette' : `${capitalize(bet?.game?.name || '')} Originals`}
+                                </span>
                               </div>
                             </td>
                             {isMyBet && (
