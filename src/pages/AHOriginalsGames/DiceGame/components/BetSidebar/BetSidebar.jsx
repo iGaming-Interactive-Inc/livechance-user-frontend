@@ -715,7 +715,7 @@ export const BetSidebar = (props) => {
           </div>
         </div>
 
-        <LobbyWin />
+        <LobbyWin gameId={2}/>
       </div>
       {showCreateStrategyModal &&
         <CreateStrategy

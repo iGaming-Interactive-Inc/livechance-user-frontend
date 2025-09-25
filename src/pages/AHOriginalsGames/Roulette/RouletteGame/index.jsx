@@ -37,7 +37,7 @@ import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import RouletteTable from './components/RouletteTable/index'
 import { initialStateBetDetailsMap, rouletteNumberColor } from './game-helpers/index'
 import './roulette.scss'
-
+import LobbyWin from '../../../../components/LobbyWins/LobbyWin'
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
   stopOnLoss: '0.0000000',
@@ -946,6 +946,7 @@ const RouletteGame = (props) => {
                     </div>
                   </div>
                 </div>
+                 <LobbyWin gameId={4} /> 
               </div>
 
               <div className='game-box game-section roulette-game-section'>

@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { getCasinoProvidersList, getCasinoAllCategories, getCasinoGamesList, getUsersCasinoTransactions, getAllGames, getAllFavoriteGames, getCustomGameTransactions, getCasinoTransactions, getSportsBookTransactions, getMyCustomGameTransactions, getCustomGameHighRollerTransactions, getCustomGameDetails, getRecentlyPlayedGames } from '../redux/thunk/game'
+import { getCasinoProvidersList, getCasinoAllCategories, getCasinoGamesList, getUsersCasinoTransactions, getAllGames, getAllFavoriteGames, getCustomGameTransactions, getCasinoTransactions, getSportsBookTransactions, getMyCustomGameTransactions, getCustomGameHighRollerTransactions, getCustomGameDetails, getRecentlyPlayedGames, getLeaderboardByGame } from '../redux/thunk/game'
 import { DEFAULT_LIVE_STATS } from '../../utils/constants'
 
 const initialState = {
@@ -16,7 +16,8 @@ const initialState = {
   customGameTransactions: null,
   myCustomGameTransactions: null,
   allCustomGames: null,
-  recentlyPlayedGames: null
+  recentlyPlayedGames: null,
+  gameLeaderboard:[]
 }
 
 const {
@@ -243,7 +244,35 @@ const {
           recentlyPlayedGames: action?.payload
         }
       })
+      
+
+       // catching thunk to get leaderboard by game
+     .addCase(getLeaderboardByGame.pending,(state,action)=>{
+      return{
+         ...state,
+         loading:true
+      }
+     })
+     .addCase(getLeaderboardByGame.fulfilled,(state,action)=>{
+      return{
+        ...state,
+        loading: false,
+        gameLeaderboard:action?.payload
+
+      }
+     }) 
+     .addCase(getLeaderboardByGame.rejected,(state)=>{
+      return{
+        ...state,
+        loading:false 
+      }
+     })
+
+
+    
   }
+
+
 })
 
 export default reducer

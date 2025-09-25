@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { CrashCheckFairness, allRoundPlacedBets, cancelCrashBetService, escapeCrashBetService, getAllBetDataService, getAllRoundHistoryService, getCrashGameRoundDetailService, getHighrollerCrashService, getMyBetsService, getTotalWinningAmountService, placeBetCrashGameService } from '../../../../network/services/auth.service'
+import { CrashCheckFairness, allRoundPlacedBets, cancelCrashBetService, escapeCrashBetService, getAllBetDataService, getAllRoundHistoryService, getCrashGameLeaderboardService, getCrashGameRoundDetailService, getHighrollerCrashService, getMyBetsService, getTotalWinningAmountService, placeBetCrashGameService } from '../../../../network/services/auth.service'
 import { setPlacedCrashBetId } from '../../../redux-slices/Games/crashGame'
 
 export const placedBetCrashGame = createAsyncThunk('crash-game/place-bet-crash-game', async ({ payload, addToast }, thunkApi) => {
@@ -87,6 +87,24 @@ export const getMyBets = createAsyncThunk('crash-game/myBets', async (_, thunkAp
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
+
+
+
+
+//Fetching service from backend to get leaderboard of crash game
+export const getLeaderboardData=createAsyncThunk('crash-game/get-leaderboard',async(_,thunkApi)=>{
+  try{
+    const res=await getCrashGameLeaderboardService()
+    
+    
+    return res
+ }catch(error){
+  return thunkApi.rejectWithValue(error[0].description)
+} 
+})
+
+
+
 
 export const checkFairnessCrashGame = createAsyncThunk('crash-game/check-fairness', async ({ payload, addToast }, thunkApi) => {
   try {

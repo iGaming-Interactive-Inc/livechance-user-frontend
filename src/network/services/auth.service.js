@@ -155,6 +155,22 @@ export const getCrashGameRoundDetailService = (data) => {
   })
 }
 
+
+
+
+//Fetch gameleaderboard service
+export const getCrashGameLeaderboardService=(data)=>{
+return axiosInstance(METHOD_TYPES.get,'/crash-game/get-leaderboard',data,{
+   server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit,
+    successMessage: SuccessMessage.changePassword
+})
+}
+
+
+
+
+
 export const getMyBetsService = (data) => {
   return axiosInstance(METHOD_TYPES.get, '/crash-game/get-crash-game-status', data, {
     server: microServices.USER_URL,

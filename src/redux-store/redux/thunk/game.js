@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { setFavouriteGame } from '../../redux-slices/games'
-import { getGamesListService, getCasinoProvidersService, getCasinoAllCategoriesService, getUsersCasinoTransactionsService, removeFavoriteGameService, addFavoriteGameService, getAllFavoriteGamesService, getCustomGameTransactionsService, getCasinoTransactionsService, getSportsBookTransactionsService, getCustomGameHighRollerTransactionsService, getMyCustomGameTransactionsService, addCustomFavouriteGameService, removeCustomFavouriteGameService, getRecentlyPlayedGamesService } from '../../../network/services/sportsBook.service'
+import { getGamesListService, getCasinoProvidersService, getCasinoAllCategoriesService, getUsersCasinoTransactionsService, removeFavoriteGameService, addFavoriteGameService, getAllFavoriteGamesService, getCustomGameTransactionsService, getCasinoTransactionsService, getSportsBookTransactionsService, getCustomGameHighRollerTransactionsService, getMyCustomGameTransactionsService, addCustomFavouriteGameService, removeCustomFavouriteGameService, getRecentlyPlayedGamesService, getLeaderboardByGameService } from '../../../network/services/sportsBook.service'
 import { getCustomGameDetailsService } from '../../../network/services/gamesetting'
 import { setSelectedCasinoGame } from '../../redux-slices/Games/casinoGame'
 
@@ -233,5 +233,17 @@ export const getRecentlyPlayedGames = createAsyncThunk(
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)
     }
+  }
+)
+//Fething leaderboard from service layer of network according to game
+export const getLeaderboardByGame=createAsyncThunk(
+  'fetch/leaderboard-by-game',
+  async(data,thunkApi)=>{
+    try{
+      const res=await getLeaderboardByGameService(data)
+      return res 
+       }catch(error){
+        return thunkApi.rejectWithValue(error[0].description)
+       }
   }
 )

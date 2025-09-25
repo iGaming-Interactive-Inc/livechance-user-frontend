@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { escapeCrashBet, getAllBetData, getAllRoundHistory, getAllbetOfOneRound, getCrashGameRoundDetails, getCrashHighRollerTransactions, getMyBets, getTotalWinningAmount } from '../../redux/thunk/Games/crashGame'
+import { escapeCrashBet, getAllBetData, getAllRoundHistory, getAllbetOfOneRound, getCrashGameRoundDetails, getCrashHighRollerTransactions, getLeaderboardData, getMyBets, getTotalWinningAmount } from '../../redux/thunk/Games/crashGame'
 
 const initialState = {
   loading: false,
@@ -22,7 +22,10 @@ const initialState = {
   showCrashGameHistoryModal: false,
   selectedRoundHashForFairness: '',
   allBetsOneRound: null,
-  crashHighRollerTransactions: null
+  crashHighRollerTransactions: null,
+
+//Changes going on...
+leaderboard:[]
 }
 
 const {
@@ -178,6 +181,27 @@ const {
           ...state,
           betsLoading: false
         }
+      })
+
+      
+      .addCase(getLeaderboardData.pending,(state,action)=>{
+        return{
+          ...state,
+        betsLoading:true
+        } 
+      })
+      .addCase(getLeaderboardData.fulfilled,(state,action)=>{
+        return{
+          ...state,
+          leaderboard:action?.payload?.result || [],
+        betsLoading:false
+        } 
+      })
+      .addCase(getLeaderboardData.rejected,(state)=>{
+        return{
+          ...state,
+        betsLoading:false
+        } 
       })
   }
 })

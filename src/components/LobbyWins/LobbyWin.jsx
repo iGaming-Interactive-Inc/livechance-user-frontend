@@ -1,34 +1,77 @@
-import { useState } from 'react'
-import { ChipsIcon, NoteIcon } from '../../icons'
+import { useEffect, useState } from 'react'
+import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../icons'
 import './lobbywin.scss'
+import { useDispatch, useSelector } from 'react-redux'
+// import { getLeaderboardData } from '../../redux-store/redux/thunk/Games/crashGame'
+import { getLeaderboardByGame } from '../../redux-store/redux/thunk/game'
 
-const players = Array(12).fill({
-  name: 'Rohit',
-  amount: 50,
-  img: '/assets/images/glow-roulette.svg'
-})
+// const players = Array(12).fill({
+//   name: 'Rohit',
+//   amount: 50,
+//   img: '/assets/images/glow-roulette.svg'
+// })
 
-const LobbyWin = () => {
+const LobbyWin = ({gameId}) => {
+    
   const [activeTab, setActiveTab] = useState('Wins')
-  const [selectedCurrency, setSelectedCurrency] = useState('Chips')
+  const dispatch=useDispatch()
+//Getting currency type to fetch data accordingly
+  const[currencyType,setActiveCurrcenyType]=useState(1)
+  
+  useEffect(() => {
+    dispatch(getLeaderboardByGame({gameId:gameId}))
+  const interval = setInterval(() => {
+    dispatch(getLeaderboardByGame({gameId:gameId}))
+  }, 60000)
+   return () => clearInterval(interval)
+  }, [dispatch])
+  
+ 
+  
+  const leaderBoardDataByGame=useSelector(state=>state.games.gameLeaderboard.result||{  })
+  
+  
+
+  const currentUserId=useSelector(state=>state.user?.user?.id)
+  
+  const players =
+    currencyType === 1
+      ? leaderBoardDataByGame.currency1 || []
+      : leaderBoardDataByGame.currency2 || []
+
+  const filteredPlayers =
+    activeTab === 'Me' && currentUserId
+      ? players.filter((p) => p.userId === currentUserId)
+      : players
 
   return (
-    <>
+      <>
       <section className='lobby-wins-wrapper'>
         <div className='d-flex justify-content-between align-items-center'>
           <h3 className='mb-3'>
-            <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+            <img
+              src='/assets/images/live-wins.svg'
+              alt='live-wins'
+              className='me-2'
+            />
             Lobby Wins
           </h3>
 
+          {/* Currency tab */}
           <div className='currency-tab'>
             <ul className='d-flex justify-content-center list-unstyled'>
-              <li className={`currency-item ${selectedCurrency === 'Chips' ? 'active' : ''}`} onClick={() => setSelectedCurrency('Chips')}>
+              <li
+                className={currencyType === 2 ? 'active' : ''}
+                onClick={() => setActiveCurrcenyType(2)}
+              >
                 <span className='icon-bg'>
                   <ChipsIcon />
                 </span>
               </li>
-              <li className={`currency-item ${selectedCurrency === 'Notes' ? 'active' : ''}`} onClick={() => setSelectedCurrency('Notes')}>
+              <li
+                className={currencyType === 1 ? 'active' : ''}
+                onClick={() => setActiveCurrcenyType(1)}
+              >
                 <span className='icon-bg2'>
                   <NoteIcon />
                 </span>
@@ -37,6 +80,7 @@ const LobbyWin = () => {
           </div>
         </div>
 
+        {/* Tabs (Me / Wins) */}
         <div className='d-flex justify-content-center gap-3 tabs-container'>
           {['Me', 'Wins'].map((tab) => (
             <button
@@ -49,21 +93,51 @@ const LobbyWin = () => {
           ))}
         </div>
 
+        {/* Leaderboard Data */}
         <div className='data-list'>
-          <ul className='list-unstyled m-0'>
-            {players.map((player, index) => (
-              <li
-                key={index}
-                className='d-flex justify-content-between align-items-center'
-              >
-                <p className='m-0'>{player.name}</p>
-                <p className='m-0 d-flex gap-2 align-items-center'>
-                  <img src={player.img} alt='roulette' />
-                  {player.amount}
-                </p>
-              </li>
-            ))}
-          </ul>
+          {filteredPlayers.length > 0 ? (
+            <ul className='list-unstyled m-0'>
+              {filteredPlayers.map((player, index) => (
+                <li
+                  key={player.id || index}
+                  className='d-flex justify-content-between align-items-center'
+                >
+                  {/* Username */}
+                  <p className='m-0'>{player.userName}</p>
+
+                  {/* Winning amount + currency icon */}
+                  <p className='m-0 d-flex align-items-center'>
+                    {currencyType === 1 ? (
+                      <LiveCashWithGlowIcon
+                        style={{
+                          width: '1.5rem',
+                          minWidth: '1.5rem',
+                          height: '1.5rem',
+                          minHeight: '1.5rem'
+                        }}
+                      />
+                    ) : (
+                      <ChipWithGlowIcon
+                        style={{
+                          width: '1.5rem',
+                          minWidth: '1.5rem',
+                          height: '1.5rem',
+                          minHeight: '1.5rem'
+                        }}
+                      />
+                    )}
+                    {player.winningAmount}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className='text-center mt-3'>
+              {activeTab === 'Me'
+                ? `No recent wins yet `
+                : 'No leaderboard data available.'}
+            </p>
+          )}
         </div>
       </section>
     </>
@@ -71,3 +145,4 @@ const LobbyWin = () => {
 }
 
 export default LobbyWin
+

@@ -9,8 +9,25 @@ import 'react-phone-input-2/lib/style.css'
 // import Loader from '../../components/Loader'
 import './profile.scss'
 import { QuestionIcn, RocketLaunchIcn, SquareClockIcn, StreamlineIcn } from '../../icons'
+import { useSelector } from 'react-redux'
+
 
 const ProfileContentWrapper = (props) => {
+  
+
+
+
+const { user, selectedWallet, wallets } = useSelector((state) => state.user)
+
+
+
+const liveStatsData=useSelector((state)=>state.games?.liveStatsData)
+
+//Calculating avg payout 
+  const avgPayout = liveStatsData.wins > 0 
+  ? (liveStatsData?.profit / liveStatsData?.wins).toFixed(2) 
+  : 0;
+
   // const { child: Child } = props
 
   // const location = useLocation()
@@ -60,17 +77,17 @@ const ProfileContentWrapper = (props) => {
                       </figure>
 
                       <div className='user-title-wrapper'>
-                        <h2>Emil Cupic</h2>
-                        <h6>User ID: 1231123</h6>
+                        <h2>{user?.firstName} {user?.lastName}</h2>
+                        <h6>User ID: {user?.id}</h6>
                       </div>
                     </div>
 
                     <div className='usr-progressbar-wrapper'>
                       <div className='progressbar-title-wrapper'>
                         <h5>Account progress</h5>
-                        <h6>level 2</h6>
+                        <h6>level {user?.vipLevel}</h6>
                       </div>
-                      <div class='progress-bar-container'><span class='progress-bar' style={{ width: '60%' }} /></div>
+                      <div class='progress-bar-container'><span class='progress-bar' style={{ width: `${user?.vipLevel * 20}%` }}  /></div>
                       <p className='progress-disclaimer'>Level up your game and claim rights to amazing benefits. <br />
                         <strong>Next reward:</strong> 5% cashback
                       </p>
@@ -82,7 +99,7 @@ const ProfileContentWrapper = (props) => {
                   <div className='profile-card-right-content'>
                     <div className='card-widgets isBordered'>
                       <h6 className='card-widgets-title'>Total amount won</h6>
-                      <h6 className='card-widgets-subtitle text-success'>$1642.97 <RocketLaunchIcn /> </h6>
+                      <h6 className='card-widgets-subtitle text-success'>{liveStatsData?.profit || 0}<RocketLaunchIcn /> </h6>
                     </div>
 
                     <div className='card-widgets isBordered'>
@@ -92,12 +109,12 @@ const ProfileContentWrapper = (props) => {
 
                     <div className='card-widgets'>
                       <h6 className='card-widgets-title'>Total wins</h6>
-                      <h6 className='card-widgets-subtitle '>166 </h6>
+                      <h6 className='card-widgets-subtitle '> {liveStatsData?.wins || 0} </h6>
                     </div>
 
                     <div className='card-widgets'>
                       <h6 className='card-widgets-title'>Avg payout</h6>
-                      <h6 className='card-widgets-subtitle '>$150.24</h6>
+                      <h6 className='card-widgets-subtitle '>{avgPayout}</h6>
                     </div>
                   </div>
                 </div>

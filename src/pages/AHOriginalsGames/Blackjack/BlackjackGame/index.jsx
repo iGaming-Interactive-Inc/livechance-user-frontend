@@ -24,6 +24,7 @@ import GameSettingsFooter from '../../../GameSettingFooter'
 import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import BlackJackContainer from './BlackjackContainer'
 import { CARD_DECK_MAPPING } from './constant'
+import LobbyWin from '../../../../components/LobbyWins/LobbyWin'
 
 const cardPointsText = (aceCardPoint, cardPoint) => aceCardPoint === cardPoint ? `${cardPoint}` : `${aceCardPoint}, ${cardPoint}`
 const defaultLateDeck = { dealer: [], player: [], splitLeft: [], splitRight: [] }
@@ -784,6 +785,7 @@ const BlackjackGame = () => {
                         : <button type='button' className='w-100 game-button' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.play')}</button>}
                     </div>
                   </div>
+                  <LobbyWin gameId={3}></LobbyWin>
                 </div>
               </div>
 

@@ -290,7 +290,7 @@ const CrashGameButton = props => {
             </>
             ))}
 
-      {!isVisibleAutoBet && <LobbyWin />}
+      {!isVisibleAutoBet && <LobbyWin gameId={1} />}
     </div>
   )
 }
