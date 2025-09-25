@@ -785,7 +785,7 @@ const BlackjackGame = () => {
                         : <button type='button' className='w-100 game-button' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('buttons.play')}</button>}
                     </div>
                   </div>
-                  <LobbyWin gameId={3}></LobbyWin>
+                  <LobbyWin gameId={3} />
                 </div>
               </div>
 

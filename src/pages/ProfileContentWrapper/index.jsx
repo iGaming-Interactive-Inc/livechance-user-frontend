@@ -11,22 +11,15 @@ import './profile.scss'
 import { QuestionIcn, RocketLaunchIcn, SquareClockIcn, StreamlineIcn } from '../../icons'
 import { useSelector } from 'react-redux'
 
-
 const ProfileContentWrapper = (props) => {
-  
+  const { user } = useSelector((state) => state.user)
 
+  const liveStatsData = useSelector((state) => state.games?.liveStatsData)
 
-
-const { user, selectedWallet, wallets } = useSelector((state) => state.user)
-
-
-
-const liveStatsData=useSelector((state)=>state.games?.liveStatsData)
-
-//Calculating avg payout 
-  const avgPayout = liveStatsData.wins > 0 
-  ? (liveStatsData?.profit / liveStatsData?.wins).toFixed(2) 
-  : 0;
+  // Calculating avg payout
+  const avgPayout = liveStatsData.wins > 0
+    ? (liveStatsData?.profit / liveStatsData?.wins).toFixed(2)
+    : 0
 
   // const { child: Child } = props
 
@@ -87,7 +80,7 @@ const liveStatsData=useSelector((state)=>state.games?.liveStatsData)
                         <h5>Account progress</h5>
                         <h6>level {user?.vipLevel}</h6>
                       </div>
-                      <div class='progress-bar-container'><span class='progress-bar' style={{ width: `${user?.vipLevel * 20}%` }}  /></div>
+                      <div class='progress-bar-container'><span class='progress-bar' style={{ width: `${user?.vipLevel * 20}%` }} /></div>
                       <p className='progress-disclaimer'>Level up your game and claim rights to amazing benefits. <br />
                         <strong>Next reward:</strong> 5% cashback
                       </p>

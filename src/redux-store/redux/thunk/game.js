@@ -235,15 +235,15 @@ export const getRecentlyPlayedGames = createAsyncThunk(
     }
   }
 )
-//Fething leaderboard from service layer of network according to game
-export const getLeaderboardByGame=createAsyncThunk(
+// Fething leaderboard from service layer of network according to game
+export const getLeaderboardByGame = createAsyncThunk(
   'fetch/leaderboard-by-game',
-  async(data,thunkApi)=>{
-    try{
-      const res=await getLeaderboardByGameService(data)
-      return res 
-       }catch(error){
-        return thunkApi.rejectWithValue(error[0].description)
-       }
+  async (data, thunkApi) => {
+    try {
+      const res = await getLeaderboardByGameService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
   }
 )

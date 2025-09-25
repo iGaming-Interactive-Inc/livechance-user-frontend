@@ -946,7 +946,7 @@ const RouletteGame = (props) => {
                     </div>
                   </div>
                 </div>
-                 <LobbyWin gameId={4} /> 
+                <LobbyWin gameId={4} />
               </div>
 
               <div className='game-box game-section roulette-game-section'>

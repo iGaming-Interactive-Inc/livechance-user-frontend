@@ -126,11 +126,10 @@ export const getRecentlyPlayedGamesService = (params) => {
   })
 }
 
-
-//Fething leaderboard from backend service according to game
-export const getLeaderboardByGameService =(params)=>{
-  return axiosInstance(METHOD_TYPES.get ,'/system/leaderboardByGame',{},{
-  server:microServices.USER_URL,
-  params    
+// Fething leaderboard from backend service according to game
+export const getLeaderboardByGameService = (params) => {
+  return axiosInstance(METHOD_TYPES.get, '/system/leaderboardByGame', {}, {
+    server: microServices.USER_URL,
+    params
   })
 }

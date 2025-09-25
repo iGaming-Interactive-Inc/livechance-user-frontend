@@ -17,7 +17,7 @@ const initialState = {
   myCustomGameTransactions: null,
   allCustomGames: null,
   recentlyPlayedGames: null,
-  gameLeaderboard:[]
+  gameLeaderboard: []
 }
 
 const {
@@ -244,34 +244,29 @@ const {
           recentlyPlayedGames: action?.payload
         }
       })
-      
 
-       // catching thunk to get leaderboard by game
-     .addCase(getLeaderboardByGame.pending,(state,action)=>{
-      return{
-         ...state,
-         loading:true
-      }
-     })
-     .addCase(getLeaderboardByGame.fulfilled,(state,action)=>{
-      return{
-        ...state,
-        loading: false,
-        gameLeaderboard:action?.payload
+    // catching thunk to get leaderboard by game
+      .addCase(getLeaderboardByGame.pending, (state, action) => {
+        return {
+          ...state,
+          loading: true
+        }
+      })
+      .addCase(getLeaderboardByGame.fulfilled, (state, action) => {
+        return {
+          ...state,
+          loading: false,
+          gameLeaderboard: action?.payload
 
-      }
-     }) 
-     .addCase(getLeaderboardByGame.rejected,(state)=>{
-      return{
-        ...state,
-        loading:false 
-      }
-     })
-
-
-    
+        }
+      })
+      .addCase(getLeaderboardByGame.rejected, (state) => {
+        return {
+          ...state,
+          loading: false
+        }
+      })
   }
-
 
 })
 

@@ -11,29 +11,24 @@ import { getLeaderboardByGame } from '../../redux-store/redux/thunk/game'
 //   img: '/assets/images/glow-roulette.svg'
 // })
 
-const LobbyWin = ({gameId}) => {
-    
+const LobbyWin = ({ gameId }) => {
   const [activeTab, setActiveTab] = useState('Wins')
-  const dispatch=useDispatch()
-//Getting currency type to fetch data accordingly
-  const[currencyType,setActiveCurrcenyType]=useState(1)
-  
-  useEffect(() => {
-    dispatch(getLeaderboardByGame({gameId:gameId}))
-  const interval = setInterval(() => {
-    dispatch(getLeaderboardByGame({gameId:gameId}))
-  }, 60000)
-   return () => clearInterval(interval)
-  }, [dispatch])
-  
- 
-  
-  const leaderBoardDataByGame=useSelector(state=>state.games.gameLeaderboard.result||{  })
-  
-  
+  const dispatch = useDispatch()
+  // Getting currency type to fetch data accordingly
+  const [currencyType, setActiveCurrcenyType] = useState(1)
 
-  const currentUserId=useSelector(state=>state.user?.user?.id)
-  
+  useEffect(() => {
+    dispatch(getLeaderboardByGame({ gameId: gameId }))
+    const interval = setInterval(() => {
+      dispatch(getLeaderboardByGame({ gameId: gameId }))
+    }, 60000)
+    return () => clearInterval(interval)
+  }, [dispatch])
+
+  const leaderBoardDataByGame = useSelector(state => state.games.gameLeaderboard.result || {})
+
+  const currentUserId = useSelector(state => state.user?.user?.id)
+
   const players =
     currencyType === 1
       ? leaderBoardDataByGame.currency1 || []
@@ -45,7 +40,7 @@ const LobbyWin = ({gameId}) => {
       : players
 
   return (
-      <>
+    <>
       <section className='lobby-wins-wrapper'>
         <div className='d-flex justify-content-between align-items-center'>
           <h3 className='mb-3'>
@@ -95,49 +90,53 @@ const LobbyWin = ({gameId}) => {
 
         {/* Leaderboard Data */}
         <div className='data-list'>
-          {filteredPlayers.length > 0 ? (
-            <ul className='list-unstyled m-0'>
-              {filteredPlayers.map((player, index) => (
-                <li
-                  key={player.id || index}
-                  className='d-flex justify-content-between align-items-center'
-                >
-                  {/* Username */}
-                  <p className='m-0'>{player.userName}</p>
+          {filteredPlayers.length > 0
+            ? (
+              <ul className='list-unstyled m-0'>
+                {filteredPlayers.map((player, index) => (
+                  <li
+                    key={player.id || index}
+                    className='d-flex justify-content-between align-items-center'
+                  >
+                    {/* Username */}
+                    <p className='m-0'>{player.userName}</p>
 
-                  {/* Winning amount + currency icon */}
-                  <p className='m-0 d-flex align-items-center'>
-                    {currencyType === 1 ? (
-                      <LiveCashWithGlowIcon
-                        style={{
-                          width: '1.5rem',
-                          minWidth: '1.5rem',
-                          height: '1.5rem',
-                          minHeight: '1.5rem'
-                        }}
-                      />
-                    ) : (
-                      <ChipWithGlowIcon
-                        style={{
-                          width: '1.5rem',
-                          minWidth: '1.5rem',
-                          height: '1.5rem',
-                          minHeight: '1.5rem'
-                        }}
-                      />
-                    )}
-                    {player.winningAmount}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className='text-center mt-3'>
-              {activeTab === 'Me'
-                ? `No recent wins yet `
-                : 'No leaderboard data available.'}
-            </p>
-          )}
+                    {/* Winning amount + currency icon */}
+                    <p className='m-0 d-flex align-items-center'>
+                      {currencyType === 1
+                        ? (
+                          <LiveCashWithGlowIcon
+                            style={{
+                              width: '1.5rem',
+                              minWidth: '1.5rem',
+                              height: '1.5rem',
+                              minHeight: '1.5rem'
+                            }}
+                          />
+                          )
+                        : (
+                          <ChipWithGlowIcon
+                            style={{
+                              width: '1.5rem',
+                              minWidth: '1.5rem',
+                              height: '1.5rem',
+                              minHeight: '1.5rem'
+                            }}
+                          />
+                          )}
+                      {player.winningAmount}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              )
+            : (
+              <p className='text-center mt-3'>
+                {activeTab === 'Me'
+                  ? 'No recent wins yet '
+                  : 'No leaderboard data available.'}
+              </p>
+              )}
         </div>
       </section>
     </>
@@ -145,4 +144,3 @@ const LobbyWin = ({gameId}) => {
 }
 
 export default LobbyWin
-
