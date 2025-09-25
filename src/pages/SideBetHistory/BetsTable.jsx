@@ -87,7 +87,7 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                                       alt='Icon'
                                       style={{ width: '20px', height: '20px' }}
                                     /> */}
-                                    {bet?.currencyId === '1'
+                                    {bet?.currencyId === '2'
                                       ? <ChipWithGlowIcon
                                           style={{
                                             width: '1.5rem',
@@ -121,7 +121,7 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                               <div className='text-box justify-content-center'>
                                 <span className='text'>{parseFloat(bet?.insuranceResult ? bet?.insuranceBetAmount : bet?.winningAmount).toFixed(2)}</span>
                                 <span className='icon'>
-                                  {bet?.currencyId === '1'
+                                  {bet?.currencyId === '2'
                                     ? <ChipWithGlowIcon
                                         style={{
                                           width: '1.5rem',

@@ -591,7 +591,8 @@ const useAtomicRouletteHooks = () => {
     handleRecentRoundBets,
     loadPixiDivRef,
     roundResult,
-    showOlderWins
+    showOlderWins,
+    currentWallet
   }
 }
 

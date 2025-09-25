@@ -104,7 +104,7 @@ const PlayerGameLobbyPage = () => {
     if (defaultPlayerGameDetails) {
       setDefaultBet(DEFAULT_BETS_OPTIONS.find(item => item.betDetails === defaultPlayerGameDetails?.betDetails))
       setDefaultBetAmount(DEFAULT_BETS_AMOUNT_OPTIONS.find(opt => opt.value === defaultPlayerGameDetails?.defaultBetAmount?.value))
-      setMaxSpins(DEFAULT_MAX_SPINS_OPTIONS.find(opt => Number(opt.value) === Number(defaultPlayerGameDetails?.maxSpins)))
+      setMaxSpins(DEFAULT_MAX_SPINS_OPTIONS.find(opt => Number(opt.value) === Number(defaultPlayerGameDetails?.maxSpins?.value)))
     }
   }, [defaultPlayerGameDetails])
 

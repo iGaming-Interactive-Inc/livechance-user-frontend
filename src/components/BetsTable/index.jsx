@@ -64,7 +64,7 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                             <div className='text-box justify-content-end'>
                               <span className='text'>{parseFloat(bet?.betAmount || 0).toFixed(2) || '0.00'}</span>
                               <span className='icon'>
-                                {bet?.currencyId === '1'
+                                {bet?.currencyId === '2'
                                   ? <ChipWithGlowIcon
                                       style={{
                                         width: '1.5rem',
@@ -95,7 +95,7 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                             <div className='text-box justify-content-end'>
                               <span className='text'>{parseFloat(bet?.winningAmount || 0).toFixed(2) || '0.00'}</span>
                               <span className='icon'>
-                                {bet?.currencyId === '1'
+                                {bet?.currencyId === '2'
                                   ? <ChipWithGlowIcon
                                       style={{
                                         width: '1.5rem',

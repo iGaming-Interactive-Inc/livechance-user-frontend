@@ -720,7 +720,7 @@ const useAtomicRouletteGameHooks = () => {
 
   useEffect(() => {
     if (atomicRouletteRoundStoppedData) {
-      if (atomicRouletteRoundResultData?.result >= 0) {
+      if (atomicRouletteRoundResultData?.result) {
         const result = atomicRouletteRoundResultData?.result?.winningNumber
         if (result) {
           setTimeout(() => {
@@ -757,7 +757,7 @@ const useAtomicRouletteGameHooks = () => {
       const newBetMapWithHostBets = manipulateBetDetailsMapForHostBets(betDetailsMap, atomicRouletteCurrentHostPlacedBetsData?.data)
       setBetDetailsMap(newBetMapWithHostBets)
     }
-  }, [atomicRouletteCurrentHostPlacedBetsData])
+  }, [atomicRouletteCurrentHostPlacedBetsData?.data])
 
   useEffect(() => {
     if (atomicRoulettePlacedBetsData?.bets && atomicRoulettePlacedBetsData?.bets.length > 0) {
@@ -813,7 +813,7 @@ const useAtomicRouletteGameHooks = () => {
     }
   }, [atomicRoulettePlacedBetsData])
 
-  // This useEffect is responsible to show hosts bets on users board
+  // This useEffect is responsible to show hosts winning bets on users board
   useEffect(() => {
     if (atomicRouletteHostsPlacedBetsData?.bets && atomicRouletteHostsPlacedBetsData?.bets.length > 0) {
       const hostResult = atomicRouletteHostsPlacedBetsData?.bets.find(item => item.actioneeId === hostId)
@@ -920,6 +920,7 @@ const useAtomicRouletteGameHooks = () => {
     hostWins,
     mp4Setting,
     atomicRouletteHostEndedStreamData,
+    setAtomicRouletteHostEndedStreamData,
     setSelectedChip,
     setActiveTab,
     activeTab,
@@ -948,7 +949,8 @@ const useAtomicRouletteGameHooks = () => {
     setNumberOfBets,
     handleRecentRoundBets,
     roundResult,
-    showOlderWins
+    showOlderWins,
+    currentWallet
   }
 }
 

@@ -72,7 +72,8 @@ const StreamerGamePage = () => {
     setNumberOfBets,
     handleRecentRoundBets,
     loadPixiDivRef,
-    showOlderWins
+    showOlderWins,
+    currentWallet
   } = useAtomicRouletteHooks()
 
   const history = useHistory()
@@ -94,7 +95,7 @@ const StreamerGamePage = () => {
 
   const userName = user?.userName
   const [activeTab, setActiveTab] = useState('Wins')
-  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState('Chips')
+  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
 
   // Get filtered data depending on tab
   const getFilteredData = () => {
@@ -121,6 +122,9 @@ const StreamerGamePage = () => {
 
   const filteredData = getFilteredData()
 
+  useEffect(() => {
+    if (currentWallet) setCurrentSelectedCurrencyType(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
+  }, [currentWallet])
   return (
     <section className='bg-color'>
       <div className='roulette-wrapper'>
@@ -248,7 +252,6 @@ const StreamerGamePage = () => {
               </div>
               <ul className=' list-unstyled p-0 mb-4'>
                 {filteredData?.length && filteredData?.map((bet) => {
-                  console.log('✌️bet --->', bet)
                   return (
                     <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
                       <span>

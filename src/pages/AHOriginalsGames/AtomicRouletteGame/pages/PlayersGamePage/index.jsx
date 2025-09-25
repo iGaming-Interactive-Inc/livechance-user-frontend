@@ -62,6 +62,7 @@ const PlayersGamePage = (props) => {
     likeDislike,
     muted,
     atomicRouletteHostEndedStreamData,
+    setAtomicRouletteHostEndedStreamData,
     handleGoToGamesLobbyPage,
     showFairnessModal,
     setShowFairnessModal,
@@ -76,7 +77,8 @@ const PlayersGamePage = (props) => {
     setNumberOfBets,
     handleRecentRoundBets,
     roundResult,
-    showOlderWins
+    showOlderWins,
+    currentWallet
   } = useAtomicRouletteGameHooks()
   const time = useUtcTime()
 
@@ -96,7 +98,7 @@ const PlayersGamePage = (props) => {
   }, [timeLeft])
 
   const userName = user?.userName
-  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState('Chips')
+  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
 
   // Get filtered data depending on tab
   const getFilteredData = () => {
@@ -115,13 +117,17 @@ const PlayersGamePage = (props) => {
     }
 
     if (activeTab === 'Totals') {
-      return atomicRouletteTopWins?.totalsRows || []
+      return atomicRouletteTopWins?.totalsRows?.filter(
+        bet => Number(bet?.user?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
+      )
     }
 
     return []
   }
-
   const filteredData = getFilteredData()
+  useEffect(() => {
+    if (currentWallet) setCurrentSelectedCurrencyType(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
+  }, [currentWallet])
   return (
     <>
       <section className='bg-color'>
@@ -254,26 +260,48 @@ const PlayersGamePage = (props) => {
                           {bet?.user?.userName}
                         </span>
                         <span>
-                          {bet?.currencyId === '1'
-                            ? <ChipWithGlowIcon
-                                style={{
-                                  width: '1.5rem',
-                                  minWidth: '1.5rem',
-                                  height: '1.5rem',
-                                  minHeight: '1.5rem'
-                                }}
-                              />
-                            : <LiveCashWithGlowIcon
-                                style={{
-                                  width: '1.5rem',
-                                  minWidth: '1.5rem',
-                                  height: '1.5rem',
-                                  minHeight: '1.5rem'
-                                }}
-                              />}
                           {activeTab === 'Totals'
-                            ? bet?.user?.totalWinningAmount || 0
-                            : bet?.winningAmount || 'No Wins Yet'}
+                            ? (
+                                bet?.user?.currencyId === '2'
+                                  ? <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                                  : <LiveCashWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                              )
+                            : (
+                                bet?.currencyId === '2'
+                                  ? <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                                  : <LiveCashWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                              )}
+                          {activeTab === 'Totals'
+                            ? bet?.user?.totalWinningAmount
+                            : bet?.winningAmount}
                         </span>
                       </li>
                     )
@@ -498,7 +526,7 @@ const PlayersGamePage = (props) => {
 
               <CommonModal
                 show={atomicRouletteHostEndedStreamData}
-                onClose={() => atomicRouletteHostEndedStreamData(false)}
+                onClose={() => setAtomicRouletteHostEndedStreamData(false)}
                 title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
                 footer
               >
