@@ -42,6 +42,14 @@ const authSlice = createSlice({
           signInLoading: true
         }
       })
+      .addCase(userLogin.rejected, (state, action) => {
+        return {
+          ...state,
+          loginData: null,
+          isLoggedIn: false,
+          signInLoading: false
+        }
+      })
       .addCase(userLogout.fulfilled, (state, action) => {
         return {
           ...state

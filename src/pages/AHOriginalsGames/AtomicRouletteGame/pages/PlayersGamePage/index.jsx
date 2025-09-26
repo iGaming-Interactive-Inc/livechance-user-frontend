@@ -125,6 +125,7 @@ const PlayersGamePage = (props) => {
     return []
   }
   const filteredData = getFilteredData()
+
   useEffect(() => {
     if (currentWallet) setCurrentSelectedCurrencyType(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
   }, [currentWallet])
@@ -260,45 +261,23 @@ const PlayersGamePage = (props) => {
                           {bet?.user?.userName}
                         </span>
                         <span>
-                          {activeTab === 'Totals'
-                            ? (
-                                bet?.user?.currencyId === '2'
-                                  ? <ChipWithGlowIcon
-                                      style={{
-                                        width: '1.5rem',
-                                        minWidth: '1.5rem',
-                                        height: '1.5rem',
-                                        minHeight: '1.5rem'
-                                      }}
-                                    />
-                                  : <LiveCashWithGlowIcon
-                                      style={{
-                                        width: '1.5rem',
-                                        minWidth: '1.5rem',
-                                        height: '1.5rem',
-                                        minHeight: '1.5rem'
-                                      }}
-                                    />
-                              )
-                            : (
-                                bet?.currencyId === '2'
-                                  ? <ChipWithGlowIcon
-                                      style={{
-                                        width: '1.5rem',
-                                        minWidth: '1.5rem',
-                                        height: '1.5rem',
-                                        minHeight: '1.5rem'
-                                      }}
-                                    />
-                                  : <LiveCashWithGlowIcon
-                                      style={{
-                                        width: '1.5rem',
-                                        minWidth: '1.5rem',
-                                        height: '1.5rem',
-                                        minHeight: '1.5rem'
-                                      }}
-                                    />
-                              )}
+                          {bet?.currencyId || bet?.user?.currencyId === '2'
+                            ? <ChipWithGlowIcon
+                                style={{
+                                  width: '1.5rem',
+                                  minWidth: '1.5rem',
+                                  height: '1.5rem',
+                                  minHeight: '1.5rem'
+                                }}
+                              />
+                            : <LiveCashWithGlowIcon
+                                style={{
+                                  width: '1.5rem',
+                                  minWidth: '1.5rem',
+                                  height: '1.5rem',
+                                  minHeight: '1.5rem'
+                                }}
+                              />}
                           {activeTab === 'Totals'
                             ? bet?.user?.totalWinningAmount
                             : bet?.winningAmount}
@@ -486,7 +465,7 @@ const PlayersGamePage = (props) => {
                       </span>
                       <span className='table-coin'>
                         <img src='/assets/images/coin-1.svg' alt='live-wins' className='me-1' style={{ width: '20px' }} />
-                        {bet?.winningAmount ? bet?.winningAmount : 0}
+                        {bet?.winningAmount && bet?.winningAmount}
                       </span>
                     </li>
                   ))}

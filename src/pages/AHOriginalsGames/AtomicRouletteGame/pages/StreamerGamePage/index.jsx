@@ -114,7 +114,9 @@ const StreamerGamePage = () => {
     }
 
     if (activeTab === 'Totals') {
-      return atomicRouletteTopWins?.totalsRows || []
+      return atomicRouletteTopWins?.totalsRows?.filter(
+        bet => Number(bet?.user?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
+      )
     }
 
     return []
@@ -258,7 +260,7 @@ const StreamerGamePage = () => {
                         {bet?.user?.userName}
                       </span>
                       <span>
-                        {bet?.currencyId === '2'
+                        {bet?.currencyId || bet?.user?.currencyId === '2'
                           ? <ChipWithGlowIcon
                               style={{
                                 width: '1.5rem',
@@ -276,8 +278,8 @@ const StreamerGamePage = () => {
                               }}
                             />}
                         {activeTab === 'Totals'
-                          ? bet?.user?.totalWinningAmount || 0
-                          : bet?.winningAmount || 'No Wins Yet'}
+                          ? bet?.user?.totalWinningAmount
+                          : bet?.winningAmount}
                       </span>
                     </li>
                   )
@@ -424,7 +426,7 @@ const StreamerGamePage = () => {
                     </span>
                     <span>
                       <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-3' />
-                      {bet?.winningAmount ? bet?.winningAmount : 0}
+                      {bet?.winningAmount && bet?.winningAmount}
                     </span>
                   </li>
                 ))}

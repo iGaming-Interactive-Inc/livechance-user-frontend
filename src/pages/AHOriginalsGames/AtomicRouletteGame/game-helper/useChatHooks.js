@@ -29,7 +29,6 @@ const useChatHooks = () => {
   }
 
   const handleSendMessage = (e) => {
-    e.preventDefault()
     if (MAX_MESSAGE_CHARACTERS_LIMIT >= message?.trim().length && message?.trim().length > 0) {
       dispatch(
         sendChat({
