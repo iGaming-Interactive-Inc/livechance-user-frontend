@@ -127,7 +127,7 @@
         // background-color: burlywood;
         border-radius: 50em;
         color: #230e2f;
-        font-size: 1rem;        
+        font-size: 1rem;
         text-shadow: 1px 0px 0px #B0FED3;
         letter-spacing: -0.03rem;
         font-weight: 600;
@@ -173,6 +173,22 @@
     }
 
   }
+
+  .host-bet {
+  position: relative;
+
+  &:after {
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background-color: #fff;
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    content: " ";
+  }
+}
+
 
   // & .selected-row-1:hover~.select-row-1,
   // & .selected-row-1:hover {
