@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import './CustomSelect.scss'
 import { DownIcon, UpIcon } from '../../icons'
 
-const CustomSelect = ({ options, placeholder, value, onChange, icon, className, defaultValue }) => {
+const CustomSelect = ({ options, placeholder, value, onChange, icon, className, defaultValue, disabled = false }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [selectedOption, setSelectedOption] = useState(defaultValue || null)
   const [isDropdownAbove, setIsDropdownAbove] = useState(false)
@@ -72,6 +72,7 @@ const CustomSelect = ({ options, placeholder, value, onChange, icon, className, 
         className={`select-btn d-flex align-items-center justify-content-between ${className}`}
         onClick={() => setIsOpen((prev) => !prev)}
         ref={buttonRef}
+        disabled={disabled}
       >
         {icon}
         <span className='text'>
