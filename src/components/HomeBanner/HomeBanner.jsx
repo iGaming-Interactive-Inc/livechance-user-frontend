@@ -92,7 +92,12 @@ const HomeBanner = () => {
           <img src='/assets/images/crash-game/currency-1.png' alt='' className='currency-3' />
           <div className='all-btn'>
             <p>Live now</p>
-            <button>View all</button>
+            <button
+              onClick={() => {
+                history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
+              }}
+            >View all
+            </button>
           </div>
           <div className='slider'>
             <div className='item'>
