@@ -146,7 +146,7 @@ const PlayersGamePage = (props) => {
                 </div>
                 <div className='top-section position-absolute'>
                   <div className='d-flex justify-content-between h-100'>
-                    <div className='d-flex flex-column'>
+                    <div className='d-flex flex-column stream-chat'>
                       <HostTipModal />
 
                       <div className='volume-up-down'>

@@ -150,7 +150,7 @@ const StreamerGamePage = () => {
               </div>
               <div className='top-section position-absolute'>
                 <div className='d-flex justify-content-between w-100 h-100'>
-                  <div className='d-flex flex-column'>
+                  <div className='d-flex flex-column stream-chat'>
                     <div className='flex-basis-100 mb-3'>
                       <img src='/assets/images/info-icon.svg' alt='info icon' />
                     </div>
