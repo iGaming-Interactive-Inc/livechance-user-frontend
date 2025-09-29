@@ -10,7 +10,6 @@ import {
   BecomeAPartnerIcon,
   BlackJackIcon,
   BlogIcon,
-  CloseIcon,
   CollapseMenuIcon,
   FavoritesIcon,
   FeedbackIcon,
@@ -18,7 +17,6 @@ import {
   GlobalIcon,
   LiveSupportIcon,
   LoyaltyProgramIcon,
-  MenuIcon,
   PromotionIcon,
   RecentIcon,
   RouletteIcon, SlotIcon,
@@ -380,7 +378,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
         </aside>
       </div>
 
-      <div className={`mobile-bottom-bar ${isAsideOpen ? 'open' : 'close'}`}>
+      {/* <div className={`mobile-bottom-bar ${isAsideOpen ? 'open' : 'close'}`}>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center list-unstyled'>
           <li className='nav-item text-center' onClick={() => setIsAsideOpen(!isAsideOpen)}>
             {
@@ -404,7 +402,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
 
           </li>
         </ul>
-      </div>
+      </div> */}
 
     </>
   )

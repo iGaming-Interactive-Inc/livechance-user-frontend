@@ -388,6 +388,9 @@ video {
   background: radial-gradient(382.21% 197.36% at 143.99% -45.67%, #00354E 0%, #001B3B 59.68%, #001033 100%);
   padding-top: 2.5rem;
 
+  @media screen and (max-width: 767.98px) {
+    padding-top: 1rem;
+  }
   .host-user-profile {
     img {
       width: 20%;

@@ -178,7 +178,7 @@ const PlayersGamePage = (props) => {
                       <ChatArea />
                     </div>
 
-                    <div className='d-flex flex-column'>
+                    <div className='d-flex flex-column align-items-end'>
                       <div className='endstream d-flex flex-column align-items-end'>
                         <ul className='p-0 m-0 history-detail list-unstyled'>
                           {displayResult?.map((item, index) => (
