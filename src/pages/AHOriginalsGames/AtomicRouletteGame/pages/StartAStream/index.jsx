@@ -17,7 +17,7 @@ import { CommonButton } from '../../../../../components/CustomButton'
 import { CommonInput } from '../../../../../components/CustomInput'
 import CustomSelect from '../../../../../components/CustomSelect'
 import RadioTabs from '../../../../../components/RadioTabs'
-import { DownIcon, UpIcon } from '../../../../../icons'
+import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../../../../icons'
 
 const StartAStream = () => {
   const {
@@ -180,6 +180,9 @@ const StartAStream = () => {
                                 Time live
                               </th>
                               <th>
+                                Meeting Id
+                              </th>
+                              <th>
                                 Total # of <br /> players
                               </th>
                               <th>
@@ -194,29 +197,36 @@ const StartAStream = () => {
                             {tableData?.map((row, index) => (
                               <tr key={index}>
                                 <td>
-                                  {/* <img
-                                    src='/assets/images/roulette.svg'
-                                    alt='glow-roulette'
-                                    className='me-2'
-                                    style={{ width: '20px' }}
-                                  /> */}
                                   {formatStreamStartTime(row?.createdAt)}
                                 </td>
-                                <td>{getTotalStreamDuration(row?.createdAt, row?.createdAt)}</td>
+                                <td>{getTotalStreamDuration(row?.createdAt, row?.deletedAt)}</td>
+                                <td>{row?.meetingId}</td>
                                 <td>{row?.noOfUsers}</td>
                                 <td>
                                   <div className='d-flex align-items-center'>
-                                    {row?.totalWinAmount}
-                                    <img
-                                      src='/assets/images/glow-roulette.svg'
-                                      alt='glow-roulette'
-                                      className='me-2'
-                                      style={{ width: '30px' }}
+                                    {row?.blueChipWinningAmount}
+                                    <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
                                     />
                                   </div>
                                 </td>
-                                {/* <td>{row?.totalBetAmount}</td> */}
-                                <td>{row?.totalWinAmount}</td>
+
+                                <td>
+                                  {row?.sweepsWinningAmount}
+                                  <LiveCashWithGlowIcon
+                                    style={{
+                                      width: '1.5rem',
+                                      minWidth: '1.5rem',
+                                      height: '1.5rem',
+                                      minHeight: '1.5rem'
+                                    }}
+                                  />
+                                </td>
                               </tr>
                             ))}
                           </tbody>
