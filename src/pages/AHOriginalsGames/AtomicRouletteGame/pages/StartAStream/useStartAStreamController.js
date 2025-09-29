@@ -8,6 +8,7 @@ import { useToast } from '../../../../../components/CustomAddToast'
 import { addStreamPoster, fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } from '../../utils/constants'
 import { setDefaultBetDetailsForStreamer } from '../../utils/sessionStorage'
+import { useUtcTime } from '../../game-helper/useUtcTime'
 
 const useStartAStreamController = () => {
   // const timer = new EasyTimer()
@@ -60,6 +61,24 @@ const useStartAStreamController = () => {
   const [preview, setPreview] = useState(null)
   const [fileError, setFileError] = useState(null)
 
+  const videoConstraints = {
+    width: 1280,
+    height: 720,
+    facingMode: 'user'
+  }
+
+  const [openRuleRegulationsPopUp, setOpenRuleRegulationsPopUp] = useState(false)
+
+  const tableData = hostAllRoundDetails?.data?.slice(0, 10)
+  const time = useUtcTime()
+
+  const utcSeconds = time.getUTCSeconds()
+  const utcMilliseconds = time.getUTCMilliseconds()
+  const nextTarget = utcSeconds < 30 ? 30 : 60
+
+  const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
+  const timeLeft = Math.ceil(msLeft / 1000)
+
   const publishStreamParams = {
     userId: +user?.id,
     meetingId: meetingId,
@@ -71,29 +90,39 @@ const useStartAStreamController = () => {
   }
 
   // This will validate the image file
-  const fileValidation = () => {
-    const fileInput = document.getElementById('asset-upload-file')
-    const filePath = fileInput.value
+  const fileValidation = (e) => {
+    const file = e.target.files[0]
+    console.log('file======', file)
+    if (!file) return
+
     const allowedExtensions = /(\.jpg|\.jpeg|\.png|\.gif|\.webp)$/i
-    setImage(fileInput.files[0])
-    setPreview(URL.createObjectURL(fileInput.files[0]))
-    setFileError(null)
-
-    if (!allowedExtensions.exec(filePath)) {
-      setFileError('Only Image file format allowed.')
+    if (!allowedExtensions.exec(file.name)) {
+      setFileError('Only image file format allowed.')
+      return
     }
-  }
-  const handlePosterUpload = (e) => {
-    if (!image) return
 
-    const data = new FormData()
-    data.append('imageFile', image)
-    dispatch(addStreamPoster(data))
+    // Set image and preview
+    setImage(file)
+    setPreview(URL.createObjectURL(file))
+    setFileError(null)
   }
+  const handlePosterUpload = () => {
+    if (!image || !(image instanceof File)) {
+      console.warn('No valid file to upload')
+      setFileError('Please select an image first')
+      return
+    }
 
-  useEffect(() => {
-    handlePosterUpload()
-  }, [image])
+    const formData = new FormData()
+    formData.append('imageFile', image)
+
+    // Add any additional required fields
+    formData.append('userId', user?.id)
+    formData.append('meetingId', meetingId)
+
+    console.log('Uploading file:', image.name)
+    dispatch(addStreamPoster(formData))
+  }
 
   const handleRemovePoster = () => {
     setImage(null)
@@ -330,11 +359,16 @@ const useStartAStreamController = () => {
     // setSetupNextError,
     agreementError,
     setAgreementError,
-    hostAllRoundDetails,
     defaultEntryFees,
     setDefaultEntryFees,
     defaultEntryFeesError,
-    setDefaultEntryFeesError
+    setDefaultEntryFeesError,
+    handlePosterUpload,
+    videoConstraints,
+    timeLeft,
+    tableData,
+    setOpenRuleRegulationsPopUp,
+    openRuleRegulationsPopUp
   }
 }
 

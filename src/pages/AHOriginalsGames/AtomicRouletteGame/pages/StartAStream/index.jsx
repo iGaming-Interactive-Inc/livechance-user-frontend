@@ -1,4 +1,3 @@
-import { useState } from 'react'
 
 import { NavLink } from 'react-router-dom/cjs/react-router-dom.min'
 import Webcam from 'react-webcam'
@@ -6,7 +5,6 @@ import './joinStream.scss'
 
 import TimeSpin from '../../common-components/CustomTimeSpin'
 
-import { useUtcTime } from '../../game-helper/useUtcTime'
 import { formatStreamStartTime, getTotalStreamDuration } from '../../utils/common-functions'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, DEFAULT_ENTRY_FEES_OPTIONS, STREAM_OPTIONS, STREAM_RATINGS } from '../../utils/constants'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
@@ -64,30 +62,18 @@ const StartAStream = () => {
     // setSetupNextError,
     agreementError,
     setAgreementError,
-    hostAllRoundDetails,
     defaultEntryFees,
     setDefaultEntryFees,
     defaultEntryFeesError,
-    setDefaultEntryFeesError
+    setDefaultEntryFeesError,
+    handlePosterUpload,
+    videoConstraints,
+    timeLeft,
+    tableData,
+    setOpenRuleRegulationsPopUp,
+    openRuleRegulationsPopUp
   } = useStartAStreamController()
 
-  const videoConstraints = {
-    width: 1280,
-    height: 720,
-    facingMode: 'user'
-  }
-
-  const [openRuleRegulationsPopUp, setOpenRuleRegulationsPopUp] = useState(false)
-
-  const tableData = hostAllRoundDetails?.data?.slice(0, 10)
-  const time = useUtcTime()
-
-  const utcSeconds = time.getUTCSeconds()
-  const utcMilliseconds = time.getUTCMilliseconds()
-  const nextTarget = utcSeconds < 30 ? 30 : 60
-
-  const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
-  const timeLeft = Math.ceil(msLeft / 1000)
   return (
     <>
       <section className='lobby-setup-section'>
@@ -450,7 +436,13 @@ const StartAStream = () => {
                   </div>
                   <div>
                     <div className='file-upload'>
-                      {!preview && <input type='file' accept='image/*' id='asset-upload-file' onChange={fileValidation} />}
+                      {!preview &&
+                        <input
+                          type='file'
+                          accept='image/*'
+                          id='asset-upload-file'
+                          onChange={fileValidation}
+                        />}
                       {preview && (
                         <div style={{ marginTop: 10 }}>
                           <img src={preview} alt='Preview' width='200' />
@@ -464,9 +456,14 @@ const StartAStream = () => {
                       }
                       {
                         image &&
-                          <button onClick={handleRemovePoster}>
-                            Remove
-                          </button>
+                          <>
+                            <button type='button' onClick={handlePosterUpload}>
+                              Upload
+                            </button>
+                            <button type='button' onClick={handleRemovePoster}>
+                              Remove
+                            </button>
+                          </>
                       }
                     </div>
                     <p>
