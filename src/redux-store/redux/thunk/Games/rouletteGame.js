@@ -17,7 +17,6 @@ const updateUserBalanceOnWallet = (thunkApi, payload) => {
     amount: +selectedWallet?.amount - totalBetAmount
   }
 
-  console.log('totalBetAmount', updatedWalletData, selectedWallet)
   const userWalletData = user?.wallets
   const updatedUserWalletData = userWalletData?.map(ele => {
     if (ele.id === updatedWalletData.id) {

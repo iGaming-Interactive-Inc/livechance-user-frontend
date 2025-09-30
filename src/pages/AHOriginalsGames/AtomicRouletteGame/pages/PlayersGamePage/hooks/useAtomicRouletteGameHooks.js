@@ -295,7 +295,7 @@ const useAtomicRouletteGameHooks = () => {
       systemGameData &&
       !systemGameData?.find((ele) => ele.gameId === currentGameId)
     ) {
-      history.push(ROUTE_PATHS.ATOMIC_ROULETTE_LANDING)
+      history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
     }
   }, [systemGameData])
 
@@ -858,7 +858,6 @@ const useAtomicRouletteGameHooks = () => {
       timer.start({ countdown: true, startValues: { seconds: 10 } })
       timer.addEventListener('secondsUpdated', () => {
         setRedirectToLobbyPageTimer(timer.getTimeValues().seconds)
-        console.log('time elapsed', timer.getTimeValues().seconds)
       })
       timer.addEventListener('targetAchieved', () => {
         setAtomicRouletteHostEndedStreamData(false)

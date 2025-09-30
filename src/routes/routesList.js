@@ -82,9 +82,9 @@ const Rewards = lazy(() => import('../pages/Rewards'))
 
 // Atomic Roulette Components import
 
-const LandingPage = lazy(() =>
-  import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/LandingPage')
-)
+// const LandingPage = lazy(() =>
+//   import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/LandingPage')
+// )
 const LobbyStreamsList = lazy(() =>
   import('../pages/AHOriginalsGames/AtomicRouletteGame/pages/LobbyListingForStreams')
 )
@@ -409,13 +409,13 @@ const routesList = [
   },
 
   // Atomic Roulette Components
-  {
-    path: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
-    component: LandingPage,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: true
-  },
+  // {
+  //   path: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
+  //   component: LandingPage,
+  //   isPrivate: false,
+  //   showHeader: true,
+  //   showFooter: true
+  // },
   {
     path: ROUTE_PATHS.LOBBY_STREAMS_LIST,
     component: LobbyStreamsList,

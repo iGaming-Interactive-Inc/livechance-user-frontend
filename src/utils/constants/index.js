@@ -379,7 +379,7 @@ export const gameDefaultDetails = [
     nameUrl: '/assets/images/banner/AtomicRouletteGame.png',
     gameSquareIcon: '/assets/images/banner/AtomicRouletteSquare.jpg',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.ATOMIC_ROULETTE_LANDING,
+    route: ROUTE_PATHS.LOBBY_STREAMS_LIST,
     name: 'atomic_roulette',
     comingSoon: false,
     isVisible: false

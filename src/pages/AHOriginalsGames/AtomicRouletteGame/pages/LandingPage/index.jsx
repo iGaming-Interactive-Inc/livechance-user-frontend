@@ -11,8 +11,6 @@ import './LandingPage.scss'
 const LandingPage = () => {
   const history = useHistory()
 
-  const isAuthenticated = !!getAuthToken()
-
   // const [timeLeft, setTimeLeft] = useState(0)
 
   const { user } = useSelector((state) => state.user)
@@ -25,6 +23,14 @@ const LandingPage = () => {
   const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
   const timeLeft = Math.ceil(msLeft / 1000)
 
+  const handleProtectedRoutes = (currentPath) => {
+    if (getAuthToken()) {
+      history.push(currentPath)
+      return
+    }
+    const loginModal = new window.bootstrap.Modal(document.getElementById('loginModal'))
+    loginModal.show()
+  }
   useEffect(() => {
     // Add the class to the body when the component mounts
     document.body.classList.add('landing-wrap-styles')
@@ -63,10 +69,7 @@ const LandingPage = () => {
         <div className='play-now-btn w-100'>
           <button
             className='border-0'
-            onClick={() => {
-              if (isAuthenticated) history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
-              else history.push(ROUTE_PATHS.ATOMIC_ROULETTE_LANDING)
-            }}
+            onClick={() => handleProtectedRoutes(ROUTE_PATHS.LOBBY_STREAMS_LIST)}
           >
             Play Now
           </button>
@@ -75,10 +78,7 @@ const LandingPage = () => {
         <div className='w-100 go-live'>
           <button
             className='bg-transparent'
-            onClick={() => {
-              if (isAuthenticated) history.push(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)
-              else history.push(ROUTE_PATHS.ATOMIC_ROULETTE_LANDING)
-            }}
+            onClick={() => handleProtectedRoutes(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)}
           >
             <img src='/assets/images/live-icon.svg' alt='brand logo' className='me-2' />
             Go Live
