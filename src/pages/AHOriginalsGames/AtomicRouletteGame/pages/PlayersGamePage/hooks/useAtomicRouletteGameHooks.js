@@ -455,7 +455,7 @@ const useAtomicRouletteGameHooks = () => {
   const handleDoubleBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) * 2)
-      if (newBetAmount > rouletteGameSetting?.maxBetData && newBetAmount < currentWallet?.amount) {
+      if (newBetAmount > rouletteGameSetting?.maxBetData || newBetAmount < currentWallet?.amount) {
         disableDouble = true
       } else {
         // setBetAmount(
@@ -475,7 +475,7 @@ const useAtomicRouletteGameHooks = () => {
   const handleTripleBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) * 3)
-      if (newBetAmount > rouletteGameSetting?.maxBetData && newBetAmount < currentWallet?.amount) {
+      if (newBetAmount > rouletteGameSetting?.maxBetData || newBetAmount < currentWallet?.amount) {
         disableTriple = true
       } else {
         // setBetAmount(

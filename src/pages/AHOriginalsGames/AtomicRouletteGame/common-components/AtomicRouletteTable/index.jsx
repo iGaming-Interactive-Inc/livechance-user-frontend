@@ -32,7 +32,9 @@ const AtomicRouletteTable = ({
   handleClearBets,
   handleUndoLastChip,
   timeLeft,
-  handleRecentRoundBets
+  handleRecentRoundBets,
+  currentWalletBalance
+
 }) => {
   const [resultAnnounced, setResultAnnounced] = useState(false)
 
@@ -43,7 +45,7 @@ const AtomicRouletteTable = ({
     const _chips = plus(+currentChips, selectedChip)
     const _amount = divide(_chips, 1)
     const _totalBetAmount = plus(betAmount, divide(+selectedChip, 1))
-    if (_totalBetAmount > +rouletteGameSetting?.maxBetData) {
+    if (_totalBetAmount > +rouletteGameSetting?.maxBetData || _totalBetAmount > currentWalletBalance) {
       setAmountLock(true)
       return
     }

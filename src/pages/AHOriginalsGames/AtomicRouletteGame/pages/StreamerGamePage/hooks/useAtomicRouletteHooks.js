@@ -190,11 +190,10 @@ const useAtomicRouletteHooks = () => {
     }
   }
 
-  console.log('✌️currentWallet?.amount --->', currentWallet?.amount)
   const handleHalfBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) / 2)
-      if (newBetAmount < rouletteGameSetting?.minBetData && newBetAmount < currentWallet?.amount) {
+      if (newBetAmount < rouletteGameSetting?.minBetData || newBetAmount < currentWallet?.amount) {
         disableHalf = true
       } else {
         setBetDetailsMap(prev => {
@@ -230,7 +229,7 @@ const useAtomicRouletteHooks = () => {
   const handleTripleBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) * 3)
-      if (newBetAmount > rouletteGameSetting?.maxBetData && newBetAmount > currentWallet?.amount) {
+      if (newBetAmount > rouletteGameSetting?.maxBetData || newBetAmount > currentWallet?.amount) {
         disableTriple = true
       } else {
         setBetDetailsMap(prev => {

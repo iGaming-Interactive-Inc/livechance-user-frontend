@@ -322,6 +322,8 @@ const PlayersGamePage = (props) => {
                       handleRecentRoundBets={handleRecentRoundBets}
                       betLock={betLock}
                       timeLeft={timeLeft}
+                      currentWalletBalance={currentWallet?.amount}
+
                     />
                   </div>
                 </div>

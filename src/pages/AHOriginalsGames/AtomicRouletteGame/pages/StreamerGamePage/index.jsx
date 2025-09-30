@@ -320,6 +320,7 @@ const StreamerGamePage = () => {
                     rouletteResult={roundResult}
                     betLock={betLock}
                     timeLeft={timeLeft}
+                    currentWalletBalance={currentWallet?.amount}
                   />
                 </div>
               </div>
