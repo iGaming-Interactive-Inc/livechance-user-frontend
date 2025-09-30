@@ -1,15 +1,9 @@
-import React from 'react'
-import './AtomicRouletteTable.css'
 import { v4 as uuid } from 'uuid'
-import { DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_COLORS_INDICES, defaultBetDetails } from '../../game-helpers'
 import { ROULETTE_BET_TYPES } from '../../../../utils/constants'
-// import useAtomicRouletteGameHooks from '../../hooks/useAtomicRouletteGameHooks'
+import { DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_COLORS_INDICES, defaultBetDetails } from '../../game-helpers'
+import './AtomicRouletteTable.css'
 
 const HostRouletteTable = () => {
-  // const {
-  //   atomicRouletteCurrentHostPlacedBetsData
-  // } = useAtomicRouletteGameHooks()
-
   return (
     <div className=' flex-1'>
       <div className='roulette-table'>

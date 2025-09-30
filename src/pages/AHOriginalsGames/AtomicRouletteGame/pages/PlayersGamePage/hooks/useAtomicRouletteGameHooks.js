@@ -1,15 +1,13 @@
 import { Timer as EasyTimer } from 'easytimer.js'
-import { divide, minus, plus } from 'number-precision'
-import { useEffect, useMemo, useState } from 'react'
+import { minus, plus } from 'number-precision'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 
-import { v4 as uuid } from 'uuid'
-
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../../../../../utils/constants'
-import { copyToClipboard, generateString, increaseByPercent, showChipsInFormat } from '../../../../../../utils/helper'
+import { copyToClipboard, generateString, increaseByPercent } from '../../../../../../utils/helper'
 import { initialStateBetDetailsMap, makeBetDetailsMapForHostBetsCompletionEnd, manipulateBetDetailsMapForHostBets, removeWinningNumberFromBetDetailsMap, ROULETTE_BET_TYPES, updateInitialBetWithDefault } from '../../../game-helper'
 import soundManagerHook, { playWinSound, stopStartBetSound } from '../../../game-helper/soundManagerHook'
 import { getHostId, getLiveStreamingId } from '../../../utils/common-functions'
@@ -26,6 +24,7 @@ import { pixiStartRoulette, pixiStopRoulette } from '../../../../../../GamePixiL
 import { useToast } from '../../../../../../components/CustomAddToast'
 import useAsyncState from '../../../../../../Hooks/useAsyncState'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
+import { useUtcTime } from '../../../game-helper/useUtcTime'
 
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
@@ -54,7 +53,7 @@ const useAtomicRouletteGameHooks = () => {
 
   const mp4Setting = getMp4Setting()
 
-  const chips = useMemo(() => [1, 10, 100, 1000, 10000], [])
+  // const chips = useMemo(() => [1, 10, 100, 1000, 10000], [])
   const defaultGameSettings = getDefaultBetDetailsForPlayers()
 
   const [currentDefaultBet, setCurrentDefaultBet] = useState(defaultGameSettings?.defaultBet)
@@ -64,8 +63,8 @@ const useAtomicRouletteGameHooks = () => {
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
   const {
     betLock, recentRoundResults,
-    placedBetData, showWin,
-    netProfitLoss, myRouletteBetsData,
+    netProfitLoss,
+    // placedBetData, showWin,    myRouletteBetsData,
     likedStream, atomicRouletteTopWins
   } = useSelector((state) => state.atomicRouletteGame)
 
@@ -99,7 +98,7 @@ const useAtomicRouletteGameHooks = () => {
   const [newPlacedBetData, setNewPlacedBetData] = useState(null)
   const [autoBetStart, setAutoBetStart] = useState(0)
   const [isGameRunning, setIsGameRunning] = useState(false)
-  const [hostBoard, setHostBoard] = useState(true)
+  // const [hostBoard, setHostBoard] = useState(true)
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
   const [likeDislike, setLikeDislike] = useState(likedStream)
@@ -117,7 +116,57 @@ const useAtomicRouletteGameHooks = () => {
   const [atomicRouletteHostsPlacedBetsData, setAtomicRouletteHostsPlacedBetsData] = useState(null)
   const [atomicRouletteCurrentHostPlacedBetsData, setAtomicRouletteCurrentHostPlacedBetsData] = useState(null)
   const [atomicRouletteHostEndedStreamData, setAtomicRouletteHostEndedStreamData] = useState(false)
-  const [activeTab, setActiveTab] = useState('seeds')
+  const [activeTab, setActiveTab] = useState('Wins')
+
+  const time = useUtcTime()
+
+  const utcSeconds = time.getUTCSeconds()
+  const utcMilliseconds = time.getUTCMilliseconds()
+  const nextTarget = utcSeconds < 30 ? 30 : 60
+
+  const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
+  const timeLeft = Math.ceil(msLeft / 1000)
+
+  const shouldShowWheel = useRef(false)
+
+  useEffect(() => {
+    if (timeLeft === 25) {
+      shouldShowWheel.current = true
+    }
+  }, [timeLeft])
+
+  const userName = user?.userName
+  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
+
+  // Get filtered data depending on tab
+  const getFilteredData = () => {
+    if (activeTab === 'Me') {
+      return atomicRouletteTopWins?.rows?.filter(
+        bet =>
+          bet?.user?.userName === userName &&
+          Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
+      )
+    }
+
+    if (activeTab === 'Wins') {
+      return atomicRouletteTopWins?.rows?.filter(
+        bet => Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
+      )
+    }
+
+    if (activeTab === 'Totals') {
+      return atomicRouletteTopWins?.totalsRows?.filter(
+        bet => Number(bet?.user?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
+      )
+    }
+
+    return []
+  }
+  const filteredData = getFilteredData()
+
+  useEffect(() => {
+    if (currentWallet) setCurrentSelectedCurrencyType(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
+  }, [currentWallet])
 
   const {
     atomicRouletteRoundStarted, atomicRouletteWaitingTimer,
@@ -224,11 +273,11 @@ const useAtomicRouletteGameHooks = () => {
     }
   }
 
-  const chipElement = useMemo(() => chips.map(ele => (
-    <button key={uuid()} disabled={!user || parseFloat(rouletteGameSetting?.maxBetData || 0) < ele || parseFloat(betAmount) + ele > parseFloat(rouletteGameSetting?.maxBetData || 0)} className={`chips-coin border-0 game-control-slide-coin ${ele <= 9 ? '' : ele <= 99 ? 'chips-10k' : 'chips-100k'} ${ele === selectedChip ? 'active' : ''}`} onClick={(e) => setSelectedChip(ele)}>
-      {showChipsInFormat(ele)}
-    </button>
-  )), [chips, setSelectedChip, selectedChip, betAmount, rouletteGameSetting?.maxBetData, user])
+  // const chipElement = useMemo(() => chips.map(ele => (
+  //   <button key={uuid()} disabled={!user || parseFloat(rouletteGameSetting?.maxBetData || 0) < ele || parseFloat(betAmount) + ele > parseFloat(rouletteGameSetting?.maxBetData || 0)} className={`chips-coin border-0 game-control-slide-coin ${ele <= 9 ? '' : ele <= 99 ? 'chips-10k' : 'chips-100k'} ${ele === selectedChip ? 'active' : ''}`} onClick={(e) => setSelectedChip(ele)}>
+  //     {showChipsInFormat(ele)}
+  //   </button>
+  // )), [chips, setSelectedChip, selectedChip, betAmount, rouletteGameSetting?.maxBetData, user])
 
   const getPercent = (total, partial) => ((total - partial) * 100) / partial
 
@@ -240,30 +289,30 @@ const useAtomicRouletteGameHooks = () => {
     return getPercent(totalGameAmount, betAmount)
   }
 
-  const handleSetBetDetails = e => {
-    const currentBetDetail = e.currentTarget.getAttribute('data-bet-type')
-    const currentChips = e.currentTarget.getAttribute('data-chips')
-    const _chips = plus(+currentChips, selectedChip)
-    const _amount = divide(_chips, 1)
-    const _totalBetAmount = plus(betAmount, divide(+selectedChip, 1))
-    if (_totalBetAmount > +rouletteGameSetting?.maxBetData) {
-      setAmountLock(true)
-      return
-    }
-    if (amountLock) {
-      setAmountLock(false)
-    }
-    setBetDetailsUndoSequence(prev => {
-      return [...prev, { currentBetDetail, undoChips: +selectedChip, undoAmount: divide(+selectedChip, 1) }]
-    })
-    setBetDetailsMap(prev => ({
-      ...prev,
-      [currentBetDetail]: {
-        chips: _chips,
-        amount: _amount
-      }
-    }))
-  }
+  // const handleSetBetDetails = e => {
+  //   const currentBetDetail = e.currentTarget.getAttribute('data-bet-type')
+  //   const currentChips = e.currentTarget.getAttribute('data-chips')
+  //   const _chips = plus(+currentChips, selectedChip)
+  //   const _amount = divide(_chips, 1)
+  //   const _totalBetAmount = plus(betAmount, divide(+selectedChip, 1))
+  //   if (_totalBetAmount > +rouletteGameSetting?.maxBetData) {
+  //     setAmountLock(true)
+  //     return
+  //   }
+  //   if (amountLock) {
+  //     setAmountLock(false)
+  //   }
+  //   setBetDetailsUndoSequence(prev => {
+  //     return [...prev, { currentBetDetail, undoChips: +selectedChip, undoAmount: divide(+selectedChip, 1) }]
+  //   })
+  //   setBetDetailsMap(prev => ({
+  //     ...prev,
+  //     [currentBetDetail]: {
+  //       chips: _chips,
+  //       amount: _amount
+  //     }
+  //   }))
+  // }
 
   useEffect(() => {
     if (loadPixiDiv) {
@@ -556,10 +605,10 @@ const useAtomicRouletteGameHooks = () => {
     }
   }
 
-  const handleTabChange = (isAutoBet) => {
-    setAutoBet(isAutoBet)
-    setSelectedChip(chips[0])
-  }
+  // const handleTabChange = (isAutoBet) => {
+  //   setAutoBet(isAutoBet)
+  //   setSelectedChip(chips[0])
+  // }
 
   const handleClearBets = (e) => {
     setBetDetailsMap(initialStateBetDetailsMap)
@@ -882,10 +931,6 @@ const useAtomicRouletteGameHooks = () => {
   }, [meetingId, hostId])
 
   return {
-    t,
-    isGameRunning,
-    handleTabChange,
-    chipElement,
     selectedWallet,
     betAmount,
     handleBetAmountChange,
@@ -895,8 +940,6 @@ const useAtomicRouletteGameHooks = () => {
     disableHalf,
     disableDouble,
     disableTriple,
-    showWin,
-    placedBetData,
     betLock,
     setAmountLock,
     rouletteGameSetting,
@@ -906,27 +949,14 @@ const useAtomicRouletteGameHooks = () => {
     amountLock,
     setBetDetailsUndoSequence,
     user,
-    currentClientSeed,
-    setCurrentClientSeed,
-    myRouletteBetsData,
-    dispatch,
-    addToast,
     handleClearBets,
     handleUndoLastChip,
-    betDetails,
-    handleBetPlace,
-    hostBoard,
-    setHostBoard,
-    displayResult,
-    handleSetBetDetails,
-    playerWins,
     hostWins,
-    mp4Setting,
-    atomicRouletteHostEndedStreamData,
-    setAtomicRouletteHostEndedStreamData,
+    isGameRunning,
     setSelectedChip,
-    setActiveTab,
     activeTab,
+    setActiveTab,
+    displayResult,
     currentDefaultBet,
     currentDefaultBetAmount,
     setCurrentDefaultBet,
@@ -940,11 +970,15 @@ const useAtomicRouletteGameHooks = () => {
     handleLikeDislike,
     likeDislike,
     muted,
+    atomicRouletteHostEndedStreamData,
+    setAtomicRouletteHostEndedStreamData,
     handleGoToGamesLobbyPage,
     showFairnessModal,
     setShowFairnessModal,
     redirectToLobbyPageTimer,
     atomicRouletteTopWins,
+    playerWins,
+    mp4Setting,
     setVolume,
     gameVolume,
     setGameVolume,
@@ -953,7 +987,12 @@ const useAtomicRouletteGameHooks = () => {
     handleRecentRoundBets,
     roundResult,
     showOlderWins,
-    currentWallet
+    currentWallet,
+    timeLeft,
+    currentSelectedCurrencyType,
+    setCurrentSelectedCurrencyType,
+    filteredData,
+    shouldShowWheel
   }
 }
 

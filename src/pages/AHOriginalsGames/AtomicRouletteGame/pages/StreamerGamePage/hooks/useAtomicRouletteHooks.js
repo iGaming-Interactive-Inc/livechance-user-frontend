@@ -225,7 +225,6 @@ const useAtomicRouletteHooks = () => {
     }
   }
 
-  console.log('✌️rouletteGameSetting --->', rouletteGameSetting)
   const handleTripleBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) * 3)

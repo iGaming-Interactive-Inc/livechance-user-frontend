@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
 import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
 import './playerGame.scss'
@@ -14,7 +13,6 @@ import { CommonButton } from '../../../../../components/CustomButton'
 import CustomSelect from '../../../../../components/CustomSelect'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
-import { useUtcTime } from '../../game-helper/useUtcTime'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import FairnessModal from './components/FairnessModal'
@@ -79,57 +77,14 @@ const PlayersGamePage = (props) => {
     handleRecentRoundBets,
     roundResult,
     showOlderWins,
-    currentWallet
+    currentWallet,
+    timeLeft,
+    currentSelectedCurrencyType,
+    setCurrentSelectedCurrencyType,
+    filteredData,
+    shouldShowWheel
   } = useAtomicRouletteGameHooks()
-  const time = useUtcTime()
 
-  const utcSeconds = time.getUTCSeconds()
-  const utcMilliseconds = time.getUTCMilliseconds()
-  const nextTarget = utcSeconds < 30 ? 30 : 60
-
-  const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
-  const timeLeft = Math.ceil(msLeft / 1000)
-
-  const shouldShowWheel = useRef(false)
-
-  useEffect(() => {
-    if (timeLeft === 25) {
-      shouldShowWheel.current = true
-    }
-  }, [timeLeft])
-
-  const userName = user?.userName
-  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
-
-  // Get filtered data depending on tab
-  const getFilteredData = () => {
-    if (activeTab === 'Me') {
-      return atomicRouletteTopWins?.rows?.filter(
-        bet =>
-          bet?.user?.userName === userName &&
-          Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-      )
-    }
-
-    if (activeTab === 'Wins') {
-      return atomicRouletteTopWins?.rows?.filter(
-        bet => Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-      )
-    }
-
-    if (activeTab === 'Totals') {
-      return atomicRouletteTopWins?.totalsRows?.filter(
-        bet => Number(bet?.user?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-      )
-    }
-
-    return []
-  }
-  const filteredData = getFilteredData()
-
-  useEffect(() => {
-    if (currentWallet) setCurrentSelectedCurrencyType(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
-  }, [currentWallet])
   return (
     <>
       <section className='bg-color'>
