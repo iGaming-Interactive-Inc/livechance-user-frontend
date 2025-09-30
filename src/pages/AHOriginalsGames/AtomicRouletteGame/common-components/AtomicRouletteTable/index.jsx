@@ -35,7 +35,6 @@ const AtomicRouletteTable = ({
   handleRecentRoundBets
 }) => {
   const [resultAnnounced, setResultAnnounced] = useState(false)
-  console.log('✌️resultAnnounced --->', resultAnnounced)
 
   const handleSetBetDetails = e => {
     playPlaceChipSound()
@@ -82,7 +81,6 @@ const AtomicRouletteTable = ({
       setTimeout(() => setResultAnnounced(false), 3000)
     }
   }, [rouletteResult])
-  console.log('✌️rouletteResult --->', rouletteResult)
 
   return (
     <section className='my-lg-3 mb-0 mt-3  position-relative'>

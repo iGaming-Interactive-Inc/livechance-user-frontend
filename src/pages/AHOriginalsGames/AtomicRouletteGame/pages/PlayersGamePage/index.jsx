@@ -31,6 +31,7 @@ const PlayersGamePage = (props) => {
     handleTripleBetAmount,
     disableHalf,
     disableDouble,
+    disableTriple,
     betLock,
     setAmountLock,
     rouletteGameSetting,
@@ -340,6 +341,7 @@ const PlayersGamePage = (props) => {
                         handleDoubleBetAmount={handleDoubleBetAmount}
                         handleTripleBetAmount={handleTripleBetAmount}
                         disableDouble={disableDouble}
+                        disableTriple={disableTriple}
                         selectedWallet={selectedWallet}
                         handleBetAmountChange={handleBetAmountChange}
                         autoBet={autoBet}
@@ -488,6 +490,7 @@ const PlayersGamePage = (props) => {
                       handleDoubleBetAmount={handleDoubleBetAmount}
                       handleTripleBetAmount={handleTripleBetAmount}
                       disableDouble={disableDouble}
+                      disableTriple={disableTriple}
                       selectedWallet={selectedWallet}
                       handleBetAmountChange={handleBetAmountChange}
                       autoBet={autoBet}

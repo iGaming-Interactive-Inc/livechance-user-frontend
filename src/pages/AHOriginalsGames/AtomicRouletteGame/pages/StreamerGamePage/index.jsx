@@ -25,7 +25,6 @@ const StreamerGamePage = () => {
     mirrorVal,
     handleStopStreaming,
     hideVideo,
-    // numberOfUsers,
     mute,
     handleMute,
     handleHideVideo
@@ -49,6 +48,7 @@ const StreamerGamePage = () => {
     handleHalfBetAmount,
     disableHalf,
     disableDouble,
+    disableTriple,
     setSelectedChip,
     betDetails,
     selectedWallet,
@@ -340,6 +340,7 @@ const StreamerGamePage = () => {
                       handleDoubleBetAmount={handleDoubleBetAmount}
                       handleTripleBetAmount={handleTripleBetAmount}
                       disableDouble={disableDouble}
+                      disableTriple={disableTriple}
                       selectedWallet={selectedWallet}
                       handleBetAmountChange={handleBetAmountChange}
                       autoBet={autoBet}
@@ -449,6 +450,7 @@ const StreamerGamePage = () => {
                     handleDoubleBetAmount={handleDoubleBetAmount}
                     handleTripleBetAmount={handleTripleBetAmount}
                     disableDouble={disableDouble}
+                    disableTriple={disableTriple}
                     selectedWallet={selectedWallet}
                     handleBetAmountChange={handleBetAmountChange}
                     autoBet={autoBet}

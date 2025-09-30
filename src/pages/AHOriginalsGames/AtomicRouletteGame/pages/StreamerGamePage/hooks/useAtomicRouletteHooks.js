@@ -33,6 +33,7 @@ const useAtomicRouletteHooks = () => {
 
   let disableHalf = false
   let disableDouble = false
+  let disableTriple = false
 
   // const loadPixiDiv = document.getElementById('pixi-atomic-roulette-game')
   const loadPixiDivRef = useRef(null)
@@ -189,10 +190,11 @@ const useAtomicRouletteHooks = () => {
     }
   }
 
+  console.log('✌️currentWallet?.amount --->', currentWallet?.amount)
   const handleHalfBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) / 2)
-      if (newBetAmount < rouletteGameSetting?.minBetData) {
+      if (newBetAmount < rouletteGameSetting?.minBetData && newBetAmount < currentWallet?.amount) {
         disableHalf = true
       } else {
         setBetDetailsMap(prev => {
@@ -209,8 +211,9 @@ const useAtomicRouletteHooks = () => {
   const handleDoubleBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) * 2)
-      if (newBetAmount > rouletteGameSetting?.maxBetData) {
+      if (newBetAmount > rouletteGameSetting?.maxBetData || newBetAmount > currentWallet?.amount) {
         disableDouble = true
+        return newBetAmount
       } else {
         setBetDetailsMap(prev => {
           const newBetDetailsMap = {}
@@ -223,11 +226,12 @@ const useAtomicRouletteHooks = () => {
     }
   }
 
+  console.log('✌️rouletteGameSetting --->', rouletteGameSetting)
   const handleTripleBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) * 3)
-      if (newBetAmount > rouletteGameSetting?.maxBetData && newBetAmount < currentWallet?.amount) {
-        disableDouble = true
+      if (newBetAmount > rouletteGameSetting?.maxBetData && newBetAmount > currentWallet?.amount) {
+        disableTriple = true
       } else {
         setBetDetailsMap(prev => {
           const newBetDetailsMap = {}
@@ -466,7 +470,6 @@ const useAtomicRouletteHooks = () => {
   useEffect(() => {
     if (atomicRouletteHostsPlacedBetsData?.hostBets && atomicRouletteHostsPlacedBetsData?.hostBets.length > 0) {
       const hostResult = atomicRouletteHostsPlacedBetsData?.hostBets.find(item => item.userId === user?.id)
-      console.log('✌️hostResult --->', hostResult)
 
       if (hostResult?.winningNumber) {
         const winningNumber = hostResult?.winningNumber
@@ -568,6 +571,7 @@ const useAtomicRouletteHooks = () => {
     handleHalfBetAmount,
     disableHalf,
     disableDouble,
+    disableTriple,
     handleBetPlace,
     setSelectedChip,
     betDetails,

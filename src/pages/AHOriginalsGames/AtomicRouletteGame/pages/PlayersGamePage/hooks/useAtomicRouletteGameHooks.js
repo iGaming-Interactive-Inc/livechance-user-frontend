@@ -47,8 +47,10 @@ const useAtomicRouletteGameHooks = () => {
   const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
   const history = useHistory()
+
   let disableHalf = true
   let disableDouble = true
+  let disableTriple = true
 
   const mp4Setting = getMp4Setting()
 
@@ -474,7 +476,7 @@ const useAtomicRouletteGameHooks = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) * 3)
       if (newBetAmount > rouletteGameSetting?.maxBetData && newBetAmount < currentWallet?.amount) {
-        disableDouble = true
+        disableTriple = true
       } else {
         // setBetAmount(
         //   newBetAmount.toFixed(8).replace(/(\.[0-9]*[1-9])0+$|\.0*$/, '$1')
@@ -892,6 +894,7 @@ const useAtomicRouletteGameHooks = () => {
     handleTripleBetAmount,
     disableHalf,
     disableDouble,
+    disableTriple,
     showWin,
     placedBetData,
     betLock,

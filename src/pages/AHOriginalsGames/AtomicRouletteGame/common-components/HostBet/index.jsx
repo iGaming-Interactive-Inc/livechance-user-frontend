@@ -14,6 +14,7 @@ const HostBet = ({
   handleDoubleBetAmount,
   handleTripleBetAmount,
   disableDouble,
+  disableTriple,
   handleHalfBetAmount,
   disableHalf,
   setSelectedChip,
@@ -103,13 +104,13 @@ const HostBet = ({
           <div className='betAmount-section position-relative'>
             <input type='' placeholder='' value={betAmount} name='' disabled />
             <div className='button-grp position-absolute end-0'>
-              <button onClick={handleHalfBetAmount} disabled={betLock}>
+              <button onClick={handleHalfBetAmount} disabled={betLock || disableHalf}>
                 1/2
               </button>
-              <button onClick={handleDoubleBetAmount} disabled={betLock}>
+              <button onClick={handleDoubleBetAmount} disabled={betLock || disableDouble}>
                 2x
               </button>
-              <button onClick={handleTripleBetAmount} disabled={betLock}>
+              <button onClick={handleTripleBetAmount} disabled={betLock || disableTriple}>
                 3x
               </button>
             </div>
