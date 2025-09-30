@@ -133,7 +133,7 @@ const StreamerGamePage = () => {
         <div className='parent'>
           <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
             <div className='leftSection position-relative'>
-              <div className={`leftSection-bg position-relative ${hostWins?.win ? 'border-glow' : ''}`}>
+              <div className={`leftSection-bg-streamer-side position-relative ${hostWins?.win ? 'border-glow' : ''}`}>
                 <div
                   controls
                   ref={localVideoRef}
@@ -189,7 +189,7 @@ const StreamerGamePage = () => {
                       )
                       )}
                       {showOlderWins?.map((item, index) => (
-                        <li key={index} className='h-auto justify-content-end history-winning-number'>
+                        <li key={index} className='h-auto justify-content-end history-winning-number in-mobile'>
                           {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
                           <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
                         </li>

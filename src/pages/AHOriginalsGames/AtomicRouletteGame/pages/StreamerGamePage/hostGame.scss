@@ -391,6 +391,7 @@ video {
   @media screen and (max-width: 767.98px) {
     padding-top: 1rem;
   }
+
   .host-user-profile {
     img {
       width: 20%;
@@ -541,6 +542,10 @@ video {
           }
 
           @media screen and (max-width:767px) {
+            .in-mobile {
+              display: none
+            }
+
             .history-winning-number:nth-child(5),
             .history-winning-number:nth-child(6) {
               display: none
@@ -550,6 +555,25 @@ video {
         }
 
 
+      }
+
+      .leftSection-bg-streamer-side {
+        background: #020922;
+        background: linear-gradient(180deg, rgba(2, 9, 34, 1) 0%, rgba(87, 199, 133, 0) 50%, rgba(2, 9, 34, 1) 100%);
+        font-size: 1.25rem;
+        flex-grow: 1;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        border-radius: 0.5rem;
+        height: 32rem;
+
+        @media screen and (max-width: 767.98px) {
+          height: 15.875rem;
+          font-size: 0.625rem;
+        }
       }
 
       .leftSection-bg {
@@ -564,7 +588,6 @@ video {
         color: #fff;
         border-radius: 0.5rem;
         height: 32rem;
-
 
         @media screen and (max-width: 767.98px) {
           height: 23.875rem;
