@@ -466,6 +466,7 @@ const useAtomicRouletteHooks = () => {
   useEffect(() => {
     if (atomicRouletteHostsPlacedBetsData?.hostBets && atomicRouletteHostsPlacedBetsData?.hostBets.length > 0) {
       const hostResult = atomicRouletteHostsPlacedBetsData?.hostBets.find(item => item.userId === user?.id)
+      console.log('✌️hostResult --->', hostResult)
 
       if (hostResult?.winningNumber) {
         const winningNumber = hostResult?.winningNumber
@@ -474,7 +475,8 @@ const useAtomicRouletteHooks = () => {
           setRoundResult({
             winningAmount: hostResult?.winningAmount,
             winningNumber: hostResult?.winningNumber,
-            betAmount: hostResult?.betAmount
+            betAmount: hostResult?.betAmount,
+            currencyId: hostResult?.currencyId
           })
         }
         if (hostResult?.winningAmount) {

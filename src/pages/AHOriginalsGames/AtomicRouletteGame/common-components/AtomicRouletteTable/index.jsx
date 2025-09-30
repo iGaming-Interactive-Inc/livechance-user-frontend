@@ -6,7 +6,7 @@ import { v4 as uuid } from 'uuid'
 
 import './style.scss'
 
-import { ChipsIcon } from '../../../../../icons'
+import { ChipsIcon, NoteIcon } from '../../../../../icons'
 import { getCurrentSelectedCurrency } from '../../../../../utils/common-services/cookie.services'
 import { defaultBetDetails, DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_COLORS_INDICES, showChipsInFormat } from '../../game-helper'
 import { playPlaceChipSound } from '../../game-helper/soundManagerHook'
@@ -35,6 +35,7 @@ const AtomicRouletteTable = ({
   handleRecentRoundBets
 }) => {
   const [resultAnnounced, setResultAnnounced] = useState(false)
+  console.log('✌️resultAnnounced --->', resultAnnounced)
 
   const handleSetBetDetails = e => {
     playPlaceChipSound()
@@ -81,6 +82,7 @@ const AtomicRouletteTable = ({
       setTimeout(() => setResultAnnounced(false), 3000)
     }
   }, [rouletteResult])
+  console.log('✌️rouletteResult --->', rouletteResult)
 
   return (
     <section className='my-lg-3 mb-0 mt-3  position-relative'>
@@ -110,7 +112,7 @@ const AtomicRouletteTable = ({
             <p className='chip-score'>
               {rouletteResult?.winningAmount}
               <div className='blur-icon'>
-                <ChipsIcon />
+                {rouletteResult?.currencyId === 2 ? <ChipsIcon /> : <NoteIcon />}
               </div>
             </p>
           </div>

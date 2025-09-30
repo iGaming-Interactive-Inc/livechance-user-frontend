@@ -766,7 +766,8 @@ const useAtomicRouletteGameHooks = () => {
         setRoundResult({
           winningAmount: result?.winningAmount,
           winningNumber: result?.winningNumber,
-          betAmount: result?.betAmount
+          betAmount: result?.betAmount,
+          currencyId: result?.currencyId
         })
       }
       if (result?.winningAmount) {
