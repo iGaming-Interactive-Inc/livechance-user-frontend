@@ -54,13 +54,16 @@ const AtomicRouletteTable = ({
     setBetDetailsUndoSequence(prev => {
       return [...prev, { currentBetDetail, undoChips: +selectedChip, undoAmount: divide(+selectedChip, 1) }]
     })
-    setBetDetailsMap(prev => ({
-      ...prev,
-      [currentBetDetail]: {
-        chips: _chips,
-        amount: _amount
-      }
-    }))
+    setBetDetailsMap(prev => {
+      return ({
+        ...prev,
+        [currentBetDetail]: {
+          ...prev[currentBetDetail],
+          chips: _chips,
+          amount: _amount
+        }
+      })
+    })
   }
 
   const shouldShowTimer = useRef(true)
