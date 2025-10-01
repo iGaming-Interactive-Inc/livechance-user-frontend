@@ -34,7 +34,6 @@ const AtomicRouletteTable = ({
   timeLeft,
   handleRecentRoundBets,
   currentWalletBalance
-
 }) => {
   const [resultAnnounced, setResultAnnounced] = useState(false)
 
@@ -101,7 +100,7 @@ const AtomicRouletteTable = ({
 
       {resultAnnounced &&
         <div className='position-absolute inset-0 winning-score-model'>
-          <div className='score-popup'>
+          <div className={`score-popup ${+rouletteResult?.currencyId === 2 ? 'blue-glow' : 'green-glow'}`}>
             <p className={`number ${checkRouletteNumberColor(rouletteResult?.winningNumber)}`}>
               {rouletteResult?.winningNumber}
             </p>
@@ -112,7 +111,7 @@ const AtomicRouletteTable = ({
             <p className='chip-score'>
               {rouletteResult?.winningAmount}
               <div className='blur-icon'>
-                {rouletteResult?.currencyId === 2 ? <ChipsIcon /> : <NoteIcon />}
+                {+rouletteResult?.currencyId === 2 ? <ChipsIcon /> : <NoteIcon />}
               </div>
             </p>
           </div>

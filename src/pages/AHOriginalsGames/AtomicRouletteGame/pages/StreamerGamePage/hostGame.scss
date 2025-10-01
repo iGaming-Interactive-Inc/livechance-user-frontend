@@ -46,10 +46,11 @@ video {
     padding: 2rem 0;
     z-index: 999;
     position: relative;
-    border: 4px solid #00E0EA;
     max-width: 100%;
     border-radius: 1rem;
     text-align: center;
+
+
 
     @media screen and (max-width: 767px) {
       background-color: rgba(2, 9, 34, 0.95);
@@ -143,6 +144,13 @@ video {
       }
     }
   }
+  .blue-glow {
+      border: 4px solid #00E0EA;
+    }
+
+    .green-glow {
+      border: 4px solid #57C785;
+    }
 }
 
 
