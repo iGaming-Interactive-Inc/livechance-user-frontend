@@ -66,7 +66,7 @@ const PlayersGamePage = (props) => {
     showFairnessModal,
     setShowFairnessModal,
     redirectToLobbyPageTimer,
-    atomicRouletteTopWins,
+    // atomicRouletteTopWins,
     playerWins,
     mp4Setting,
     setVolume,
@@ -210,37 +210,44 @@ const PlayersGamePage = (props) => {
                 </div>
 
                 <ul className=' list-unstyled p-0 mb-4'>
-                  {filteredData?.length && filteredData?.map((bet) => {
-                    return (
-                      <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
-                        <span>
-                          {bet?.user?.userName}
-                        </span>
-                        <span>
-                          {bet?.currencyId || bet?.user?.currencyId === '2'
-                            ? <ChipWithGlowIcon
-                                style={{
-                                  width: '1.5rem',
-                                  minWidth: '1.5rem',
-                                  height: '1.5rem',
-                                  minHeight: '1.5rem'
-                                }}
-                              />
-                            : <LiveCashWithGlowIcon
-                                style={{
-                                  width: '1.5rem',
-                                  minWidth: '1.5rem',
-                                  height: '1.5rem',
-                                  minHeight: '1.5rem'
-                                }}
-                              />}
-                          {activeTab === 'Totals'
-                            ? bet?.user?.totalWinningAmount
-                            : bet?.winningAmount}
-                        </span>
+                  {filteredData?.length
+                    ? (
+                        filteredData?.map((bet) => {
+                          return (
+                            <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                              <span>
+                                {bet?.user?.userName}
+                              </span>
+                              <span>
+                                {currentSelectedCurrencyType === 'Chips'
+                                  ? <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                                  : <LiveCashWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />}
+                                {activeTab === 'Totals'
+                                  ? bet?.user?.totalWinningAmount
+                                  : bet?.winningAmount}
+                              </span>
+                            </li>
+                          )
+                        }))
+                    : (
+                      <li className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                        <span />
                       </li>
-                    )
-                  })}
+                      )}
                 </ul>
               </div>
             </div>
@@ -412,22 +419,84 @@ const PlayersGamePage = (props) => {
               </div>
 
               <div className='rightSection d-lg-none'>
-                <h3 className='mb-3'>
-                  <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
-                  Lobby Wins
-                </h3>
-                <ul className=' list-unstyled p-0 mb-4'>
-                  {atomicRouletteTopWins?.rows && atomicRouletteTopWins?.rows?.map((bet) => (
-                    <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
-                      <span>
-                        {bet?.user?.userName}
-                      </span>
-                      <span className='table-coin'>
-                        <img src='/assets/images/coin-1.svg' alt='live-wins' className='me-1' style={{ width: '20px' }} />
-                        {bet?.winningAmount && bet?.winningAmount}
-                      </span>
-                    </li>
+                <div className='d-flex justify-content-between align-items-center'>
+
+                  <h3 className='mb-3'>
+                    <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+                    Lobby Wins
+                  </h3>
+                  <div className='currency-tab'>
+                    <ul className='d-flex justify-content-center list-unstyled'>
+                      <li
+                        className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
+                        onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
+                      >
+                        <span className='icon-bg'>
+                          <ChipsIcon />
+                        </span>
+                      </li>
+                      <li
+                        className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
+                        onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
+                      >
+                        <span className='icon-bg2'>
+                          <NoteIcon />
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div className='d-flex justify-content-center gap-3 tabs-container'>
+                  {['Me', 'Wins', 'Totals'].map((tab) => (
+                    <button
+                      key={tab}
+                      className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
+                      onClick={() => setActiveTab(tab)}
+                    >
+                      {tab}
+                    </button>
                   ))}
+                </div>
+
+                <ul className=' list-unstyled p-0 mb-4'>
+                  {filteredData?.length
+                    ? (
+                        filteredData?.map((bet) => {
+                          return (
+                            <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                              <span>
+                                {bet?.user?.userName}
+                              </span>
+                              <span>
+                                {currentSelectedCurrencyType === 'Chips'
+                                  ? <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                                  : <LiveCashWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />}
+                                {activeTab === 'Totals'
+                                  ? bet?.user?.totalWinningAmount
+                                  : bet?.winningAmount}
+                              </span>
+                            </li>
+                          )
+                        }))
+                    : (
+                      <li className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                        <span />
+                      </li>
+                      )}
                 </ul>
               </div>
 
