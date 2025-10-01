@@ -15,3 +15,6 @@ export const AR_CURRENT_HOST_STREAM_ENDED = `${ATOMIC_ROULETTE}/streamEnded`
 
 // Live Chat constants
 export const VIEW_LIVE_CHATS = `${LIVE_CHAT}/viewLiveChats`
+
+// LEADERBOARD constants
+export const LEADERBOARD_VIEW = `${SYSTEM}/leaderboardByGame`

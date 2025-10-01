@@ -4,6 +4,8 @@ import './lobbywin.scss'
 import { useDispatch, useSelector } from 'react-redux'
 // import { getLeaderboardData } from '../../redux-store/redux/thunk/Games/crashGame'
 import { getLeaderboardByGame } from '../../redux-store/redux/thunk/game'
+import useLeaderboardSocketNameSpace from '../../socket-resources/hooks/useLeaderboardNamespace'
+import { updateLeaderboard } from '../../redux-store/redux-slices/games'
 
 // const players = Array(12).fill({
 //   name: 'Rohit',
@@ -16,6 +18,7 @@ const LobbyWin = ({ gameId }) => {
   const dispatch = useDispatch()
   // Getting currency type to fetch data accordingly
   const [currencyType, setActiveCurrcenyType] = useState(1)
+  const { listenLeaderboardUpdate } = useLeaderboardSocketNameSpace({ gameId })
 
   useEffect(() => {
     dispatch(getLeaderboardByGame({ gameId: gameId }))
@@ -25,7 +28,14 @@ const LobbyWin = ({ gameId }) => {
     return () => clearInterval(interval)
   }, [dispatch])
 
-  const leaderBoardDataByGame = useSelector(state => state.games.gameLeaderboard.result || {})
+  useEffect(() => {
+    const unsubscribe = listenLeaderboardUpdate((updatedLeaderboardData) => {
+      dispatch(updateLeaderboard(updatedLeaderboardData))
+    })
+    return () => unsubscribe && unsubscribe()
+  }, [listenLeaderboardUpdate, dispatch])
+
+  const leaderBoardDataByGame = useSelector(state => state.games.gameLeaderboard || {})
 
   const currentUserId = useSelector(state => state.user?.user?.id)
 

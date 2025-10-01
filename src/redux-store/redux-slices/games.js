@@ -17,7 +17,10 @@ const initialState = {
   myCustomGameTransactions: null,
   allCustomGames: null,
   recentlyPlayedGames: null,
-  gameLeaderboard: []
+  gameLeaderboard: {
+    currency1: [],
+    currency2: []
+  }
 }
 
 const {
@@ -31,7 +34,8 @@ const {
     setLiveStatsData,
     resetLiveStatsData,
     setAppendNewAllBets,
-    setNewAllBets
+    setNewAllBets,
+    updateLeaderboard
   },
   reducer
 } = createSlice({
@@ -113,7 +117,16 @@ const {
     resetLiveStatsData: (state, action) => ({
       ...state,
       liveStatsData: action.payload
-    })
+    }),
+    // Reducer that updates leaderboard on winning (websockets)
+    updateLeaderboard: (state, action) => {
+      const leaderboard = action.payload
+      if (leaderboard.currencyId === '2') {
+        state.gameLeaderboard.currency2 = [leaderboard, ...state.gameLeaderboard.currency2]
+      } else {
+        state.gameLeaderboard.currency1 = [leaderboard, ...state.gameLeaderboard.currency1]
+      }
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -256,7 +269,7 @@ const {
         return {
           ...state,
           loading: false,
-          gameLeaderboard: action?.payload
+          gameLeaderboard: action?.payload?.result
 
         }
       })
@@ -271,4 +284,4 @@ const {
 })
 
 export default reducer
-export { setFavouriteGame, setShowAllFavGames, setGamesList, setViewAllGames, setCustomFavGames, setUpdateSystemMyBet, setLiveStatsData, resetLiveStatsData, setAppendNewAllBets, setNewAllBets }
+export { setFavouriteGame, setShowAllFavGames, setGamesList, setViewAllGames, setCustomFavGames, setUpdateSystemMyBet, setLiveStatsData, resetLiveStatsData, setAppendNewAllBets, setNewAllBets, updateLeaderboard }
