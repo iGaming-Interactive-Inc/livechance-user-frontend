@@ -193,7 +193,7 @@ const useAtomicRouletteHooks = () => {
   const handleHalfBetAmount = () => {
     if (parseFloat(betAmount) > 0) {
       const newBetAmount = Math.floor(parseFloat(betAmount) / 2)
-      if (newBetAmount < rouletteGameSetting?.minBetData || newBetAmount < currentWallet?.amount) {
+      if (newBetAmount < rouletteGameSetting?.minBetData || newBetAmount > currentWallet?.amount) {
         disableHalf = true
       } else {
         setBetDetailsMap(prev => {
