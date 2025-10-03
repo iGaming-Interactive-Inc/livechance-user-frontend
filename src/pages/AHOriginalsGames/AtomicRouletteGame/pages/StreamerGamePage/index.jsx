@@ -321,7 +321,7 @@ const StreamerGamePage = () => {
                     amountLock={amountLock}
                     setBetDetailsUndoSequence={setBetDetailsUndoSequence}
                     auth={!!user}
-                    handleClearBets={handleClearBets} s
+                    handleClearBets={handleClearBets}
                     handleUndoLastChip={handleUndoLastChip}
                     handleRecentRoundBets={handleRecentRoundBets}
                     rouletteResult={roundResult}

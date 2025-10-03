@@ -497,3 +497,17 @@ export const convertToNumber = (value) => {
 
   return mapping[value] || NaN // Return NaN if value is not found
 }
+
+export const recentBetMapDetails = (recent, current) => {
+  const merged = {}
+
+  for (const key of Object.keys(recent)) {
+    merged[key] = {
+      chips: Number(recent[key].chips) || 0,
+      amount: Number(recent[key].amount) || 0,
+      hostBet: current[key].hostBet
+    }
+  }
+
+  return merged
+}

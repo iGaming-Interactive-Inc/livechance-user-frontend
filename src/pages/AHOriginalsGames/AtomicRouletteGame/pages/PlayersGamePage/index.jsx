@@ -279,7 +279,7 @@ const PlayersGamePage = (props) => {
                       amountLock={amountLock}
                       setBetDetailsUndoSequence={setBetDetailsUndoSequence}
                       auth={!!user}
-                      handleClearBets={handleClearBets} s
+                      handleClearBets={handleClearBets}
                       handleUndoLastChip={handleUndoLastChip}
                       handleRecentRoundBets={handleRecentRoundBets}
                       betLock={betLock}

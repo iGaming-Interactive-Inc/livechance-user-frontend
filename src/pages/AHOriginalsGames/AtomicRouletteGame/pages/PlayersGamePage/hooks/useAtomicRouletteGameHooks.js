@@ -8,7 +8,7 @@ import { useHistory } from 'react-router-dom'
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../../../../../utils/constants'
 import { copyToClipboard, generateString, increaseByPercent } from '../../../../../../utils/helper'
-import { initialStateBetDetailsMap, makeBetDetailsMapForHostBetsCompletionEnd, manipulateBetDetailsMapForHostBets, removeWinningNumberFromBetDetailsMap, ROULETTE_BET_TYPES, updateInitialBetWithDefault } from '../../../game-helper'
+import { initialStateBetDetailsMap, makeBetDetailsMapForHostBetsCompletionEnd, manipulateBetDetailsMapForHostBets, recentBetMapDetails, removeWinningNumberFromBetDetailsMap, ROULETTE_BET_TYPES, updateInitialBetWithDefault } from '../../../game-helper'
 import soundManagerHook, { playWinSound, stopStartBetSound } from '../../../game-helper/soundManagerHook'
 import { getHostId, getLiveStreamingId } from '../../../utils/common-functions'
 import { MAX_AUTO_BET_LIMIT_WITHOUT_INPUT } from '../../../utils/constants'
@@ -605,13 +605,18 @@ const useAtomicRouletteGameHooks = () => {
     }
   }
 
-  // const handleTabChange = (isAutoBet) => {
-  //   setAutoBet(isAutoBet)
-  //   setSelectedChip(chips[0])
-  // }
-
   const handleClearBets = (e) => {
-    setBetDetailsMap(initialStateBetDetailsMap)
+    setBetDetailsMap(prev => {
+      const newBetDetailsMap = {}
+      for (const x in prev) {
+        newBetDetailsMap[x] = {
+          chips: 0,
+          amount: 0,
+          hostBet: prev[x].hostBet
+        }
+      }
+      return newBetDetailsMap
+    })
     setBetDetailsUndoSequence([])
     setBetAmountError('')
   }
@@ -619,7 +624,7 @@ const useAtomicRouletteGameHooks = () => {
   const handleRecentRoundBets = () => {
     if (recentRoundBets?.betDetails?.length > 0) {
       setBetDetails(recentRoundBets.betDetails)
-      setBetDetailsMap(recentRoundBets.betDetailsMap)
+      setBetDetailsMap(recentBetMapDetails(recentRoundBets.betDetailsMap, betDetailsMap))
     }
   }
 
@@ -755,7 +760,9 @@ const useAtomicRouletteGameHooks = () => {
         handleBetPlace()
         if (!autoBet) {
           setTimeout(() => {
-            handleClearBets()
+            setBetDetailsMap(initialStateBetDetailsMap)
+            setBetDetailsUndoSequence([])
+            setBetAmountError('')
           }, 12000)
         }
       }
@@ -800,7 +807,6 @@ const useAtomicRouletteGameHooks = () => {
     defaultGameSettings.defaultBetAmount = currentDefaultBetAmount
     setDefaultBetDetailsForPlayers(defaultGameSettings)
     handleChangeDefaultGameSettings()
-    // handleClearBets()
   }, [currentDefaultBet, currentDefaultBetAmount])
 
   useEffect(() => {
