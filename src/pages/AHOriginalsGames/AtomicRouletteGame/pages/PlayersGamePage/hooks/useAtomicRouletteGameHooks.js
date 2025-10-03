@@ -9,7 +9,7 @@ import { getAuthToken } from '../../../../../../utils/common-services/cookie.ser
 import { ROUTE_PATHS } from '../../../../../../utils/constants'
 import { copyToClipboard, generateString, increaseByPercent } from '../../../../../../utils/helper'
 import { initialStateBetDetailsMap, makeBetDetailsMapForHostBetsCompletionEnd, manipulateBetDetailsMapForHostBets, recentBetMapDetails, removeWinningNumberFromBetDetailsMap, ROULETTE_BET_TYPES, updateInitialBetWithDefault } from '../../../game-helper'
-import soundManagerHook, { playWinSound, stopStartBetSound } from '../../../game-helper/soundManagerHook'
+import soundManagerHook, { stopStartBetSound } from '../../../game-helper/soundManagerHook'
 import { getHostId, getLiveStreamingId } from '../../../utils/common-functions'
 import { MAX_AUTO_BET_LIMIT_WITHOUT_INPUT } from '../../../utils/constants'
 import { getDefaultBetDetailsForPlayers, getMp4Setting, setDefaultBetDetailsForPlayers } from '../../../utils/sessionStorage'
@@ -23,8 +23,8 @@ import { pixiStartRoulette, pixiStopRoulette } from '../../../../../../GamePixiL
 
 import { useToast } from '../../../../../../components/CustomAddToast'
 import useAsyncState from '../../../../../../Hooks/useAsyncState'
-import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { useUtcTime } from '../../../game-helper/useUtcTime'
+import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
@@ -834,7 +834,6 @@ const useAtomicRouletteGameHooks = () => {
             winningAmount: result?.winningAmount,
             winningNumber: result?.winningNumber
           })
-          playWinSound()
         }, 2000)
 
         setTimeout(() => {

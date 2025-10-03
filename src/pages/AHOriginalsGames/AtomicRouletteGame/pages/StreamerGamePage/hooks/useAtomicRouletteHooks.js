@@ -12,7 +12,7 @@ import { pixiStartRoulette, pixiStopRoulette } from '../../../../../../GamePixiL
 import useAsyncState from '../../../../../../Hooks/useAsyncState'
 import { useToast } from '../../../../../../components/CustomAddToast'
 import { initialStateBetDetailsMap, removeWinningNumberFromBetDetailsMap, updateInitialBetWithDefault } from '../../../game-helper'
-import soundManagerHook, { playWinSound, stopStartBetSound } from '../../../game-helper/soundManagerHook'
+import soundManagerHook, { stopStartBetSound } from '../../../game-helper/soundManagerHook'
 import { setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound } from '../../../redux/slices/atomicRouletteGame.slice'
 import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
@@ -483,7 +483,6 @@ const useAtomicRouletteHooks = () => {
         if (hostResult?.winningAmount) {
           setTimeout(() => {
             handleShowWinningNumber(key)
-            playWinSound()
           }, 2000)
           setHostWins({
             win: hostResult?.winningAmount > 0,

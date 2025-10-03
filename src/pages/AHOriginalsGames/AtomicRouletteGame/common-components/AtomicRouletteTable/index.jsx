@@ -9,7 +9,7 @@ import './style.scss'
 import { ChipsIcon, NoteIcon } from '../../../../../icons'
 import { getCurrentSelectedCurrency } from '../../../../../utils/common-services/cookie.services'
 import { defaultBetDetails, DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_COLORS_INDICES, showChipsInFormat } from '../../game-helper'
-import { playPlaceChipSound } from '../../game-helper/soundManagerHook'
+import { playPlaceChipSound, playWinSound } from '../../game-helper/soundManagerHook'
 import { ROULETTE_BET_TYPES } from '../../utils/constants'
 import UtcClock from '../UtcClock'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
@@ -82,6 +82,8 @@ const AtomicRouletteTable = ({
   useEffect(() => {
     if (rouletteResult) {
       setResultAnnounced(true)
+
+      playWinSound()
       setTimeout(() => setResultAnnounced(false), 3000)
     }
   }, [rouletteResult])

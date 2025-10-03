@@ -40,6 +40,9 @@ export function playStartBetSound () {
 export function playPlaceChipSound () {
   placeChipAudio?.play()
 }
+/**
+ * Play the result sound.
+ */
 export function playResultSound () {
   resultAudio?.play()
 }
