@@ -773,7 +773,7 @@ const useAtomicRouletteGameHooks = () => {
     if (atomicRouletteRoundStoppedData) {
       if (atomicRouletteRoundResultData?.result) {
         const result = atomicRouletteRoundResultData?.result?.winningNumber
-        if (result) {
+        if (result >= 0) {
           setTimeout(() => {
             pixiStopRoulette(result)
           }, 500)
