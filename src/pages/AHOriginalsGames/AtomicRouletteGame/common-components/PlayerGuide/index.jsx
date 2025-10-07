@@ -7,9 +7,15 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
     <section>
       <div className=''>
         <div className='text-center heading-section'>
-          <p className='how-to-heading'>
-            How to play
-          </p>
+          {hostView
+            ? (
+              <p className='how-to-heading'>
+                Play Live & Earn
+              </p>)
+            : (
+              <p className='how-to-heading'>
+                How to play
+              </p>)}
           <p className='mb-0'>
             <span className='me-1'>LIVE</span>Atomic Roulette
           </p>
@@ -70,7 +76,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
                                 Total Play:
                               </b>
                               <span>
-                                Earn 1% of all players Total Play in your Lobbies. Both BlueChips and LiveCash
+                               &nbsp; Earn 0.5% of all players Total Play in your Lobbies. Both BlueChips and LiveCash
                               </span>
                             </li>
 
@@ -79,7 +85,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
                                 Headcount X Spins:
                               </b>
                               <span>
-                                Earn 10k BlueChips and 1 LiveCash for every 1000 Player Spins
+                               &nbsp; Earn 10k BlueChips and 1 LiveCash for every 1000 Player Spins
                               </span>
                             </li>
 
@@ -88,7 +94,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
                                 Cover Fees:
                               </b>
                               <span>
-                                Earn 1k BlueChips and 1 LiveCash for every 1k BLueChips
+                                &nbsp;Earn 1k BlueChips and 1 LiveCash for every 1k BLueChips
                               </span>
                             </li>
 
@@ -97,7 +103,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
                                 Tips:
                               </b>
                               <span>
-                                Earn 80% of all Tips
+                                &nbsp;Earn 80% of all Tips
                               </span>
                             </li>
                           </ul>
