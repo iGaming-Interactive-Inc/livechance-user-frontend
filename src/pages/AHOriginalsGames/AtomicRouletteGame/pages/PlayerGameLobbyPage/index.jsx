@@ -17,6 +17,7 @@ import { getAtomicRouletteDefaultGameDetailsForPlayer, saveAtomicRouletteDefault
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, DEFAULT_MAX_SPINS_OPTIONS } from '../../utils/constants'
 import { setDefaultBetDetailsForPlayers, setMp4Setting } from '../../utils/sessionStorage'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
+import PlayerGuide from '../../common-components/PlayerGuide'
 
 // The default values of the host streaming lobby will be stored in the session storage
 const PlayerGameLobbyPage = () => {
@@ -38,7 +39,7 @@ const PlayerGameLobbyPage = () => {
   const [maxSpinsError, setMaxSpinsError] = useState('')
   const [lobbyPassword, setLobbyPassword] = useState('')
   const [lobbyPasswordError, setLobbyPasswordError] = useState('')
-
+  const [openPlayersGuide, setOpenPlayersGuide] = useState(true)
   const handleValidate = () => {
     let isValid = false
     if (!defaultBet) {
@@ -152,9 +153,9 @@ const PlayerGameLobbyPage = () => {
             </div>
 
             <div className='player-wrapper d-flex justify-content-between align-items-center'>
-              <p className='m-0'>
+              {/* <p className='m-0'>
                 22 players in lobby
-              </p>
+              </p> */}
 
               <div className='cost-number d-flex align-items-center'>
                 <label>
@@ -315,6 +316,21 @@ const PlayerGameLobbyPage = () => {
               setOpenRuleRegulationsPopUp(false)
             }}
             openRuleRegulationsPopUp={openRuleRegulationsPopUp}
+          />
+        </CommonPopup>}
+
+      {openPlayersGuide &&
+        <CommonPopup
+          modalCloseHandler={() => { setOpenRuleRegulationsPopUp(false) }}
+          id='howtoplay'
+          modalBodyClasses='p-0'
+          modalDialogClass='how-to-play-dialog justify-content-center'
+          modalContentClass='how-to-play'
+          RulesModal
+        >
+          <PlayerGuide
+            setOpenPlayersGuide={setOpenPlayersGuide}
+            hostView={false}
           />
         </CommonPopup>}
     </>

@@ -1,5 +1,5 @@
 
-import { Link, NavLink } from 'react-router-dom/cjs/react-router-dom.min'
+import { NavLink } from 'react-router-dom/cjs/react-router-dom.min'
 import Webcam from 'react-webcam'
 import './joinStream.scss'
 
@@ -72,13 +72,15 @@ const StartAStream = () => {
     timeLeft,
     tableData,
     setOpenRuleRegulationsPopUp,
-    openRuleRegulationsPopUp
+    openRuleRegulationsPopUp,
+    openPlayersGuide,
+    setOpenPlayersGuide
   } = useStartAStreamController()
 
   return (
     <>
       <section className='lobby-setup-section'>
-        <div className='roulette-wrapper'>          
+        <div className='roulette-wrapper'>
           <div className='d-flex align-content-center justify-content-between'>
             <div>
               <p className='mb-0 roulette-text'>
@@ -98,17 +100,17 @@ const StartAStream = () => {
                 <div className='d-flex justify-content-between align-items-center w-100 host-video'>
                   {cameraOn
                     ? (<Webcam
-                      width='100%'
-                      height='100%'
-                      audio={false}
-                      videoConstraints={videoConstraints}
-                      mirrored
-                    />)
+                        width='100%'
+                        height='100%'
+                        audio={false}
+                        videoConstraints={videoConstraints}
+                        mirrored
+                       />)
                     : (
                       <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
                         <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '10%' }} />
                       </div>
-                    )}
+                      )}
                   <div className='d-flex justify-content-between host-footer align-items-center'>
                     <div className=''>
                       <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
@@ -151,7 +153,7 @@ const StartAStream = () => {
                   }}
                 />
 
-                <div className='check-box' style={{ marginTop: "20px" }}>
+                <div className='check-box' style={{ marginTop: '20px' }}>
                   <label className='label-container mb-0' htmlFor='agreementId'>
                     I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Hosting Rules and Regulations</NavLink>
 
@@ -462,20 +464,20 @@ const StartAStream = () => {
                       )}
                       {
                         !image &&
-                        <button>
-                          Upload
-                        </button>
+                          <button>
+                            Upload
+                          </button>
                       }
                       {
                         image &&
-                        <>
-                          <button type='button' onClick={handlePosterUpload}>
-                            Upload
-                          </button>
-                          <button type='button' onClick={handleRemovePoster}>
-                            Remove
-                          </button>
-                        </>
+                          <>
+                            <button type='button' onClick={handlePosterUpload}>
+                              Upload
+                            </button>
+                            <button type='button' onClick={handleRemovePoster}>
+                              Remove
+                            </button>
+                          </>
                       }
                     </div>
                     <p>
@@ -532,16 +534,20 @@ const StartAStream = () => {
           />
         </CommonPopup>}
 
-      {/* <CommonPopup
-        modalCloseHandler={() => { setOpenRuleRegulationsPopUp(false) }}
-        id='howtoplay'
-        modalBodyClasses='p-0'
-        modalDialogClass='how-to-play-dialog justify-content-center'
-        modalContentClass='how-to-play'
-        RulesModal
-      >
-        <PlayerGuide />
-      </CommonPopup> */}
+      {openPlayersGuide &&
+        <CommonPopup
+          modalCloseHandler={() => { setOpenRuleRegulationsPopUp(false) }}
+          id='howtoplay'
+          modalBodyClasses='p-0'
+          modalDialogClass='how-to-play-dialog justify-content-center'
+          modalContentClass='how-to-play'
+          RulesModal
+        >
+          <PlayerGuide
+            setOpenPlayersGuide={setOpenPlayersGuide}
+            hostView
+          />
+        </CommonPopup>}
     </>
   )
 }
