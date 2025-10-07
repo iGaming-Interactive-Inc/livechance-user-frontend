@@ -5,7 +5,7 @@ import { InfoIcon } from '../../../../../icons';
 import Tooltip from 'rc-tooltip';
 
 const PlayerGuide = () => {
-	const showData = true;
+	const showData = false;
 
 	return (
 		<section>

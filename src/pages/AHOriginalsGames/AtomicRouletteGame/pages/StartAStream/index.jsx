@@ -78,12 +78,7 @@ const StartAStream = () => {
   return (
     <>
       <section className='lobby-setup-section'>
-        <div className='roulette-wrapper'>
-          <div>
-            <button>
-              Modal Open
-            </button>
-          </div>
+        <div className='roulette-wrapper'>          
           <div className='d-flex align-content-center justify-content-between'>
             <div>
               <p className='mb-0 roulette-text'>
@@ -155,6 +150,17 @@ const StartAStream = () => {
                     handlePublishStream()
                   }}
                 />
+
+                <div className='check-box' style={{ marginTop: "20px" }}>
+                  <label className='label-container mb-0' htmlFor='agreementId'>
+                    I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Hosting Rules and Regulations</NavLink>
+
+                    <input type='checkbox' name='agreementOne' id='agreementId' onChange={(e) => { setAgreementError(''); setAgreement(e.target.checked) }} />
+                    <span className='check-mark' />
+                  </label>
+                  {agreementError && <span className='error-message text-danger fs-large'>{agreementError}</span>}
+                </div>
+
                 <div className='d-none d-lg-block'>
                   <div className='leader-board-section'>
                     <p>
@@ -494,7 +500,7 @@ const StartAStream = () => {
                 {setupNextError && <span className='error-message text-danger fs-large'>{setupNextError}</span>}
               </div> */}
 
-              <div className='check-box'>
+              {/* <div className='check-box'>
                 <label className='label-container mb-0' htmlFor='agreementId'>
                   I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Hosting Rules and Regulations</NavLink>
 
@@ -502,7 +508,7 @@ const StartAStream = () => {
                   <span className='check-mark' />
                 </label>
                 {agreementError && <span className='error-message text-danger fs-large'>{agreementError}</span>}
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
@@ -526,7 +532,7 @@ const StartAStream = () => {
           />
         </CommonPopup>}
 
-      <CommonPopup
+      {/* <CommonPopup
         modalCloseHandler={() => { setOpenRuleRegulationsPopUp(false) }}
         id='howtoplay'
         modalBodyClasses='p-0'
@@ -535,7 +541,7 @@ const StartAStream = () => {
         RulesModal
       >
         <PlayerGuide />
-      </CommonPopup>
+      </CommonPopup> */}
     </>
   )
 }
