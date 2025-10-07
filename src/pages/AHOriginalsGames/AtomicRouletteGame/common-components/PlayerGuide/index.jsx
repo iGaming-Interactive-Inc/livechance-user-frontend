@@ -1,0 +1,190 @@
+import React from 'react'
+import './playerguide.scss'
+import { Link } from 'react-router-dom/cjs/react-router-dom.min'
+import { InfoIcon } from '../../../../../icons';
+import Tooltip from 'rc-tooltip';
+
+const PlayerGuide = () => {
+	const showData = true;
+
+	return (
+		<section>
+			<div className=''>
+				<div className='text-center heading-section'>
+					<p className='how-to-heading'>
+						How to play
+					</p>
+					<p className='mb-0'>
+						<span className='me-1'>LIVE</span>Atomic Roulette
+					</p>
+				</div>
+				<div className='body-section'>
+					<p className='text-center'>
+						Atomic Roulette is a Live Player Automatic Roulette Game synced to the Atomic Clock - the clock we use to determine real time. The ball spins every 30 seconds
+						at :00 and :30
+					</p>
+
+					{showData &&
+						<p className='text-center'>
+							By Playing Live, you can earn money based on your audience
+						</p>
+					}
+
+
+					<div>
+						{!showData ? (
+							<div>
+								<ul className='text-center list-unstyled d-flex flex-column gap-3'>
+									<li>
+										<span>
+											<b className='me-1'>
+												Step 1:
+											</b>
+											Select your Hosted Lobby
+										</span>
+									</li>
+
+									<li>
+										<span>
+											<b className='me-1'>
+												Step 2:
+											</b>
+											Set your default play per round and # of rounds
+										</span>
+									</li>
+
+									<li>
+										<span>
+											<b className='me-1'>
+												Step 3:
+											</b>
+											Start Playing. Leave the game at any time
+										</span>
+									</li>
+								</ul>
+							</div>)
+							:
+							(
+								<div>
+									<ul className='text-center list-unstyled d-flex flex-column gap-1 position-relative'>
+										<div className='info-icon position-absolute'>
+											<div className='position-relative'>
+												<div className='position-absolute tooltip-modal-content'>
+													<ul className='list-unstyled'>
+														<li>
+															<b>
+																Total Play:
+															</b>
+															<span>
+																Earn 1% of all players Total Play in your Lobbies. Both BlueChips and LiveCash
+															</span>
+														</li>
+
+														<li>
+															<b>
+																Headcount X Spins:
+															</b>
+															<span>
+																Earn 10k BlueChips and 1 LiveCash for every 1000 Player Spins
+															</span>
+														</li>
+
+														<li>
+															<b>
+																Cover Fees:
+															</b>
+															<span>
+																Earn 1k BlueChips and 1 LiveCash for every 1k BLueChips
+															</span>
+														</li>
+
+														<li>
+															<b>
+																Tips:
+															</b>
+															<span>
+																Earn 80% of all Tips
+															</span>
+														</li>
+													</ul>
+												</div>
+												<InfoIcon />
+											</div>
+										</div>
+										<li>
+											<span>
+												<b>
+													Total Amount Played
+												</b>
+											</span>
+										</li>
+
+										<li>
+											<span>
+												<b>
+													Headcount X Spins
+												</b>
+											</span>
+										</li>
+
+										<li>
+											<span>
+												<b>
+													Cover Fees
+												</b>
+											</span>
+										</li>
+
+										<li>
+											<span>
+												<b>
+													Tips
+												</b>
+											</span>
+										</li>
+									</ul>
+								</div>
+							)}
+
+					</div>
+
+					{showData &&
+						<div>
+							<p className='text-center'>
+								To continue, you will need to submit additional information to receive a 1099 for your earnings
+							</p>
+						</div>
+					}
+
+
+					<div>
+						<p className='text-center'>
+							By clicking this button you agree to the terms and conditions and certify you are over 21 years old
+						</p>
+					</div>
+					<div>
+						<button onClick={() => setOpenRuleRegulationsPopUp(false)}>
+							Let's Play
+						</button>
+					</div>
+					<div>
+						<p className='footer-links'>
+							<Link to="/">
+								Privacy Policy <span> | </span>
+							</Link>
+
+							<Link to="/">
+								Terms of Service  <span> | </span>
+							</Link>
+							<Link to="/">
+								Sweeps rules
+							</Link>
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+export default PlayerGuide
