@@ -52,3 +52,7 @@ export const CARD_DECK_MAPPING = {
   'Queen of diamond': [10, 'diamond', 'Queen of diamond', 24],
   'King of diamond': [10, 'diamond', 'King of diamond', 25]
 }
+
+export const cardPointsText = (aceCardPoint, cardPoint) => aceCardPoint === cardPoint ? `${cardPoint}` : `${aceCardPoint}, ${cardPoint}`
+export const defaultLateDeck = { dealer: [], player: [], splitLeft: [], splitRight: [] }
+export const gameName = 'blackjack'
