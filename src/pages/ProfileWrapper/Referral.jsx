@@ -19,8 +19,8 @@ function Referral (props) {
   }, [user])
 
   const handleCopyCode = (e) => {
-    const isCopySuccessfull = copyToClipboard(`${window.location.origin}/signUp?referral=${user?.referralCode}`)
-    if (!isCopySuccessfull) return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' })
+    const isCopySuccessful = copyToClipboard(`${window.location.origin}/signUp?referral=${user?.referralCode}`)
+    if (!isCopySuccessful) return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' })
 
     addToast({ message: t('deposit.copied'), appearance: 'success' })
     return null

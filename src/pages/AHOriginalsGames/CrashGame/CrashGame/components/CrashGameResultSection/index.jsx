@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isMobile } from 'react-device-detect'
-import { setRoundData } from '../../../../redux-store/redux-slices/Users/user'
-import { setResultData, setShowCrashGameHistoryModal } from '../../../../redux-store/redux-slices/Games/crashGame'
-import { getAuthToken } from '../../../../utils/common-services/cookie.services'
+import { setRoundData } from '../../../../../../redux-store/redux-slices/Users/user'
+import { setResultData, setShowCrashGameHistoryModal } from '../../../../../../redux-store/redux-slices/Games/crashGame'
+import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 
 const CrashGameResultSection = ({ crashGameRoundStoppedData }) => {
   const [placedBets, setPlacedBets] = useState([])

@@ -10,8 +10,8 @@ const ReferralSection = () => {
   const { t } = useTranslation('transaction')
 
   const handleCopyCode = (e) => {
-    const isCopySuccessfull = copyToClipboard(user?.referralCode)
-    if (!isCopySuccessfull) return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' })
+    const isCopySuccessful = copyToClipboard(user?.referralCode)
+    if (!isCopySuccessful) return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' })
 
     addToast({ message: t('deposit.copied'), appearance: 'success' })
     return null

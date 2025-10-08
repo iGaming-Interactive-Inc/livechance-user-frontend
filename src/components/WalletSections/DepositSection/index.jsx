@@ -52,8 +52,8 @@ const DepositSection = ({
   console.log('cryptoNetworkAddress', cryptoNetworkAddress)
 
   const handleCopyCode = (value) => {
-    const isCopySuccessfull = copyToClipboard(value)
-    if (!isCopySuccessfull) {
+    const isCopySuccessful = copyToClipboard(value)
+    if (!isCopySuccessful) {
       return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' })
     }
 

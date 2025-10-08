@@ -16,8 +16,8 @@ const DepositSection = () => {
   const { t } = useTranslation('transaction')
 
   const handleCopyCode = e => {
-    const isCopySuccessfull = copyToClipboard(e)
-    if (!isCopySuccessfull) { return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' }) }
+    const isCopySuccessful = copyToClipboard(e)
+    if (!isCopySuccessful) { return addToast({ message: t('deposit.copyNotSupported'), appearance: 'error' }) }
 
     addToast({ message: t('deposit.copied'), appearance: 'success' })
     return null

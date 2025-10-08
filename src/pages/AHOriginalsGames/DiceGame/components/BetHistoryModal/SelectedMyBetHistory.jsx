@@ -50,8 +50,8 @@ const SelectedMyBetHistory = () => {
   }, [winningNumber])
 
   const handleCopyCode = (value) => {
-    const isCopySuccessfull = copyToClipboard(value)
-    if (!isCopySuccessfull) return addToast({ message: t('selectBetHistoryPopup.messages.copyNotSupported'), appearance: 'error' })
+    const isCopySuccessful = copyToClipboard(value)
+    if (!isCopySuccessful) return addToast({ message: t('selectBetHistoryPopup.messages.copyNotSupported'), appearance: 'error' })
 
     addToast({ message: t('selectBetHistoryPopup.messages.copied'), appearance: 'success' })
     return null

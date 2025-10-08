@@ -1,12 +1,12 @@
 import React, { useEffect, memo, useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import currencyList from '../../../../utils/currency.json'
+import currencyList from '../../../../../../utils/currency.json'
 import { useDispatch, useSelector } from 'react-redux'
 import { useDeepCompareEffect } from 'react-use'
 import { capitalize } from 'lodash'
-import { setCurrentRoundId, setPlacedBetsData } from '../../../../redux-store/redux-slices/Games/crashGame'
-import { setNewAllBets, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
-import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
+import { setCurrentRoundId, setPlacedBetsData } from '../../../../../../redux-store/redux-slices/Games/crashGame'
+import { setNewAllBets, setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
+import { getCurrentSelectedCurrencyIcon } from '../../../../../../utils/common-functions'
 
 // Convert the input object to the desired output object
 const convertObject = (inputObject) => {

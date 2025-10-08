@@ -3,10 +3,10 @@ import moment from 'moment'
 import { useNetworkState } from 'react-use'
 import { useSelector } from 'react-redux'
 import { capitalize } from 'lodash'
-import { crash, resetGame, CenterText, setXaxis, setYaxis, start, startLoading, gettingSignal, setTotalTime } from '../../../../GamePixiLogic/CrashGame/scripts/gameManager'
-import { changeSignalStatus } from '../../../../GamePixiLogic/CrashGame/scripts/gameLogic'
-import { app } from '../../../../GamePixiLogic/CrashGame/scripts/appPixi'
-import { assetsLoaded } from '../../../../GamePixiLogic/CrashGame/scripts/assetsLoad'
+import { crash, resetGame, CenterText, setXaxis, setYaxis, start, startLoading, gettingSignal, setTotalTime } from '../../../../../../GamePixiLogic/CrashGame/scripts/gameManager'
+import { changeSignalStatus } from '../../../../../../GamePixiLogic/CrashGame/scripts/gameLogic'
+import { app } from '../../../../../../GamePixiLogic/CrashGame/scripts/appPixi'
+import { assetsLoaded } from '../../../../../../GamePixiLogic/CrashGame/scripts/assetsLoad'
 
 const CrashGameTimer = (props) => {
   const {

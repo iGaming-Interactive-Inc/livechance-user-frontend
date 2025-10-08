@@ -55,7 +55,7 @@ const WithdrawSection = lazy(() =>
   import('../pages/ProfileContentWrapper/ContentPage/WithdrawSection')
 )
 const CrashGame = lazy(() =>
-  import('../pages/AHOriginalsGames/CrashGame/NewCrashGame')
+  import('../pages/AHOriginalsGames/CrashGame/CrashGame')
 )
 const DiceGame = lazy(() =>
   import('../pages/AHOriginalsGames/DiceGame')

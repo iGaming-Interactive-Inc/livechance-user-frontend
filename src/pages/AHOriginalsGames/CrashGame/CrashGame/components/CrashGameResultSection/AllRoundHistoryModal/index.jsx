@@ -1,15 +1,18 @@
+import './AllRoundHistoryModal.scss'
 import { useEffect, useState } from 'react'
 
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
-import { useToast } from '../../../../../components/CustomAddToast'
-import { moment } from '../../../../../config/moment'
-import { CloseXIcon } from '../../../../../icons'
-import { setShowCrashGameHistoryModal } from '../../../../../redux-store/redux-slices/Games/crashGame'
-import { setRoundData } from '../../../../../redux-store/redux-slices/Users/user'
-import { getAllRoundHistory } from '../../../../../redux-store/redux/thunk/Games/crashGame'
-import { getAuthToken } from '../../../../../utils/common-services/cookie.services'
-import './AllRoundHistoryModal.scss'
+
+import { useToast } from '../../../../../../../components/CustomAddToast'
+
+import { CloseXIcon } from '../../../../../../../icons'
+import { moment } from '../../../../../../../config/moment'
+import { getAuthToken } from '../../../../../../../utils/common-services/cookie.services'
+
+import { setShowCrashGameHistoryModal } from '../../../../../../../redux-store/redux-slices/Games/crashGame'
+import { setRoundData } from '../../../../../../../redux-store/redux-slices/Users/user'
+import { getAllRoundHistory } from '../../../../../../../redux-store/redux/thunk/Games/crashGame'
 
 const AllRoundHistory = (props) => {
   const { t } = useTranslation('crashGame')

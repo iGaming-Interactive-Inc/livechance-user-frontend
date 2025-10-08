@@ -3,10 +3,10 @@ import React, { useState, memo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 // import { setDemoBetAmount, setDemoBetPlaced, setDemoTargetPayout } from '../../redux-store/redux-slices/Games/demoCrashGame'
-import { setShowLoginPopup } from '../../../../redux-store/redux-slices/gameSetting'
-import { getAuthToken } from '../../../../utils/common-services/cookie.services'
-import { MIN_PAYOUT } from '../../../../utils/constants'
-import LobbyWin from '../../../../components/LobbyWins/LobbyWin'
+import { setShowLoginPopup } from '../../../../../../redux-store/redux-slices/gameSetting'
+import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
+import { MIN_PAYOUT } from '../../../../../../utils/constants'
+import LobbyWin from '../../../../../../components/LobbyWins/LobbyWin'
 
 const CrashGameButton = props => {
   const {

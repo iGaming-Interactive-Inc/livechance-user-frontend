@@ -1,16 +1,17 @@
+import './RoundHistoryModal.scss'
+
 import moment from 'moment'
 import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 
 import { capitalize } from 'lodash'
-import { useToast } from '../../../../components/CustomAddToast'
-import { CloseXIcon } from '../../../../icons'
-import { setSelectedRoundHashForFairness } from '../../../../redux-store/redux-slices/Games/crashGame'
-import { setRoundData } from '../../../../redux-store/redux-slices/Users/user'
-import { getAllbetOfOneRound } from '../../../../redux-store/redux/thunk/Games/crashGame'
-import { copyToClipboard } from '../../../../utils/helper'
-import './RoundHistoryModal.scss'
+import { setSelectedRoundHashForFairness } from '../../../../../../redux-store/redux-slices/Games/crashGame'
+import { setRoundData } from '../../../../../../redux-store/redux-slices/Users/user'
+import { getAllbetOfOneRound } from '../../../../../../redux-store/redux/thunk/Games/crashGame'
+import { useToast } from '../../../../../../components/CustomAddToast'
+import { copyToClipboard } from '../../../../../../utils/helper'
+import { CloseXIcon } from '../../../../../../icons'
 
 const RoundHistory = () => {
   // const [showFairModal, setShowFairModal] = useState(false)
@@ -23,8 +24,8 @@ const RoundHistory = () => {
   // const { addToast } = useToast()
 
   const handleCopyCode = (value) => {
-    const isCopySuccessfull = copyToClipboard(value)
-    if (!isCopySuccessfull) return addToast({ message: t('messages.copyNotSupported'), appearance: 'error' })
+    const isCopySuccessful = copyToClipboard(value)
+    if (!isCopySuccessful) return addToast({ message: t('messages.copyNotSupported'), appearance: 'error' })
 
     addToast({ message: t('messages.copied'), appearance: 'success' })
     return null
