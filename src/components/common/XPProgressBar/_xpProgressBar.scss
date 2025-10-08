@@ -1,0 +1,75 @@
+
+.progress-container {
+  position: relative;
+  width: 274px; /* BAR_TOTAL_WIDTH */
+  height: 14px;
+  /* Added margin to separate the bar from the text below it for better layout */
+  margin-bottom: 34px;
+
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  @media (max-width: 576px) {
+    //width: 175px; /* BAR_TOTAL_WIDTH */
+    display: flex;
+    width: unset;
+    margin-bottom: unset;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-bar-bg {
+    /* This is the base bar */
+    width: 274px;
+    height: 14px;
+    background: rgba(217, 217, 217, 0.1);
+    border-radius: 12px;
+    /* Sets it to be behind the fill bar */
+    z-index: 1;
+
+    @media (max-width: 576px) {
+      width: 175px;
+    }
+  }
+
+  .progress-bar-fill {
+    //position: absolute;
+    /* Width is set dynamically via inline style in the React component.
+      It will override the initial width here.
+    */
+    min-width: 0px;
+    height: 14px;
+    background: linear-gradient(270deg, #4cddc8 0%, #2a8a7f 100%);
+    border-radius: 12px;
+    //top: 0;
+    //left: 0;
+    /* Sets it to be in front of the background bar */
+    z-index: 2;
+    /* Optional: Adds a smooth transition for the bar growth */
+    transition: width 0.5s ease-out;
+  }
+
+  .progress-percent {
+    //position: absolute;
+    /* Adjusted top position to match the image visually, aligning the % with the bar */
+    //top: -2px;
+    //left: 285px;
+    font-weight: 500;
+    font-size: 20px;
+    color: #4cddc8;
+    /* Sets it in front of the bar elements */
+  }
+
+  .xp-count {
+    /* Adjusted top to place it clearly below the bar */
+    font-weight: 400;
+    font-size: 14px;
+    color: #a3c4f3;
+    /* Sets it in front of the bar elements */
+    z-index: 3;
+  }
+}
+

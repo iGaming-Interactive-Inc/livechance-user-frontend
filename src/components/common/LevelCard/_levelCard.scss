@@ -1,0 +1,87 @@
+.level-up-card-wrapper {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .level-card-level-icon {
+    svg {
+      width: 48px;
+      height: 36px;
+    }
+  }
+  /* ----------------------- Level Card Container ----------------------- */
+  .level-card-container {
+    width: 168px;
+    height: 195px;
+    position: relative;
+    background: #002142;
+    overflow: hidden;
+    border-radius: 12px;
+    font-family: "Inter", Montserrat, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .level-card-bg-overlay {
+    width: 168px;
+    height: 100px;
+    left: 0px;
+    top: 0px;
+    opacity: 0.4;
+    background: #002142;
+  }
+
+  /* ----------------------- Text Elements ----------------------- */
+  .rewards-title {
+    left: 15px;
+    top: 92px;
+    color: #e8edff;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  .level-heading {
+    left: 55px;
+    top: 52px;
+    text-align: center;
+    color: #00e0ea;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+
+  .xp-target-text {
+    text-align: center;
+    color: #e8edff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+
+
+  /* ----------------------- Rewards List ----------------------- */
+  .rewards-list {
+    width: 138px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .reward-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .reward-text {
+    opacity: 0.5;
+    color: #c0ceff;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+}

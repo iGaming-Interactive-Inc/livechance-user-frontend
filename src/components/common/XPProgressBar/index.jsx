@@ -1,0 +1,38 @@
+import React from 'react'
+import './_xpProgressBar.scss'
+import { isMobile } from 'react-device-detect'
+
+const XPProgressBar = ({ currentXP, maxXP }) => {
+  // Calculate percentage, ensuring it doesn't exceed 100%
+  const percentage = Math.min(100, (currentXP / maxXP) * 100)
+
+  const BAR_TOTAL_WIDTH = isMobile ? 175 : 274
+
+  // Calculate the width of the fill bar in pixels
+  // Math.round() is used to ensure a clean pixel value
+  const fillWidth = Math.round((percentage / 100) * BAR_TOTAL_WIDTH)
+
+  // Format the XP count with a comma for better readability if needed
+  const formattedXP = currentXP.toLocaleString()
+
+  return (
+    <div className='progress-container'>
+      <div className='progress-bar'>
+        {/* The style for width is applied inline using the calculated fillWidth */}
+        <div className='progress-bar-bg'>
+          <div
+            className='progress-bar-fill'
+            style={{ width: `${fillWidth}px` }}
+          />
+        </div>
+        {/* Display the percentage */}
+        <div className='progress-percent'>{Math.round(percentage)}%</div>
+      </div>
+
+      {/* Display the XP count */}
+      {!isMobile && <div className='xp-count'>{formattedXP} XP</div>}
+    </div>
+  )
+}
+
+export default XPProgressBar

@@ -32,6 +32,7 @@ import { getAuthToken } from '../../utils/common-services/cookie.services'
 import CustomSelect from '../CustomSelect'
 import { CasinoGameTypeList } from './constant'
 import './sideNavBar.scss'
+import MyProfileModal from '../MyProfileModal'
 
 const SideNavbar = ({ isToggled, toggleClass }) => {
   const { t } = useTranslation('home')
@@ -42,6 +43,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
   const [windowHeight, setWindowHeight] = useState(window.innerHeight)
   const [isAsideOpen, setIsAsideOpen] = useState(false)
+  const [showProfilePopup, setShowProfilePopup] = useState(false)
   const sliderRef = useRef()
   const history = useHistory()
   const setWindowDimensions = () => {
@@ -135,7 +137,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
 
               {isLoggedIn &&
                 (
-                  <div className='level-section d-flex'>
+                  <div className='level-section d-flex cursor-pointer' onClick={() => setShowProfilePopup(true)}>
                     <div className='level-img d-flex justify-content-center align-items-center position-relative'>
                       <img src='/assets/images/level.png' alt='level img' />
                       <span className='position-absolute inset-0 d-flex justify-content-center align-items-center'>
@@ -151,6 +153,9 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                         <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: '25%' }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
                       </div>
                     </div>
+                    {
+                      showProfilePopup && <MyProfileModal user={user} showModal={showProfilePopup} onClose={() => setShowProfilePopup(!showProfilePopup)} />
+                    }
                   </div>)}
 
               <div className='sidebar-menu d-sm-none'>
