@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import BetsTable from '../../components/BetsTable'
 import { getCustomGameHighRollerTransactions, getCustomGameTransactions, getMyCustomGameTransactions } from '../../redux-store/redux/thunk/game'
-import Pagination from '../Pagination/Pagination'
+// import Pagination from '../Pagination/Pagination'
 import { HighlightedBetsTabs, NumberOfRecordList } from './constant'
 
 const HighlightedBetsSection = () => {
@@ -28,13 +28,13 @@ const HighlightedBetsSection = () => {
 
   useEffect(() => {
     if (auth && selectedTab === 'myBets') {
-      dispatch(getMyCustomGameTransactions({ limit: 100, offset: 0 }))
+      dispatch(getMyCustomGameTransactions({ limit: numberOfRecords, offset: 0 }))
     }
   }, [auth?.id, selectedTab, numberOfRecords])
 
   useEffect(() => {
-    if (selectedTab === 'allBets') dispatch(getCustomGameTransactions({ limit: 100, offset: 0 }))
-    else if (selectedTab === 'highRoller') dispatch(getCustomGameHighRollerTransactions({ limit: 100, offset: 0 }))
+    if (selectedTab === 'allBets') dispatch(getCustomGameTransactions({ limit: numberOfRecords, offset: 0 }))
+    else if (selectedTab === 'highRoller') dispatch(getCustomGameHighRollerTransactions({ limit: numberOfRecords, offset: 0 }))
   }, [numberOfRecords, selectedTab])
 
   useEffect(() => {
@@ -55,8 +55,8 @@ const HighlightedBetsSection = () => {
     }
   }, [selectedTab, customGameTransactions, myCustomGameTransactions, customGameHighRollerTransactions])
 
-  const [currentPage, setCurrentPage] = useState(1)
-  const totalPages = 50
+  // const [currentPage, setCurrentPage] = useState(1)
+  // const totalPages = 50
 
   return (
     <section className='bets-table-section'>
@@ -113,17 +113,17 @@ const HighlightedBetsSection = () => {
             )}
           </div>
           <div className='d-flex justify-content-between align-items-center pagination-section flex-column flex-lg-row'>
-            <p className='m-0'>
+            {/* <p className='m-0'>
               Showing 10 out of 124 bets
-            </p>
-            <div>
+            </p> */}
+            {/* <div>
               <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 onPageChange={setCurrentPage}
                 pageGroupSize={3} // Show 10 pages at a time
               />
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

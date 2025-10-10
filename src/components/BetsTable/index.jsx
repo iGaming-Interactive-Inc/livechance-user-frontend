@@ -48,7 +48,9 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                               <span className='icon'>
                                 {GameIconMapping(bet?.game?.name)}
                               </span>
-                              <span className='text'>{capitalize(bet?.game?.name || '')}</span>
+                              <span className='text'>
+                                {bet?.game?.name === 'atomicRoulette' ? 'Atomic Roulette' : `${capitalize(bet?.game?.name || '')}`}
+                              </span>
                             </div>
                           </td>
                           {!isMyBet && (
