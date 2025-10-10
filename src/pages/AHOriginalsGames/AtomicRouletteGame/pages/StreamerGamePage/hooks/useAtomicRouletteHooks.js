@@ -11,13 +11,13 @@ import { startLoadingAssets } from '../../../../../../GamePixiLogic/AtomicRoulet
 import { pixiStartRoulette, pixiStopRoulette } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
 import useAsyncState from '../../../../../../Hooks/useAsyncState'
 import { useToast } from '../../../../../../components/CustomAddToast'
-import { initialStateBetDetailsMap, removeWinningNumberFromBetDetailsMap, updateInitialBetWithDefault } from '../../../game-helper'
+import { initialStateBetDetailsMap, removeWinningNumberFromBetDetailsMap } from '../../../game-helper'
 import soundManagerHook, { stopStartBetSound } from '../../../game-helper/soundManagerHook'
 import { setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound } from '../../../redux/slices/atomicRouletteGame.slice'
 import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { getLiveStreamingId } from '../../../utils/common-functions'
-import { getDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
+// import { getDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
 const useAtomicRouletteHooks = () => {
   const dispatch = useDispatch()
@@ -27,7 +27,7 @@ const useAtomicRouletteHooks = () => {
   const { setVolume } = soundManagerHook()
   const { t } = useTranslation('rouletteGames')
 
-  const defaultGameSettings = getDefaultBetDetailsForStreamer()
+  // const defaultGameSettings = getDefaultBetDetailsForStreamer()
   // const [currentDefaultBet, setCurrentDefaultBet] = useState(defaultGameSettings?.defaultBet)
   // const [currentDefaultBetAmount, setCurrentDefaultBetAmount] = useState(defaultGameSettings?.defaultBetAmount)
 
@@ -248,18 +248,18 @@ const useAtomicRouletteHooks = () => {
 
   const generateRandomClientSeed = () => setCurrentClientSeed(generateString(16))
 
-  const handleChangeDefaultGameSettings = () => {
-    if (Number(defaultGameSettings?.defaultBetAmount?.value) < Number(currentWallet?.amount)) {
-      const setDefaultBets = updateInitialBetWithDefault(defaultGameSettings, betDetailsMap)
-      setBetAmount(defaultGameSettings?.defaultBetAmount?.value)
-      setBetDetailsMap(setDefaultBets)
-    }
-    setBetDetails([{
-      amount: defaultGameSettings?.defaultBetAmount?.value,
-      betNumber: defaultGameSettings?.defaultBet?.betNumber,
-      betType: defaultGameSettings?.defaultBet?.value
-    }])
-  }
+  // const handleChangeDefaultGameSettings = () => {
+  //   if (Number(defaultGameSettings?.defaultBetAmount?.value) < Number(currentWallet?.amount)) {
+  //     const setDefaultBets = updateInitialBetWithDefault(defaultGameSettings, betDetailsMap)
+  //     setBetAmount(defaultGameSettings?.defaultBetAmount?.value)
+  //     setBetDetailsMap(setDefaultBets)
+  //   }
+  //   setBetDetails([{
+  //     amount: defaultGameSettings?.defaultBetAmount?.value,
+  //     betNumber: defaultGameSettings?.defaultBet?.betNumber,
+  //     betType: defaultGameSettings?.defaultBet?.value
+  //   }])
+  // }
 
   const handleShowWinningNumber = (key) => {
     setBetDetailsMap(prev => {
@@ -518,11 +518,11 @@ const useAtomicRouletteHooks = () => {
   }, [atomicRouletteHostsPlacedBetsData])
 
   // This use effect sets the default states of the atomic roulette for the host
-  useEffect(() => {
-    if (defaultGameSettings && Object.values(betDetailsMap).every(bet => bet.chips === 0 && bet.amount === 0)) {
-      handleChangeDefaultGameSettings()
-    }
-  }, [betDetailsMap, currentWallet])
+  // useEffect(() => {
+  //   if (defaultGameSettings && Object.values(betDetailsMap).every(bet => bet.chips === 0 && bet.amount === 0)) {
+  //     handleChangeDefaultGameSettings()
+  //   }
+  // }, [betDetailsMap, currentWallet])
 
   useEffect(() => {
     getTopWins()

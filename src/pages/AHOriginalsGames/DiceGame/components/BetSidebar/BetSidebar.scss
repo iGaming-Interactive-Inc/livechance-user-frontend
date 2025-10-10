@@ -38,9 +38,12 @@
       }
     }
   }
-  
+
   .dice-bet {
     font-size: 16px;
     padding: 14px 30px;
+  }
+  .form-control{
+    background-color: var(--inputBg);
   }
 }

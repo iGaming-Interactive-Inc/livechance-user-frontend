@@ -52,22 +52,30 @@ export const formatWalletAmount = (amount) => {
 }
 
 export const mergeLiveWinsArrayObjectsToOne = (data) => {
-  if (data.length === 0) return []
-  // merge both casinoWinners + transactions
-  const combined = [...data.casinoWinners.rows, ...data.transactions.rows]
+  if (!data || !data.casinoWinners || !data.transactions) return []
 
-  // map to new format
+  // Add casinoGame: true for all casinoWinners
+  const casinoRows = (data.casinoWinners.rows || []).map(item => ({
+    ...item,
+    casinoGame: true
+  }))
+
+  const transactionRows = data.transactions.rows || []
+
+  // merge both casinoWinners + transactions
+  const combined = [...casinoRows, ...transactionRows]
+
+  // map to new unified format
   const mapped = combined.map((item, index) => ({
     id: index + 1,
-    // img: '/assets/images/live-wins.png',
-    amount: item.amount.toFixed(3), // ensures '81.000' format
+    img: '/assets/images/live-wins.png',
+    amount: Number(item.amount).toFixed(3),
     className: item.transactionType === 'win' ? 'win-amount-green' : '',
     gameId: item.gameId,
-    createdAt: item.createdAt
+    createdAt: item.createdAt,
+    casinoGame: !!item.casinoGame // preserve true for casino ones
   }))
 
   // sort descending by createdAt
-  return mapped.sort(
-    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-  )
+  return mapped.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
 }

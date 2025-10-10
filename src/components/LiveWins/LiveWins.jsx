@@ -15,8 +15,10 @@ const LiveWins = () => {
 
   const dispatch = useDispatch()
   const { liveWins } = useSelector((state) => state.user)
+  console.log('✌️liveWins --->', liveWins)
 
   const wins = mergeLiveWinsArrayObjectsToOne(liveWins)
+  console.log('✌️wins --->', wins)
 
   const settings = {
     infinite: true,
@@ -92,19 +94,27 @@ const LiveWins = () => {
       <h3 className='heading'>Live wins</h3>
       <Slider {...settings}>
         {wins.map((win) => {
+          const gameDetails = gameDefaultDetails.find(game => game.id === win.gameId)
+
           return (
             <div key={win.id} className='win-content-section'>
               <img
-                src={gameDefaultDetails.find(game => game.id === win.gameId)?.gameSquareIcon || win.img}
+                src={gameDetails?.gameSquareIcon || win.img}
                 alt='Win'
                 className='win-img'
-                onClick={() => history.push({ pathname: gameDefaultDetails.find(game => game.id === win.gameId)?.route })}
+                onClick={() => {
+                  if (win.casinoGame) {
+                    console.log('✌️casino game --->')
+                  } else {
+                    history.push({ pathname: gameDetails?.route })
+                  }
+                }}
               />
               <p className='win-amount'>{Number(win.amount).toFixed(2)}</p>
             </div>
           )
-        }
-        )}
+        })}
+
       </Slider>
     </div>
   )
