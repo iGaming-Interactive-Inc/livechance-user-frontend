@@ -38,7 +38,6 @@ const AtomicRouletteTable = ({
   const [resultAnnounced, setResultAnnounced] = useState(false)
 
   const handleSetBetDetails = e => {
-    playPlaceChipSound()
     const currentBetDetail = e.currentTarget.getAttribute('data-bet-type')
     const currentChips = e.currentTarget.getAttribute('data-chips')
     const _chips = plus(+currentChips, selectedChip)
@@ -54,6 +53,9 @@ const AtomicRouletteTable = ({
     setBetDetailsUndoSequence(prev => {
       return [...prev, { currentBetDetail, undoChips: +selectedChip, undoAmount: divide(+selectedChip, 1) }]
     })
+
+    playPlaceChipSound()
+
     setBetDetailsMap(prev => {
       return ({
         ...prev,
