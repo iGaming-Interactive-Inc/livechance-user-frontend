@@ -976,11 +976,11 @@ const useAtomicRouletteGameHooks = () => {
     }
   }, [meetingId, hostId])
 
-  useEffect(() => {
-    if (getNumberOfFreeSpins() > 4) {
-      setKickedOut(true)
-    }
-  }, [getNumberOfFreeSpins()])
+  // useEffect(() => {
+  //   if (getNumberOfFreeSpins() > 4) {
+  //     setKickedOut(true)
+  //   }
+  // }, [getNumberOfFreeSpins()])
 
   return {
     selectedWallet,
