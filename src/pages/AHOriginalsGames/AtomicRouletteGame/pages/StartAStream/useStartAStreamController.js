@@ -29,7 +29,7 @@ const useStartAStreamController = () => {
   // const defaultBetDetailsOfStreamer = getDefaultBetDetailsForStreamer()
 
   // const [timeLeft, setTimeLeft] = useState(0)
-  const [activeTab, setActiveTab] = useState('public')
+  // const [activeTab, setActiveTab] = useState('public')
   const [ratingTab, setRatingTab] = useState('G')
   const [lobbyName, setLobbyName] = useState('')
   const [lobbyDescription, setLobbyDescription] = useState('')
@@ -44,10 +44,10 @@ const useStartAStreamController = () => {
   // const [saveSetupForNextTime, setSaveSetupForNextTime] = useState(false)
   const [agreement, setAgreement] = useState(false)
 
-  const [defaultBetError, setDefaultBetError] = useState('')
-  const [defaultBetAmountError, setDefaultBetAmountError] = useState('')
+  // const [defaultBetError, setDefaultBetError] = useState('')
+  // const [defaultBetAmountError, setDefaultBetAmountError] = useState('')
   const [lobbyNameError, setLobbyNameError] = useState('')
-  const [lobbyPasswordError, setLobbyPasswordError] = useState('')
+  // const [lobbyPasswordError, setLobbyPasswordError] = useState('')
   const [lobbyDescriptionError, setLobbyDescriptionError] = useState('')
   const [defaultEntryFeesError, setDefaultEntryFeesError] = useState('')
   // const [setupNextError, setSetupNextError] = useState('')
@@ -210,18 +210,18 @@ const useStartAStreamController = () => {
 
   const handleValidate = () => {
     let isValid = false
-    if (!defaultBet) {
-      setDefaultBetError('Please select a default bet.')
-    }
-    if (!defaultBetAmount) {
-      setDefaultBetAmountError('Please select a default amount.')
-    }
+    // if (!defaultBet) {
+    //   setDefaultBetError('Please select a default bet.')
+    // }
+    // if (!defaultBetAmount) {
+    //   setDefaultBetAmountError('Please select a default amount.')
+    // }
     if (!lobbyName) {
       setLobbyNameError('Please select a lobby name')
     }
-    if (activeTab === 'private' && !lobbyPassword) {
-      setLobbyPasswordError('Please select a lobby password')
-    }
+    // if (activeTab === 'private' && !lobbyPassword) {
+    //   setLobbyPasswordError('Please select a lobby password')
+    // }
     if (!lobbyDescription) {
       setLobbyDescriptionError('Please select a lobby description')
     }
@@ -239,13 +239,13 @@ const useStartAStreamController = () => {
       setDefaultEntryFeesError('Please select entry fees')
     }
     if (defaultBet && defaultBetAmount && lobbyName && lobbyDescription && agreement && defaultEntryFees) {
-      if (activeTab === 'private') {
-        if (lobbyPassword) {
-          isValid = true
-        }
-      } else {
-        isValid = true
-      }
+      // if (activeTab === 'private') {
+      //   if (lobbyPassword) {
+      //     isValid = true
+      //   }
+      // } else {
+      isValid = true
+      // }
     }
     return isValid
   }
@@ -320,16 +320,16 @@ const useStartAStreamController = () => {
     user,
     toggle,
     isOn,
-    defaultBet,
-    defaultBetAmount,
-    setDefaultBet,
-    setDefaultBetAmount,
-    activeTab,
-    setActiveTab,
+    // defaultBet,
+    // defaultBetAmount,
+    // setDefaultBet,
+    // setDefaultBetAmount,
+    // activeTab,
+    // setActiveTab,
     ratingTab,
     setRatingTab,
     setLobbyName,
-    setLobbyPassword,
+    // setLobbyPassword,
     setLobbyDescription,
     // setSaveSetupForNextTime,
     setAgreement,
@@ -342,19 +342,19 @@ const useStartAStreamController = () => {
     image,
     handleRemovePoster,
     fileValidation,
-    defaultBetError,
-    setDefaultBetError,
-    defaultBetAmountError,
-    setDefaultBetAmountError,
+    // defaultBetError,
+    // setDefaultBetError,
+    // defaultBetAmountError,
+    // setDefaultBetAmountError,
     lobbyNameError,
     setLobbyNameError,
-    lobbyPasswordError,
-    setLobbyPasswordError,
+    // lobbyPasswordError,
+    // setLobbyPasswordError,
     lobbyDescriptionError,
     setLobbyDescriptionError,
     lobbyName,
     lobbyDescription,
-    lobbyPassword,
+    // lobbyPassword,
     fileError,
     // setupNextError,
     // setSetupNextError,

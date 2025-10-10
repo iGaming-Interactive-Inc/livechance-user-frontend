@@ -17,7 +17,7 @@ import { setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurr
 import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { getLiveStreamingId } from '../../../utils/common-functions'
-import { getDefaultBetDetailsForStreamer, setDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
+import { getDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
 const useAtomicRouletteHooks = () => {
   const dispatch = useDispatch()
@@ -28,8 +28,8 @@ const useAtomicRouletteHooks = () => {
   const { t } = useTranslation('rouletteGames')
 
   const defaultGameSettings = getDefaultBetDetailsForStreamer()
-  const [currentDefaultBet, setCurrentDefaultBet] = useState(defaultGameSettings?.defaultBet)
-  const [currentDefaultBetAmount, setCurrentDefaultBetAmount] = useState(defaultGameSettings?.defaultBetAmount)
+  // const [currentDefaultBet, setCurrentDefaultBet] = useState(defaultGameSettings?.defaultBet)
+  // const [currentDefaultBetAmount, setCurrentDefaultBetAmount] = useState(defaultGameSettings?.defaultBetAmount)
 
   let disableHalf = false
   let disableDouble = false
@@ -542,17 +542,18 @@ const useAtomicRouletteHooks = () => {
     // }
   }, [hostWins])
 
-  useEffect(() => {
-    defaultGameSettings.defaultBet = currentDefaultBet
-    defaultGameSettings.defaultBetAmount = currentDefaultBetAmount
-    setDefaultBetDetailsForStreamer(defaultGameSettings)
-    handleChangeDefaultGameSettings()
-    handleClearBets()
-  }, [currentDefaultBet, currentDefaultBetAmount])
+  // useEffect(() => {
+  //   // defaultGameSettings.defaultBet = currentDefaultBet
+  //   // defaultGameSettings.defaultBetAmount = currentDefaultBetAmount
+  //   setDefaultBetDetailsForStreamer(defaultGameSettings)
+  //   handleChangeDefaultGameSettings()
+  //   handleClearBets()
+  // }, [currentDefaultBet, currentDefaultBetAmount])
 
   return {
-    t,
+    user,
     betAmount,
+    roundResult,
     setAmountLock,
     rouletteGameSetting,
     betDetailsMap,
@@ -560,7 +561,6 @@ const useAtomicRouletteHooks = () => {
     selectedChip,
     amountLock,
     setBetDetailsUndoSequence,
-    user,
     handleClearBets,
     handleUndoLastChip,
     handleDoubleBetAmount,
@@ -569,23 +569,22 @@ const useAtomicRouletteHooks = () => {
     disableHalf,
     disableDouble,
     disableTriple,
-    handleBetPlace,
     setSelectedChip,
     betDetails,
     selectedWallet,
     handleBetAmountChange,
     betLock,
-    isGameRunning,
     displayResult,
+    isGameRunning,
     hostWins,
     atomicRouletteHostStreamEndedData,
     setAtomicRouletteHostStreamEndedData,
     linkForUsers,
     handleCopyCode,
-    currentDefaultBet,
-    currentDefaultBetAmount,
-    setCurrentDefaultBet,
-    setCurrentDefaultBetAmount,
+    // currentDefaultBet,
+    // currentDefaultBetAmount,
+    // setCurrentDefaultBet,
+    // setCurrentDefaultBetAmount,
     autoBet,
     setAutoBet,
     atomicRouletteTopWins,
@@ -593,7 +592,6 @@ const useAtomicRouletteHooks = () => {
     setNumberOfBets,
     handleRecentRoundBets,
     loadPixiDivRef,
-    roundResult,
     showOlderWins,
     currentWallet
   }

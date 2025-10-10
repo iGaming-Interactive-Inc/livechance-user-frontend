@@ -9,14 +9,12 @@ import StreamEndModal from './components/StreamEndModal'
 
 import CommonPopup from '../../../../../components/CommonPopup'
 import { CommonButton } from '../../../../../components/CustomButton'
-import CustomSelect from '../../../../../components/CustomSelect'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import { ROUTE_PATHS } from '../../../../../utils/constants'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { useUtcTime } from '../../game-helper/useUtcTime'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
-import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import ChatSection from './components/ChatSection'
 
 const StreamerGamePage = () => {
@@ -61,10 +59,10 @@ const StreamerGamePage = () => {
     setAtomicRouletteHostStreamEndedData,
     linkForUsers,
     handleCopyCode,
-    currentDefaultBet,
-    currentDefaultBetAmount,
-    setCurrentDefaultBet,
-    setCurrentDefaultBetAmount,
+    // currentDefaultBet,
+    // currentDefaultBetAmount,
+    // setCurrentDefaultBet,
+    // setCurrentDefaultBetAmount,
     autoBet,
     setAutoBet,
     atomicRouletteTopWins,
@@ -360,7 +358,7 @@ const StreamerGamePage = () => {
                 </div>
               </div>
               <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between'>
-                <div>
+                {/* <div>
                   <p className='content'>
                     Game Setting
                   </p>
@@ -400,7 +398,7 @@ const StreamerGamePage = () => {
                       />
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 <div>
                   <div>

@@ -6,7 +6,7 @@ import './joinStream.scss'
 import TimeSpin from '../../common-components/CustomTimeSpin'
 
 import { formatStreamStartTime, getTotalStreamDuration } from '../../utils/common-functions'
-import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, DEFAULT_ENTRY_FEES_OPTIONS, STREAM_OPTIONS, STREAM_RATINGS } from '../../utils/constants'
+import { DEFAULT_ENTRY_FEES_OPTIONS, STREAM_RATINGS } from '../../utils/constants'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
 import useStartAStreamController from './useStartAStreamController'
 
@@ -23,16 +23,16 @@ const StartAStream = () => {
     user,
     toggle,
     isOn,
-    defaultBet,
-    defaultBetAmount,
-    setDefaultBet,
-    setDefaultBetAmount,
-    activeTab,
-    setActiveTab,
+    // defaultBet,
+    // defaultBetAmount,
+    // setDefaultBet,
+    // setDefaultBetAmount,
+    // activeTab,
+    // setActiveTab,
     ratingTab,
     setRatingTab,
     setLobbyName,
-    setLobbyPassword,
+    // setLobbyPassword,
     setLobbyDescription,
     // setSaveSetupForNextTime,
     setAgreement,
@@ -45,19 +45,19 @@ const StartAStream = () => {
     image,
     handleRemovePoster,
     fileValidation,
-    defaultBetError,
-    setDefaultBetError,
-    defaultBetAmountError,
-    setDefaultBetAmountError,
+    // defaultBetError,
+    // setDefaultBetError,
+    // defaultBetAmountError,
+    // setDefaultBetAmountError,
     lobbyNameError,
     setLobbyNameError,
-    lobbyPasswordError,
-    setLobbyPasswordError,
+    // lobbyPasswordError,
+    // setLobbyPasswordError,
     lobbyDescriptionError,
     setLobbyDescriptionError,
     lobbyName,
     lobbyDescription,
-    lobbyPassword,
+    // lobbyPassword,
     fileError,
     // setupNextError,
     // setSetupNextError,
@@ -239,7 +239,7 @@ const StartAStream = () => {
             </div>
 
             <div className='right-section'>
-              <h3>
+              {/* <h3>
                 Default Bets
               </h3>
 
@@ -285,7 +285,7 @@ const StartAStream = () => {
                     {defaultBetAmountError && <span className='error-message text-danger fs-large'>{defaultBetAmountError}</span>}
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               <div>
                 <h3 className='mb-2 mt-4'>
@@ -293,47 +293,48 @@ const StartAStream = () => {
                 </h3>
 
                 <div className=''>
-                  <div className='mb-3'>
+                  {/* <div className='mb-3'>
                     <RadioTabs options={STREAM_OPTIONS} selectedValue={activeTab} onChange={setActiveTab} />
-                  </div>
+                  </div> */}
                   <div className='radio-tabs-input'>
-                    {activeTab === 'public' &&
-                      <section>
-                        <div>
-                          <CommonInput
-                            placeholder='Enter Lobby Name'
-                            className='w-100'
-                            type='text'
-                            value={lobbyName}
-                            onChange={(e) => {
-                              setLobbyName(e.target.value)
-                              setLobbyNameError('')
-                            }}
-                          />
-                          {lobbyNameError && <span className='error-message text-danger fs-large'>{lobbyNameError}</span>}
-                        </div>
+                    {/* {activeTab === 'public' && */}
+                    <section>
+                      <div>
+                        <CommonInput
+                          placeholder='Enter Lobby Name'
+                          className='w-100'
+                          type='text'
+                          value={lobbyName}
+                          onChange={(e) => {
+                            setLobbyName(e.target.value)
+                            setLobbyNameError('')
+                          }}
+                        />
+                        {lobbyNameError && <span className='error-message text-danger fs-large'>{lobbyNameError}</span>}
+                      </div>
 
-                        <div className='position-relative'>
-                          <textarea
-                            className='text-area'
-                            placeholder='Lobby description'
-                            value={lobbyDescription}
-                            onChange={(e) => {
-                              if (e.target.value.length <= 60) {
-                                setLobbyDescription(e.target.value)
-                                setLobbyDescriptionError('')
-                              }
-                            }}
-                            maxLength={60}
-                          />
-                          <p className='char-count'>
-                            {`CHAR COUNT: ${lobbyDescription.length}/60`}
-                          </p>
-                          {lobbyDescriptionError && <span className='error-message text-danger fs-large'>{lobbyDescriptionError}</span>}
-                        </div>
-                      </section>}
+                      <div className='position-relative'>
+                        <textarea
+                          className='text-area'
+                          placeholder='Lobby description'
+                          value={lobbyDescription}
+                          onChange={(e) => {
+                            if (e.target.value.length <= 60) {
+                              setLobbyDescription(e.target.value)
+                              setLobbyDescriptionError('')
+                            }
+                          }}
+                          maxLength={60}
+                        />
+                        <p className='char-count'>
+                          {`CHAR COUNT: ${lobbyDescription.length}/60`}
+                        </p>
+                        {lobbyDescriptionError && <span className='error-message text-danger fs-large'>{lobbyDescriptionError}</span>}
+                      </div>
+                    </section>
+                    {/* } */}
 
-                    {activeTab === 'private' &&
+                    {/* {activeTab === 'private' &&
                       <section>
                         <div>
                           <CommonInput
@@ -378,7 +379,7 @@ const StartAStream = () => {
                           </p>
                         </div>
                         {lobbyDescriptionError && <span className='error-message text-danger fs-large'>{lobbyDescriptionError}</span>}
-                      </section>}
+                      </section>} */}
                   </div>
                 </div>
 
