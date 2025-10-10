@@ -10,11 +10,11 @@ import useAtomicRouletteGameHooks from './hooks/useAtomicRouletteGameHooks'
 
 import CommonModal from '../../../../../components/CommonModal'
 import { CommonButton } from '../../../../../components/CustomButton'
-import CustomSelect from '../../../../../components/CustomSelect'
+// import CustomSelect from '../../../../../components/CustomSelect'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
-import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
+// import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import FairnessModal from './components/FairnessModal'
 import HostTipModal from './components/HostTipModal'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
@@ -47,10 +47,10 @@ const PlayersGamePage = (props) => {
     activeTab,
     setActiveTab,
     displayResult,
-    currentDefaultBet,
-    currentDefaultBetAmount,
-    setCurrentDefaultBet,
-    setCurrentDefaultBetAmount,
+    // currentDefaultBet,
+    // currentDefaultBetAmount,
+    // setCurrentDefaultBet,
+    // setCurrentDefaultBetAmount,
     linkForUsers,
     handleCopyCode,
     autoBet,
@@ -82,7 +82,9 @@ const PlayersGamePage = (props) => {
     currentSelectedCurrencyType,
     setCurrentSelectedCurrencyType,
     filteredData,
-    shouldShowWheel
+    shouldShowWheel,
+    kickedOut,
+    handleKickedToGamesLobbyPage
   } = useAtomicRouletteGameHooks()
 
   return (
@@ -317,7 +319,7 @@ const PlayersGamePage = (props) => {
                   </div>
                 </div>
                 <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between'>
-                  <div>
+                  {/* <div>
                     <p className='content'>
                       Game Setting
                     </p>
@@ -357,7 +359,7 @@ const PlayersGamePage = (props) => {
                         />
                       </div>
                     </div>
-                  </div>
+                  </div> */}
 
                   <div>
                     <div>
@@ -529,6 +531,45 @@ const PlayersGamePage = (props) => {
               </div>
             </div>
 
+            {/* Kicked out of  stream modal */}
+            {kickedOut && (
+              <CommonModal
+                show={kickedOut}
+                onClose={() => handleKickedToGamesLobbyPage(false)}
+                title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
+                footer
+              >
+                <div className='modal-content-body'>
+                  <span className='heading'>
+                    Host left ?
+                  </span>
+                  <h3>
+                    Live stream has ended.
+                  </h3>
+                  <p className='context'>
+                    Redirecting to lobby list in:
+                  </p>
+                  <div>
+                    <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                    <span className='time'>
+                      {`${redirectToLobbyPageTimer} Sec`}
+                    </span>
+                  </div>
+                </div>
+                <CommonButton
+                  label='Play more (random lobby)'
+                  variant='primary'
+                  className='mb-3 mt-3 w-100 border-0'
+                  onClick={() => handleKickedToGamesLobbyPage()}
+                />
+
+                <CommonButton
+                  label='Back to lobby list'
+                  variant='outline'
+                  onClick={() => handleKickedToGamesLobbyPage()}
+                />
+              </CommonModal>
+            )}
             {/* End stream modal */}
             {atomicRouletteHostEndedStreamData && (
 

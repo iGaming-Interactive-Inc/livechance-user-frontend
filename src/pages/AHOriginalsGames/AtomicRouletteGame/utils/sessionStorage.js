@@ -1,5 +1,5 @@
 
-import { GAME_DEFAULT_SETTINGS, GAME_DEFAULT_STREAM_SETTINGS, IS_MP4_STREAM, MP4_LINK, MP4_STREAM_STARTED_AT } from './constants'
+import { freeSpinsConstant, GAME_DEFAULT_SETTINGS, GAME_DEFAULT_STREAM_SETTINGS, IS_MP4_STREAM, MP4_LINK, MP4_STREAM_STARTED_AT } from './constants'
 
 export const setDefaultBetDetailsForStreamer = (defaultSettings) => {
   sessionStorage.setItem(GAME_DEFAULT_STREAM_SETTINGS, JSON.stringify(defaultSettings))
@@ -45,4 +45,12 @@ export const clearSessionStorage = () => {
   sessionStorage.removeItem(GAME_DEFAULT_STREAM_SETTINGS)
   sessionStorage.removeItem(GAME_DEFAULT_SETTINGS)
   removeMp4Setting()
+}
+
+export const setNumberOfFreeSpins = (count) => {
+  sessionStorage.setItem(freeSpinsConstant, count)
+}
+
+export const getNumberOfFreeSpins = () => {
+  return parseInt(sessionStorage.getItem(freeSpinsConstant)) || 0
 }

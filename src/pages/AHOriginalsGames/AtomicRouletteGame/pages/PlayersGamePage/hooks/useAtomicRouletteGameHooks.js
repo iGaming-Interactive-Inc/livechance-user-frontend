@@ -8,11 +8,21 @@ import { useHistory } from 'react-router-dom'
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../../../../../utils/constants'
 import { copyToClipboard, generateString, increaseByPercent } from '../../../../../../utils/helper'
-import { initialStateBetDetailsMap, makeBetDetailsMapForHostBetsCompletionEnd, manipulateBetDetailsMapForHostBets, recentBetMapDetails, removeWinningNumberFromBetDetailsMap, ROULETTE_BET_TYPES, updateInitialBetWithDefault } from '../../../game-helper'
+import {
+  initialStateBetDetailsMap, makeBetDetailsMapForHostBetsCompletionEnd,
+  manipulateBetDetailsMapForHostBets, recentBetMapDetails,
+  removeWinningNumberFromBetDetailsMap, ROULETTE_BET_TYPES
+  // updateInitialBetWithDefault
+} from '../../../game-helper'
 import soundManagerHook, { stopStartBetSound } from '../../../game-helper/soundManagerHook'
 import { getHostId, getLiveStreamingId } from '../../../utils/common-functions'
 import { MAX_AUTO_BET_LIMIT_WITHOUT_INPUT } from '../../../utils/constants'
-import { getDefaultBetDetailsForPlayers, getMp4Setting, setDefaultBetDetailsForPlayers } from '../../../utils/sessionStorage'
+import {
+  getMp4Setting,
+  getNumberOfFreeSpins,
+  setNumberOfFreeSpins
+  // getDefaultBetDetailsForPlayers,  setDefaultBetDetailsForPlayers
+} from '../../../utils/sessionStorage'
 
 import { resetNetProfitLoss, resetRouletteRoundDetails, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
 import { checkIfUserLikedStream, getRoundTopWins, getUserTopBets, likeDislikeStream, placedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
@@ -54,10 +64,10 @@ const useAtomicRouletteGameHooks = () => {
   const mp4Setting = getMp4Setting()
 
   // const chips = useMemo(() => [1, 10, 100, 1000, 10000], [])
-  const defaultGameSettings = getDefaultBetDetailsForPlayers()
+  // const defaultGameSettings = getDefaultBetDetailsForPlayers()
 
-  const [currentDefaultBet, setCurrentDefaultBet] = useState(defaultGameSettings?.defaultBet)
-  const [currentDefaultBetAmount, setCurrentDefaultBetAmount] = useState(defaultGameSettings?.defaultBetAmount)
+  // const [currentDefaultBet, setCurrentDefaultBet] = useState(defaultGameSettings?.defaultBet)
+  // const [currentDefaultBetAmount, setCurrentDefaultBetAmount] = useState(defaultGameSettings?.defaultBetAmount)
 
   const { selectedWallet, user } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
@@ -107,6 +117,7 @@ const useAtomicRouletteGameHooks = () => {
   const [numberOfBets, setNumberOfBets] = useState(0)
   const [recentRoundBets, setRecentRoundBets] = useState({ betDetails: [], betDetailsMap: {} })
   const [roundResult, setRoundResult] = useState(null)
+  const [kickedOut, setKickedOut] = useState(false)
 
   const [atomicRouletteRoundStartedData, setAtomicRouletteRoundStartedData] = useState(null)
   const [atomicRouletteRoundWaitingTimerData, setAtomicRouletteRoundWaitingTimerData] = useState()
@@ -215,18 +226,18 @@ const useAtomicRouletteGameHooks = () => {
     }))
   }
 
-  const handleChangeDefaultGameSettings = () => {
-    if (Number(defaultGameSettings?.defaultBetAmount?.value) < Number(currentWallet?.amount)) {
-      const setDefaultBets = updateInitialBetWithDefault(defaultGameSettings, betDetailsMap)
-      setBetAmount(defaultGameSettings?.defaultBetAmount?.value)
-      setBetDetailsMap(setDefaultBets)
-    }
-    setBetDetails([{
-      amount: Number(defaultGameSettings?.defaultBetAmount?.value),
-      betNumber: defaultGameSettings?.defaultBet?.betNumber,
-      betType: defaultGameSettings?.defaultBet?.value
-    }])
-  }
+  // const handleChangeDefaultGameSettings = () => {
+  //   if (Number(defaultGameSettings?.defaultBetAmount?.value) < Number(currentWallet?.amount)) {
+  //     const setDefaultBets = updateInitialBetWithDefault(defaultGameSettings, betDetailsMap)
+  //     setBetAmount(defaultGameSettings?.defaultBetAmount?.value)
+  //     setBetDetailsMap(setDefaultBets)
+  //   }
+  //   setBetDetails([{
+  //     amount: Number(defaultGameSettings?.defaultBetAmount?.value),
+  //     betNumber: defaultGameSettings?.defaultBet?.betNumber,
+  //     betType: defaultGameSettings?.defaultBet?.value
+  //   }])
+  // }
 
   // Generate Initial Client Seed
   useEffect(() => {
@@ -551,6 +562,7 @@ const useAtomicRouletteGameHooks = () => {
   }
 
   const handleBetPlace = async (newBetDetail = null) => {
+    setNumberOfFreeSpins(0)
     setRecentRoundBets({
       betDetails: betDetails,
       betDetailsMap: betDetailsMap
@@ -638,6 +650,12 @@ const useAtomicRouletteGameHooks = () => {
 
   const handleGoToGamesLobbyPage = () => {
     setAtomicRouletteHostEndedStreamData(false)
+    history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
+  }
+
+  const handleKickedToGamesLobbyPage = () => {
+    setNumberOfFreeSpins(0)
+    setKickedOut(false)
     history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
   }
 
@@ -738,7 +756,9 @@ const useAtomicRouletteGameHooks = () => {
 
   useEffect(() => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
-      dispatch(setBetLockFalse())
+      if (getNumberOfFreeSpins() > 0) {
+        dispatch(setBetLockFalse())
+      }
     }
     if (atomicRouletteRoundWaitingTimerData?.seconds === 20) {
       getTopWins()
@@ -771,8 +791,13 @@ const useAtomicRouletteGameHooks = () => {
 
   useEffect(() => {
     if (atomicRouletteRoundStartedData) {
-      dispatch(setBetLockFalse())
+      if (getNumberOfFreeSpins() > 0) {
+        console.log('✌️getNumberOfFreeSpins() --->', getNumberOfFreeSpins())
+        dispatch(setBetLockFalse())
+      }
       setAtomicRouletteRoundStoppedData(null)
+      const numberOfFreeSpins = getNumberOfFreeSpins()
+      setNumberOfFreeSpins(numberOfFreeSpins + 1)
     }
   }, [atomicRouletteRoundStartedData])
 
@@ -796,18 +821,18 @@ const useAtomicRouletteGameHooks = () => {
     }
   }, [atomicRouletteRoundStopped, atomicRouletteRoundResultData, atomicRouletteRoundResultData?.result?.winningNumber])
 
-  useEffect(() => {
-    if (defaultGameSettings && Object.values(betDetailsMap).every(bet => bet.chips === 0 && bet.amount === 0)) {
-      handleChangeDefaultGameSettings()
-    }
-  }, [betDetailsMap, currentWallet])
+  // useEffect(() => {
+  //   if (defaultGameSettings && Object.values(betDetailsMap).every(bet => bet.chips === 0 && bet.amount === 0)) {
+  //     handleChangeDefaultGameSettings()
+  //   }
+  // }, [betDetailsMap, currentWallet])
 
-  useEffect(() => {
-    defaultGameSettings.defaultBet = currentDefaultBet
-    defaultGameSettings.defaultBetAmount = currentDefaultBetAmount
-    setDefaultBetDetailsForPlayers(defaultGameSettings)
-    handleChangeDefaultGameSettings()
-  }, [currentDefaultBet, currentDefaultBetAmount])
+  // useEffect(() => {
+  //   defaultGameSettings.defaultBet = currentDefaultBet
+  //   defaultGameSettings.defaultBetAmount = currentDefaultBetAmount
+  //   setDefaultBetDetailsForPlayers(defaultGameSettings)
+  //   handleChangeDefaultGameSettings()
+  // }, [currentDefaultBet, currentDefaultBetAmount])
 
   useEffect(() => {
     if (atomicRouletteCurrentHostPlacedBetsData?.data.length > 0) {
@@ -925,6 +950,22 @@ const useAtomicRouletteGameHooks = () => {
   }, [atomicRouletteHostEndedStreamData])
 
   useEffect(() => {
+    if (kickedOut) {
+      const timer = new EasyTimer()
+      timer.start({ countdown: true, startValues: { seconds: 10 } })
+      timer.addEventListener('secondsUpdated', () => {
+        setRedirectToLobbyPageTimer(timer.getTimeValues().seconds)
+      })
+      timer.addEventListener('targetAchieved', () => {
+        setAtomicRouletteHostEndedStreamData(false)
+        setNumberOfFreeSpins(0)
+        history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
+        timer.stop()
+      })
+    }
+  }, [kickedOut])
+
+  useEffect(() => {
     removeWinningNumberFromBetDetailsMap(betDetailsMap)
   }, [playerWins])
 
@@ -934,6 +975,12 @@ const useAtomicRouletteGameHooks = () => {
       history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
     }
   }, [meetingId, hostId])
+
+  useEffect(() => {
+    if (getNumberOfFreeSpins() > 4) {
+      setKickedOut(true)
+    }
+  }, [getNumberOfFreeSpins()])
 
   return {
     selectedWallet,
@@ -962,10 +1009,10 @@ const useAtomicRouletteGameHooks = () => {
     activeTab,
     setActiveTab,
     displayResult,
-    currentDefaultBet,
-    currentDefaultBetAmount,
-    setCurrentDefaultBet,
-    setCurrentDefaultBetAmount,
+    // currentDefaultBet,
+    // currentDefaultBetAmount,
+    // setCurrentDefaultBet,
+    // setCurrentDefaultBetAmount,
     linkForUsers,
     handleCopyCode,
     autoBet,
@@ -981,7 +1028,7 @@ const useAtomicRouletteGameHooks = () => {
     showFairnessModal,
     setShowFairnessModal,
     redirectToLobbyPageTimer,
-    atomicRouletteTopWins,
+    // atomicRouletteTopWins,
     playerWins,
     mp4Setting,
     setVolume,
@@ -997,7 +1044,9 @@ const useAtomicRouletteGameHooks = () => {
     currentSelectedCurrencyType,
     setCurrentSelectedCurrencyType,
     filteredData,
-    shouldShowWheel
+    shouldShowWheel,
+    kickedOut,
+    handleKickedToGamesLobbyPage
   }
 }
 

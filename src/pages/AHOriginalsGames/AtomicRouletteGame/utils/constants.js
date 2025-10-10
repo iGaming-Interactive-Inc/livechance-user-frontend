@@ -152,3 +152,6 @@ export const generateStreamId = () => {
 export const IS_MP4_STREAM = 'ATOMIC_ROULETTE_IS_STREAM'
 export const MP4_LINK = 'ATOMIC_ROULETTE_DEFAULT_STREAM_URL'
 export const MP4_STREAM_STARTED_AT = 'ATOMIC_ROULETTE_STREAM_STARTED_AT'
+
+export const freeSpinsConstant = 'ATOMIC_ROULETTE_FREE_SPINS'
+export const freeSpinsCount = 4
