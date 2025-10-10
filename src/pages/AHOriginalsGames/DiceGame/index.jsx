@@ -137,11 +137,12 @@ const DiceGame = () => {
                             const bar = document.getElementsByClassName('rangeslider')
                             const fillBar = document.getElementsByClassName('rangeslider__fill')
                             if (isRollOver) {
-                              bar[0].style.background = '#ff73a7'
-                              fillBar[0].style.background = '#1ed6af'
+                              // Changing color on roll under/roll over toggle
+                              bar[0].style.background = '#f50303'
+                              fillBar[0].style.background = '#00e0ea'
                             } else {
-                              bar[0].style.background = '#1ed6af'
-                              fillBar[0].style.background = '#ff73a7'
+                              bar[0].style.background = '#00e0ea'
+                              fillBar[0].style.background = '#f50303'
                             }
                             onChangeRollOver()
                           }}
