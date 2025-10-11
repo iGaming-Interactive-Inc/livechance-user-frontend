@@ -49,12 +49,14 @@ import { useToast } from '../CustomAddToast'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
 import { isMobile } from 'react-device-detect'
+import useBonusSocketNameSpace from '../../socket-resources/hooks/useBonusSocketNameSpace'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
 
 const Header = (props) => {
   const { showLandingPage } = props
+  const listenUserBonus = useBonusSocketNameSpace()
   const { t } = useTranslation('home')
   const token = !!getAuthToken()
   const isDemoGame = window?.location?.pathname?.match('/demo')
@@ -111,14 +113,25 @@ const Header = (props) => {
     if (latestBets?.length) dispatch(setAppendNewAllBets({ latestBets }))
   }
 
+  const handleUserBonusData = ({ data }) => {
+    if (data) {
+      console.log('Bonus data received via socket:', data)
+    }
+  }
+
   useEffect(async () => {
+    let cleanUserBonus = () => {}
     if (token) {
+      cleanUserBonus = listenUserBonus(handleUserBonusData, getAuthToken())
       try {
         dispatch(fetchUserInformation())
         dispatch(getAllFavoriteGames({ data: { offset: 0, limit: 20 } }))
       } catch (e) {
         addToast({ message: e.message, appearance: 'error' })
       }
+    }
+    return () => {
+      cleanUserBonus()
     }
   }, [token])
 

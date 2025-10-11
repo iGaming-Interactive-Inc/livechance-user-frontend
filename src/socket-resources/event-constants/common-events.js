@@ -1,6 +1,7 @@
-import { ATOMIC_ROULETTE, LIVE_CHAT, SYSTEM, WALLET } from '../namespaces/index'
+import { ATOMIC_ROULETTE, BONUS, LIVE_CHAT, SYSTEM, WALLET } from '../namespaces/index'
 
 export const WALLET_USER_WALLET_BALANCE = `${WALLET}/userWalletBalance`
+export const BONUS_USER_BONUS_AMOUNT = `${BONUS}/userBonusAmount`
 export const SYSTEM_GAME_SETTINGS_UPDATE = `${SYSTEM}/gameSettings`
 
 // Atomic roulette constants

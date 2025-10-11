@@ -10,6 +10,7 @@ const CurrencyDropdown = lazy(() => import('../CurrencyDropdown'))
 const WalletSubscription = (props) => {
   // const updatedWalletData = useWalletSocket()
   const listenUserWallet = useWalletSocketNameSpace()
+
   const dispatch = useDispatch()
   const location = useLocation()
   const { user, selectedWallet } = useSelector((state) => state.user)
