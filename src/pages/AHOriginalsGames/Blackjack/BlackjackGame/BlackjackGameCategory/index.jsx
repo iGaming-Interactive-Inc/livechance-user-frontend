@@ -2,7 +2,7 @@ import React, { useCallback, useEffect } from 'react'
 import { NavLink, useHistory } from 'react-router-dom'
 import '../blackjack.scss'
 import ImageLazyLoad from '../../../../../components/ImageLazyLoad'
-import { ROUTE_PATHS } from '../../../../../utils/constants'
+import { gameDefaultDetails, ROUTE_PATHS } from '../../../../../utils/constants'
 import { useDispatch, useSelector } from 'react-redux'
 import { getAllCasinoGameFromProvider } from '../../../../../redux-store/redux/thunk/Games/casinoGame'
 import { getAuthToken } from '../../../../../utils/common-services/cookie.services'
@@ -38,7 +38,7 @@ const BlackjackGameCategory = () => {
                 <div className='casino-img-wrap'>
                   <NavLink to={ROUTE_PATHS.BLACKJACK_GAME} className='img-box'>
                     <ImageLazyLoad
-                      src='https://after-hour-staging-storage.s3.ap-south-1.amazonaws.com/game_images/AHGameIcon_BlackJack_cffe41aa-97ac-4f20-b8d9-70c986806799.jpeg'
+                      src={gameDefaultDetails[2]?.nameUrl}
                       placeholderImg='/assets/images/stock-images/girl-1.png'
                       className='img-fluid'
                       alt='Img'

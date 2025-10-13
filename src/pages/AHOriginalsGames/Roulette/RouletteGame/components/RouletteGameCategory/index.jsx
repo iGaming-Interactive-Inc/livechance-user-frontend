@@ -3,7 +3,7 @@ import { NavLink, useHistory } from 'react-router-dom'
 import '../../roulette.scss'
 import { useDispatch, useSelector } from 'react-redux'
 import ImageLazyLoad from '../../../../../../components/ImageLazyLoad'
-import { ROUTE_PATHS } from '../../../../../../utils/constants'
+import { gameDefaultDetails, ROUTE_PATHS } from '../../../../../../utils/constants'
 import { setSelectedCasinoGame } from '../../../../../../redux-store/redux-slices/Games/casinoGame'
 import { getAllCasinoGameFromProvider } from '../../../../../../redux-store/redux/thunk/Games/casinoGame'
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
@@ -38,7 +38,7 @@ const RouletteGameCategory = () => {
                 <div className='casino-img-wrap'>
                   <NavLink to={ROUTE_PATHS.ROULETTE} className='img-box'>
                     <ImageLazyLoad
-                      src='https://after-hour-staging-storage.s3.ap-south-1.amazonaws.com/game_images/AHGameIcon_Roulette_5f977ea5-79e4-412a-b027-0e3c4afd203a.jpeg'
+                      src={gameDefaultDetails[3]?.nameUrl}
                       placeholderImg='/assets/images/stock-images/girl-1.png'
                       className='img-fluid'
                       alt='Img'
