@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { getAuthToken } from '../../../../utils/common-services/cookie.services'
 
 import { setAllChatsData } from '../redux/slices/chat.slice'
-import { getAllChats, sendChat } from '../redux/thunk/chat.thunk'
+import { getAllChats } from '../redux/thunk/chat.thunk'
 import useLiveChatSocketNameSpace from '../socket-resources/useLiveChatSocketNameSpace'
 import { getLiveStreamingId } from '../utils/common-functions'
 import { MAX_MESSAGE_CHARACTERS_LIMIT } from '../utils/constants'
@@ -20,7 +20,9 @@ const useChatHooks = () => {
   const [message, setMessage] = useState('')
   const [isNewMessage, setIsNewMessage] = useState(false)
 
-  const { listenChatsUpdateEvent } = useLiveChatSocketNameSpace({ meetingId: liveStreamId })
+  const { listenChatsUpdateEvent, sendChatMessage } = useLiveChatSocketNameSpace({ meetingId: liveStreamId })
+
+  const { id } = useSelector(state => state?.user?.user)
 
   const handleLiveChatsData = (e) => {
     setIsNewMessage(false)
@@ -30,12 +32,23 @@ const useChatHooks = () => {
 
   const handleSendMessage = (e) => {
     if (MAX_MESSAGE_CHARACTERS_LIMIT >= message?.trim().length && message?.trim().length > 0) {
-      dispatch(
-        sendChat({
-          message: message,
-          meetingId: liveStreamId
-        })
-      )
+      sendChatMessage({
+        userId: id, // passing userId so that we can directly know who sent the message from socket response
+        message: message,
+        meetingId: liveStreamId
+      })
+
+      // Previosly we r calling api after every send message which is making transaction slow
+      // Now we are using sockets to send message in real time
+      // So commenting below dispatch
+
+      // dispatch(
+      //   sendChat({
+      //     message: message,
+      //     meetingId: liveStreamId
+      //   })
+      // )
+
       setMessage('')
     }
   }

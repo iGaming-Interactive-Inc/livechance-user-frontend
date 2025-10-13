@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Manager } from 'socket.io-client'
 import { LIVE_CHAT } from '../../../../socket-resources/namespaces'
-import { VIEW_LIVE_CHATS } from './event-constants/common-events'
+import { SEND_LIVE_CHAT, VIEW_LIVE_CHATS } from './event-constants/common-events'
 
 let liveChatSocketInstance
 
@@ -25,8 +25,13 @@ const useLiveChatSocketNameSpace = ({ meetingId }) => {
     }
   }
 
+  const sendChatMessage = (messageData) => {
+    liveChatSocketInstance?.emit(SEND_LIVE_CHAT, messageData)
+  }
+
   return {
-    listenChatsUpdateEvent
+    listenChatsUpdateEvent,
+    sendChatMessage
   }
 }
 

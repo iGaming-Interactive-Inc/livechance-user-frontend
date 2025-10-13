@@ -13,3 +13,4 @@ export const AR_HOST_CURRENT_PLACED_BETS = `${ATOMIC_ROULETTE}/hostCurrentPlaced
 
 // Live Chat constants
 export const VIEW_LIVE_CHATS = `${LIVE_CHAT}/viewLiveChats`
+export const SEND_LIVE_CHAT = `${LIVE_CHAT}/sendLiveChat`
