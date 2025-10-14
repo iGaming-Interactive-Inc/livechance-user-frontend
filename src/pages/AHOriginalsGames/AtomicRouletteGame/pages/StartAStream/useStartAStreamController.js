@@ -238,7 +238,7 @@ const useStartAStreamController = () => {
     if (!defaultEntryFees) {
       setDefaultEntryFeesError('Please select entry fees')
     }
-    if (defaultBet && defaultBetAmount && lobbyName && lobbyDescription && agreement && defaultEntryFees) {
+    if (lobbyName && lobbyDescription && agreement && defaultEntryFees) {
       // if (activeTab === 'private') {
       //   if (lobbyPassword) {
       //     isValid = true

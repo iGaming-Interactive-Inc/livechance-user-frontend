@@ -18,7 +18,8 @@ import { useToast } from '../../../../components/CustomAddToast'
 import GamePopup from '../../../../components/GamePopup'
 import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
 import GameRuleContent from '../../../../components/GamePopupContent/GameRuleContent'
-import { AnimationIcon, BoltIcon, ClearIcon, GameIcon, GraphIcon, MaximizeIcon, MinimizeIcon, NoteIcon, SettingIcon, StarFillIcon, StarIcon, UndoIcon, VolumeIcon } from '../../../../icons'
+import LobbyWin from '../../../../components/LobbyWins/LobbyWin'
+import { AnimationIcon, BoltIcon, ClearIcon, GameIcon, GraphIcon, MaximizeIcon, MinimizeIcon, SettingIcon, StarFillIcon, StarIcon, UndoIcon, VolumeIcon } from '../../../../icons'
 import { appendMyBetsRoulette, resetNetProfitLoss, setRouletteRoundEnd } from '../../../../redux-store/redux-slices/Games/rouletteGame'
 import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
 import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
@@ -37,7 +38,6 @@ import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import RouletteTable from './components/RouletteTable/index'
 import { initialStateBetDetailsMap, rouletteNumberColor } from './game-helpers/index'
 import './roulette.scss'
-import LobbyWin from '../../../../components/LobbyWins/LobbyWin'
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
   stopOnLoss: '0.0000000',
@@ -730,7 +730,7 @@ const RouletteGame = (props) => {
                           <label className='form-label'>{t('labels.amount')}</label>
                           <div className='input-wrapper'>
                             <div className='currency-icon'>
-                              <NoteIcon />
+                              {getCurrentSelectedCurrencyIcon()}
                             </div>
                             <input
                               type='number'
@@ -803,7 +803,7 @@ const RouletteGame = (props) => {
                           <label className='form-label'>{t('labels.amount')}</label>
                           <div className='input-wrapper'>
                             <div className='currency-icon'>
-                              <NoteIcon />
+                              {getCurrentSelectedCurrencyIcon()}
                             </div>
                             <input
                               type='number'
@@ -841,7 +841,7 @@ const RouletteGame = (props) => {
                           <label className='form-label'>{t('inputs.noOfBets')}</label>
                           <div className='input-wrapper'>
                             <div className='currency-icon'>
-                              <NoteIcon />
+                              {getCurrentSelectedCurrencyIcon()}
                             </div>
                             <input
                               type='number'
