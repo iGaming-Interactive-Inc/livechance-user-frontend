@@ -34,8 +34,8 @@ const useStartAStreamController = () => {
   const [lobbyName, setLobbyName] = useState('')
   const [lobbyDescription, setLobbyDescription] = useState('')
   const [lobbyPassword, setLobbyPassword] = useState('')
-  const [defaultBet, setDefaultBet] = useState('')
-  const [defaultBetAmount, setDefaultBetAmount] = useState('')
+  const [defaultBet, setDefaultBet] = useState({ id: '1', value: 'COLOR', label: 'Black', betNumber: 2, betDetail: '9_2' })
+  const [defaultBetAmount, setDefaultBetAmount] = useState({ id: '1', value: '1', label: '1' })
   const [defaultEntryFees, setDefaultEntryFees] = useState({ id: 1, value: '0', label: 'Free' })
   const [openPlayersGuide, setOpenPlayersGuide] = useState(true)
 

@@ -35,8 +35,8 @@ const PlayerGameLobbyPage = () => {
 
   // const { defaultPlayerGameDetails } = useSelector(state => state.atomicRouletteGame)
   // const { t } = useTranslation('home')
-  // const [defaultBet, setDefaultBet] = useState('')
-  // const [defaultBetAmount, setDefaultBetAmount] = useState('')
+  // const [defaultBet, setDefaultBet] = useState({ id: '1', value: 'COLOR', label: 'Black', betNumber: 2, betDetail: '9_2' })
+  // const [defaultBetAmount, setDefaultBetAmount] = useState({ id: '1', value: '1', label: '1' })
   const [openRuleRegulationsPopUp, setOpenRuleRegulationsPopUp] = useState(false)
   // const [defaultBetError, setDefaultBetError] = useState('')
   // const [defaultBetAmountError, setDefaultBetAmountError] = useState('')
