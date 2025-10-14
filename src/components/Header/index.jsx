@@ -50,6 +50,7 @@ import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
 import { isMobile } from 'react-device-detect'
 import useBonusSocketNameSpace from '../../socket-resources/hooks/useBonusSocketNameSpace'
+import FirstBonusPopup from '../BonusPopup/FirstBonusPopup'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
@@ -69,6 +70,8 @@ const Header = (props) => {
   const [profilePopup, setProfilePopup] = useState(false)
   const [statisticPopup, setStatisticPopup] = useState(false)
   const [bonusPopup, setBonusPopup] = useState(false)
+  const [showFistBonusPopup, setShowFistBonusPopup] = useState(false)
+  const [firstBonusData, setFirstBonusData] = useState(null)
 
   const { addToast } = useToast()
   const history = useHistory()
@@ -116,6 +119,8 @@ const Header = (props) => {
   const handleUserBonusData = ({ data }) => {
     if (data) {
       console.log('Bonus data received via socket:', data)
+      setShowFistBonusPopup(true)
+      setFirstBonusData(data)
     }
   }
 
@@ -428,6 +433,12 @@ const Header = (props) => {
           handleClose={showLoginOtpHandle}
         />
       )}
+      {
+        showFistBonusPopup && <FirstBonusPopup
+          bonusData={firstBonusData}
+          onCancel={() => { setShowFistBonusPopup(false); setFirstBonusData(null) }}
+                              />
+      }
       {showRoundHistoryModel && <RoundHistoryModal />}
       {showDiceSelectBetHistory && <SelectedMyBetHistory />}
       {showCrashGameHistoryModal && <AllRoundHistory />}
