@@ -1,4 +1,4 @@
-import { CURRENT_SELECTED_CURRENCY, IS_MP4_STREAM, MP4_LINK, TOKEN, ZEGO_CLOUD_TOKEN } from '../../utils/constants/index'
+import { CURRENT_SELECTED_CURRENCY, IS_MP4_STREAM, MP4_LINK, TOKEN, ZEGO_CLOUD_TOKEN, REFERRAL_CODE } from '../../utils/constants/index'
 
 export const getAuthToken = () => {
   const tokenString = window.sessionStorage.getItem(TOKEN)
@@ -42,6 +42,20 @@ export const setCurrentSelectedCurrency = (currency) => {
 
 export const getCurrentSelectedCurrency = () => {
   return window.sessionStorage.getItem(CURRENT_SELECTED_CURRENCY)
+}
+
+export const setReferralCode = (code) => {
+  if (code) {
+    window.sessionStorage.setItem(REFERRAL_CODE, code)
+  }
+}
+
+export const getReferralCode = () => {
+  return window.sessionStorage.getItem(REFERRAL_CODE)
+}
+
+export const removeReferralCode = () => {
+  window.sessionStorage.removeItem(REFERRAL_CODE)
 }
 
 /* ==========================================================================

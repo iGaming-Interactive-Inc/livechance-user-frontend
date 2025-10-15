@@ -70,6 +70,7 @@ const ResetPassword = lazy(() => import('../pages/ResetPassword'))
 const UserFeedBackPage = lazy(() => import('../pages/UserFeedBack'))
 const Rewards = lazy(() => import('../pages/Rewards'))
 
+const InviteRedirect = lazy(() => import('../pages/Invite'))
 // const AtomicRoulette = lazy(() =>
 //   import('../pages/AHOriginalsGames/Roulette/AtomicRoulette/GameDefaultFilter')
 // )
@@ -132,6 +133,13 @@ const routesList = [
     showHeader: true,
     showFooter: true,
     component: Home
+  },
+  {
+    path: ROUTE_PATHS.INVITE,
+    showHeader: true,
+    isPrivate: false,
+    showFooter: true,
+    component: InviteRedirect
   },
   {
     path: ROUTE_PATHS.CRASH_GAME,

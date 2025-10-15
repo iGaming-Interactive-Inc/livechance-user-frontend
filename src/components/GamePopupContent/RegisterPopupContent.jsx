@@ -9,6 +9,7 @@ import { DownArrowIcon, UpIcon } from '../../icons'
 import { LOADER } from '../../utils/constants'
 import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
+import { getReferralCode } from '../../utils/common-services/cookie.services'
 
 const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToTnC }) => {
   const { t } = useTranslation('home')
@@ -74,12 +75,21 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     formState: { errors },
     reset,
     watch,
-    resetField
+    resetField,
+    setValue
   } = useForm({
     // defaultValues: { countryCode: 'US' },
     resolver: yupResolver(schema),
     mode: 'all'
   })
+
+  useEffect(() => {
+    if (getReferralCode()) {
+      setValue('referrerCode', getReferralCode() || null)
+      setOpenPromo(true)
+      // console.log('referral code set from cookie', getReferralCode());
+    }
+  }, [getReferralCode()])
 
   const showCodeField = watch('showCode')
   const checkPasswordField = watch('password')

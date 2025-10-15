@@ -36,6 +36,7 @@ const ROLE = 'operator_role'
 const DEFAULT_LIVE_STATS = { profit: 0, wins: 0, wagered: 0, losses: 0 }
 const IS_MP4_STREAM = 'ATOMIC_ROULETTE_IS_STREAM'
 const MP4_LINK = 'ATOMIC_ROULETTE_DEFAULT_STREAM_URL'
+const REFERRAL_CODE = 'REFERRAL_CODE'
 
 /* ==========================================================================
 Operator Roles
@@ -98,6 +99,7 @@ const ROUTE_PATHS = {
   HOME_SIGNUP: '/signUp',
   LOGIN: '/login',
   SIGNUP: '/signUp',
+  INVITE: '/invite/:refId',
   FEEDBACK: '/user/feedback',
   PARTNER_PROGRAM: '/user/become-partner',
   LOYALTY_PROGRAM: '/user/loyalty-program',
@@ -281,7 +283,8 @@ export {
   MIN_PAYOUT,
   LANGUAGE_LIST,
   IS_MP4_STREAM,
-  MP4_LINK
+  MP4_LINK,
+  REFERRAL_CODE
 }
 
 export const PartnerProgramsTabs = [
