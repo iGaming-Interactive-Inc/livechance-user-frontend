@@ -145,8 +145,8 @@ const SelectedMyBetHistory = () => {
               <div className='dice-game-wrap dice-history-cards-wrap w-100 pb-0 pt-4'>
                 <div className='slider-section bg-transparent px-3 h-auto pb-3'>
                   <div className='mobile-slider-box-border w-100 d-flex align-items-center justify-content-center'>
-                    <div className='slider-box my-5 mx-4 mx-lg-0'>
-                      <div
+                    <div className='slider-box my-5 mx-4 mx-lg-0 w-100'>
+                      {/* <div
                         className='slider-scale fw-bold d-flex justify-content-between text-white'
                       >
                         <span>0</span>
@@ -154,7 +154,7 @@ const SelectedMyBetHistory = () => {
                         <span>50</span>
                         <span>75</span>
                         <span>100</span>
-                      </div>
+                      </div> */}
                       <div className='inner-box'>
                         <input
                           type='range'
@@ -239,7 +239,7 @@ const SelectedMyBetHistory = () => {
                   </div>
                   <button
                     type='button'
-                    className='btn btn-primary text-decoration-none text-white mb-3'
+                    className='text-decoration-none text-white mb-3 custom-button'
                     onClick={() => {
                       handleClose()
                     }}
@@ -270,7 +270,7 @@ const SelectedMyBetHistory = () => {
                     </div>
                   </div>
                   <div className='text-center pt-3'>
-                    <a href='#' className='d-block btn btn-primary text-decoration-none text-white mb-3' data-bs-toggle='modal' data-bs-target='#fairnessModal' onClick={() => handleOnVerifyClick(clientSeed, serverSeed)}>
+                    <a href='#' className='d-block text-decoration-none text-white mb-3 custom-button' data-bs-toggle='modal' data-bs-target='#fairnessModal' onClick={() => handleOnVerifyClick(clientSeed, serverSeed)}>
                       <span>{t('selectBetHistoryPopup.verifyGame')}</span>
                     </a>
                   </div>

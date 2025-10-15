@@ -98,7 +98,7 @@ const CreateStrategyModal = (props) => {
                 </div>
                 <button
                   type='submit'
-                  className='btn btn-primary w-100 py-2 mb-2'
+                  className='custom-button w-100 py-2 mb-2'
                 >
                   {t('createStrategy.submit')}
                 </button>

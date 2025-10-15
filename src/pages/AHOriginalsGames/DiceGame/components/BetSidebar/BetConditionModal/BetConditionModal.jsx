@@ -254,7 +254,7 @@ const BetConditionModal = (props) => {
                               value={BET_TYPE.BETS_CONDITION}
                               checked={strategyDiscription?.type === BET_TYPE.BETS_CONDITION}
                             />
-                            <label className='form-check-label' htmlFor='flexRadioDefault1'>
+                            <label className='form-check-label' htmlFor='flexRadioDefault1' style={{marginRight: "20px"}}>
                               {t('betConditions.betCondition')}
                             </label>
                           </div>
@@ -271,7 +271,7 @@ const BetConditionModal = (props) => {
                               value={BET_TYPE.PROFIT_CONDITION}
                               checked={strategyDiscription?.type === BET_TYPE.PROFIT_CONDITION}
                             />
-                            <label className='form-check-label' htmlFor='flexRadioDefault2'>
+                            <label className='form-check-label' htmlFor='flexRadioDefault2' style={{marginRight: "20px"}}>
                               {t('betConditions.profitCondition')}
                             </label>
                           </div>
@@ -412,7 +412,8 @@ const BetConditionModal = (props) => {
                                 onClick={() => {
                                   dispatch(setStrategyId(null))
                                 }}
-                              >{t('betConditions.minimize')}
+                              >
+                                <span>{t('betConditions.minimize')}</span>                                
                                 <img src='/assets/images/dice/new/minimize.png' alt='Img' height='14' className='ms-2 ' />
                               </button>
                               <button
@@ -421,7 +422,8 @@ const BetConditionModal = (props) => {
                                 onClick={() => {
                                   dispatch(removeBlock(block?.id))
                                 }}
-                              >{t('betConditions.delete')}
+                              >
+                                <span>{t('betConditions.delete')}</span>
                                 <img src='/assets/images/dice/new/trash.png' alt='Img' className='ms-2 ' />
                               </button>
                             </div>

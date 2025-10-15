@@ -24,8 +24,8 @@ const DiceFairnessSlider = ({ diceResult }) => {
       <div className='slider-section'>
         <div className='mobile-slider-box-border w-100 d-flex align-items-center justify-content-center'>
           {/* <DiceSlider diceGameSettings={null} onNumberChange={() => {}} betResult={{}} /> */}
-          <div className='slider-box mt-5 mb-4 mx-4 mx-lg-0'>
-            <div
+          <div className='slider-box mt-5 mb-4 mx-4 mx-lg-0 w-100'>
+            {/* <div
               className='slider-scale fw-bold d-flex justify-content-between text-white'
             >
               <span>0</span>
@@ -33,7 +33,7 @@ const DiceFairnessSlider = ({ diceResult }) => {
               <span>50</span>
               <span>75</span>
               <span>100</span>
-            </div>
+            </div> */}
             <div className='inner-box' style={{ pointerEvents: 'none' }}>
               <input
                 type='range'

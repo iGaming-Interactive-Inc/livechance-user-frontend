@@ -117,7 +117,7 @@ const RoundHistory = () => {
                       </div>
                     </div>
                     <div className='text-center pt-3'>
-                      <a href='#' className='d-block btn btn-primary text-decoration-none text-white mb-3' data-bs-toggle='modal' data-bs-target='#fairnessModal' onClick={() => handleOnVerifyClick(roundData?.roundHash)}>
+                      <a href='#' className='d-block text-decoration-none text-white mb-3 custom-button' data-bs-toggle='modal' data-bs-target='#fairnessModal' onClick={() => handleOnVerifyClick(roundData?.roundHash)}>
                         <span>{t('roundHistoryPopup.verifyBtn')}</span>
                       </a>
                       {/* <a href='#' className='d-block text-decoration-none text-white'>
