@@ -19,13 +19,13 @@ import GamePopup from '../../../../components/GamePopup'
 import FairnessContent from '../../../../components/GamePopupContent/FairnessContent'
 import GameRuleContent from '../../../../components/GamePopupContent/GameRuleContent'
 import LobbyWin from '../../../../components/LobbyWins/LobbyWin'
-import { AnimationIcon, BoltIcon, ClearIcon, GameIcon, GraphIcon, MaximizeIcon, MinimizeIcon, SettingIcon, StarFillIcon, StarIcon, UndoIcon, VolumeIcon } from '../../../../icons'
+import { ClearIcon, UndoIcon } from '../../../../icons'
 import { appendMyBetsRoulette, resetNetProfitLoss, setRouletteRoundEnd } from '../../../../redux-store/redux-slices/Games/rouletteGame'
 import { setGameWiseSounds } from '../../../../redux-store/redux-slices/gameSetting'
 import { setLiveStatsData, setUpdateSystemMyBet } from '../../../../redux-store/redux-slices/games'
 import { userLogin } from '../../../../redux-store/redux/thunk/Auth/Auth'
 import { getMyBetsRoulette, placedBetRouletteGame } from '../../../../redux-store/redux/thunk/Games/rouletteGame'
-import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../../../redux-store/redux/thunk/game'
+// import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../../../redux-store/redux/thunk/game'
 import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 import { getAuthToken } from '../../../../utils/common-services/cookie.services'
 import { openErrorToaster } from '../../../../utils/common-services/toaster.services'
@@ -33,11 +33,12 @@ import {
   DEFAULT_GAME_ID,
   ROUTE_PATHS
 } from '../../../../utils/constants'
-import { generateString, handleLiveStatsVisibilityChange, increaseByPercent, showChipsInFormat } from '../../../../utils/helper'
+import { generateString, increaseByPercent, showChipsInFormat } from '../../../../utils/helper'
 import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import RouletteTable from './components/RouletteTable/index'
 import { initialStateBetDetailsMap, rouletteNumberColor } from './game-helpers/index'
 import './roulette.scss'
+import GameSettingsFooter from '../../../GameSettingFooter'
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
   stopOnLoss: '0.0000000',
@@ -131,10 +132,10 @@ const RouletteGame = (props) => {
   let disableHalf = true
   let disableDouble = true
 
-  const { allCustomGames, favoriteGames } = useSelector(state => state.games)
+  const { allCustomGames } = useSelector(state => state.games)
 
   const currentGameId = useMemo(() => allCustomGames?.find(game => game.name === gameName)?.id || DEFAULT_GAME_ID.ROULETTE, [allCustomGames?.length])
-  const isCurrentGameFav = useMemo(() => favoriteGames?.customGames?.count && !!favoriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favoriteGames?.customGames?.count])
+  // const isCurrentGameFav = useMemo(() => favoriteGames?.customGames?.count && !!favoriteGames?.customGames?.rows?.find(game => game?.Game?.id === currentGameId), [favoriteGames?.customGames?.count])
 
   if (currentWallet) {
     if (parseFloat(betAmount) > rouletteGameSetting?.minBetData) {
@@ -618,15 +619,15 @@ const RouletteGame = (props) => {
     addToast({ message: 'Auto Bet Stopped', appearance: 'success' })
   }
 
-  const handleToggleInstantBet = useCallback(() => {
-    toggleInstantBet(!isInstantBetEnable)
-    setIsInstantBetEnable(prev => !prev)
-  }, [isInstantBetEnable])
+  // const handleToggleInstantBet = useCallback(() => {
+  //   toggleInstantBet(!isInstantBetEnable)
+  //   setIsInstantBetEnable(prev => !prev)
+  // }, [isInstantBetEnable])
 
-  const handleToggleAnimation = useCallback(() => {
-    toggleAnimation(!isAnimationEnable)
-    setIsAnimationEnable(prev => !prev)
-  }, [isAnimationEnable])
+  // const handleToggleAnimation = useCallback(() => {
+  //   toggleAnimation(!isAnimationEnable)
+  //   setIsAnimationEnable(prev => !prev)
+  // }, [isAnimationEnable])
 
   const handleAutoBetConditionChange = useCallback((e, type) => {
     setAutoBetConditions(prev => ({
@@ -682,15 +683,15 @@ const RouletteGame = (props) => {
     if (isPixiAssetsLoaded) setVolume(gameWiseSounds.roulette)
   }, [isPixiAssetsLoaded])
 
-  const favoriteGameHandler = (e) => {
-    e?.stopPropagation()
-    const game = { id: currentGameId, name: gameName }
-    if (isCurrentGameFav) {
-      dispatch(removeFavouriteCustomGame({ game }))
-    } else {
-      dispatch(addFavouriteCustomGame({ game }))
-    }
-  }
+  // const favoriteGameHandler = (e) => {
+  //   e?.stopPropagation()
+  //   const game = { customGameId: currentGameId, name: gameName }
+  //   if (isCurrentGameFav) {
+  //     dispatch(removeFavouriteCustomGame({ game }))
+  //   } else {
+  //     dispatch(addFavouriteCustomGame({ game }))
+  //   }
+  // }
 
   return (
     <>
@@ -1017,7 +1018,8 @@ const RouletteGame = (props) => {
               </div>
             </div>
 
-            <div className='footer-controllers-box'>
+            {/* OLD GAME SETTINGS FOOTER START */}
+            {/* <div className='footer-controllers-box'>
               <div className='col-auto align-self-center border-end border-dark border-2 d-flex'>
                 <div className='dropdown'>
                   <button type='button' className='btn text-btn' id='settingButton' data-bs-toggle='dropdown' aria-expanded='false' data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.setting')}>
@@ -1056,8 +1058,8 @@ const RouletteGame = (props) => {
                         </span>
                         <span className='text'>{t('gameFooter.settingMenuList.animation')}</span>
                       </a>
-                    </li>
-                    {/* <li>
+                    </li> */}
+            {/* This is already commented part: <li>
                       <a className='dropdown-item' data-bs-toggle='modal' data-bs-target='#maxBetModal'>
                         <span className='icon'>
                           <FireIcon />
@@ -1065,15 +1067,15 @@ const RouletteGame = (props) => {
                         <span className='text'>Max Bet</span>
                       </a>
                     </li> */}
-                    <li>
+            {/* <li>
                       <a href='#' className='dropdown-item' data-bs-toggle='modal' data-bs-target='#gameInfoModal'>
                         <span className='icon'>
                           <GameIcon />
                         </span>
                         <span className='text'>{t('gameFooter.settingMenuList.gameInfo')}</span>
                       </a>
-                    </li>
-                    {/* <li>
+                    </li> */}
+            {/* This is already commented part: <li>
                       <a href='#' className='dropdown-item' data-bs-toggle='modal' data-bs-target='#hotkeysModal'>
                         <span className='icon'>
                           <KeyboardIcon />
@@ -1081,7 +1083,7 @@ const RouletteGame = (props) => {
                         <span className='text'>Hotkeys</span>
                       </a>
                     </li> */}
-                  </ul>
+            {/* </ul>
                 </div>
                 <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title={t('gameFooter.titles.theater')}>
                   {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
@@ -1108,7 +1110,24 @@ const RouletteGame = (props) => {
               <div className='btn-box'>
                 <button type='button' className='btn text-btn' data-bs-toggle='modal' data-bs-target='#fairnessModal'>{t('gameFooter.fairness')}</button>
               </div>
-            </div>
+            </div> */}
+            {/* OLD GAME SETTINGS FOOTER END */}
+
+            {/* COMMON GAME SETTINGS FOOTER */}
+            <GameSettingsFooter
+              isInstantBet={isInstantBetEnable}
+              enableAnimation={isAnimationEnable}
+              setIsInsantBet={setIsInstantBetEnable}
+              setEnableAnimation={setIsAnimationEnable}
+              setEnableTheatreMode={setIsTheatreMode}
+              showAnimation
+              showInstantBet
+              onGameVolumeChange={onGameVolumeChange}
+              currentGameVolume={gameWiseSounds.roulette}
+              toggleAnimation={toggleAnimation}
+              toggleInstantBet={toggleInstantBet}
+            />
+
             <AboutCurrentGame currentGame='Roulette' />
             <div className='game-bet-list-mobile'>
               <HighlightedBetsSection />

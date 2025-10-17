@@ -13,20 +13,24 @@ const limit = 20
 const customGamesPage = {
   crash: {
     path: ROUTE_PATHS.CRASH_GAME,
-    imgUrl: '/assets/images/stock-images/crash-img.png'
+    imgUrl: '/assets/images/stock-images/crash-img.png',
+    bgImg: '/assets/images/banner/CrashGame.png'
   },
   blackjack: {
     path: ROUTE_PATHS.BLACKJACK_GAME,
-    imgUrl: '/assets/images/stock-images/blackjack-img.png'
+    imgUrl: '/assets/images/stock-images/blackjack-img.png',
+    bgImg: '/assets/images/banner/BlackjackGame.png'
 
   },
   roulette: {
     path: ROUTE_PATHS.ROULETTE,
-    imgUrl: '/assets/images/stock-images/roulette-img.png'
+    imgUrl: '/assets/images/stock-images/roulette-img.png',
+    bgImg: '/assets/images/banner/RouletteGame.png'
   },
   dice: {
     path: ROUTE_PATHS.DICE_GAME,
-    imgUrl: '/assets/images/stock-images/dice-img.png'
+    imgUrl: '/assets/images/stock-images/dice-img.png',
+    bgImg: '/assets/images/banner/DiceGame.png'
   }
 }
 const favoritesGamesSection = () => {
@@ -67,9 +71,11 @@ const favoritesGamesSection = () => {
   }
 
   const onCustomGameClick = (game) => {
-    history.push(customGamesPage[game?.name].path)
+    const normalizedName = game?.name?.replace('-game', '')?.toLowerCase()
+    const page = customGamesPage[normalizedName]
+    history.push(page.path)
   }
-
+  const normalizeGameName = (name = '') => name.replace('-game', '').toLowerCase()
   return (
     <section className='main-section'>
       <section className='home-filter-section'>
@@ -82,15 +88,15 @@ const favoritesGamesSection = () => {
                     return (
                       <div className='casino-game' type='button' key={game?.Game.id} onClick={() => onCustomGameClick(game?.Game)} data-bs-toggle={isLoggedIn ? '' : 'modal'} data-bs-target={isLoggedIn ? '' : '#loginModal'}>
                         <div className='position-relative'>
-                          <ImageLazyLoad
+                          {/* <ImageLazyLoad
                             style={{ objectFit: 'contain' }}
-                            src={customGamesPage[game?.Game?.name]?.imgUrl}
+                             src={customGamesPage[normalizeGameName(game?.Game?.name)]?.imgUrl}
                             placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
                             className='position-absolute bottom-0 mb-2 px-1'
-                          />
+                          /> */}
                           <ImageLazyLoad
                             style={{ objectFit: 'contain' }}
-                            src='/assets/images/stock-images/livechance-fallback.png'
+                            src={customGamesPage[normalizeGameName(game?.Game?.name)]?.bgImg}
                             placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
                           />
                         </div>

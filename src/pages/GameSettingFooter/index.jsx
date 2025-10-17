@@ -25,7 +25,9 @@ const GameSettingsFooter = (props) => {
     showPlayerResult,
     isShowPlayerResultBtn,
     onGameVolumeChange,
-    currentGameVolume
+    currentGameVolume,
+    toggleAnimation,
+    toggleInstantBet
   } = props
   const { t } = useTranslation('gameCommon')
   const [isTheatreMode, setIsTheatreMode] = useState(false) // is any dealing happening
@@ -36,7 +38,7 @@ const GameSettingsFooter = (props) => {
 
   const { favoriteGames } = useSelector(state => state.games)
 
-  const currentGameId = gameDefaultDetails?.find(game => game?.name === gameName)?.id
+  const currentGameId = gameDefaultDetails?.find(game => game?.route === location?.pathname)?.id
   const isCurrentGameFav = useMemo(() =>
     favoriteGames?.customGames?.count &&
   favoriteGames?.customGames?.rows?.find(game =>
@@ -88,7 +90,12 @@ const GameSettingsFooter = (props) => {
                 </li>
                 {showInstantBet &&
                   <li>
-                    <NavLink activeClassName={`dropdown-item py-2 ${isInstantBet ? 'active' : ''}`} to='#' onClick={() => setIsInsantBet(prevState => !prevState)}>
+                    <NavLink
+                      activeClassName={`dropdown-item py-2 ${isInstantBet ? 'active' : ''}`} to='#' onClick={() => {
+                        toggleInstantBet(!isInstantBet)
+                        setIsInsantBet(prevState => !prevState)
+                      }}
+                    >
                       {/* <img src='/assets/images/dice/new/flash.svg' alt='icon' className='me-2' /> */}
                       <span className='icon'>
                         <BoltIcon />
@@ -98,7 +105,12 @@ const GameSettingsFooter = (props) => {
                   </li>}
                 {showAnimation &&
                   <li>
-                    <NavLink activeClassName={`dropdown-item py-2 ${enableAnimation ? 'active' : ''}`} to='#' onClick={() => setEnableAnimation(prevState => !prevState)}>
+                    <NavLink
+                      activeClassName={`dropdown-item py-2 ${enableAnimation ? 'active' : ''}`} to='#' onClick={() => {
+                        toggleAnimation(!enableAnimation)
+                        setEnableAnimation(prevState => !prevState)
+                      }}
+                    >
                       <span className='icon'>
                         <AnimationIcon />
                       </span> {t('gameFooter.settingMenuList.animation')}
