@@ -2,7 +2,9 @@ import LevelCard from '../../common/LevelCard'
 
 const LevelUpRewards = () => {
   return (
-    <div class='level-up-rewards-container'>
+    <div className='level-up-rewards-container'>
+      <LevelCard />
+      <LevelCard />
       <LevelCard />
     </div>
   )

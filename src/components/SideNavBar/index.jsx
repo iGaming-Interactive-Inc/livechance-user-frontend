@@ -9,40 +9,38 @@ import {
   BaccaratIcon,
   BecomeAPartnerIcon,
   BlackJackIcon,
-  BlogIcon,
   CollapseMenuIcon,
   FavoritesIcon,
-  FeedbackIcon,
   GameShowsIcon,
   GlobalIcon,
   LiveSupportIcon,
-  LoyaltyProgramIcon,
   PromotionIcon,
   RecentIcon,
   RouletteIcon, SlotIcon,
   SponsorshipIcon
 } from '../../icons'
-import { setShowSideNav } from '../../redux-store/redux-slices/settings'
+import { setShowSideNav, setShowNotification, setShowSearchPopup, setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import { getItem, setItem } from '../../utils/common-services/localstorage.services'
-import { DEFAULT_LANGUAGE_OPTIONS, ROUTE_PATHS } from '../../utils/constants'
+import { ROUTE_PATHS } from '../../utils/constants'
 
 import HomeFilterSection from '../../pages/Home/HomeFilterSection'
 import { setSelectedCasinoGameType } from '../../redux-store/redux-slices/Games/casinoGame'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import CustomSelect from '../CustomSelect'
 import { CasinoGameTypeList } from './constant'
 import './sideNavBar.scss'
 import MyProfileModal from '../MyProfileModal'
+import { isMobile } from 'react-device-detect'
 
-const SideNavbar = ({ isToggled, toggleClass }) => {
+const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideMenuOpen }) => {
   const { t } = useTranslation('home')
   const dispatch = useDispatch()
   const isLoggedIn = getAuthToken()
   const { user } = useSelector(state => state.user)
+  const { showNotification } = useSelector(state => state.settings)
 
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
   const [windowHeight, setWindowHeight] = useState(window.innerHeight)
-  const [isAsideOpen, setIsAsideOpen] = useState(false)
+  // const [isAsideOpen, setIsAsideOpen] = useState(true)
   const [showProfilePopup, setShowProfilePopup] = useState(false)
   const sliderRef = useRef()
   const history = useHistory()
@@ -74,28 +72,40 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
     }
   }
 
-  const handleSelectLanguageChange = (selectedOption) => {
-    console.log(selectedOption)
+  const handleClickOutside = (event) => {
+    // Ignore clicks on hamburger menu button to prevent double-toggle
+    const isHamburgerClick = event.target.closest && event.target.closest('#hamburger-menu-button')
+    if (isHamburgerClick) return
+
+    if (sliderRef.current && !sliderRef.current.contains(event.target) && sideMobileMenuOpen) {
+      // Explicitly close the menu instead of toggling to avoid race conditions
+      setMobileSideMenuOpen(false)
+    }
   }
 
-  const handleClickOutside = (event) => {
-    if (sliderRef.current && !sliderRef.current.contains(event.target) && isAsideOpen) {
-      console.log('Hello')
-      setIsAsideOpen(true)
+  const getSideMenuToggleClass = () => {
+    if (isMobile && sideMobileMenuOpen) {
+      return 'mob-sidebar-open-bg'
     }
+
+    if (!isMobile && isToggled) {
+      return 'sidebar-open-bg'
+    }
+
+    return 'sidebar-close-bg mob-sidebar-close-bg'
   }
 
   useEffect(() => {
-    /**
-     * Alert if clicked on outside of element
-    */
-    // Bind the event listener
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => {
-      // Unbind the event listener on clean up
-      document.removeEventListener('mousedown', handleClickOutside)
+    // Register outside click only when mobile side menu is open
+    if (isMobile && sideMobileMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside)
+      }
     }
-  }, [sliderRef, isAsideOpen])
+    // If menu is closed or not on mobile, do not register the listener
+    return undefined
+  }, [isMobile, sideMobileMenuOpen])
 
   useEffect(() => {
     dispatch(setShowSideNav(getItem('showSideNav')))
@@ -119,10 +129,7 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
     <>
       {/* <Header /> */}
       {/* NEW SIDEBAR DESIGN START */}
-      <div className={`sidebar
-        ${isToggled ? 'sidebar-open-bg' : 'sidebar-close-bg'}
-         ${isAsideOpen ? 'mob-sidebar-open-bg' : 'mob-sidebar-close-bg'}`}
-      >
+      <div className={`sidebar ${getSideMenuToggleClass()}`}>
         <aside ref={sliderRef}>
           <div className='sidenav-warp'>
             <div className='sidenav-list'>
@@ -154,7 +161,15 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                       </div>
                     </div>
                     {
-                      showProfilePopup && <MyProfileModal user={user} showModal={showProfilePopup} onClose={() => setShowProfilePopup(!showProfilePopup)} />
+                      showProfilePopup && (
+                        <MyProfileModal
+                          user={user}
+                          showModal={showProfilePopup}
+                          onClose={() => {
+                            setShowProfilePopup(!showProfilePopup)
+                          }}
+                        />
+                      )
                     }
                   </div>)}
 
@@ -172,13 +187,13 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   className='list-item'
                   data-placement='top'
                   data-toggle='tooltip'
-                  title='All Games'
+                  title='Home'
                   onClick={() => dispatch(setSelectedCasinoGameType('All'))}
                 >
                   <span className='icon'>
                     <AllGamesIcon />
                   </span>
-                  <span className='text'>All Games</span>
+                  <span className='text'>Home</span>
                 </NavLink>
 
                 {/* Favorite */}
@@ -213,6 +228,20 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
               </div>
 
               <div className='sub-list custom-game-list'>
+                {/* Atomic Roulette Game */}
+                <NavLink
+                  to={ROUTE_PATHS.LOBBY_STREAMS_LIST}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='atomic_roulette'
+                  title='Atomic-Roulette'
+                >
+                  <span className='icon'>
+                    <AtomicRouletteIcon />
+                  </span>
+                  <span className='text'>{t('sideNavBar.casinoTabsList.atomicRoulette')}</span>
+                </NavLink>
+
                 {/* Slot Games */}
                 <NavLink to={ROUTE_PATHS.SLOTS} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.SLOTS)}>
                   <span className='icon'>
@@ -257,20 +286,6 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   <span className='text'>{t('sideNavBar.casinoTabsList.roulette')}</span>
                 </NavLink>
 
-                {/* Atomic Roulette Game */}
-                <NavLink
-                  to={ROUTE_PATHS.LOBBY_STREAMS_LIST}
-                  className='list-item'
-                  data-placement='top'
-                  data-toggle='atomic_roulette'
-                  title='Atomic-Roulette'
-                >
-                  <span className='icon'>
-                    <AtomicRouletteIcon />
-                  </span>
-                  <span className='text'>{t('sideNavBar.casinoTabsList.atomicRoulette')}</span>
-                </NavLink>
-
                 {/* Baccarat Game */}
                 <NavLink
                   to={ROUTE_PATHS.BACCARAT}
@@ -288,55 +303,93 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
               </div>
 
               <div className='sub-list'>
-
-                {/* Feedbacks */}
+                {/* Static items as requested */}
+                {/* History */}
                 <NavLink
-                  to={ROUTE_PATHS.FEEDBACK_PAGE} className='list-item' data-placement='top' data-toggle='tooltip' title='Feedback'
-                  onClick={() =>
-                    handleProtectedRoutes(ROUTE_PATHS.FEEDBACK_PAGE)}
+                  to={ROUTE_PATHS.PROFILE?.BET_HISTORY || '#'}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title='History'
                 >
                   <span className='icon'>
-                    <FeedbackIcon />
+                    <RecentIcon />
                   </span>
-                  <span className='text'>{t('sideNavBar.casinoTabsList.feedback')}</span>
+                  <span className='text'>History</span>
                 </NavLink>
 
-                {/* Partner Program */}
+                {/* Transactions */}
                 <NavLink
-                  to={ROUTE_PATHS.PARTNER_PROGRAM} className='list-item' data-placement='top' data-toggle='tooltip' title='Partner Program'
-                  onClick={() => history.push(ROUTE_PATHS.PARTNER_PROGRAM)}
+                  to={ROUTE_PATHS.PROFILE?.TRANSACTIONS || '#'}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title='Transactions'
+                >
+                  <span className='icon'>
+                    <SponsorshipIcon />
+                  </span>
+                  <span className='text'>Transactions</span>
+                </NavLink>
+
+                {/* Notifications */}
+                {/* Note: Using <a> with preventDefault instead of <NavLink> because this item has no route.
+                    NavLink would apply an "active" class based on URL and trigger the glow effect defined in sideNavBar.scss. */}
+                <a
+                  href='#'
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title='Notifications'
+                  onClick={(e) => {
+                    e.preventDefault()
+                    dispatch(setShowSideBetList(false))
+                    dispatch(setShowSearchPopup(false))
+                    dispatch(setShowNotification(!showNotification))
+                  }}
+                >
+                  <span className='icon'>
+                    <PromotionIcon />
+                  </span>
+                  <span className='text'>Notifications</span>
+                </a>
+
+                {/* Settings */}
+                {/* Note: Settings has a route. Use NavLink so it can receive the 'active' class and show the glow when the route is active. */}
+                <NavLink
+                  to={ROUTE_PATHS.SETTINGS}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title='Settings'
+                >
+                  <span className='icon'>
+                    <GlobalIcon />
+                  </span>
+                  <span className='text'>Settings</span>
+                </NavLink>
+
+                {/* Become a Partner */}
+                <NavLink
+                  to={ROUTE_PATHS.PARTNER_PROGRAM}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title='Become a Partner'
                 >
                   <span className='icon'>
                     <BecomeAPartnerIcon />
                   </span>
-                  <span className='text'>{t('sideNavBar.casinoTabsList.partnerProgram')}</span>
+                  <span className='text'>Become a Partner</span>
                 </NavLink>
 
-                {/* Loyalty Program */}
+                {/* LIVE_SUPPORT (existing) */}
                 <NavLink
-                  to={ROUTE_PATHS.LOYALTY_PROGRAM} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
-                  onClick={() => history.push(ROUTE_PATHS.LOYALTY_PROGRAM)}
-                >
-                  <span className='icon'>
-                    <LoyaltyProgramIcon />
-                  </span>
-                  <span className='text'>{t('sideNavBar.casinoTabsList.loyaltyProgram')}</span>
-                </NavLink>
-
-                {/* BLOG */}
-                <NavLink
-                  to={ROUTE_PATHS.BLOG} className='list-item' data-placement='top' data-toggle='tooltip' title='Blog'
-                  onClick={() => history.push(ROUTE_PATHS.BLOG)}
-                >
-                  <span className='icon'>
-                    <BlogIcon />
-                  </span>
-                  <span className='text'>{t('sideNavBar.casinoTabsList.blog')}</span>
-                </NavLink>
-
-                {/* LIVE_SUPPORT */}
-                <NavLink
-                  to={ROUTE_PATHS.LIVE_SUPPORT} className='list-item' data-placement='top' data-toggle='tooltip' title='Live Support'
+                  to={ROUTE_PATHS.LIVE_SUPPORT}
+                  className='list-item'
+                  data-placement='top'
+                  data-toggle='tooltip'
+                  title='Live Support'
                   onClick={() => history.push(ROUTE_PATHS.LIVE_SUPPORT)}
                 >
                   <span className='icon'>
@@ -344,39 +397,6 @@ const SideNavbar = ({ isToggled, toggleClass }) => {
                   </span>
                   <span className='text'>{t('sideNavBar.casinoTabsList.liveSupport')}</span>
                 </NavLink>
-
-                {/* PROMOTION */}
-                <NavLink
-                  to={ROUTE_PATHS.PROMOTION} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
-                  onClick={() => history.push(ROUTE_PATHS.PROMOTION)}
-                >
-                  <span className='icon'>
-                    <PromotionIcon />
-                  </span>
-                  <span className='text'>{t('sideNavBar.casinoTabsList.promotions')}</span>
-                </NavLink>
-
-                {/* SPONSORSHIP */}
-                <NavLink
-                  to={ROUTE_PATHS.SPONSORSHIP} className='list-item' data-placement='top' data-toggle='tooltip' title='Loyalty Program'
-                  onClick={() => history.push(ROUTE_PATHS.SPONSORSHIP)}
-                >
-                  <span className='icon'>
-                    <SponsorshipIcon />
-                  </span>
-                  <span className='text'>{t('sideNavBar.casinoTabsList.sponsorships')}</span>
-                </NavLink>
-
-                {/* Language */}
-                <div className='language-selection'>
-                  <CustomSelect
-                    className='language-select'
-                    icon={<GlobalIcon />}
-                    options={DEFAULT_LANGUAGE_OPTIONS}
-                    placeholder='Select Language'
-                    onChange={handleSelectLanguageChange}
-                  />
-                </div>
               </div>
             </div>
           </div>

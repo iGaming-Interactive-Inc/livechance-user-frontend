@@ -3,7 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { NavLink, useHistory, useLocation, withRouter } from 'react-router-dom'
 
-import { BellSolidIcon, BetListIcon, KycMenuIcon, LogOutIcon, MyProfileMenuIcon, RightArrowIcon, SettingMenuIcon, TransactionMenuIcon, UserIcon, WhiteSearch } from '../../icons'
+import {
+  BellSolidIcon,
+  BetListIcon,
+  HamburgerMenuIcon,
+  WhiteSearch
+} from '../../icons'
 import AllRoundHistory from '../../pages/AHOriginalsGames/CrashGame/CrashGame/components/CrashGameResultSection/AllRoundHistoryModal'
 import RoundHistoryModal from '../../pages/AHOriginalsGames/CrashGame/CrashGame/components/CrashGameResultSection/RoundHistoryModel'
 import SelectedMyBetHistory from '../../pages/AHOriginalsGames/DiceGame/components/BetHistoryModal/SelectedMyBetHistory'
@@ -25,7 +30,6 @@ import {
   setSelectedWallet,
   showLoginOtpHandle
 } from '../../redux-store/redux-slices/Users/user'
-import { userLogout } from '../../redux-store/redux/thunk/Auth/Auth'
 import { getAllFavoriteGames, getCustomGameDetails } from '../../redux-store/redux/thunk/game'
 import {
   getAllCurrency,
@@ -56,7 +60,7 @@ const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
 
 const Header = (props) => {
-  const { showLandingPage } = props
+  const { showLandingPage, toggleMobileSideMenu } = props
   const listenUserBonus = useBonusSocketNameSpace()
   const { t } = useTranslation('home')
   const token = !!getAuthToken()
@@ -216,12 +220,6 @@ const Header = (props) => {
     dispatch(setSelectedWallet(wallet))
   }, [])
 
-  const handleLogOut = () => {
-    dispatch(userLogout({ history, addToast }))
-    localStorage.removeItem('rollOver')
-    localStorage.removeItem('user')
-  }
-
   const handleLogoClick = useCallback(() => {
     // Logo click handler - no casino launch data to reset
     history.push(ROUTE_PATHS.HOME)
@@ -300,81 +298,92 @@ const Header = (props) => {
                       <WhiteSearch />
                     </button>
 
-                    <div className='dropdown'>
-                      <button
-                        className='border-0 bg-transparent profile-menu position-relative'
-                        type='button'
-                        id='profileMenuButton'
-                        data-bs-toggle='dropdown'
-                        aria-expanded='false'
-                        onClick={() => {
-                          dispatch(setShowNotification(false))
-                          dispatch(setShowSideBetList(false))
-                          dispatch(setShowSearchPopup(false))
-                        }}
-                      >
-                        <UserIcon />
-                        <span className='count-number position-absolute'>
-                          2
-                        </span>
-                      </button>
-                      <ul
-                        className='dropdown-menu dropdown-menu-end p-0 overflow-hidden'
-                        aria-labelledby='profileMenuButton'
-                      >
-                        <li>
-                          <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
-                            <MyProfileMenuIcon />
-                            <span className='text flex-1'>My Profile</span>
-                            <RightArrowIcon style={{ width: '8px' }} />
-                          </NavLink>
-                        </li>
-                        <li>
-                          <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'>
-                            <BetListIcon />
-                            <span className='text'>Bet History</span>
-                          </NavLink>
-                        </li>
-                        <li>
-                          <NavLink to='#' onClick={handleShowNotification} className='dropdown-item'>
-                            <BellSolidIcon />
-                            <span className='text'>Notification<span className='notification-number'>(2 New)</span></span>
-                          </NavLink>
-                        </li>
-                        <li>
-                          <NavLink to='/transactions' className='dropdown-item'>
-                            <span className='icon'>
-                              <TransactionMenuIcon />
-                            </span>
-                            <span className='text'>Transactions</span>
-                          </NavLink>
-                        </li>
-                        <li>
-                          <NavLink to='/settings' className='dropdown-item'>
-                            <span className='icon'>
-                              <SettingMenuIcon />
-                            </span>
-                            <span className='text'>Settings</span>
-                          </NavLink>
-                        </li>
-                        <li>
-                          <NavLink to={ROUTE_PATHS.KYC} className='dropdown-item'>
-                            <span className='icon'>
-                              <KycMenuIcon />
-                            </span>
-                            <span className='text'>KYC Verification</span>
-                          </NavLink>
-                        </li>
-                        <li>
-                          <a href='#' className='dropdown-item logout-menu' onClick={handleLogOut}>
-                            <span className='icon'>
-                              <LogOutIcon />
-                            </span>
-                            <span className='text'>Logout</span>
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
+                    {/* <div className='dropdown d-none d-sm-block'> */}
+                    {/*  <button */}
+                    {/*    className='border-0 bg-transparent profile-menu position-relative' */}
+                    {/*    type='button' */}
+                    {/*    id='profileMenuButton' */}
+                    {/*    data-bs-toggle='dropdown' */}
+                    {/*    aria-expanded='false' */}
+                    {/*    onClick={() => { */}
+                    {/*      dispatch(setShowNotification(false)) */}
+                    {/*      dispatch(setShowSideBetList(false)) */}
+                    {/*      dispatch(setShowSearchPopup(false)) */}
+                    {/*    }} */}
+                    {/*  > */}
+                    {/*    <UserIcon /> */}
+                    {/*    <span className='count-number position-absolute'> */}
+                    {/*      2 */}
+                    {/*    </span> */}
+                    {/*  </button> */}
+                    {/*  <ul */}
+                    {/*    className='dropdown-menu dropdown-menu-end p-0 overflow-hidden' */}
+                    {/*    aria-labelledby='profileMenuButton' */}
+                    {/*  > */}
+                    {/*    <li> */}
+                    {/*      <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'> */}
+                    {/*        <MyProfileMenuIcon /> */}
+                    {/*        <span className='text flex-1'>My Profile</span> */}
+                    {/*        <RightArrowIcon style={{ width: '8px' }} /> */}
+                    {/*      </NavLink> */}
+                    {/*    </li> */}
+                    {/*    <li> */}
+                    {/*      <NavLink to={ROUTE_PATHS.PROFILE.ROOT} className='dropdown-item'> */}
+                    {/*        <BetListIcon /> */}
+                    {/*        <span className='text'>Bet History</span> */}
+                    {/*      </NavLink> */}
+                    {/*    </li> */}
+                    {/*    <li> */}
+                    {/*      <NavLink to='#' onClick={handleShowNotification} className='dropdown-item'> */}
+                    {/*        <BellSolidIcon /> */}
+                    {/*        <span className='text'>Notification<span className='notification-number'>(2 New)</span></span> */}
+                    {/*      </NavLink> */}
+                    {/*    </li> */}
+                    {/*    <li> */}
+                    {/*      <NavLink to='/transactions' className='dropdown-item'> */}
+                    {/*        <span className='icon'> */}
+                    {/*          <TransactionMenuIcon /> */}
+                    {/*        </span> */}
+                    {/*        <span className='text'>Transactions</span> */}
+                    {/*      </NavLink> */}
+                    {/*    </li> */}
+                    {/*    <li> */}
+                    {/*      <NavLink to='/settings' className='dropdown-item'> */}
+                    {/*        <span className='icon'> */}
+                    {/*          <SettingMenuIcon /> */}
+                    {/*        </span> */}
+                    {/*        <span className='text'>Settings</span> */}
+                    {/*      </NavLink> */}
+                    {/*    </li> */}
+                    {/*    <li> */}
+                    {/*      <NavLink to={ROUTE_PATHS.KYC} className='dropdown-item'> */}
+                    {/*        <span className='icon'> */}
+                    {/*          <KycMenuIcon /> */}
+                    {/*        </span> */}
+                    {/*        <span className='text'>KYC Verification</span> */}
+                    {/*      </NavLink> */}
+                    {/*    </li> */}
+                    {/*    <li> */}
+                    {/*      <a href='#' className='dropdown-item logout-menu' onClick={handleLogOut}> */}
+                    {/*        <span className='icon'> */}
+                    {/*          <LogOutIcon /> */}
+                    {/*        </span> */}
+                    {/*        <span className='text'>Logout</span> */}
+                    {/*      </a> */}
+                    {/*    </li> */}
+                    {/*  </ul> */}
+                    {/* </div> */}
+
+                    <button
+                      type='button'
+                      className='border-0 bg-transparent px-1'
+                      id='hamburger-menu-button'
+                      onClick={() => {
+                        toggleMobileSideMenu()
+                      }}
+                    >
+                      <HamburgerMenuIcon />
+                    </button>
 
                     <button type='button' className='border-0 bg-transparent d-none d-sm-block' id='bet-list-button' onClick={handleSideBetListToggle} title='Bet List'>
                       <BetListIcon />
@@ -390,8 +399,30 @@ const Header = (props) => {
                   )
                 : (
                   <>
-                    <button type='button' className='border-0 bg-transparent border' data-bs-toggle='modal' data-bs-target='#loginModal'>{t('login')}</button>
-                    <button type='button' className='signUp-btn border-0' data-bs-toggle='modal' data-bs-target='#registerModal'>{t('register')}</button>
+                    <button
+                      type='button'
+                      className='border-0 bg-transparent border'
+                      data-bs-toggle='modal'
+                      data-bs-target='#loginModal'
+                    >
+                      {t('login')}
+                    </button>
+                    <button
+                      type='button'
+                      className='signUp-btn border-0'
+                      data-bs-toggle='modal'
+                      data-bs-target='#registerModal'
+                    >
+                      {t('register')}
+                    </button>
+                    <button
+                      type='button'
+                      className='border-0 bg-transparent px-1'
+                      id='hamburger-menu-button'
+                      onClick={toggleMobileSideMenu}
+                    >
+                      <HamburgerMenuIcon />
+                    </button>
                   </>
                   )}
             </div>

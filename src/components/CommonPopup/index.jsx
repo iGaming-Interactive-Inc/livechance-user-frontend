@@ -52,7 +52,9 @@ const CommonPopup = (props) => {
               <button
                 type='button'
                 className='btn-close  button-close'
-                onClick={modalCloseHandler}
+                onClick={() => {
+                  modalCloseHandler()
+                }}
               >
                 <CloseIcon />
               </button>

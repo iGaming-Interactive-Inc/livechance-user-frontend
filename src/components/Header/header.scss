@@ -56,6 +56,10 @@ header {
   }
 
   .menu-wrap {
+    height: 100%;
+    display: flex;
+    align-items: center;
+
     .profile-menu {
       .count-number {
         display: flex;
@@ -187,7 +191,7 @@ header {
           background-color: rgba(0, 183, 196, 0.25);
           border-color: #00E0EA40;
         }
-         
+
       }
     }
 

@@ -10,6 +10,8 @@ import PublicRoutes from './HOC/PublicRoutes/index'
 import routes from './routesList'
 import NotificationSideBar from '../pages/NotificationSideBar'
 import SideBetHistory from '../pages/SideBetHistory'
+import { isMobile } from 'react-device-detect'
+
 import { useTranslation } from 'react-i18next'
 import LiveStatsContent from '../components/GamePopupContent/LiveStatsContent'
 import { handleLiveStatsVisibilityChange } from '../utils/helper'
@@ -56,9 +58,19 @@ const Wrapper = ({ showLandingPage }) => {
     myRef.current.scrollTo(0, 0)
   }, [myRef.current, location.pathname])
 
-  const [isToggled, setIsToggled] = useState(true)
+  const [isToggled, setIsToggled] = useState(false)
+  const [sideMobileMenuOpen, setMobileSideMenuOpen] = useState(false)
+
   const toggleClass = () => {
     setIsToggled(!isToggled)
+  }
+
+  const toggleMobileSideMenu = () => {
+    if (isMobile) {
+      setMobileSideMenuOpen(prevSideMobileMenuOpen => !prevSideMobileMenuOpen)
+    } else {
+      setIsToggled(prevIsToggled => !prevIsToggled)
+    }
   }
 
   const resetLiveStats = () => {
@@ -67,12 +79,15 @@ const Wrapper = ({ showLandingPage }) => {
 
   return (
     <>
-      <Header />
+      <Header toggleMobileSideMenu={toggleMobileSideMenu} />
 
       <section className='d-flex'>
         <SideNavBar
           toggleClass={toggleClass}
+          toggleMobileSideMenu={toggleMobileSideMenu}
           isToggled={isToggled}
+          sideMobileMenuOpen={sideMobileMenuOpen}
+          setMobileSideMenuOpen={setMobileSideMenuOpen}
         />
         <div ref={myRef} className={`page-container ${showSideBetList ? 'open-bets' : ''} ${isToggled ? 'sidebar-open' : 'sidebar-close'}`}>
           <Switch>
