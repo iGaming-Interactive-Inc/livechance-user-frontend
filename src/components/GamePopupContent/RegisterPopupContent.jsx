@@ -76,7 +76,8 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     reset,
     watch,
     resetField,
-    setValue
+    setValue,
+    setError
   } = useForm({
     // defaultValues: { countryCode: 'US' },
     resolver: yupResolver(schema),
@@ -106,7 +107,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
 
   const handleRegister = (formData) => {
     const data = { ...formData }
-    handleRegisterSubmit(data, reset)
+    handleRegisterSubmit(data, reset, { setError, setOpenPromo })
   }
 
   useEffect(() => {

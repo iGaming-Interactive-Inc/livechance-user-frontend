@@ -53,7 +53,7 @@ export const gameClose = createAsyncThunk('user/game-close', async (data, thunkA
   }
 })
 
-export const usersignUp = createAsyncThunk('user/signUp', async ({ userDetails, addToast, setShowPopup, history }, thunkApi) => {
+export const usersignUp = createAsyncThunk('user/signUp', async ({ userDetails, addToast, setShowPopup, history, setError, setOpenPromo }, thunkApi) => {
   try {
     const res = await signUpService(userDetails)
     thunkApi.dispatch(setLoader(false))
@@ -73,6 +73,24 @@ export const usersignUp = createAsyncThunk('user/signUp', async ({ userDetails, 
     return res
   } catch (error) {
     thunkApi.dispatch(setLoader(false))
+    // Ensure the Register modal stays open or is reopened on any signup error
+    try {
+      thunkApi.dispatch(setShowsignUpPopup(true))
+      if (typeof window !== 'undefined' && window.$) {
+        window.$('#registerModal').modal('show')
+      }
+    } catch (e) {
+      // no-op: guard for environments without jQuery/Bootstrap
+    }
+
+    if (Array.isArray(error) && error[0]?.name === 'InvalidReferralCode') {
+      // Show field-level error under promo code and ensure section is open
+      if (typeof setOpenPromo === 'function') setOpenPromo(true)
+      if (typeof setError === 'function') {
+        setError('referrerCode', { type: 'server', message: error[0]?.description || 'Invalid Referral Code' })
+      }
+      return thunkApi.rejectWithValue(error[0].description)
+    }
     addToast({ message: error[0].description, appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }

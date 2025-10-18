@@ -23,11 +23,12 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
 
   const { addToast } = useToast()
 
-  const handleRegisterSubmit = useCallback(async (userDetails, reset) => {
+  const handleRegisterSubmit = useCallback(async (userDetails, reset, ctx = {}) => {
     if (affiliateCode) {
       userDetails.affiliatedBy = affiliateCode
     }
     try {
+      const { setError, setOpenPromo } = ctx
       dispatch(setLoader(true))
       dispatch(
         usersignUp({
@@ -35,7 +36,9 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
           addToast,
           setShowPopup,
           reset,
-          history
+          history,
+          setError,
+          setOpenPromo
         })
       )
     } catch (e) {
