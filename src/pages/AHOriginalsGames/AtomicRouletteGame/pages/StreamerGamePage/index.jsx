@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useHistory } from 'react-router-dom'
 
 import useAtomicRouletteHooks from './hooks/useAtomicRouletteHooks'
@@ -84,12 +84,12 @@ const StreamerGamePage = () => {
   const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
   const timeLeft = Math.ceil(msLeft / 1000)
 
-  const shouldShowWheel = useRef(false)
-  useEffect(() => {
-    if (+timeLeft === 25) {
-      shouldShowWheel.current = true
-    }
-  }, [timeLeft])
+  // const shouldShowWheel = useRef(false)
+  // useEffect(() => {
+  //   if (+timeLeft === 25) {
+  //     shouldShowWheel.current = true
+  //   }
+  // }, [timeLeft])
 
   const userName = user?.userName
   const [activeTab, setActiveTab] = useState('Wins')
@@ -299,9 +299,9 @@ const StreamerGamePage = () => {
           <div className='d-flex gap-3 position-relative flex-column flex-xxl-row'>
             <div className='d-flex gap-3 w-100 flex-column'>
               <div className='d-flex gap-3 w-100 position-relative'>
-                <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock && shouldShowWheel.current ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
+                <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
                   <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
-                    <div className={`${betLock && shouldShowWheel.current ? 'roulette-show w-100' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center d-lg-grid mx-auto`}>
+                    <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
                       <div id='pixi-atomic-roulette-game' ref={loadPixiDivRef} className='atomic-roulette-pixi-container ratio ratio-1x1' />
                     </div>
                   </div>
