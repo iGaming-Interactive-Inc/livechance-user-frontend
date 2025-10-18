@@ -1,6 +1,6 @@
 import { Timer as EasyTimer } from 'easytimer.js'
 import { minus, plus } from 'number-precision'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
@@ -138,13 +138,13 @@ const useAtomicRouletteGameHooks = () => {
   const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
   const timeLeft = Math.ceil(msLeft / 1000)
 
-  const shouldShowWheel = useRef(false)
+  // const shouldShowWheel = useRef(false)
 
-  useEffect(() => {
-    if (timeLeft === 25) {
-      shouldShowWheel.current = true
-    }
-  }, [timeLeft])
+  // useEffect(() => {
+  //   if (timeLeft === 25) {
+  //     shouldShowWheel.current = true
+  //   }
+  // }, [timeLeft])
 
   const userName = user?.userName
   const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
@@ -1044,7 +1044,7 @@ const useAtomicRouletteGameHooks = () => {
     currentSelectedCurrencyType,
     setCurrentSelectedCurrencyType,
     filteredData,
-    shouldShowWheel,
+    // shouldShowWheel,
     kickedOut,
     handleKickedToGamesLobbyPage
   }

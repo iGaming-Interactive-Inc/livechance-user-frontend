@@ -254,7 +254,7 @@ const BetConditionModal = (props) => {
                               value={BET_TYPE.BETS_CONDITION}
                               checked={strategyDiscription?.type === BET_TYPE.BETS_CONDITION}
                             />
-                            <label className='form-check-label' htmlFor='flexRadioDefault1' style={{marginRight: "20px"}}>
+                            <label className='form-check-label' htmlFor='flexRadioDefault1' style={{ marginRight: '20px' }}>
                               {t('betConditions.betCondition')}
                             </label>
                           </div>
@@ -271,7 +271,7 @@ const BetConditionModal = (props) => {
                               value={BET_TYPE.PROFIT_CONDITION}
                               checked={strategyDiscription?.type === BET_TYPE.PROFIT_CONDITION}
                             />
-                            <label className='form-check-label' htmlFor='flexRadioDefault2' style={{marginRight: "20px"}}>
+                            <label className='form-check-label' htmlFor='flexRadioDefault2' style={{ marginRight: '20px' }}>
                               {t('betConditions.profitCondition')}
                             </label>
                           </div>
@@ -413,7 +413,7 @@ const BetConditionModal = (props) => {
                                   dispatch(setStrategyId(null))
                                 }}
                               >
-                                <span>{t('betConditions.minimize')}</span>                                
+                                <span>{t('betConditions.minimize')}</span>
                                 <img src='/assets/images/dice/new/minimize.png' alt='Img' height='14' className='ms-2 ' />
                               </button>
                               <button
