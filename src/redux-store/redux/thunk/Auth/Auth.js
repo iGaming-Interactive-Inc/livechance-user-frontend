@@ -76,9 +76,9 @@ export const usersignUp = createAsyncThunk('user/signUp', async ({ userDetails, 
     // Ensure the Register modal stays open or is reopened on any signup error
     try {
       thunkApi.dispatch(setShowsignUpPopup(true))
-      if (typeof window !== 'undefined' && window.$) {
-        window.$('#registerModal').modal('show')
-      }
+      // if (typeof window !== 'undefined' && window.$) {
+      //   window.$('#registerModal').modal('show')
+      // }
     } catch (e) {
       // no-op: guard for environments without jQuery/Bootstrap
     }

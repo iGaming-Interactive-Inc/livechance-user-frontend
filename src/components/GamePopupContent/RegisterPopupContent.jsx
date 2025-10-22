@@ -55,10 +55,6 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
         t('signUp.errors.password.pattern')
       ),
-    confirmPassword: yup
-      .string()
-      .oneOf([yup.ref('password'), null], `${t('signUp.errors.confirmPassword.match')}`)
-      .required(`${t('signUp.errors.confirmPassword.required')}`),
     referralCode: yup
       .string()
       .min(4, `${t('signUp.errors.userName.minLength')}`)
@@ -228,34 +224,6 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
                 </li>
               </ul>
             </div>
-          </div>
-        </div>
-
-        <div className='col-sm-12'>
-          <div className='mb-3'>
-            <label className='form-label'>
-              {t('signUp.repeatPassword')} <span className='text-danger'>*</span>
-            </label>
-            <div className='input-group'>
-              <input
-                type={showPassword ? 'text' : 'password'}
-                className='form-control pe-5'
-                name='confirmPassword'
-                placeholder='Choose your password'
-                {...register('confirmPassword')}
-              />
-              <span className='addon addon-right cursor-pointer'>
-                <button type='button' className='input-btn' onClick={handleShowPassword}>
-                  {showPassword ? <FontAwesomeIcon icon={faEyeSlash} /> : <FontAwesomeIcon icon={faEye} />}
-                </button>
-              </span>
-            </div>
-            {errors && errors.confirmPassword && (
-              <ErrorMessage
-                className='text-danger error-msg login-input small'
-                message={errors.confirmPassword.message}
-              />
-            )}
           </div>
         </div>
 
