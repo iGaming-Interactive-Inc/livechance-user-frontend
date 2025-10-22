@@ -114,9 +114,9 @@ const {
         liveStatsData: liveData
       })
     },
-    resetLiveStatsData: (state, action) => ({
+    resetLiveStatsData: (state) => ({
       ...state,
-      liveStatsData: action.payload
+      liveStatsData: DEFAULT_LIVE_STATS
     }),
     // Reducer that updates leaderboard on winning (websockets)
     updateLeaderboard: (state, action) => {

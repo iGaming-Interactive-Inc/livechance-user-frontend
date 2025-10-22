@@ -1,5 +1,5 @@
 import { lazy, useLayoutEffect, useRef, useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Route, Switch, useLocation } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
@@ -10,7 +10,11 @@ import PublicRoutes from './HOC/PublicRoutes/index'
 import routes from './routesList'
 import NotificationSideBar from '../pages/NotificationSideBar'
 import SideBetHistory from '../pages/SideBetHistory'
-
+import { useTranslation } from 'react-i18next'
+import LiveStatsContent from '../components/GamePopupContent/LiveStatsContent'
+import { handleLiveStatsVisibilityChange } from '../utils/helper'
+import DraggablePopup from '../components/GamePopup/DraggablePopup'
+import { resetLiveStatsData } from '../redux-store/redux-slices/games'
 const NotFoundComponent = lazy(() => import('../components/404'))
 
 const RouteRenderer = (route, showLandingPage) => {
@@ -43,10 +47,10 @@ const RouteRenderer = (route, showLandingPage) => {
 const Wrapper = ({ showLandingPage }) => {
   const { showSideBetList, showSideNav, showNotification } = useSelector(state => state?.settings)
 
-  // const { liveStatsData } = useSelector(state => state.games)
-  // const { t } = useTranslation('home')
+  const { liveStatsData } = useSelector(state => state.games)
+  const { t } = useTranslation('home')
   const location = useLocation()
-  // const dispatch = useDispatch()
+  const dispatch = useDispatch()
   const myRef = useRef(null)
   useLayoutEffect(() => {
     myRef.current.scrollTo(0, 0)
@@ -56,6 +60,11 @@ const Wrapper = ({ showLandingPage }) => {
   const toggleClass = () => {
     setIsToggled(!isToggled)
   }
+
+  const resetLiveStats = () => {
+    dispatch(resetLiveStatsData())
+  }
+
   return (
     <>
       <Header />
@@ -81,9 +90,9 @@ const Wrapper = ({ showLandingPage }) => {
         {!showLandingPage && !showSideNav && showSideBetList && (<SideBetHistory />)}
         {!showLandingPage && !showSideBetList && showNotification && (<NotificationSideBar />)}
         {/* LIVE STATS MODAL START */}
-        {/* <DraggablePopup id='liveStatsModal' title={t('liveStats')} onClose={() => handleLiveStatsVisibilityChange(false)}>
-        <LiveStatsContent liveStatsData={liveStatsData} resetLiveStats={resetLiveStats} />
-      </DraggablePopup> */}
+        <DraggablePopup id='liveStatsModal' title={t('liveStats')} onClose={() => handleLiveStatsVisibilityChange(false)}>
+          <LiveStatsContent liveStatsData={liveStatsData} resetLiveStats={resetLiveStats} />
+        </DraggablePopup>
       </section>
     </>
   )
