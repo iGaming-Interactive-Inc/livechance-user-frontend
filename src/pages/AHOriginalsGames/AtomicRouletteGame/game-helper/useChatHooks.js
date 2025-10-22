@@ -22,7 +22,7 @@ const useChatHooks = () => {
 
   const { listenChatsUpdateEvent, sendChatMessage } = useLiveChatSocketNameSpace({ meetingId: liveStreamId })
 
-  const { id } = useSelector(state => state?.user?.user)
+  const { user } = useSelector(state => state?.user)
 
   const handleLiveChatsData = (e) => {
     setIsNewMessage(false)
@@ -33,7 +33,7 @@ const useChatHooks = () => {
   const handleSendMessage = (e) => {
     if (MAX_MESSAGE_CHARACTERS_LIMIT >= message?.trim().length && message?.trim().length > 0) {
       sendChatMessage({
-        userId: id, // passing userId so that we can directly know who sent the message from socket response
+        userId: user?.id, // passing userId so that we can directly know who sent the message from socket response
         message: message,
         meetingId: liveStreamId
       })

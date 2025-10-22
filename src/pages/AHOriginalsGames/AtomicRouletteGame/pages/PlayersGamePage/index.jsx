@@ -1,9 +1,9 @@
 import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
 import './playerGame.scss'
+import '../StreamerGamePage/hostGame.scss'
 
 import '../../common-components/HostBet/HostBet.scss'
-import '../StreamerGamePage/hostGame.scss'
 import ChatArea from './components/ChatArea'
 import LiveStreamingWindow from './components/LiveStreamingWindow'
 import useAtomicRouletteGameHooks from './hooks/useAtomicRouletteGameHooks'
@@ -180,6 +180,7 @@ const PlayersGamePage = (props) => {
                   <div className='currency-tab'>
                     <ul className='d-flex justify-content-center list-unstyled'>
                       <li
+                        key={1}
                         className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
                         onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
                       >
@@ -188,6 +189,7 @@ const PlayersGamePage = (props) => {
                         </span>
                       </li>
                       <li
+                        key={2}
                         className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
                         onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
                       >
@@ -217,10 +219,12 @@ const PlayersGamePage = (props) => {
                         filteredData?.map((bet) => {
                           return (
                             <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
-                              <span>
+                              <span
+                                id='winning-username'
+                              >
                                 {bet?.user?.userName}
                               </span>
-                              <span>
+                              <span className={`${currentSelectedCurrencyType === 'Chips' ? 'blue-chip-icon' : 'green-chip-icon'}`}>
                                 {currentSelectedCurrencyType === 'Chips'
                                   ? <ChipWithGlowIcon
                                       style={{
@@ -257,16 +261,26 @@ const PlayersGamePage = (props) => {
           </div>
 
           <div className='parent'>
-            <div className='d-flex gap-3 position-relative flex-column flex-xl-row'>
-              <div className='w-100'>
-                <div className='d-flex'>
-                  <div className={`atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
+            <div className='roulette-table-bet d-flex gap-3 position-relative flex-column flex-xl-row'>
+              <div className='table-roulette d-flex gap-3 flex-column'>
+                <div className='d-flex gap-3 w-100 position-relative'>
+                  {/* <div className={`atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
                     <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0'>
                       <div className={`${betLock ? 'roulette-show d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
                         <div id='pixi-atomic-roulette-game' className='atomic-roulette-pixi-container ratio ratio-1x1' />
                       </div>
                     </div>
-                  </div>
+                  </div> */}
+
+                  {betLock && (
+                    <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
+                      <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
+                        <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
+                          <div id='pixi-atomic-roulette-game' className='atomic-roulette-pixi-container ratio ratio-1x1' />
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   <div className='w-100 position-relative'>
                     <AtomicRouletteTable
                       rouletteResult={roundResult}
@@ -380,7 +394,7 @@ const PlayersGamePage = (props) => {
 
                     <div className='function-btn'>
                       <ul className=' list-unstyled d-flex text-light gap-1'>
-                        <li className='d-flex gap-3'>
+                        <li className='d-flex gap-3' key='like'>
                           <button
                             className={`${likeDislike === true && likeDislike !== null ? 'active' : ''} like `}
                             onClick={() => handleLikeDislike(likeDislike === true ? null : true)}
@@ -390,7 +404,7 @@ const PlayersGamePage = (props) => {
                           </button>
                         </li>
 
-                        <li className='d-flex gap-3'>
+                        <li className='d-flex gap-3' key='dislike'>
                           <button
                             className={`${likeDislike === false && likeDislike !== null ? 'active' : ''}  dislike`}
                             onClick={() => handleLikeDislike(likeDislike === false ? null : false)}
@@ -401,14 +415,14 @@ const PlayersGamePage = (props) => {
 
                         </li>
 
-                        <li className='d-flex gap-3'>
+                        <li className='d-flex gap-3' key='report'>
                           <button className='report'>
                             <img src='/assets/images/report.svg' alt='report' />
                             Report
                           </button>
                         </li>
 
-                        <li className='d-flex gap-3'>
+                        <li className='d-flex gap-3' key='fairness'>
                           <button className='fairness' onClick={() => setShowFairnessModal(true)}>
                             <img src='/assets/images/fairness.svg' alt='fairness' />
                             Fairness
@@ -430,6 +444,7 @@ const PlayersGamePage = (props) => {
                   <div className='currency-tab'>
                     <ul className='d-flex justify-content-center list-unstyled'>
                       <li
+                        key='currency-chips'
                         className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
                         onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
                       >
@@ -438,6 +453,7 @@ const PlayersGamePage = (props) => {
                         </span>
                       </li>
                       <li
+                        key='currency-note'
                         className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
                         onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
                       >
@@ -495,14 +511,14 @@ const PlayersGamePage = (props) => {
                           )
                         }))
                     : (
-                      <li className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                      <li className='d-flex justify-content-between w-100 align-items-center mb-3 ' key='fallback'>
                         <span />
                       </li>
                       )}
                 </ul>
               </div>
 
-              <div className='d-none d-lg-block'>
+              <div className='d-none d-lg-block roulette-bet-section'>
                 <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
                   {/* Chips management system */}
                   <div className='bet-section'>

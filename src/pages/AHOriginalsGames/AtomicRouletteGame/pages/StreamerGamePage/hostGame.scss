@@ -34,7 +34,7 @@ video {
 
 .winning-score-model {
   margin: 0 auto;
-  max-width: 14.5625rem;
+  max-width: 20.5625rem;
 
   @media screen and (max-width: 767px) {
     max-width: 11.125rem;
@@ -49,6 +49,7 @@ video {
     max-width: 100%;
     border-radius: 1rem;
     text-align: center;
+    min-height: 18rem;
 
 
 
@@ -56,6 +57,7 @@ video {
       background-color: rgba(2, 9, 34, 0.95);
       max-width: 100%;
       padding: 1.5rem 0;
+      min-height: auto;
     }
 
     .number {
@@ -790,7 +792,14 @@ video {
               letter-spacing: 0%;
               text-align: center;
               vertical-align: middle;
-              color: #00E0EA;
+            }
+
+            .blue-chip-icon {
+              color: #00E0EA !important;
+            }
+
+            .green-chip-icon {
+              color: #26F0B6 !important;
             }
           }
         }
