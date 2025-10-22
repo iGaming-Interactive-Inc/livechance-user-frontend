@@ -72,6 +72,16 @@ textarea::placeholder {
           left: 1rem;
           width: calc(100% - 2rem);
           margin: 0 auto;
+
+          ul {
+            li {
+              img {
+                cursor: pointer;
+                width: 1.5rem;
+                height: 1.5rem;
+              }
+            }
+          }
         }
 
         .next-spin-text {

@@ -9,20 +9,28 @@
 
 
 .how-to-play {
-    .btn-close {
-        display: none;
-    }
-
     border: 1px solid #D9EEFD26;
     box-shadow: 15px 4px 113.4px 0px #37CAFF26;
     padding: 20px;
     background-color: #0A153C !important;
+
+    @media screen and (max-width: 768px) {
+        padding: 0;
+    }
+
+    .btn-close {
+        display: none;
+    }
 
     .heading-section {
         background-color: #002142;
         padding: 32px 0;
         border-radius: 8px 8px 0 0;
         margin-bottom: 4px;
+
+        @media screen and (max-width: 768px) {
+            padding: 20px 0;
+        }
 
         p.how-to-heading {
             color: rgba(232, 237, 255, 1);
@@ -49,6 +57,9 @@
         p {
             color: #E8EDFF;
             font-size: .875rem;
+            @media screen and (max-width: 768px) {
+                font-size: .75rem;
+            }
         }
 
         ul {
