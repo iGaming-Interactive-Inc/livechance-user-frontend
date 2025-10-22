@@ -84,14 +84,21 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
   }
 
   const getSideMenuToggleClass = () => {
+    console.log('isMobile --- ', isMobile)
+    console.log('sideMobileMenuOpen --- ', sideMobileMenuOpen)
+    console.log('isToggled --- ', isToggled)
+
     if (isMobile && sideMobileMenuOpen) {
+      console.log('1 --- ', 1)
       return 'mob-sidebar-open-bg'
     }
 
     if (!isMobile && isToggled) {
+      console.log('2 --- ', 2)
       return 'sidebar-open-bg'
     }
 
+    console.log('3 --- ', 3)
     return 'sidebar-close-bg mob-sidebar-close-bg'
   }
 
@@ -320,7 +327,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
 
                 {/* Transactions */}
                 <NavLink
-                  to={ROUTE_PATHS.PROFILE?.TRANSACTIONS || '#'}
+                  to={ROUTE_PATHS?.TRANSACTIONS || '#'}
                   className='list-item'
                   data-placement='top'
                   data-toggle='tooltip'

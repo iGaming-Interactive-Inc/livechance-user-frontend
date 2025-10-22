@@ -4,8 +4,6 @@ import { useDispatch, useSelector } from 'react-redux'
 import { NavLink, useHistory, useLocation, withRouter } from 'react-router-dom'
 
 import {
-  BellSolidIcon,
-  BetListIcon,
   HamburgerMenuIcon,
   WhiteSearch
 } from '../../icons'
@@ -97,7 +95,7 @@ const Header = (props) => {
   const dispatch = useDispatch()
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { systemGameData, allCurrencies, showsignUpPopup, showLoginPopup } = useSelector((state) => state.gameSetting)
-  const { showSideBetList, showSearchPopup, showNotification } = useSelector(state => state?.settings)
+  const { showSearchPopup } = useSelector(state => state?.settings)
 
   const listenBlackjackGameAllBets = useCurrentGameAllBetsSocket('/blackJack-game')
   const listenRouletteGameAllBet = useCurrentGameAllBetsSocket('/roulette-game')
@@ -225,17 +223,17 @@ const Header = (props) => {
     history.push(ROUTE_PATHS.HOME)
   }, [])
 
-  const handleSideBetListToggle = useCallback(() => {
-    dispatch(setShowSearchPopup(false))
-    dispatch(setShowNotification(false))
-    dispatch(setShowSideBetList(!showSideBetList))
-  }, [showSideBetList])
-
-  const handleShowNotification = useCallback(() => {
-    dispatch(setShowSideBetList(false))
-    dispatch(setShowSearchPopup(false))
-    dispatch(setShowNotification(!showNotification))
-  }, [showNotification])
+  // const handleSideBetListToggle = useCallback(() => {
+  //   dispatch(setShowSearchPopup(false))
+  //   dispatch(setShowNotification(false))
+  //   dispatch(setShowSideBetList(!showSideBetList))
+  // }, [showSideBetList])
+  //
+  // const handleShowNotification = useCallback(() => {
+  //   dispatch(setShowSideBetList(false))
+  //   dispatch(setShowSearchPopup(false))
+  //   dispatch(setShowNotification(!showNotification))
+  // }, [showNotification])
 
   // useEffect(() => {
   //   addToast({ message: 'Hello error!', appearance: 'error' })
@@ -376,7 +374,7 @@ const Header = (props) => {
 
                     <button
                       type='button'
-                      className='border-0 bg-transparent px-1'
+                      className='border-0 bg-transparent px-1 d-block d-sm-none'
                       id='hamburger-menu-button'
                       onClick={() => {
                         toggleMobileSideMenu()
@@ -385,16 +383,16 @@ const Header = (props) => {
                       <HamburgerMenuIcon />
                     </button>
 
-                    <button type='button' className='border-0 bg-transparent d-none d-sm-block' id='bet-list-button' onClick={handleSideBetListToggle} title='Bet List'>
-                      <BetListIcon />
-                    </button>
+                    {/* <button type='button' className='border-0 bg-transparent d-none d-sm-block' id='bet-list-button' onClick={handleSideBetListToggle} title='Bet List'> */}
+                    {/*  <BetListIcon /> */}
+                    {/* </button> */}
 
-                    <button
-                      className={`border-0 bg-transparent notification-btn d-none d-sm-block  ${showNotification ? 'active' : ''}`}
-                      onClick={handleShowNotification}
-                    >
-                      <BellSolidIcon />
-                    </button>
+                    {/* <button */}
+                    {/*  className={`border-0 bg-transparent notification-btn d-none d-sm-block  ${showNotification ? 'active' : ''}`} */}
+                    {/*  onClick={handleShowNotification} */}
+                    {/* > */}
+                    {/*  <BellSolidIcon /> */}
+                    {/* </button> */}
                   </>
                   )
                 : (
@@ -417,7 +415,7 @@ const Header = (props) => {
                     </button>
                     <button
                       type='button'
-                      className='border-0 bg-transparent px-1'
+                      className='border-0 bg-transparent px-1 d-block d-sm-none'
                       id='hamburger-menu-button'
                       onClick={toggleMobileSideMenu}
                     >

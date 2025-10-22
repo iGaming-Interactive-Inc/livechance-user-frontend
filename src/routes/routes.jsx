@@ -58,7 +58,7 @@ const Wrapper = ({ showLandingPage }) => {
     myRef.current.scrollTo(0, 0)
   }, [myRef.current, location.pathname])
 
-  const [isToggled, setIsToggled] = useState(false)
+  const [isToggled, setIsToggled] = useState(true)
   const [sideMobileMenuOpen, setMobileSideMenuOpen] = useState(false)
 
   const toggleClass = () => {
