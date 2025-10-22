@@ -49,15 +49,17 @@ import { useToast } from '../CustomAddToast'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
 import { isMobile } from 'react-device-detect'
-import useBonusSocketNameSpace from '../../socket-resources/hooks/useBonusSocketNameSpace'
+// import useBonusSocketNameSpace from '../../socket-resources/hooks/useBonusSocketNameSpace'
 import FirstBonusPopup from '../BonusPopup/FirstBonusPopup'
+import useWcBonusSocketNameSpace from '../../socket-resources/hooks/useWcBonusSocketNameSpace'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
 
 const Header = (props) => {
   const { showLandingPage } = props
-  const listenUserBonus = useBonusSocketNameSpace()
+  // const listenUserBonus = useBonusSocketNameSpace()
+  const { listenWcBonusSocket } = useWcBonusSocketNameSpace({authToken: getAuthToken()})
   const { t } = useTranslation('home')
   const token = !!getAuthToken()
   const isDemoGame = window?.location?.pathname?.match('/demo')
@@ -116,18 +118,28 @@ const Header = (props) => {
     if (latestBets?.length) dispatch(setAppendNewAllBets({ latestBets }))
   }
 
-  const handleUserBonusData = ({ data }) => {
+  // const handleUserBonusData = ({ data }) => {
+  //   if (data) {
+  //     console.log('Bonus data received via socket:', data)
+  //     setShowFistBonusPopup(true)
+  //     setFirstBonusData(data)
+  //   }
+  // }
+
+  const handleWcUserBonusData = (data) => {
     if (data) {
-      console.log('Bonus data received via socket:', data)
+      console.log('Wc Bonus data received via socket:', data)
       setShowFistBonusPopup(true)
       setFirstBonusData(data)
     }
   }
 
   useEffect(async () => {
-    let cleanUserBonus = () => {}
+    // let cleanUserBonus = () => {}
     if (token) {
-      cleanUserBonus = listenUserBonus(handleUserBonusData, getAuthToken())
+      // cleanUserBonus = listenUserBonus(handleUserBonusData, getAuthToken())
+      listenWcBonusSocket(handleWcUserBonusData)
+
       try {
         dispatch(fetchUserInformation())
         dispatch(getAllFavoriteGames({ data: { offset: 0, limit: 20 } }))
@@ -135,9 +147,9 @@ const Header = (props) => {
         addToast({ message: e.message, appearance: 'error' })
       }
     }
-    return () => {
-      cleanUserBonus()
-    }
+    // return () => {
+    //   cleanUserBonus()
+    // }
   }, [token])
 
   useEffect(() => {
