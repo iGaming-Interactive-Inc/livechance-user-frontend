@@ -141,9 +141,9 @@ const StreamerGamePage = () => {
 
                 {
                   !hideVideo &&
-                    <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
-                      <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
-                    </div>
+                  <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
+                    <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
+                  </div>
                 }
               </div>
               <div className='top-section position-absolute'>
@@ -253,42 +253,42 @@ const StreamerGamePage = () => {
               <ul className=' list-unstyled p-0 mb-4'>
                 {filteredData?.length
                   ? (
-                      filteredData?.map((bet) => {
-                        return (
-                          <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
-                            <span>
-                              {bet?.user?.userName}
-                            </span>
-                            <span>
-                              {currentSelectedCurrencyType === 'Chips'
-                                ? <ChipWithGlowIcon
-                                    style={{
-                                      width: '1.5rem',
-                                      minWidth: '1.5rem',
-                                      height: '1.5rem',
-                                      minHeight: '1.5rem'
-                                    }}
-                                  />
-                                : <LiveCashWithGlowIcon
-                                    style={{
-                                      width: '1.5rem',
-                                      minWidth: '1.5rem',
-                                      height: '1.5rem',
-                                      minHeight: '1.5rem'
-                                    }}
-                                  />}
-                              {activeTab === 'Totals'
-                                ? bet?.user?.totalWinningAmount
-                                : bet?.winningAmount}
-                            </span>
-                          </li>
-                        )
-                      }))
+                    filteredData?.map((bet) => {
+                      return (
+                        <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                          <span>
+                            {bet?.user?.userName}
+                          </span>
+                          <span>
+                            {currentSelectedCurrencyType === 'Chips'
+                              ? <ChipWithGlowIcon
+                                style={{
+                                  width: '1.5rem',
+                                  minWidth: '1.5rem',
+                                  height: '1.5rem',
+                                  minHeight: '1.5rem'
+                                }}
+                              />
+                              : <LiveCashWithGlowIcon
+                                style={{
+                                  width: '1.5rem',
+                                  minWidth: '1.5rem',
+                                  height: '1.5rem',
+                                  minHeight: '1.5rem'
+                                }}
+                              />}
+                            {activeTab === 'Totals'
+                              ? bet?.user?.totalWinningAmount
+                              : bet?.winningAmount}
+                          </span>
+                        </li>
+                      )
+                    }))
                   : (
                     <li className='d-flex justify-content-between w-100 align-items-center mb-3 '>
                       <span />
                     </li>
-                    )}
+                  )}
               </ul>
             </div>
           </div>
@@ -296,16 +296,18 @@ const StreamerGamePage = () => {
         </div>
 
         <div className='parent'>
-          <div className='d-flex gap-3 position-relative flex-column flex-xxl-row'>
-            <div className='d-flex gap-3 w-100 flex-column'>
+          <div className='roulette-table-bet d-flex gap-3 position-relative flex-column flex-xl-row'>
+            <div className='table-roulette d-flex gap-3 flex-column'>
               <div className='d-flex gap-3 w-100 position-relative'>
-                <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
-                  <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
-                    <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
-                      <div id='pixi-atomic-roulette-game' ref={loadPixiDivRef} className='atomic-roulette-pixi-container ratio ratio-1x1' />
+                {betLock && (
+                  <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
+                    <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
+                      <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
+                        <div id='pixi-atomic-roulette-game' ref={loadPixiDivRef} className='atomic-roulette-pixi-container ratio ratio-1x1' />
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
                 <div className='w-100 position-relative'>
                   <AtomicRouletteTable
                     isReadOnly={false}
@@ -328,6 +330,7 @@ const StreamerGamePage = () => {
                     currentWalletBalance={currentWallet?.amount}
                   />
                 </div>
+
               </div>
 
               <div className='d-lg-none'>
@@ -463,46 +466,46 @@ const StreamerGamePage = () => {
               <ul className=' list-unstyled p-0 mb-4'>
                 {filteredData?.length
                   ? (
-                      filteredData?.map((bet) => {
-                        return (
-                          <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
-                            <span>
-                              {bet?.user?.userName}
-                            </span>
-                            <span>
-                              {currentSelectedCurrencyType === 'Chips'
-                                ? <ChipWithGlowIcon
-                                    style={{
-                                      width: '1.5rem',
-                                      minWidth: '1.5rem',
-                                      height: '1.5rem',
-                                      minHeight: '1.5rem'
-                                    }}
-                                  />
-                                : <LiveCashWithGlowIcon
-                                    style={{
-                                      width: '1.5rem',
-                                      minWidth: '1.5rem',
-                                      height: '1.5rem',
-                                      minHeight: '1.5rem'
-                                    }}
-                                  />}
-                              {activeTab === 'Totals'
-                                ? bet?.user?.totalWinningAmount
-                                : bet?.winningAmount}
-                            </span>
-                          </li>
-                        )
-                      }))
+                    filteredData?.map((bet) => {
+                      return (
+                        <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                          <span>
+                            {bet?.user?.userName}
+                          </span>
+                          <span>
+                            {currentSelectedCurrencyType === 'Chips'
+                              ? <ChipWithGlowIcon
+                                style={{
+                                  width: '1.5rem',
+                                  minWidth: '1.5rem',
+                                  height: '1.5rem',
+                                  minHeight: '1.5rem'
+                                }}
+                              />
+                              : <LiveCashWithGlowIcon
+                                style={{
+                                  width: '1.5rem',
+                                  minWidth: '1.5rem',
+                                  height: '1.5rem',
+                                  minHeight: '1.5rem'
+                                }}
+                              />}
+                            {activeTab === 'Totals'
+                              ? bet?.user?.totalWinningAmount
+                              : bet?.winningAmount}
+                          </span>
+                        </li>
+                      )
+                    }))
                   : (
                     <li className='d-flex justify-content-between w-100 align-items-center mb-3 '>
                       <span />
                     </li>
-                    )}
+                  )}
               </ul>
             </div>
 
-            <div className='d-none d-lg-block'>
+            <div className='d-none d-lg-block roulette-bet-section'>
               <div className='d-flex gap-3 table-bet-section'>
                 <div className='bet-section'>
                   <HostBet

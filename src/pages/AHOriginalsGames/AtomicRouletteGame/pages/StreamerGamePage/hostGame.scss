@@ -144,13 +144,14 @@ video {
       }
     }
   }
-  .blue-glow {
-      border: 4px solid #00E0EA;
-    }
 
-    .green-glow {
-      border: 4px solid #57C785;
-    }
+  .blue-glow {
+    border: 4px solid #00E0EA;
+  }
+
+  .green-glow {
+    border: 4px solid #26f0b6;
+  }
 }
 
 
@@ -163,7 +164,7 @@ video {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 9;
+  z-index: 1;
   // .mobile-screen {
   //   @media screen and (max-width: 767.98px) {
   //     display: none !important;
@@ -407,15 +408,20 @@ video {
   }
 
   .atomic-roulette-game-bg {
-    max-width: 16.875rem;
-    min-width: 16.875rem;
+    max-width: 25.875rem;
+    min-width: 25.875rem;
     margin: 0 auto;
     inset: 0;
     z-index: 9;
 
+    @media screen and (max-width: 1535.98px) {
+      max-width: 21rem;
+      min-width: 21rem;
+    }
+
     @media screen and (max-width: 1199.98px) {
-      max-width: 12.875rem;
-      min-width: 12.875rem;
+      max-width: 17.875rem;
+      min-width: 17.875rem;
     }
 
     @media screen and (max-width: 767.98px) {
@@ -842,7 +848,39 @@ video {
         }
       }
     }
+
+    .roulette-table-bet {
+      .table-roulette {
+        width: calc(100% - 26.125rem);
+
+        @media screen and (max-width: 1199.98px) {
+          width: 100%;
+          position: relative;
+        }
+      }
+
+      .roulette-bet-section {
+        width: 26.125rem;
+
+        @media screen and (max-width: 1199.98px) {
+          width: 100%;
+        }
+
+        .bet-section {
+          width: 100%;
+        }
+      }
+    }
   }
+}
+
+.roulette-overlay-state {
+  background-color: #000;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  right: 0;
 }
 
 
