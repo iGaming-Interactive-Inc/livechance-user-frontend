@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useHistory } from 'react-router-dom'
 
 import useAtomicRouletteHooks from './hooks/useAtomicRouletteHooks'

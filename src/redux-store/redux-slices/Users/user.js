@@ -105,6 +105,7 @@ const {
           ...state,
           user: action.payload.user,
           serverSeedHashes: action.payload.serverSeedHash,
+          welcomeBonus: action.payload.welcomeBonus,
           // selectedWallet: action.payload.user.wallets.find(ele => ele.primary) || action.payload.user.wallets[0],
           loading: false
         }

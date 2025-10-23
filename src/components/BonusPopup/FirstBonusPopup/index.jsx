@@ -3,14 +3,17 @@ import React from 'react'
 import './firstBonusPopup.scss'
 import { CommonButton } from '../../CustomButton'
 import CommonPopup from '../../CommonPopup'
+import { isMobile } from 'react-device-detect'
+import { formatWalletAmount } from '../../../utils/common-functions'
 
-const FirstBonusPopup = ({ bonusData, onCancel = () => {} }) => {
+const FirstBonusPopup = ({ welcomeBonus = {}, onCancel = () => {} }) => {
+  const { bonus: { joiningBonusAmount = 0, joiningBonusChips = 0 } = {}  } = welcomeBonus;
   return (
     <CommonPopup
       modalBodyClasses='first-bonus-popup'
       hideCloseButton
       showHeader={false}
-      onCancel={onCancel}
+      modalCloseHandler={onCancel}
       classes='first-bonus-popup-wrapper'
     >
       <div className='bonus-container'>
@@ -22,13 +25,13 @@ const FirstBonusPopup = ({ bonusData, onCancel = () => {} }) => {
             </div>
             <div className='bonus-values'>
               <div className='bonus-item'>
-                <div className='bonus-value'>10k</div>
+                <div className='bonus-value'>{isMobile ? formatWalletAmount(joiningBonusChips?.toFixed(2)) : joiningBonusChips?.toFixed(2)}</div>
                 <div className='bonus-icon'>
                   <img src='/assets/images/common/bluechip.png' className='clue-chip-32x' alt='blue-chip' />
                 </div>
               </div>
               <div className='bonus-item'>
-                <div className='bonus-value'>3.00</div>
+                <div className='bonus-value'>{(isMobile ? formatWalletAmount(joiningBonusAmount?.toFixed(2)) : joiningBonusAmount?.toFixed(2))}</div>
                 <div className='bonus-icon'>
                   {/* <LiveCashWithGlowIcon /> */}
                   <img src='/assets/images/common/livecash.png' className='live-cash-32x' alt='live-cash' />

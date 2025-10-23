@@ -51,7 +51,6 @@ import { useToast } from '../CustomAddToast'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
 import { isMobile } from 'react-device-detect'
-import useBonusSocketNameSpace from '../../socket-resources/hooks/useBonusSocketNameSpace'
 import FirstBonusPopup from '../BonusPopup/FirstBonusPopup'
 
 const Loader = lazy(() => import('../Loader'))
@@ -59,7 +58,6 @@ const WalletSubscription = lazy(() => import('../../components/WalletSubscriptio
 
 const Header = (props) => {
   const { showLandingPage, toggleMobileSideMenu } = props
-  const listenUserBonus = useBonusSocketNameSpace()
   const { t } = useTranslation('home')
   const token = !!getAuthToken()
   const isDemoGame = window?.location?.pathname?.match('/demo')
@@ -73,13 +71,12 @@ const Header = (props) => {
   const [statisticPopup, setStatisticPopup] = useState(false)
   const [bonusPopup, setBonusPopup] = useState(false)
   const [showFistBonusPopup, setShowFistBonusPopup] = useState(false)
-  const [firstBonusData, setFirstBonusData] = useState(null)
 
   const { addToast } = useToast()
   const history = useHistory()
   const { search } = useLocation()
   const affiliateCode = new URLSearchParams(search).get('affiliateCode')
-  const { showLoginOtp, loading, showRoundHistoryModel } = useSelector(
+  const { showLoginOtp, loading, showRoundHistoryModel, welcomeBonus } = useSelector(
     (state) => state.user
   )
   const { gameMusic } = useSelector(
@@ -118,27 +115,14 @@ const Header = (props) => {
     if (latestBets?.length) dispatch(setAppendNewAllBets({ latestBets }))
   }
 
-  const handleUserBonusData = ({ data }) => {
-    if (data) {
-      console.log('Bonus data received via socket:', data)
-      setShowFistBonusPopup(true)
-      setFirstBonusData(data)
-    }
-  }
-
   useEffect(async () => {
-    let cleanUserBonus = () => {}
     if (token) {
-      cleanUserBonus = listenUserBonus(handleUserBonusData, getAuthToken())
       try {
         dispatch(fetchUserInformation())
         dispatch(getAllFavoriteGames({ data: { offset: 0, limit: 20 } }))
       } catch (e) {
         addToast({ message: e.message, appearance: 'error' })
       }
-    }
-    return () => {
-      cleanUserBonus()
     }
   }, [token])
 
@@ -203,6 +187,13 @@ const Header = (props) => {
           dispatch(setSelectedWallet(currentWallet))
         }
       }
+
+      const isFirstBonusDisplayed = sessionStorage.getItem('isFirstBonusDisplayed')
+
+      if (user.signInCount && user.signInCount === 1 && isFirstBonusDisplayed !== 'true') {
+        setShowFistBonusPopup(true)
+        sessionStorage.setItem('isFirstBonusDisplayed', 'true')
+      }
     }
   }, [user])
 
@@ -258,6 +249,7 @@ const Header = (props) => {
 
   //   return () => clearInterval(intervalId) // clean up the interval when the component unmounts
   // }, [])
+
 
   return (
     <>
@@ -464,8 +456,8 @@ const Header = (props) => {
       )}
       {
         showFistBonusPopup && <FirstBonusPopup
-          bonusData={firstBonusData}
-          onCancel={() => { setShowFistBonusPopup(false); setFirstBonusData(null) }}
+          welcomeBonus={welcomeBonus}
+          onCancel={() => { setShowFistBonusPopup(false); }}
                               />
       }
       {showRoundHistoryModel && <RoundHistoryModal />}

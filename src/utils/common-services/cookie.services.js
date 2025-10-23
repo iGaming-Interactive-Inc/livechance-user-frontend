@@ -28,6 +28,10 @@ export const removeStreamingDetails = userToken => {
   sessionStorage.removeItem(IS_MP4_STREAM)
 }
 
+export const removeWelcomBonusFlag = () => {
+  sessionStorage.removeItem('isFirstBonusDisplayed')
+}
+
 export const removeAuthToken = () => {
   sessionStorage.removeItem(TOKEN)
 }
@@ -73,4 +77,5 @@ export const signOut = () => {
   removeMaxBtn()
   removeZegoCloudToken()
   removeStreamingDetails()
+  removeWelcomBonusFlag()
 }
