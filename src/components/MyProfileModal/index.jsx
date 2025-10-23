@@ -4,7 +4,7 @@ import './_myProfileModal.scss'
 import ProfileModal from './ProfileModal'
 import CommonPopup from '../CommonPopup'
 
-const MyProfileModal = ({ showModal, onClose, user = {} }) => {
+const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) => {
   if (!showModal) return null
   return (
     <CommonPopup
@@ -14,7 +14,7 @@ const MyProfileModal = ({ showModal, onClose, user = {} }) => {
       modalDialogClass='my-profile-dialog'
       modalContentClass='my-profile-content'
     >
-      <ProfileModal user={user} />
+      <ProfileModal user={user} setShowProfilePopup={setShowProfilePopup} />
     </CommonPopup>
   )
 }

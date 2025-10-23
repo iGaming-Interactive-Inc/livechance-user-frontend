@@ -7,7 +7,7 @@ import { isMobile } from 'react-device-detect'
 import { formatWalletAmount } from '../../../utils/common-functions'
 
 const FirstBonusPopup = ({ welcomeBonus = {}, onCancel = () => {} }) => {
-  const { bonus: { joiningBonusAmount = 0, joiningBonusChips = 0 } = {}  } = welcomeBonus;
+  const { bonus: { joiningBonusAmount = 0, joiningBonusChips = 0 } = {} } = welcomeBonus
   return (
     <CommonPopup
       modalBodyClasses='first-bonus-popup'
@@ -52,6 +52,7 @@ const FirstBonusPopup = ({ welcomeBonus = {}, onCancel = () => {} }) => {
             label='Let’s Play'
             variant='primary'
             className='bonus-button'
+            onClick={onCancel}
           />
         </div>
       </div>

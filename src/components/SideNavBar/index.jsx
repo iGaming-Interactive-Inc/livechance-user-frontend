@@ -168,6 +168,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                           onClose={() => {
                             setShowProfilePopup(!showProfilePopup)
                           }}
+                          setShowProfilePopup={setShowProfilePopup}
                         />
                       )
                     }
