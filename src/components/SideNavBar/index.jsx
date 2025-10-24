@@ -49,6 +49,11 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
     setWindowHeight(window.innerHeight)
   }
 
+  const closeMobileMenu = () => {
+    if (isMobile && sideMobileMenuOpen) {
+      setMobileSideMenuOpen(false)
+    }
+  }
   const handleProtectedRoutes = (currentPath) => {
     if (getAuthToken()) {
       history.push(currentPath)
@@ -70,6 +75,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
         dispatch(setSelectedCasinoGameType('Game Show'))
         break
     }
+    closeMobileMenu()
   }
 
   const handleClickOutside = (event) => {
@@ -177,7 +183,10 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title='Home'
-                  onClick={() => dispatch(setSelectedCasinoGameType('All'))}
+                  onClick={() => {
+                    dispatch(setSelectedCasinoGameType('All'))
+                    closeMobileMenu()
+                  }}
                 >
                   <span className='icon'>
                     <AllGamesIcon />
@@ -192,7 +201,10 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title={t('sideNavBar.comingSoon')}
-                  onClick={() => handleProtectedRoutes(ROUTE_PATHS.FAV_CATEGORY)}
+                  onClick={() => {
+                    handleProtectedRoutes(ROUTE_PATHS.FAV_CATEGORY)
+                    closeMobileMenu()
+                  }}
                 >
                   <span className='icon'>
                     <FavoritesIcon />
@@ -207,7 +219,10 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title={t('sideNavBar.comingSoon')}
-                  onClick={() => handleProtectedRoutes(ROUTE_PATHS.RECENTLY_PLAYED)}
+                  onClick={() => {
+                    handleProtectedRoutes(ROUTE_PATHS.RECENTLY_PLAYED)
+                    closeMobileMenu()
+                  }}
                 >
                   <span className='icon'>
                     <RecentIcon />
@@ -224,6 +239,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='atomic_roulette'
                   title='Atomic-Roulette'
+                  onClick={closeMobileMenu}
                 >
                   <span className='icon'>
                     <AtomicRouletteIcon />
@@ -232,7 +248,12 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                 </NavLink>
 
                 {/* Slot Games */}
-                <NavLink to={ROUTE_PATHS.SLOTS} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.SLOTS)}>
+                <NavLink
+                  to={ROUTE_PATHS.SLOTS} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => {
+                    handleGameTypeSelection(CasinoGameTypeList.SLOTS)
+                    closeMobileMenu()
+                  }}
+                >
                   <span className='icon'>
                     <SlotIcon className='slot-icon' />
                   </span>
@@ -240,7 +261,12 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                 </NavLink>
 
                 {/* Game Show */}
-                <NavLink to={ROUTE_PATHS.GAME_SHOW} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => handleGameTypeSelection(CasinoGameTypeList.GAME_SHOW)}>
+                <NavLink
+                  to={ROUTE_PATHS.GAME_SHOW} className='list-item' data-placement='top' data-toggle='tooltip' title={t('sideNavBar.comingSoon')} onClick={() => {
+                    handleGameTypeSelection(CasinoGameTypeList.GAME_SHOW)
+                    closeMobileMenu()
+                  }}
+                >
                   <span className='icon'>
                     <GameShowsIcon />
                   </span>
@@ -254,6 +280,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title='Blackjack'
+                  onClick={closeMobileMenu}
                 >
                   <span className='icon'>
                     <BlackJackIcon />
@@ -268,6 +295,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='roulette'
                   title='Roulette'
+                  onClick={closeMobileMenu}
                 >
                   <span className='icon icon-roulette'>
                     <RouletteIcon />
@@ -282,7 +310,10 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title={t('sideNavBar.comingSoon')}
-                  onClick={() => handleGameTypeSelection(CasinoGameTypeList.BACCARAT)}
+                  onClick={() => {
+                    handleGameTypeSelection(CasinoGameTypeList.BACCARAT)
+                    closeMobileMenu()
+                  }}
                 >
                   <span className='icon'>
                     <BaccaratIcon />
@@ -300,6 +331,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title='History'
+                  onClick={closeMobileMenu}
                 >
                   <span className='icon'>
                     <RecentIcon />
@@ -314,6 +346,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title='Transactions'
+                  onClick={closeMobileMenu}
                 >
                   <span className='icon'>
                     <SponsorshipIcon />
@@ -335,6 +368,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                     dispatch(setShowSideBetList(false))
                     dispatch(setShowSearchPopup(false))
                     dispatch(setShowNotification(!showNotification))
+                    closeMobileMenu()
                   }}
                 >
                   <span className='icon'>
@@ -351,6 +385,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title='Settings'
+                  onClick={closeMobileMenu}
                 >
                   <span className='icon'>
                     <GlobalIcon />
@@ -365,6 +400,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title='Become a Partner'
+                  onClick={closeMobileMenu}
                 >
                   <span className='icon'>
                     <BecomeAPartnerIcon />
@@ -379,7 +415,10 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   data-placement='top'
                   data-toggle='tooltip'
                   title='Live Support'
-                  onClick={() => history.push(ROUTE_PATHS.LIVE_SUPPORT)}
+                  onClick={() => {
+                    history.push(ROUTE_PATHS.LIVE_SUPPORT)
+                    closeMobileMenu()
+                  }}
                 >
                   <span className='icon'>
                     <LiveSupportIcon />
