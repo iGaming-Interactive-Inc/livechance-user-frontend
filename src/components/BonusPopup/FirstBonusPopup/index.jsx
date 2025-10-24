@@ -27,7 +27,7 @@ const FirstBonusPopup = ({ welcomeBonus = {}, onCancel = () => {} }) => {
               <div className='bonus-item'>
                 <div className='bonus-value'>{isMobile ? formatWalletAmount(joiningBonusChips?.toFixed(2)) : joiningBonusChips?.toFixed(2)}</div>
                 <div className='bonus-icon'>
-                  <img src='/assets/images/common/bluechip.png' className='clue-chip-32x' alt='blue-chip' />
+                  <img src='/assets/images/common/bluechip-glow-icon.png' className='clue-chip-32x' alt='blue-chip' />
                 </div>
               </div>
               <div className='bonus-item'>

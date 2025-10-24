@@ -160,18 +160,6 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                         <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: '25%' }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
                       </div>
                     </div>
-                    {
-                      showProfilePopup && (
-                        <MyProfileModal
-                          user={user}
-                          showModal={showProfilePopup}
-                          onClose={() => {
-                            setShowProfilePopup(!showProfilePopup)
-                          }}
-                          setShowProfilePopup={setShowProfilePopup}
-                        />
-                      )
-                    }
                   </div>)}
 
               <div className='sidebar-menu d-sm-none'>
@@ -403,7 +391,18 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
           </div>
         </aside>
       </div>
-
+      {
+            showProfilePopup && (
+              <MyProfileModal
+                user={user}
+                showModal={showProfilePopup}
+                onClose={() => {
+                  setShowProfilePopup(false)
+                }}
+                setShowProfilePopup={setShowProfilePopup}
+              />
+            )
+        }
       {/* <div className={`mobile-bottom-bar ${isAsideOpen ? 'open' : 'close'}`}>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center list-unstyled'>
           <li className='nav-item text-center' onClick={() => setIsAsideOpen(!isAsideOpen)}>

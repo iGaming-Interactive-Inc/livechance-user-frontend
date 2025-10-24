@@ -66,6 +66,11 @@
       justify-content: space-between;
       padding-top: 10px;
       padding-left: 9px;
+      .clue-chip-32x, .live-cash-32x{
+        height: 28px;
+        width: 28px;
+        scale: 2;
+      }
     }
 
     .section-title {

@@ -1,5 +1,4 @@
-import Icon from '../../Icon'
-import { ChipsIcon } from '../../../icons'
+import React from 'react'
 
 const XPDetails = () => {
   return (
@@ -13,13 +12,13 @@ const XPDetails = () => {
       </div>
       <div class='xp-right-section'>
         <div class='xp-stats-bluechips'>
-          <ChipsIcon />
+          <img src='/assets/images/common/bluechip-glow-icon.png' className='clue-chip-32x' alt='blue-chip' />
           <div class='stats-text'>
             <span class='stats-number'>270k</span> played
           </div>
         </div>
         <div class='xp-stats-livecash'>
-          <Icon name='live-cash' />
+          <img src='/assets/images/common/livecash.png' className='live-cash-32x' alt='live-cash' />
           <div class='stats-text'>
             <span class='stats-number'>27</span> played
           </div>
