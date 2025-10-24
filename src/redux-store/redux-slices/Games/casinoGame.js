@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { getAllCasinoGameFromProvider, getAllCasinoCategory, getAllCasinoPageGames } from '../../redux/thunk/Games/casinoGame'
-import { getCasinoProvidersList } from '../../redux/thunk/game'
+import { getAllCasinoGameFromProvider, getAllCasinoCategory, getAllCasinoPageGames, getCasinoProvidersList } from '../../redux/thunk/Games/casinoGame'
 
 const initialState = {
   casinoGameList: [],
