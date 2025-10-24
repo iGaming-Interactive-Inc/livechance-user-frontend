@@ -68,7 +68,7 @@ export const mergeLiveWinsArrayObjectsToOne = (data) => {
   // map to new unified format
   const mapped = combined.map((item, index) => ({
     id: index + 1,
-    img: '/assets/images/live-wins.png',
+    img: '/assets/images/casinoGameFallback.jpg',
     amount: Number(item.amount).toFixed(3),
     className: item.transactionType === 'win' ? 'win-amount-green' : '',
     gameId: item.gameId,

@@ -250,7 +250,6 @@ const Header = (props) => {
   //   return () => clearInterval(intervalId) // clean up the interval when the component unmounts
   // }, [])
 
-
   return (
     <>
       {/* NEW HEADER DESIGN START */}
@@ -424,7 +423,12 @@ const Header = (props) => {
       <Login showLoginPopUp={showLoginPopup} handleLogInPopClose={handleLogInPopClose} />
       <Register setShowPopup={setShowPopup} showsignUpPopup={showsignUpPopup} handlesignUpPopClose={handlesignUpPopClose} />
       <ForgetPassword />
-      <GamePopup className={walletPopup && 'popupHide'} id='walletModal'>
+      <GamePopup
+        className={walletPopup && 'popupHide'}
+        id='walletModal'
+        modalContentClass='wallet-popup'
+        handleCloseModal={() => setWalletPopup(false)}
+      >
         <WalletPopupContent setWalletPopup={setWalletPopup} />
       </GamePopup>
       {loading && <Loader />}
@@ -457,7 +461,7 @@ const Header = (props) => {
       {
         showFistBonusPopup && <FirstBonusPopup
           welcomeBonus={welcomeBonus}
-          onCancel={() => { setShowFistBonusPopup(false); }}
+          onCancel={() => { setShowFistBonusPopup(false) }}
                               />
       }
       {showRoundHistoryModel && <RoundHistoryModal />}

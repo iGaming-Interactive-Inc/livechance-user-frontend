@@ -1,11 +1,7 @@
-import {
-  app
-} from './appPixi.js'
+import { app } from './appPixi.js'
 import { promiseAssets } from './assetsLoad.js'
 import { setValuesToInitial } from './gameLogic.js'
-import {
-  settings
-} from './settings.js'
+import { settings } from './settings.js'
 import { ColorGradientFilter } from '@pixi/filter-color-gradient'
 
 let uiCreated = false
