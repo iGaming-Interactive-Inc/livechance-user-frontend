@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { getLocalWalletSetting, setLocalWalletSetting } from '../../../utils/common-services/localstorage.services'
-import { userLogout, verifyEmail } from '../../redux/thunk/Auth/Auth'
 import { fetchUserInformation, getActiveJoiningBonus, getActiveReferralBonus, getBonusTransactions, getLiveWins, getUserPlacedBets, getWithdrawRequest, updateProfilePic } from '../../redux/thunk/Users/User'
 
 const initialState = {
@@ -132,12 +131,12 @@ const {
         }
       })
 
-      .addCase(userLogout.fulfilled, (state, action) => {
-        return {
-          ...state,
-          loading: false
-        }
-      })
+    // .addCase(userLogout.fulfilled, (state, action) => {
+    //   return {
+    //     ...state,
+    //     loading: false
+    //   }
+    // })
 
       .addCase(getUserPlacedBets.fulfilled, (state, action) => {
         return {
@@ -174,19 +173,19 @@ const {
         }
       })
 
-      .addCase(verifyEmail.fulfilled, (state, action) => {
-        return {
-          ...state,
-          loading: false
-        }
-      })
-      .addCase(verifyEmail.rejected, (state, action) => {
-        return {
-          ...state,
-          emailVerificationError: action.payload,
-          loading: false
-        }
-      })
+      // .addCase(verifyEmail.fulfilled, (state, action) => {
+      //   return {
+      //     ...state,
+      //     loading: false
+      //   }
+      // })
+      // .addCase(verifyEmail.rejected, (state, action) => {
+      //   return {
+      //     ...state,
+      //     emailVerificationError: action.payload,
+      //     loading: false
+      //   }
+      // })
       .addCase(getActiveJoiningBonus.fulfilled, (state, action) => {
         return {
           ...state,
@@ -216,5 +215,5 @@ const {
 
 export default reducer
 export {
-  resetUserStates, setUserData, setLoader, setSelectedWallet, setRedirectToAfterLogin, setAfterResetPassword, setTransactions, setQrcodeUrl, showLoginOtpHandle, setRoundData, setWalletSetting, setTopBetTransactions
+  resetUserStates, setAfterResetPassword, setLoader, setQrcodeUrl, setRedirectToAfterLogin, setRoundData, setSelectedWallet, setTopBetTransactions, setTransactions, setUserData, setWalletSetting, showLoginOtpHandle
 }
