@@ -37,7 +37,7 @@ import {
 } from '../../redux-store/redux/thunk/gameSetting'
 import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
 import useCurrentGameAllBetsSocket from '../../socket-resources/hooks/useCurrentGameAllBetsSocket'
-import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
+import { getAuthToken, setCurrentSelectedCurrency, getFirstPurchaseBonusFlag, setFirstPurchaseBonusFlag, removeFirstPurchaseBonusFlag } from '../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../utils/constants'
 import WalletSetting from '../CurrencyDropdown/WalletSetting'
 import GamePopup from '../GamePopup'
@@ -52,6 +52,7 @@ import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
 import { isMobile } from 'react-device-detect'
 import FirstBonusPopup from '../BonusPopup/FirstBonusPopup'
+import FirstPurchaseBonusPopup from '../BonusPopup/FirstPurchaseBonusPopup'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
@@ -71,6 +72,7 @@ const Header = (props) => {
   const [statisticPopup, setStatisticPopup] = useState(false)
   const [bonusPopup, setBonusPopup] = useState(false)
   const [showFistBonusPopup, setShowFistBonusPopup] = useState(false)
+  const [showFirstPurchaseBonusPopup, setShowFirstPurchaseBonusPopup] = useState(false)
 
   const { addToast } = useToast()
   const history = useHistory()
@@ -146,6 +148,9 @@ const Header = (props) => {
   }
 
   useEffect(() => {
+    // Reset first purchase bonus display flag on fresh page load so modal can reappear after a refresh
+    removeFirstPurchaseBonusFlag()
+
     musicSoundRef.current = new Audio()
     musicSoundRef.current.src = '/assets/images/file_example_MP3_700KB.mp3'
     musicSoundRef.current.loop = true
@@ -193,6 +198,11 @@ const Header = (props) => {
       if (user.signInCount && user.signInCount === 1 && isFirstBonusDisplayed !== 'true') {
         setShowFistBonusPopup(true)
         sessionStorage.setItem('isFirstBonusDisplayed', 'true')
+      }
+      // Show First Purchase Bonus Popup after login when purchase package is not done
+      const isFirstPurchaseBonusDisplayed = getFirstPurchaseBonusFlag()
+      if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true') {
+        setShowFirstPurchaseBonusPopup(true)
       }
     }
   }, [user])
@@ -463,6 +473,24 @@ const Header = (props) => {
           welcomeBonus={welcomeBonus}
           onCancel={() => { setShowFistBonusPopup(false) }}
                               />
+      }
+      {
+        showFirstPurchaseBonusPopup && <FirstPurchaseBonusPopup
+          bonusData={{
+            oldPrice: 30.00,
+            newPrice: 20.00,
+            chips: 10,
+            cash: 3.00
+          }}
+          onCancel={() => {
+            setShowFirstPurchaseBonusPopup(false)
+            setFirstPurchaseBonusFlag()
+          }}
+          onAccept={() => {
+            setShowFirstPurchaseBonusPopup(false)
+            setFirstPurchaseBonusFlag()
+          }}
+                                       />
       }
       {showRoundHistoryModel && <RoundHistoryModal />}
       {showDiceSelectBetHistory && <SelectedMyBetHistory />}

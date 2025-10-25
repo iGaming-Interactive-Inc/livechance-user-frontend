@@ -32,6 +32,18 @@ export const removeWelcomBonusFlag = () => {
   sessionStorage.removeItem('isFirstBonusDisplayed')
 }
 
+export const getFirstPurchaseBonusFlag = () => {
+  return sessionStorage.getItem('isFirstPurchaseBonusDisplayed')
+}
+
+export const setFirstPurchaseBonusFlag = () => {
+  sessionStorage.setItem('isFirstPurchaseBonusDisplayed', 'true')
+}
+
+export const removeFirstPurchaseBonusFlag = () => {
+  sessionStorage.removeItem('isFirstPurchaseBonusDisplayed')
+}
+
 export const removeAuthToken = () => {
   sessionStorage.removeItem(TOKEN)
 }
@@ -78,4 +90,5 @@ export const signOut = () => {
   removeZegoCloudToken()
   removeStreamingDetails()
   removeWelcomBonusFlag()
+  removeFirstPurchaseBonusFlag()
 }
