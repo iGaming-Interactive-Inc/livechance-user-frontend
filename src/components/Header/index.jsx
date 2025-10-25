@@ -53,6 +53,7 @@ import Statistics from '../Statistics'
 import { isMobile } from 'react-device-detect'
 import FirstBonusPopup from '../BonusPopup/FirstBonusPopup'
 import FirstPurchaseBonusPopup from '../BonusPopup/FirstPurchaseBonusPopup'
+import { loadSweepPackages } from '../../redux-store/redux/thunk/purchase/purchase'
 
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
@@ -122,6 +123,7 @@ const Header = (props) => {
       try {
         dispatch(fetchUserInformation())
         dispatch(getAllFavoriteGames({ data: { offset: 0, limit: 20 } }))
+        dispatch(loadSweepPackages({ page: 1, limit: 10 }))
       } catch (e) {
         addToast({ message: e.message, appearance: 'error' })
       }

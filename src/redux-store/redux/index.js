@@ -18,6 +18,7 @@ import announcement from '../redux-slices/announcement.slice'
 import chat from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/slices/chat.slice'
 import atomicRouletteGame from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/slices/atomicRouletteGame.slice'
 import breezeCash from '../redux-slices/BreezeCash/breezeCash.slice'
+import purchase from '../redux-slices/purchase.slice'
 
 const rootReducer = combineReducers({
   authSlice,
@@ -38,7 +39,8 @@ const rootReducer = combineReducers({
   chat,
   bonus,
   announcement,
-  breezeCash
+  breezeCash,
+  purchase
 })
 
 export default rootReducer

@@ -6,44 +6,15 @@ import { useDispatch, useSelector } from 'react-redux'
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 import { loadBreezeCashPurchasePage } from '../../redux-store/redux/thunk/BreezeCash/BreezeCash'
 import PurchasePagePopup from './PurchasePagePopup'
+import { formatPrice, showChipsInFormat } from '../../utils/helper'
 
-const coinData = [
-  {
-    amount: '10K',
-    price: '$10',
-    free: 'Free 10.10'
-  },
-  {
-    amount: '20K',
-    price: '$20',
-    free: 'Free 20.20'
-  },
-  {
-    amount: '30K',
-    price: '$30',
-    free: 'Free 30.30'
-  },
-  {
-    amount: '40K',
-    price: '$10',
-    free: 'Free 10.10'
-  },
-  {
-    amount: '50K',
-    price: '$20',
-    free: 'Free 20.20'
-  },
-  {
-    amount: '60K',
-    price: '$30',
-    free: 'Free 30.30'
-  }
-]
+// coinData replaced by API-driven packages
 const WalletPopupContent = ({ setWalletPopup }) => {
   const dispatch = useDispatch()
   const [paymentPage, setPaymentPage] = useState(false)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const { user } = useSelector((state) => state.user)
+  const { list: packages = [] } = useSelector(state => state.purchase)
   const [selectedCurrency, setSelectedCurrency] = useState(null)
 
   useEffect(() => {
@@ -89,7 +60,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
             Purchase BlueChips
           </p>
         </div>
-        <div className='d-flex justify-content-between wallet-bundle-section flex-column flex-lg-row'>
+        <div className='d-flex justify-content-between align-items-end wallet-bundle-section flex-column flex-lg-row'>
           <p>
             Select the amount you would like to purchase and <br /> proceed to check out. 100% secure.
           </p>
@@ -112,57 +83,63 @@ const WalletPopupContent = ({ setWalletPopup }) => {
         </div>
 
         <div className='coin-group-parent mt-3'>
-          {coinData.map((item, index) => (
-            <div className='coin-group position-relative' key={index}>
-              <div className='coin-wrapper'>
-                <div className='large-coin position-relative'>
-                  <ChipsIcon />
-                  <p className='amount position-absolute'>{item.amount}</p>
-                </div>
-              </div>
+          {Array.isArray(packages) && packages.length > 0
+            ? (
+                packages.map((pkg, index) => (
+                  <div className='coin-group position-relative' key={pkg.id || index}>
+                    <div className='coin-wrapper'>
+                      <div className='large-coin position-relative'>
+                        <ChipsIcon />
+                        <p className='amount position-absolute'>{showChipsInFormat(pkg.goldCoin)}</p>
+                      </div>
+                    </div>
 
-              <div className='group-bottom'>
-                <h4>{item.price}</h4>
-                <p>
-                  {item.free}
-                  <NoteIcon />
-                </p>
-              </div>
+                    <div className='group-bottom'>
+                      <h4>${formatPrice(pkg.amountInUsd, false, 2)}</h4>
+                      <p>
+                        Free {pkg.sweepCoin}
+                        <NoteIcon />
+                      </p>
+                    </div>
 
-              <div className='position-absolute top-0 end-0'>
-                <button className='pulse-icon'>
-                  <PlusIcon />
-                </button>
-              </div>
-              <div className='p-4 gap-3 position-absolute inset-0 group-overlay h-100 w-100 d-flex justify-content-center align-items-center flex-column'>
-                <div className='d-flex gap-4'>
-                  <span className='d-flex gap-2 align-items-center'>
-                    10K
-                    <ChipsIcon />
-                  </span>
-                  <span className='d-flex gap-2 align-items-center'>
-                    10
-                    <NoteIcon />
-                  </span>
-                </div>
+                    <div className='position-absolute top-0 end-0'>
+                      <button className='pulse-icon'>
+                        <PlusIcon />
+                      </button>
+                    </div>
+                    <div className='p-4 gap-3 position-absolute inset-0 group-overlay h-100 w-100 d-flex justify-content-center align-items-center flex-column'>
+                      <div className='d-flex gap-4'>
+                        <span className='d-flex gap-2 align-items-center'>
+                          {showChipsInFormat(pkg.goldCoin)}
+                          <ChipsIcon />
+                        </span>
+                        <span className='d-flex gap-2 align-items-center'>
+                          {pkg.sweepCoin}
+                          <NoteIcon />
+                        </span>
+                      </div>
 
-                <div className='d-flex flex-column'>
-                  <span>
-                    Price:
-                  </span>
-                  <h5 className='m-0'>
-                    $10
-                  </h5>
-                </div>
+                      <div className='d-flex flex-column'>
+                        <span>
+                          Price:
+                        </span>
+                        <h5 className='m-0'>
+                          ${formatPrice(pkg.amountInUsd, false, 2)}
+                        </h5>
+                      </div>
 
-                <div className='buy-button w-100'>
-                  <button className='common-btn w-100' onClick={() => handlePurchasePage()}>
-                    Buy
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
+                      <div className='buy-button w-100'>
+                        <button className='common-btn w-100' onClick={() => handlePurchasePage(pkg)}>
+                          Buy
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )
+            : (
+              <p className='text-center w-100 no-package-available'>No packages available.</p>
+              )}
         </div>
       </div>
     </>
