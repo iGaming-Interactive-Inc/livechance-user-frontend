@@ -1,11 +1,25 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { createBreezeCashService } from '../../../../network/services/breezeCash.service'
+import { breezeCashDepositCallBackService, createBreezeCashService } from '../../../../network/services/breezeCash.service'
 
 export const loadBreezeCashPurchasePage = createAsyncThunk(
   'breeze/purchase-page',
-  async ({ payload, addToast, showLoginOtpHandle }, thunkApi) => {
+  async ({ payload, addToast }, thunkApi) => {
     try {
       const res = await createBreezeCashService(payload)
+      return res
+    } catch (error) {
+      addToast({ message: error[0].description, appearance: 'error' })
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const breezeCashDepositCallBack = createAsyncThunk(
+  'breeze/deposit-callback',
+  async ({ payload, addToast }, thunkApi) => {
+    console.log('✌️payload --->', payload)
+    try {
+      const res = await breezeCashDepositCallBackService(payload)
       return res
     } catch (error) {
       addToast({ message: error[0].description, appearance: 'error' })
