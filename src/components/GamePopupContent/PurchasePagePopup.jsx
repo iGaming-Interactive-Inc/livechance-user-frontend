@@ -21,7 +21,7 @@ const PurchasePagePopup = ({ setPaymentPage }) => {
           pageId: breezeCashDetails?.data?.data?.id,
           status: status,
           amount: breezeCashDetails?.data?.data?.amount,
-          ...(status === 'PAID' ? {type: 'PAYMENT_SUCCEEDED'} : {})
+          ...(status === 'PAID' ? { type: 'PAYMENT_SUCCEEDED' } : {})
         }
         dispatch(breezeCashDepositCallBack({ payload }))
         // if (status === 'PAID') {

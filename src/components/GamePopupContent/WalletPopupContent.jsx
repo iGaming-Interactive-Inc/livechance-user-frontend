@@ -34,7 +34,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
     setPaymentPage(true)
     const payload = {
       currencyCode: 'USD',
-      amount: 100, //+pkg?.amountInUsd,
+      amount: 100, // +pkg?.amountInUsd,
       packageId: +pkg.id
     }
     dispatch(loadBreezeCashPurchasePage({ payload }))
