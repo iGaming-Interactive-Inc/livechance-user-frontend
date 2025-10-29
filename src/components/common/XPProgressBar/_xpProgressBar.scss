@@ -1,7 +1,7 @@
 
 .progress-container {
   position: relative;
-  width: 274px; /* BAR_TOTAL_WIDTH */
+  width: 100%; /* BAR_TOTAL_WIDTH */
   height: 14px;
   /* Added margin to separate the bar from the text below it for better layout */
   margin-bottom: 34px;
@@ -11,6 +11,12 @@
     align-items: center;
     flex-direction: row;
     background: transparent;
+    justify-content: flex-start;
+    gap: 12px;
+
+    @media (max-width: 576px) {
+      flex-grow: 1;
+    }
   }
 
   @media (max-width: 576px) {
@@ -33,6 +39,7 @@
 
     @media (max-width: 576px) {
       width: 175px;
+      overflow: hidden;
     }
   }
 
@@ -71,6 +78,10 @@
     color: #a3c4f3;
     /* Sets it in front of the bar elements */
     z-index: 3;
+
+    @media (max-width: 576px) {
+      display: none;
+    }
   }
 }
 

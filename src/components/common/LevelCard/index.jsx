@@ -1,22 +1,29 @@
 import React from 'react'
-import Icon from '../../Icon'
 import './_levelCard.scss'
+import LevelIcon from '../LevelIcon'
+import { LEVELS } from '../../../utils/constants'
 
-const LevelCard = () => {
+const LevelCard = ({ level = 1, nextLevel }) => {
+  const levelDetails = LEVELS.find(l => l.level === level)
   return (
     <div className='bg-[#0d111c] level-up-card-wrapper'>
+      {nextLevel && (
+        <div className='level-card-next-level'>Next Level</div>
+      )}
       {/* Main Level Card Container */}
       <div className='level-card-container'>
         <div className='level-card-level-icon'>
-          <Icon name='level-two' />
+          <LevelIcon level={level <= 6 ? level : 6} />
         </div>
         <div className='level-icon-wrapper' />
 
         {/* Level Heading Text */}
-        <div className='level-heading'>Level 4</div>
+        <div className='level-heading'>Level {level}</div>
 
         {/* XP Target Text */}
-        <div className='xp-target-text'>100,000 XP</div>
+        <div className='xp-target-text'>
+          {new Intl.NumberFormat('en-US', { useGrouping: true }).format(levelDetails.xp)} XP
+        </div>
 
         {/* Level Up Rewards Title */}
         <div className='rewards-title'>Level Up Rewards</div>
@@ -26,23 +33,29 @@ const LevelCard = () => {
           <div className='reward-item'>
             <div className='reward-text'>Rakeback Rewards</div>
             <div className='reward-icon-wrapper'>
-              <Icon name='lock' />
+              {levelDetails.rakeBack}%
             </div>
           </div>
 
-          <div className='reward-item'>
-            <div className='reward-text'>Monthly Rewards</div>
-            <div className='reward-icon-wrapper'>
-              <Icon name='lock' />
+          {levelDetails?.rewards?.map((reward) => (
+            <div className='reward-item' key={`${levelDetails.level}-${reward.toLowerCase()}`}>
+              <div className='reward-text'>{reward}</div>
+              <div className='reward-icon-wrapper'>
+                <svg
+                  width='12'
+                  height='14'
+                  viewBox='0 0 12 14'
+                  fill='none'
+                  xmlns='http://www.w3.org/2000/svg'
+                >
+                  <path
+                    d='M11 4.5H9V3C9 2.20435 8.68393 1.44129 8.12132 0.87868C7.55871 0.31607 6.79565 0 6 0C5.20435 0 4.44129 0.31607 3.87868 0.87868C3.31607 1.44129 3 2.20435 3 3V4.5H1C0.734784 4.5 0.48043 4.60536 0.292893 4.79289C0.105357 4.98043 0 5.23478 0 5.5V12.5C0 12.7652 0.105357 13.0196 0.292893 13.2071C0.48043 13.3946 0.734784 13.5 1 13.5H11C11.2652 13.5 11.5196 13.3946 11.7071 13.2071C11.8946 13.0196 12 12.7652 12 12.5V5.5C12 5.23478 11.8946 4.98043 11.7071 4.79289C11.5196 4.60536 11.2652 4.5 11 4.5ZM4 3C4 2.46957 4.21071 1.96086 4.58579 1.58579C4.96086 1.21071 5.46957 1 6 1C6.53043 1 7.03914 1.21071 7.41421 1.58579C7.78929 1.96086 8 2.46957 8 3V4.5H4V3ZM11 12.5H1V5.5H11V12.5ZM6.75 9C6.75 9.14834 6.70601 9.29334 6.6236 9.41668C6.54119 9.54001 6.42406 9.63614 6.28701 9.69291C6.14997 9.74967 5.99917 9.76453 5.85368 9.73559C5.7082 9.70665 5.57456 9.63522 5.46967 9.53033C5.36478 9.42544 5.29335 9.2918 5.26441 9.14632C5.23547 9.00083 5.25032 8.85003 5.30709 8.71299C5.36386 8.57594 5.45999 8.45881 5.58332 8.3764C5.70666 8.29399 5.85166 8.25 6 8.25C6.19891 8.25 6.38968 8.32902 6.53033 8.46967C6.67098 8.61032 6.75 8.80109 6.75 9Z'
+                    fill='#C0CEFF'
+                  />
+                </svg>
+              </div>
             </div>
-          </div>
-
-          <div className='reward-item'>
-            <div className='reward-text'>VIP Host</div>
-            <div className='reward-icon-wrapper'>
-              <Icon name='lock' />
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

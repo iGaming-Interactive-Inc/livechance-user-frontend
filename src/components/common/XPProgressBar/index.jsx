@@ -1,6 +1,7 @@
 import React from 'react'
 import './_xpProgressBar.scss'
 import { isMobile } from 'react-device-detect'
+import { InfoTooltipIcon } from '../../../icons'
 
 const XPProgressBar = ({ currentXP, maxXP }) => {
   // Calculate percentage, ensuring it doesn't exceed 100%
@@ -27,6 +28,7 @@ const XPProgressBar = ({ currentXP, maxXP }) => {
         </div>
         {/* Display the percentage */}
         <div className='progress-percent'>{Math.round(percentage)}%</div>
+        <InfoTooltipIcon />
       </div>
 
       {/* Display the XP count */}

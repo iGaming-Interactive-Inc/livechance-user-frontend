@@ -1,11 +1,32 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import './_myProfileModal.scss'
 
 import ProfileModal from './ProfileModal'
 import CommonPopup from '../CommonPopup'
+import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
 
 const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) => {
+  const dispatch = useDispatch()
+  const storeUser = useSelector(state => state.user?.user)
+  const [isLoading, setIsLoading] = useState(false)
+
+  // When the modal opens (component mounts), refetch user details for fresh data
+  useEffect(() => {
+    if (!showModal) return
+    let isMounted = true
+    setIsLoading(true)
+    dispatch(fetchUserInformation())
+      .finally(() => {
+        if (isMounted) setIsLoading(false)
+      })
+    return () => { isMounted = false }
+  }, [showModal, dispatch])
+
   if (!showModal) return null
+
+  const resolvedUser = storeUser || user || {}
+
   return (
     <CommonPopup
       modalCloseHandler={onClose}
@@ -14,7 +35,14 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
       modalDialogClass='my-profile-dialog'
       modalContentClass='my-profile-content'
     >
-      <ProfileModal user={user} setShowProfilePopup={setShowProfilePopup} />
+      {isLoading && (
+        <div className='modal-loader-overlay' data-testid='my-profile-loader'>
+          <div className='spinner-border text-light' role='status'>
+            <span className='sr-only'>Loading...</span>
+          </div>
+        </div>
+      )}
+      <ProfileModal user={resolvedUser} setShowProfilePopup={setShowProfilePopup} />
     </CommonPopup>
   )
 }

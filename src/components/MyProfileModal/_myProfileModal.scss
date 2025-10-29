@@ -13,6 +13,8 @@
     }
 
     .my-profile-content {
+      position: relative; // allow loader overlay to position absolutely
+
       .esc-btn {
         display: none;
       }
@@ -20,11 +22,22 @@
       .button-close {
         position: absolute;
         right: 5px;
-        z-index: 100;
+        z-index: 300; // above overlay
+        background: none;
       }
 
       .my-profile-body {
         padding-top: 30px;
+      }
+
+      .modal-loader-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
     }
   }

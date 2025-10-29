@@ -479,3 +479,66 @@ export const gameDefaultDetails = [
   }
 
 ]
+
+export const LEVELS = [
+  {
+    level: 1,
+    xp: 0,
+    rakeBack: 0,
+    rewards: ['Starting Level']
+  },
+  {
+    level: 2,
+    xp: 1000,
+    rakeBack: 0,
+    rewards: ['Level-up Reward']
+  },
+  {
+    level: 3,
+    xp: 10000,
+    rakeBack: 0,
+    rewards: ['Level-up Reward']
+  },
+  {
+    level: 4,
+    xp: 100000,
+    rakeBack: 3,
+    rewards: ['Monthly Reward']
+  },
+  {
+    level: 5,
+    xp: 1000000,
+    rakeBack: 4,
+    rewards: ['Monthly Reward']
+  },
+  {
+    level: 6,
+    xp: 4500000,
+    rakeBack: 5,
+    rewards: ['Monthly Reward', 'Weekly Reward', 'VIP Host']
+  },
+  {
+    level: 7,
+    xp: 12000000,
+    rakeBack: 5,
+    rewards: ['Monthly Reward', 'Weekly Reward', 'VIP Host']
+  },
+  {
+    level: 8,
+    xp: 23000000,
+    rakeBack: 5,
+    rewards: ['Monthly Reward', 'Weekly Reward', 'VIP Host']
+  },
+  {
+    level: 9,
+    xp: 58000000,
+    rakeBack: 5,
+    rewards: ['Monthly Reward', 'Weekly Reward', 'VIP Host']
+  },
+  {
+    level: 10,
+    xp: 170000000,
+    rakeBack: 5,
+    rewards: ['Monthly Reward', 'Weekly Reward', 'VIP Host']
+  }
+]

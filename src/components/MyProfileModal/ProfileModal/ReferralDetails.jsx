@@ -2,6 +2,8 @@ import IconCopyToClipBoard from './IconCopyToClipBoard'
 import { copyToClipboard } from '../../../utils/helper'
 import { useTranslation } from 'react-i18next'
 import { useToast } from '../../CustomAddToast'
+import { InfoTooltipIcon } from '../../../icons'
+import React from 'react'
 
 const ReferralDetails = ({ user }) => {
   const { t } = useTranslation('profile')
@@ -19,7 +21,10 @@ const ReferralDetails = ({ user }) => {
 
   return (
     <div className='referral-section'>
-      <div className='section-title'>{t('referral.title')}</div>
+      <div className='section-title'>
+        {t('referral.title')}
+        <InfoTooltipIcon />
+      </div>
       <div className='referral-link-container' onClick={handleOnReferralLinkCopy}>
         <div className='referral-link-text'>
           <span className='ref-code'>{referralLink}</span>

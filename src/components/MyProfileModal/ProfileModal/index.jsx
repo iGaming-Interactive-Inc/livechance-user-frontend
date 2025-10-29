@@ -29,7 +29,7 @@ const ProfileModal = ({ user, setShowProfilePopup }) => {
       <XPDetails />
       <ReferralDetails user={user} />
       <RedeemBalanceSection user={user} />
-      <LevelUpRewards />
+      <LevelUpRewards user={user} />
       <div className='logout-section'>
         <button className='logout-button' onClick={handleLogout}>
           {t('profileSideNavigator.LogOut')}

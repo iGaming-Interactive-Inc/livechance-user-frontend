@@ -1,17 +1,21 @@
 import Icon from '../../Icon'
-import { isMobile } from 'react-device-detect'
-import { formatWalletAmount, getAmountByCurrencyCode } from '../../../utils/common-functions'
-import { CURRENCY_CODE } from '../../../utils/constants'
+import { InfoTooltipIcon } from '../../../icons'
+import React from 'react'
 
 const RedeemBalanceSection = ({ user }) => {
+  const redeemableBalance = user?.wallets?.find(w => w.currencyId === '1')?.scCoin?.wsc || 0
+
   return (
     <div className='redeem-balance-section'>
-      <div className='section-title'>Redeemable Balance</div>
+      <div className='section-title'>
+        <label>Redeemable Balance</label>
+        <InfoTooltipIcon />
+      </div>
       <div className='redeemer-details-bottom-section'>
         <div className='d-flex align-items-center gap-3'>
           <Icon name='live-cash' />
           <div className='balance-value'>
-            {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.USD).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.USD).toFixed(2)) : 0.00}
+            {redeemableBalance.toFixed(2)}
           </div>
         </div>
         <button className='redeem-button'>REDEEM</button>

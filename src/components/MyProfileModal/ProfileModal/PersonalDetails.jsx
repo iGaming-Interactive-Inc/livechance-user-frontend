@@ -1,13 +1,14 @@
-import IconLevel2 from './IconLevelTwo.jsx'
 import XPProgressBar from '../../common/XPProgressBar'
+import LevelIcon from '../../common/LevelIcon'
 
 const PersonalDetails = ({ user }) => {
+  const { currentXp, level, nextLevelXp } = user
   return (
     <div className='personal-details'>
-      <IconLevel2 />
-      <div>
+      <LevelIcon level={Number(level)} />
+      <div className='flex-1'>
         <div className='username'>{user?.userName || ''}</div>
-        <XPProgressBar currentXP={8100} maxXP={10000} />
+        <XPProgressBar currentXP={currentXp} maxXP={nextLevelXp} />
       </div>
     </div>
   )

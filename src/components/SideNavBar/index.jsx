@@ -30,12 +30,13 @@ import { CasinoGameTypeList } from './constant'
 import './sideNavBar.scss'
 import MyProfileModal from '../MyProfileModal'
 import { isMobile } from 'react-device-detect'
+import LevelIcon from '../common/LevelIcon'
 
 const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideMenuOpen }) => {
   const { t } = useTranslation('home')
   const dispatch = useDispatch()
   const isLoggedIn = getAuthToken()
-  const { user } = useSelector(state => state.user)
+  const { user = {} } = useSelector(state => state.user)
   const { showNotification } = useSelector(state => state.settings)
 
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
@@ -47,6 +48,13 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
   const setWindowDimensions = () => {
     setWindowWidth(window.innerWidth)
     setWindowHeight(window.innerHeight)
+  }
+
+  const currentXp = user?.currentXp
+  const nextLevelXp = user?.nextLevelXp
+  let percentage = 0
+  if (currentXp && nextLevelXp > 0) {
+    percentage = (Number(currentXp) / Number(nextLevelXp)) * 100
   }
 
   const closeMobileMenu = () => {
@@ -152,10 +160,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                 (
                   <div className='level-section d-flex cursor-pointer' onClick={() => setShowProfilePopup(true)}>
                     <div className='level-img d-flex justify-content-center align-items-center position-relative'>
-                      <img src='/assets/images/level.png' alt='level img' />
-                      <span className='position-absolute inset-0 d-flex justify-content-center align-items-center'>
-                        {user?.level ? user?.level : '1'}
-                      </span>
+                      <LevelIcon level={user?.level} />
                     </div>
                     <div className='user-info'>
                       <div className='d-flex justify-content-between'>
@@ -163,7 +168,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                         <span>{user?.level ? `Level ${user?.level}` : 'Level 1'}</span>
                       </div>
                       <div className='progress'>
-                        <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: '25%' }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
+                        <div className='progress-bar' role='progressbar' aria-label='Success example' style={{ width: `${percentage}%` }} aria-valuenow='25' aria-valuemin='0' aria-valuemax='100' />
                       </div>
                     </div>
                   </div>)}

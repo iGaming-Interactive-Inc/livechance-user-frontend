@@ -63,6 +63,7 @@ import { ReactComponent as ImageIcon } from './image.svg'
 import { ReactComponent as InfiniteRatingIcon } from './infiniteRating.svg'
 import { ReactComponent as ToastInfoIcon } from './info-icn.svg'
 import { ReactComponent as InfoIcon } from './info.svg'
+import { ReactComponent as InfoTooltipIcon } from './info-tooltip.svg'
 import { ReactComponent as KeyboardIcon } from './keyboard.svg'
 import { ReactComponent as KycMenuIcon } from './kyc_icon.svg'
 import { ReactComponent as LanguageIcon } from './Language.svg'
@@ -214,6 +215,7 @@ export {
   InfoIcon,
   InfoIcon1,
   InfoIcon2,
+  InfoTooltipIcon,
   KeyboardIcon,
   KycMenuIcon,
   LanguageIcon,
