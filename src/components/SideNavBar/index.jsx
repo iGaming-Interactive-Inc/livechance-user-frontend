@@ -38,7 +38,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
   const dispatch = useDispatch()
   const isLoggedIn = getAuthToken()
   const { user = {} } = useSelector(state => state.user)
-  const { showNotification } = useSelector(state => state.settings)
+  const { showNotification, showSideBetList } = useSelector(state => state.settings)
 
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
   const [windowHeight, setWindowHeight] = useState(window.innerHeight)
@@ -338,7 +338,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   title='Bet History'
                   onClick={(e) => {
                     e.preventDefault()
-                    dispatch(setShowSideBetList(showSideBetList => !showSideBetList))
+                    dispatch(setShowSideBetList(!showSideBetList))
                     dispatch(setShowSearchPopup(false))
                     dispatch(setShowNotification(false))
                   }}
