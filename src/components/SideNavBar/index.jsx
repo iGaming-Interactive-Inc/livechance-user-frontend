@@ -325,19 +325,24 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
               <div className='sub-list'>
                 {/* Static items as requested */}
                 {/* History */}
-                <NavLink
-                  to={ROUTE_PATHS.PROFILE?.BET_HISTORY || '#'}
+                <a
+                  href='#'
                   className='list-item'
                   data-placement='top'
                   data-toggle='tooltip'
-                  title='History'
-                  onClick={closeMobileMenu}
+                  title='Bet History'
+                  onClick={(e) => {
+                    e.preventDefault()
+                    dispatch(setShowSideBetList(showSideBetList => !showSideBetList))
+                    dispatch(setShowSearchPopup(false))
+                    dispatch(setShowNotification(false))
+                  }}
                 >
                   <span className='icon'>
                     <RecentIcon />
                   </span>
                   <span className='text'>History</span>
-                </NavLink>
+                </a>
 
                 {/* Transactions */}
                 <NavLink
