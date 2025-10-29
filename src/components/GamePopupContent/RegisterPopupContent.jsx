@@ -200,30 +200,34 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
                 message={errors.password.message}
               />
             )}
-            <div className=' position-absolute pwd-info'>
-              <ul className='p-0 m-0 list-unstyled'>
-                <li className='d-flex gap-2 align-items-center'>
-                  {/* <img src='/assets/images/pwd-uncheck.svg' alt='pwd-uncheck' /> */}
-                  <img src={getIcon(validation.minLength)} alt='pwd-uncheck' />
-                  Minimum length (8)
-                </li>
-                <li className='d-flex gap-2 align-items-center'>
-                  {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
-                  <img src={getIcon(validation.hasNumber)} alt='pwd-check' />
-                  1 number
-                </li>
-                <li className='d-flex gap-2 align-items-center'>
-                  {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
-                  <img src={getIcon(validation.hasSpecialChar)} alt='pwd-check' />
-                  1 special character
-                </li>
-                <li className='d-flex gap-2 align-items-center'>
-                  {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
-                  <img src={getIcon(validation.hasUppercase)} alt='pwd-check' />
-                  1 UPPERCASE character
-                </li>
-              </ul>
-            </div>
+            {
+            errors.password && (
+              <div className=' position-absolute pwd-info'>
+                <ul className='p-0 m-0 list-unstyled'>
+                  <li className='d-flex gap-2 align-items-center'>
+                    {/* <img src='/assets/images/pwd-uncheck.svg' alt='pwd-uncheck' /> */}
+                    <img src={getIcon(validation.minLength)} alt='pwd-uncheck' />
+                    Minimum length (8)
+                  </li>
+                  <li className='d-flex gap-2 align-items-center'>
+                    {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
+                    <img src={getIcon(validation.hasNumber)} alt='pwd-check' />
+                    1 number
+                  </li>
+                  <li className='d-flex gap-2 align-items-center'>
+                    {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
+                    <img src={getIcon(validation.hasSpecialChar)} alt='pwd-check' />
+                    1 special character
+                  </li>
+                  <li className='d-flex gap-2 align-items-center'>
+                    {/* <img src='/assets/images/pwd-check.svg' alt='pwd-check' /> */}
+                    <img src={getIcon(validation.hasUppercase)} alt='pwd-check' />
+                    1 UPPERCASE character
+                  </li>
+                </ul>
+              </div>
+            )
+            }
           </div>
         </div>
 
