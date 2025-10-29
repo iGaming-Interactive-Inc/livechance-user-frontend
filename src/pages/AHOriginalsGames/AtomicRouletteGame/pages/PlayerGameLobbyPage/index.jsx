@@ -20,6 +20,7 @@ import {
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, DEFAULT_MAX_SPINS_OPTIONS } from '../../utils/constants'
 import PlayerGuide from '../../common-components/PlayerGuide'
 import {
+  setIsThisFirstStream,
   // setDefaultBetDetailsForPlayers,
   setMp4Setting,
   setNumberOfFreeSpins
@@ -109,6 +110,7 @@ const PlayerGameLobbyPage = () => {
   useEffect(() => {
     dispatch(getAtomicRouletteDefaultGameDetailsForPlayer())
     setNumberOfFreeSpins(0)
+    setIsThisFirstStream(true)
   }, [])
 
   // useEffect(() => {

@@ -10,7 +10,7 @@ import { useToast } from '../../../../../../components/CustomAddToast'
 import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteGame.slice'
 import { hostStopPublishStream } from '../../../redux/thunk/atomicRouletteGame'
 import { getHostStreamId } from '../../../utils/common-functions'
-import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
+import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 
 const useLiveStreamingHook = () => {
   const { addToast } = useToast()
@@ -155,6 +155,8 @@ const useLiveStreamingHook = () => {
     if (streamData?.saveSetupForNextTime) {
       removeDefaultBetDetailsForStreamer()
     }
+    setIsThisFirstStream(true)
+    setNumberOfFreeSpins(0)
     return stopPublishingStream
   }
 

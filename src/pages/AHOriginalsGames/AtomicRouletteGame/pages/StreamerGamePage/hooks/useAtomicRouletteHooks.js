@@ -17,6 +17,7 @@ import { setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurr
 import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { getLiveStreamingId } from '../../../utils/common-functions'
+import { getNumberOfFreeSpins, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 // import { getDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
 const useAtomicRouletteHooks = () => {
@@ -436,12 +437,26 @@ const useAtomicRouletteHooks = () => {
         }
       }
     }
+
+    if (getNumberOfFreeSpins() > 0) {
+      setIsThisFirstStream(false)
+    }
   }, [atomicRouletteRoundWaitingTimerData])
 
+  // useEffect(() => {
+  //   if (atomicRouletteRoundStartedData) {
+  //     dispatch(setBetLockFalse())
+  //     setAtomicRouletteRoundStoppedData(null)
+  //   }
+  // }, [atomicRouletteRoundStartedData])
   useEffect(() => {
     if (atomicRouletteRoundStartedData) {
-      dispatch(setBetLockFalse())
+      if (getNumberOfFreeSpins() > 0) {
+        setIsThisFirstStream(false)
+      }
       setAtomicRouletteRoundStoppedData(null)
+      const numberOfFreeSpins = getNumberOfFreeSpins()
+      setNumberOfFreeSpins(numberOfFreeSpins + 1)
     }
   }, [atomicRouletteRoundStartedData])
 

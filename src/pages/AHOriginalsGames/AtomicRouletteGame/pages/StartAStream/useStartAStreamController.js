@@ -7,7 +7,7 @@ import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 import { useToast } from '../../../../../components/CustomAddToast'
 import { addStreamPoster, fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } from '../../utils/constants'
-import { setDefaultBetDetailsForStreamer } from '../../utils/sessionStorage'
+import { setDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../utils/sessionStorage'
 import { useUtcTime } from '../../game-helper/useUtcTime'
 
 const useStartAStreamController = () => {
@@ -266,6 +266,7 @@ const useStartAStreamController = () => {
           micOn: micOn
         }
       }
+
       history.push(location)
     }
   }
@@ -295,6 +296,9 @@ const useStartAStreamController = () => {
     createZegoExpressEngineOption()
     dispatch(fetchZegoCloudToken())
     dispatch(getAtomicRouletteLastRoundsDetails())
+
+    setIsThisFirstStream(true)
+    setNumberOfFreeSpins(0)
   }, [])
 
   useEffect(() => {

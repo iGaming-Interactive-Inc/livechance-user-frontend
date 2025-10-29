@@ -155,3 +155,4 @@ export const MP4_STREAM_STARTED_AT = 'ATOMIC_ROULETTE_STREAM_STARTED_AT'
 
 export const freeSpinsConstant = 'ATOMIC_ROULETTE_FREE_SPINS'
 export const freeSpinsCount = 4
+export const isThisFirstSpin = 'IS_THIS_FIRST_SPIN'

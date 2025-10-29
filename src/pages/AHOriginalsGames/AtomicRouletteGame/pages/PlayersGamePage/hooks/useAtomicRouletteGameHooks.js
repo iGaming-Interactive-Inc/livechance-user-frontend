@@ -20,6 +20,7 @@ import { MAX_AUTO_BET_LIMIT_WITHOUT_INPUT } from '../../../utils/constants'
 import {
   getMp4Setting,
   getNumberOfFreeSpins,
+  setIsThisFirstStream,
   setNumberOfFreeSpins
   // getDefaultBetDetailsForPlayers,  setDefaultBetDetailsForPlayers
 } from '../../../utils/sessionStorage'
@@ -787,12 +788,15 @@ const useAtomicRouletteGameHooks = () => {
         }
       }
     }
+
+    if (getNumberOfFreeSpins() > 0) {
+      setIsThisFirstStream(false)
+    }
   }, [atomicRouletteRoundWaitingTimerData])
 
   useEffect(() => {
     if (atomicRouletteRoundStartedData) {
       if (getNumberOfFreeSpins() > 0) {
-        console.log('✌️getNumberOfFreeSpins() --->', getNumberOfFreeSpins())
         dispatch(setBetLockFalse())
       }
       setAtomicRouletteRoundStoppedData(null)
@@ -1046,7 +1050,8 @@ const useAtomicRouletteGameHooks = () => {
     filteredData,
     // shouldShowWheel,
     kickedOut,
-    handleKickedToGamesLobbyPage
+    handleKickedToGamesLobbyPage,
+    setMuted
   }
 }
 
