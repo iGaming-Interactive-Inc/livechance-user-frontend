@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useToast } from '../../CustomAddToast'
 import { InfoTooltipIcon } from '../../../icons'
 import React from 'react'
+import Tooltip from 'rc-tooltip'
 
 const ReferralDetails = ({ user }) => {
   const { t } = useTranslation('profile')
@@ -19,11 +20,21 @@ const ReferralDetails = ({ user }) => {
     return null
   }
 
+  const overlayText = 'Share and earn. Use this referral link to invite friends to play. The more you share, the more you earn. Earn 5% of your friends purchases up to $1000 purchased per friend.'
+
   return (
     <div className='referral-section'>
       <div className='section-title'>
         {t('referral.title')}
-        <InfoTooltipIcon />
+        <Tooltip
+          overlay={overlayText}
+          placement='topLeft'
+          destroyTooltipOnHide
+          overlayStyle={{ maxWidth: 260, whiteSpace: 'normal', wordBreak: 'break-word' }}
+          getTooltipContainer={() => document.getElementById('my-profile-modal') || document.body}
+        >
+          <span className='cursor-pointer'><InfoTooltipIcon /></span>
+        </Tooltip>
       </div>
       <div className='referral-link-container' onClick={handleOnReferralLinkCopy}>
         <div className='referral-link-text'>

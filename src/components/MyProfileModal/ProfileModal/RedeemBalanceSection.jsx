@@ -1,15 +1,26 @@
 import Icon from '../../Icon'
 import { InfoTooltipIcon } from '../../../icons'
 import React from 'react'
+import Tooltip from 'rc-tooltip'
 
 const RedeemBalanceSection = ({ user }) => {
   const redeemableBalance = user?.wallets?.find(w => w.currencyId === '1')?.scCoin?.wsc || 0
+
+  const overlayText = 'This is your redeemable balance. Newly purchased LiveCash must be played at least 1x before being redeemed. LiveCash earned through bonuses must be be played through their specified requirement before being redeemed.'
 
   return (
     <div className='redeem-balance-section'>
       <div className='section-title'>
         <label>Redeemable Balance</label>
-        <InfoTooltipIcon />
+        <Tooltip
+          overlay={overlayText}
+          placement='top'
+          destroyTooltipOnHide
+          overlayStyle={{ maxWidth: 260, whiteSpace: 'normal', wordBreak: 'break-word' }}
+          getTooltipContainer={() => document.getElementById('my-profile-modal')}
+        >
+          <span className='cursor-pointer'><InfoTooltipIcon /></span>
+        </Tooltip>
       </div>
       <div className='redeemer-details-bottom-section'>
         <div className='d-flex align-items-center gap-3'>

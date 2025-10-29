@@ -4,9 +4,12 @@
   .my-profile-dialog {
     width: 566px;
     max-width: calc(100% - 10px) !important;
-    max-height: calc(100vh - 80px) !important;
-    top: 40px;
+    max-height: calc(100vh - 50px) !important;
+    top: 20px;
     overflow-y: auto;
+    border-radius: 12px;
+    background: var(--LC-Menu-Bg, #0A153C);
+    box-shadow: 15px 4px 113.4px 0 rgba(55, 202, 255, 0.15);
 
     @media (max-width: 768px) {
       top: 60px;
@@ -14,6 +17,7 @@
 
     .my-profile-content {
       position: relative; // allow loader overlay to position absolutely
+      border: none;
 
       .esc-btn {
         display: none;
@@ -28,6 +32,7 @@
 
       .my-profile-body {
         padding-top: 30px;
+        padding-bottom: 24px;
       }
 
       .modal-loader-overlay {

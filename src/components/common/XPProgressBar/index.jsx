@@ -3,6 +3,7 @@ import './_xpProgressBar.scss'
 import { isMobile } from 'react-device-detect'
 import { InfoTooltipIcon } from '../../../icons'
 import { getCurrentLevelProgressPercentage } from '../../../utils/common-functions'
+import Tooltip from 'rc-tooltip'
 
 const XPProgressBar = ({ currentXP }) => {
   const percentage = getCurrentLevelProgressPercentage(currentXP)
@@ -16,6 +17,8 @@ const XPProgressBar = ({ currentXP }) => {
   // Format the XP count with a comma for better readability if needed
   const formattedXP = currentXP.toLocaleString()
 
+  const overlayText = 'This is your progress until the next level. When you level up, you earn new rewards. Earn more XP and level up quicker by playing more games.'
+
   return (
     <div className='progress-container'>
       <div className='progress-bar'>
@@ -28,7 +31,15 @@ const XPProgressBar = ({ currentXP }) => {
         </div>
         {/* Display the percentage */}
         <div className='progress-percent'>{Math.round(percentage)}%</div>
-        <InfoTooltipIcon />
+        <Tooltip
+          overlay={overlayText}
+          placement='bottomRight'
+          destroyTooltipOnHide
+          overlayStyle={{ maxWidth: 260, whiteSpace: 'normal', wordBreak: 'break-word' }}
+          getTooltipContainer={() => document.getElementById('my-profile-modal') || document.body}
+        >
+          <span className='cursor-pointer'><InfoTooltipIcon /></span>
+        </Tooltip>
       </div>
 
       {/* Display the XP count */}

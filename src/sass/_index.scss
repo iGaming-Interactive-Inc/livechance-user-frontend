@@ -225,3 +225,26 @@ input::-webkit-inner-spin-button {
         }
     }
 }
+
+/* Profile modal tooltips theme */
+#my-profile-modal {
+  .rc-tooltip {
+    z-index: 1200 !important; // below toasts (1250), above modal content
+  }
+  .rc-tooltip-inner {
+    background-color: #000 !important;
+    color: #fff !important;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 8px !important;
+    border: 0 !important;
+    max-width: 260px;
+    white-space: normal;
+    word-break: break-word;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .rc-tooltip-arrow {
+    display: none; // avoid awkward overflow and color mismatch
+  }
+}

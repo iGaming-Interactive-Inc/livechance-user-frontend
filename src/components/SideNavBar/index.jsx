@@ -228,7 +228,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
               <div className='sub-list'>
                 {/* All Games */}
                 <NavLink
-                  to={ROUTE_PATHS.CASINO}
+                  to={ROUTE_PATHS.HOME}
                   exact
                   className='list-item'
                   data-placement='top'
