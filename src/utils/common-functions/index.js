@@ -1,5 +1,6 @@
 import { ChipsIcon, NoteIcon } from '../../icons'
 import { getCurrentSelectedCurrency } from '../common-services/cookie.services'
+import { LEVELS } from '../constants'
 
 /**
  * Generate a random card number between [1,52]
@@ -78,4 +79,25 @@ export const mergeLiveWinsArrayObjectsToOne = (data) => {
 
   // sort descending by createdAt
   return mapped.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+}
+
+export const getCurrentLevelProgressPercentage = (currentXP) => {
+  // Identify last and next level XP breakpoints from LEVELS
+  let lastIdx = 0
+  for (let i = 0; i < LEVELS.length; i++) {
+    const levelXP = Number(LEVELS[i]?.xp || 0)
+    if (levelXP <= currentXP) {
+      lastIdx = i
+    } else {
+      break
+    }
+  }
+  const nextIdx = Math.min(lastIdx + 1, LEVELS.length - 1)
+  const lastLevelBreakpoint = Number(LEVELS[lastIdx]?.xp || 0)
+  const nextLevelBreakpoint = Number(LEVELS[nextIdx]?.xp || lastLevelBreakpoint)
+
+  const denom = nextLevelBreakpoint - lastLevelBreakpoint
+
+  const rawPercent = denom > 0 ? ((currentXP - lastLevelBreakpoint) / denom) * 100 : 100
+  return Math.max(0, Math.min(100, rawPercent))
 }

@@ -2,10 +2,10 @@ import React from 'react'
 import './_xpProgressBar.scss'
 import { isMobile } from 'react-device-detect'
 import { InfoTooltipIcon } from '../../../icons'
+import { getCurrentLevelProgressPercentage } from '../../../utils/common-functions'
 
-const XPProgressBar = ({ currentXP, maxXP }) => {
-  // Calculate percentage, ensuring it doesn't exceed 100%
-  const percentage = Math.min(100, (currentXP / maxXP) * 100)
+const XPProgressBar = ({ currentXP }) => {
+  const percentage = getCurrentLevelProgressPercentage(currentXP)
 
   const BAR_TOTAL_WIDTH = isMobile ? 175 : 274
 

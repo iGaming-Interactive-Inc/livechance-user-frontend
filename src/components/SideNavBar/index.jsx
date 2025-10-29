@@ -31,6 +31,7 @@ import './sideNavBar.scss'
 import MyProfileModal from '../MyProfileModal'
 import { isMobile } from 'react-device-detect'
 import LevelIcon from '../common/LevelIcon'
+import { getCurrentLevelProgressPercentage } from '../../utils/common-functions'
 
 const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideMenuOpen }) => {
   const { t } = useTranslation('home')
@@ -51,10 +52,9 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
   }
 
   const currentXp = user?.currentXp
-  const nextLevelXp = user?.nextLevelXp
   let percentage = 0
-  if (currentXp && nextLevelXp > 0) {
-    percentage = (Number(currentXp) / Number(nextLevelXp)) * 100
+  if (currentXp) {
+    percentage = getCurrentLevelProgressPercentage(currentXp)
   }
 
   const closeMobileMenu = () => {
