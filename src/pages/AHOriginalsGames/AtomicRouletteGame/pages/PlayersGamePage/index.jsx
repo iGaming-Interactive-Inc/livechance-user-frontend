@@ -1,7 +1,7 @@
 import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
-import './playerGame.scss'
 import '../StreamerGamePage/hostGame.scss'
+import './playerGame.scss'
 
 import '../../common-components/HostBet/HostBet.scss'
 import ChatArea from './components/ChatArea'
@@ -15,9 +15,10 @@ import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
+import { useEffect, useRef } from 'react'
+import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import FairnessModal from './components/FairnessModal'
 import HostTipModal from './components/HostTipModal'
-import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 
 const PlayersGamePage = (props) => {
   const {
@@ -84,8 +85,27 @@ const PlayersGamePage = (props) => {
     filteredData,
     // shouldShowWheel,
     kickedOut,
-    handleKickedToGamesLobbyPage
+    handleKickedToGamesLobbyPage,
+    setMuted
   } = useAtomicRouletteGameHooks()
+
+  const volumeRef = useRef(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+    // If click is outside volumeRef
+      if (volumeRef.current && !volumeRef.current.contains(event.target)) {
+        setMuted(false) // or toggle: setMuted(prev => !prev)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+
+    // Cleanup listener on unmount
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [setMuted])
 
   return (
     <>
@@ -107,10 +127,10 @@ const PlayersGamePage = (props) => {
                     <div className='d-flex flex-column stream-chat'>
                       <HostTipModal />
 
-                      <div className='volume-up-down'>
+                      <div className='volume-up-down' ref={volumeRef}>
                         <div className={`d-flex align-items-center gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content', flexGrow: '1' }}>
                           <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
-                            {muted
+                            {!muted
                               ? (<img src='/assets/images/sound.svg' alt='info icon' style={{ width: '19px', height: '17px' }} />)
                               : (<img src='/assets/images/no-sound.svg' alt='sound icon' style={{ width: '19px', height: '17px' }} />)}
                           </button>

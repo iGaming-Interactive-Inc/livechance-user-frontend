@@ -1025,6 +1025,8 @@
   iframe {
     width: 100%;
     height: calc(100vh - 200px);
+        background-color: rgb(0, 33, 66) !important;
+
 
     @media screen and (max-width: 767px) {
       margin-left: 20px;

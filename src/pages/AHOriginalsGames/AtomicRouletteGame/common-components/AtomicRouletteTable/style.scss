@@ -34,6 +34,8 @@
     @media screen and (max-width: 767px) {
       min-width: 2.5ch;
       min-height: 2.5ch;
+      font-size: 13px;
+
     }
 
     height: 100%;
@@ -48,7 +50,7 @@
     padding: 0.2rem;
     position: relative;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 18px;
     line-height: 20.07px;
     letter-spacing: 0%;
     text-align: center;
@@ -173,20 +175,21 @@
     }
 
   }
-  .host-bet {
-  position: relative;
 
-  &:after {
-    height: 5px;
-    width: 5px;
-    border-radius: 50%;
-    background-color: #fff;
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    content: " ";
+  .host-bet {
+    position: relative;
+
+    &:after {
+      height: 5px;
+      width: 5px;
+      border-radius: 50%;
+      background-color: #fff;
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      content: " ";
+    }
   }
-}
 
 
 
