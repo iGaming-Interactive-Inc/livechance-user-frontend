@@ -267,7 +267,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
           <div className='register-checkbox-design'>
             <input type='checkbox' name='agreementOne' id='agreementId' {...register('agreementOne')} />
             <label htmlFor='agreementId' />
-            I agree to the User Agreement & confirm I am at least 18 years old
+            I agree to the User Agreement & confirm I am at least 21 years old
           </div>
           {errors && errors.agreementOne && (
             <ErrorMessage
