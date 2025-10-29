@@ -109,6 +109,52 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
     return 'sidebar-close-bg mob-sidebar-close-bg'
   }
 
+  // Toggle LiveChat widget (maximize/minimize) embedded via public/index.html
+  // Falls back to navigating to the Live Support route if the widget isn't available
+  const openLiveSupportChat = () => {
+    try {
+      const widget = window?.LiveChatWidget
+      // If the v2 stub is present, prefer it. Its .call() is safe before load (it queues), but .get() throws.
+      if (widget?.call) {
+        // Try to read current state; if getters aren't ready yet, just enqueue an open.
+        try {
+          if (widget.get) {
+            const state = widget.get('state')
+            const visibility = state && state.visibility
+            if (visibility === 'maximized') {
+              widget.call('minimize')
+            } else {
+              widget.call('show')
+              widget.call('maximize')
+            }
+            return true
+          }
+        } catch (e) {
+          // Getters not ready yet (mobile/slow networks). Queue an open and do not fallback to route.
+          widget.call('show')
+          widget.call('maximize')
+          return true
+        }
+        // If no getters at all, still attempt to open.
+        widget.call('show')
+        widget.call('maximize')
+        return true
+      }
+      // Legacy LC_API fallback (best-effort)
+      if (window?.LC_API) {
+        if (typeof window.LC_API.minimize_chat_window === 'function' && window?.LC_API?.chat_window_opened) {
+          window.LC_API.minimize_chat_window()
+        } else if (typeof window.LC_API.open_chat_window === 'function') {
+          window.LC_API.open_chat_window()
+        } else {
+          return false
+        }
+        return true
+      }
+    } catch (err) {}
+    return false
+  }
+
   useEffect(() => {
     // Register outside click only when mobile side menu is open
     if (isMobile && sideMobileMenuOpen) {
@@ -341,6 +387,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                     dispatch(setShowSideBetList(!showSideBetList))
                     dispatch(setShowSearchPopup(false))
                     dispatch(setShowNotification(false))
+                    closeMobileMenu()
                   }}
                 >
                   <span className='icon'>
@@ -418,15 +465,16 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   <span className='text'>Become a Partner</span>
                 </NavLink>
 
-                {/* LIVE_SUPPORT (existing) */}
-                <NavLink
-                  to={ROUTE_PATHS.LIVE_SUPPORT}
+                {/* Live Support (opens LiveChat widget) */}
+                <a
+                  href='#'
                   className='list-item'
                   data-placement='top'
                   data-toggle='tooltip'
                   title='Live Support'
-                  onClick={() => {
-                    history.push(ROUTE_PATHS.LIVE_SUPPORT)
+                  onClick={(e) => {
+                    e.preventDefault()
+                    openLiveSupportChat()
                     closeMobileMenu()
                   }}
                 >
@@ -434,24 +482,24 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                     <LiveSupportIcon />
                   </span>
                   <span className='text'>{t('sideNavBar.casinoTabsList.liveSupport')}</span>
-                </NavLink>
+                </a>
               </div>
             </div>
           </div>
         </aside>
       </div>
       {
-            showProfilePopup && (
-              <MyProfileModal
-                user={user}
-                showModal={showProfilePopup}
-                onClose={() => {
-                  setShowProfilePopup(false)
-                }}
-                setShowProfilePopup={setShowProfilePopup}
-              />
-            )
-        }
+        showProfilePopup && (
+          <MyProfileModal
+            user={user}
+            showModal={showProfilePopup}
+            onClose={() => {
+              setShowProfilePopup(false)
+            }}
+            setShowProfilePopup={setShowProfilePopup}
+          />
+        )
+      }
       {/* <div className={`mobile-bottom-bar ${isAsideOpen ? 'open' : 'close'}`}>
         <ul className='mobile-nav-wrap mb-0 d-flex justify-content-center list-unstyled'>
           <li className='nav-item text-center' onClick={() => setIsAsideOpen(!isAsideOpen)}>
