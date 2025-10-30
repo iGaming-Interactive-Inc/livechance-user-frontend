@@ -66,7 +66,7 @@ export const usersignUp = createAsyncThunk('user/signUp', async ({ userDetails, 
       history.push('/')
     }
     // setShowPopup(true)
-    if (Object.keys(res.additionalInfo).length) {
+    if (res?.additionalInfo && Object.keys(res.additionalInfo).length) {
       i18n.changeLanguage(res.additionalInfo.languageCode)
       thunkApi.dispatch(handleLanguageChange(res.additionalInfo.languageCode))
     }
