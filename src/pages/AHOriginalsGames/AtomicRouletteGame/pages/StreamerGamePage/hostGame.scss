@@ -859,10 +859,15 @@ video {
     }
 
     .roulette-table-bet {
+      flex-direction: row;
+      @media screen and (max-width: 1375px) {
+        flex-direction: column;
+      }
+
       .table-roulette {
         width: calc(100% - 26.125rem);
 
-        @media screen and (max-width: 1199.98px) {
+        @media screen and (max-width: 1375px) {
           width: 100%;
           position: relative;
         }
@@ -871,7 +876,7 @@ video {
       .roulette-bet-section {
         width: 26.125rem;
 
-        @media screen and (max-width: 1199.98px) {
+        @media screen and (max-width: 1375px) {
           width: 100%;
         }
 
