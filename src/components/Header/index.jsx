@@ -196,14 +196,16 @@ const Header = (props) => {
       }
 
       const isFirstBonusDisplayed = sessionStorage.getItem('isFirstBonusDisplayed')
+      const shouldShowWelcomeBonus = Boolean(user.signInCount && user.signInCount === 1 && isFirstBonusDisplayed !== 'true')
 
-      if (user.signInCount && user.signInCount === 1 && isFirstBonusDisplayed !== 'true') {
+      if (shouldShowWelcomeBonus) {
         setShowFistBonusPopup(true)
         sessionStorage.setItem('isFirstBonusDisplayed', 'true')
       }
       // Show First Purchase Bonus Popup after login when purchase package is not done
+      // But only if Welcome Bonus is not being shown right now; otherwise, defer until it's closed
       const isFirstPurchaseBonusDisplayed = getFirstPurchaseBonusFlag()
-      if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true') {
+      if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true' && !shouldShowWelcomeBonus) {
         setShowFirstPurchaseBonusPopup(true)
       }
     }
@@ -473,7 +475,13 @@ const Header = (props) => {
       {
         showFistBonusPopup && <FirstBonusPopup
           welcomeBonus={welcomeBonus}
-          onCancel={() => { setShowFistBonusPopup(false) }}
+          onCancel={() => {
+            setShowFistBonusPopup(false)
+            const isFirstPurchaseBonusDisplayed = getFirstPurchaseBonusFlag()
+            if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true') {
+              setShowFirstPurchaseBonusPopup(true)
+            }
+          }}
                               />
       }
       {
@@ -485,12 +493,20 @@ const Header = (props) => {
             cash: 3.00
           }}
           onCancel={() => {
+            // Close only when clicking outside; do not set the flag here
             setShowFirstPurchaseBonusPopup(false)
-            setFirstPurchaseBonusFlag()
           }}
           onAccept={() => {
+            // User explicitly chose to claim: close popup, set flag, and open wallet modal
             setShowFirstPurchaseBonusPopup(false)
             setFirstPurchaseBonusFlag()
+            try {
+              // Open wallet modal programmatically
+              const trigger = document.querySelector("[data-bs-target='#walletModal']")
+              trigger?.click()
+            } catch {
+              // no-op: if Bootstrap JS isn't available, ignore
+            }
           }}
                                        />
       }

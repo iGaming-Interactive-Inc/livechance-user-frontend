@@ -102,7 +102,7 @@ const FirstPurchaseBonusPopup = ({
           </div>
 
           <CommonButton
-            label="Let's Play"
+            label='Claim Now'
             variant='primary'
             className='bonus-button'
             onClick={onAccept || onCancel}
