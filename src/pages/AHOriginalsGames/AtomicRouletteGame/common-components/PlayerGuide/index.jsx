@@ -80,14 +80,14 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
                               </span>
                             </li>
 
-                            <li>
+                            {/* <li>
                               <b>
                                 Headcount X Spins:
                               </b>
                               <span>
                                &nbsp; Earn 10k BlueChips and 1 LiveCash for every 1000 Player Spins
                               </span>
-                            </li>
+                            </li> */}
 
                             <li>
                               <b>
@@ -119,13 +119,13 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
                       </span>
                     </li>
 
-                    <li>
+                    {/* <li>
                       <span>
                         <b>
                           Headcount X Spins
                         </b>
                       </span>
-                    </li>
+                    </li> */}
 
                     <li>
                       <span>

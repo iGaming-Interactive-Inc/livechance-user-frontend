@@ -184,7 +184,7 @@ const useLiveStreamingHook = () => {
     createZegoExpressEngineOption()
     return () => {
       dispatch(resetRouletteRoundDetails())
-      dispatch(hostStopPublishStream({ meetingId: roomID }))
+      // dispatch(hostStopPublishStream({ meetingId: roomID }))
     }
   }, [])
 

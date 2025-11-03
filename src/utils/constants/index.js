@@ -380,7 +380,7 @@ export const gameDefaultDetails = [
   {
     id: '5',
     nameUrl: '/assets/images/banner/AtomicRouletteGame.png',
-    gameSquareIcon: '/assets/images/banner/AtomicRouletteSquare.jpg',
+    gameSquareIcon: '/assets/images/banner/AtomicRouletteBanner.jpg',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     route: ROUTE_PATHS.LOBBY_STREAMS_LIST,
     name: 'atomic_roulette',
