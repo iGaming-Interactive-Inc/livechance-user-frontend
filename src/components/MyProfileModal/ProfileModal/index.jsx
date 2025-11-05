@@ -26,7 +26,7 @@ const ProfileModal = ({ user, setShowProfilePopup }) => {
   return (
     <div className='profile-modal-wrapper'>
       <PersonalDetails user={user} />
-      <XPDetails />
+      <XPDetails user={user} />
       <ReferralDetails user={user} />
       <RedeemBalanceSection user={user} />
       <LevelUpRewards user={user} />

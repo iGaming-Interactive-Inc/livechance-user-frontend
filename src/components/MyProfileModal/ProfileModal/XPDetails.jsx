@@ -1,6 +1,6 @@
 import React from 'react'
 
-const XPDetails = () => {
+const XPDetails = ({ user }) => {
   return (
     <div className='xp-earn'>
       <div className='xp-left-section'>
@@ -14,13 +14,13 @@ const XPDetails = () => {
         <div className='xp-stats-bluechips'>
           <img src='/assets/images/common/bluechip-glow-icon.png' className='clue-chip-32x' alt='blue-chip' />
           <div className='stats-text'>
-            <span className='stats-number'>0</span> played
+            <span className='stats-number'>{user?.totalBets?.totalGCBets || 0}</span> played
           </div>
         </div>
         <div className='xp-stats-livecash'>
           <img src='/assets/images/common/livecash.png' className='live-cash-32x' alt='live-cash' />
           <div className='stats-text'>
-            <span className='stats-number'>0</span> played
+            <span className='stats-number'>{user?.totalBets?.totalSCBets || 0}</span> played
           </div>
         </div>
       </div>
