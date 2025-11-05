@@ -1,23 +1,47 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 import './firstPurchaseBonusPopup.scss'
 import { CommonButton } from '../../CustomButton'
 import CommonPopup from '../../CommonPopup'
 import { isMobile } from 'react-device-detect'
 import { formatWalletAmount } from '../../../utils/common-functions'
+import { useSelector } from 'react-redux'
 
-const FirstPurchaseBonusPopup = ({
-  bonusData = {},
-  onCancel = () => {},
-  onAccept = () => {}
-}) => {
+const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onAccept = () => {} }) => {
+  const { list: packages = [] } = useSelector(state => state.purchase)
+
+  const [firstPurchaseBonusData, setFirstPurchaseBonusData] = useState(null)
+
+  const formatAbbreviatedNumber = (value) => {
+    if (value === null || value === undefined) return '0'
+    const num = Number(value)
+    if (num >= 1_000_000) return (num / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M'
+    if (num >= 1_000) return (num / 1_000).toFixed(1).replace(/\.0$/, '') + 'k'
+    return num.toString()
+  }
+  useEffect(() => {
+    // Find the first purchase bonus package in the packages array
+    const firstPurchasePackage = packages.find(pkg => pkg?.moreDetails?.firstPurchaseBonusPackage)
+
+    // If the package exists, set the bonus data
+    if (firstPurchasePackage) {
+      setFirstPurchaseBonusData({
+        newPrice: parseFloat(firstPurchasePackage.amountInUsd), // You can adjust this logic if needed for different newPrice
+        chips: parseFloat(firstPurchasePackage.goldCoin),
+        cash: parseFloat(firstPurchasePackage.sweepCoin)
+      })
+    }
+  }, [packages])
+
+  if (!firstPurchaseBonusData) {
+    return null
+  }
   const {
-    oldPrice = 20.00,
-    newPrice = 30.00,
-    chips = 10000,
-    cash = 3.00
-  } = bonusData
-
+    oldPrice = 30.00,
+    newPrice = 20.00,
+    chips = '',
+    cash = ''
+  } = firstPurchaseBonusData
   return (
     <CommonPopup
       modalBodyClasses='first-purchase-bonus-popup'
@@ -40,7 +64,7 @@ const FirstPurchaseBonusPopup = ({
             <div className='bonus-values'>
               <div className='bonus-item'>
                 <div className='bonus-value'>
-                  {isMobile ? formatWalletAmount(chips?.toFixed(2)) : chips?.toFixed(0)}k
+                  {formatAbbreviatedNumber(chips)}
                 </div>
                 <div className='bonus-icon'>
                   <img

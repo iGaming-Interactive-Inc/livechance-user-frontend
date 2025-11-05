@@ -218,6 +218,11 @@
       align-items: center;
       width: 100%;
       margin-top: 10px;
+      gap: 10px;
+      .balance-container {
+        padding-left: 70px;
+        gap: 15px;
+      }
 
       .balance-value {
         font-weight: 700;
@@ -236,6 +241,11 @@
         justify-content: flex-end;
         font-weight: bold;
         padding: 0.4rem 2rem;
+      }
+    }
+    @media (max-width: 576px) {
+      .balance-container {
+        padding-left: 0 !important;
       }
     }
   }

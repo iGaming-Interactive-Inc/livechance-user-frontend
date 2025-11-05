@@ -23,7 +23,7 @@ const RedeemBalanceSection = ({ user }) => {
         </Tooltip>
       </div>
       <div className='redeemer-details-bottom-section'>
-        <div className='d-flex align-items-center gap-3'>
+        <div className='d-flex align-items-center balance-container'>
           <Icon name='live-cash' />
           <div className='balance-value'>
             {redeemableBalance.toFixed(2)}

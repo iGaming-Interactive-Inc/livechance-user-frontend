@@ -486,12 +486,6 @@ const Header = (props) => {
       }
       {
         showFirstPurchaseBonusPopup && <FirstPurchaseBonusPopup
-          bonusData={{
-            oldPrice: 30.00,
-            newPrice: 20.00,
-            chips: 10,
-            cash: 3.00
-          }}
           onCancel={() => {
             // Close only when clicking outside; do not set the flag here
             setShowFirstPurchaseBonusPopup(false)

@@ -52,6 +52,8 @@ const WalletPopupContent = ({ setWalletPopup }) => {
       />
     )
   }
+
+  const filteredPackages = packages.filter(pkg => !pkg?.moreDetails?.firstPurchaseBonusPackage)
   return (
     <>
       <div>
@@ -83,9 +85,9 @@ const WalletPopupContent = ({ setWalletPopup }) => {
         </div>
 
         <div className='coin-group-parent mt-3'>
-          {Array.isArray(packages) && packages.length > 0
+          {filteredPackages.length > 0
             ? (
-                packages.map((pkg, index) => (
+                filteredPackages.map((pkg, index) => (
                   <div className='coin-group position-relative' key={pkg.id || index}>
                     <div className='coin-wrapper'>
                       <div className='large-coin position-relative'>
