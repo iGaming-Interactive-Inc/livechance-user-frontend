@@ -6,11 +6,14 @@ import CommonPopup from '../../CommonPopup'
 import { isMobile } from 'react-device-detect'
 import { formatWalletAmount } from '../../../utils/common-functions'
 import { useSelector } from 'react-redux'
+import PurchaseModal from '../../PurchaseModal'
 
 const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onAccept = () => {} }) => {
   const { list: packages = [] } = useSelector(state => state.purchase)
 
   const [firstPurchaseBonusData, setFirstPurchaseBonusData] = useState(null)
+  const [showPurchaseModal, setShowPurchaseModal] = useState(false)
+  const [selectedPkg, setSelectedPkg] = useState(null)
 
   const formatAbbreviatedNumber = (value) => {
     if (value === null || value === undefined) return '0'
@@ -30,6 +33,7 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onAccept = () => {} }) =
         chips: parseFloat(firstPurchasePackage.goldCoin),
         cash: parseFloat(firstPurchasePackage.sweepCoin)
       })
+      setSelectedPkg(firstPurchasePackage)
     }
   }, [packages])
 
@@ -42,6 +46,13 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onAccept = () => {} }) =
     chips = '',
     cash = ''
   } = firstPurchaseBonusData
+
+  const handlePurchasePage = () => {
+    if (selectedPkg) {
+      setShowPurchaseModal(true)
+    }
+  }
+
   return (
     <CommonPopup
       modalBodyClasses='first-purchase-bonus-popup'
@@ -129,10 +140,19 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onAccept = () => {} }) =
             label='Claim Now'
             variant='primary'
             className='bonus-button'
-            onClick={onAccept || onCancel}
+            onClick={handlePurchasePage}
           />
         </div>
       </div>
+
+      {/* Purchase modal for checkout */}
+      <PurchaseModal
+        show={showPurchaseModal}
+        onClose={() => setShowPurchaseModal(false)}
+        pkg={selectedPkg}
+        currencyCode='USD'
+        title='Checkout'
+      />
     </CommonPopup>
   )
 }

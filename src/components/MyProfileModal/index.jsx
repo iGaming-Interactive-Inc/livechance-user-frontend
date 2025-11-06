@@ -5,11 +5,19 @@ import './_myProfileModal.scss'
 import ProfileModal from './ProfileModal'
 import CommonPopup from '../CommonPopup'
 import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
+import RedeemModal from '../RedeemModal'
 
 const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) => {
   const dispatch = useDispatch()
   const storeUser = useSelector(state => state.user?.user)
   const [isLoading, setIsLoading] = useState(false)
+  const [showRedeemModal, setShowRedeemModal] = useState(false)
+  const [redeemAmount, setRedeemAmount] = useState(0)
+
+  const handleRedeem = (amount) => {
+    setRedeemAmount(amount || 0)
+    setShowRedeemModal(true)
+  }
 
   // When the modal opens (component mounts), refetch user details for fresh data
   useEffect(() => {
@@ -42,7 +50,8 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
           </div>
         </div>
       )}
-      <ProfileModal user={resolvedUser} setShowProfilePopup={setShowProfilePopup} />
+      <ProfileModal user={resolvedUser} setShowProfilePopup={setShowProfilePopup} onRedeem={handleRedeem} />
+      <RedeemModal show={showRedeemModal} onClose={() => setShowRedeemModal(false)} redeemAmount={redeemAmount} />
     </CommonPopup>
   )
 }

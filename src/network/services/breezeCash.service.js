@@ -8,6 +8,13 @@ export const createBreezeCashService = (payload) => {
   })
 }
 
+export const createBreezeCashPayoutService = (payload) => {
+  return axiosInstanceService(METHOD_TYPES.post, '/breeze/create-payout-page', payload, {
+    server: microServices.SERVICE_URL_1,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}
+
 export const breezeCashDepositCallBackService = (payload) => {
   return axiosInstanceService(METHOD_TYPES.post, '/breeze/callback', payload, {
     server: microServices.SERVICE_URL_1,

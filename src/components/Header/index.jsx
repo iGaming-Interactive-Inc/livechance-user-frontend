@@ -77,7 +77,7 @@ const Header = (props) => {
 
   const { addToast } = useToast()
   const history = useHistory()
-  const { search } = useLocation()
+  const { search, pathname } = useLocation()
   const affiliateCode = new URLSearchParams(search).get('affiliateCode')
   const { showLoginOtp, loading, showRoundHistoryModel, welcomeBonus } = useSelector(
     (state) => state.user
@@ -205,7 +205,7 @@ const Header = (props) => {
       // Show First Purchase Bonus Popup after login when purchase package is not done
       // But only if Welcome Bonus is not being shown right now; otherwise, defer until it's closed
       const isFirstPurchaseBonusDisplayed = getFirstPurchaseBonusFlag()
-      if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true' && !shouldShowWelcomeBonus) {
+      if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true' && !shouldShowWelcomeBonus && pathname === ROUTE_PATHS.HOME) {
         setShowFirstPurchaseBonusPopup(true)
       }
     }
@@ -478,7 +478,7 @@ const Header = (props) => {
           onCancel={() => {
             setShowFistBonusPopup(false)
             const isFirstPurchaseBonusDisplayed = getFirstPurchaseBonusFlag()
-            if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true') {
+            if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true' && pathname === ROUTE_PATHS.HOME) {
               setShowFirstPurchaseBonusPopup(true)
             }
           }}

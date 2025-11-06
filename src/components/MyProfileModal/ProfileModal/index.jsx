@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next'
 import { userLogout } from '../../../redux-store/redux/thunk/Auth/Auth'
 import { useToast } from '../../CustomAddToast'
 
-const ProfileModal = ({ user, setShowProfilePopup }) => {
+const ProfileModal = ({ user, setShowProfilePopup, onRedeem }) => {
   const { t } = useTranslation('profile')
   const dispatch = useDispatch()
   const history = useHistory()
@@ -28,7 +28,7 @@ const ProfileModal = ({ user, setShowProfilePopup }) => {
       <PersonalDetails user={user} />
       <XPDetails user={user} />
       <ReferralDetails user={user} />
-      <RedeemBalanceSection user={user} />
+      <RedeemBalanceSection user={user} onRedeem={onRedeem} />
       <LevelUpRewards user={user} />
       <div className='logout-section'>
         <button className='logout-button' onClick={handleLogout}>

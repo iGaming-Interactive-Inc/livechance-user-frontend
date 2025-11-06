@@ -1,21 +1,18 @@
 import { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-
-// import { useHistory } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
-import { loadBreezeCashPurchasePage } from '../../redux-store/redux/thunk/BreezeCash/BreezeCash'
-import PurchasePagePopup from './PurchasePagePopup'
 import { formatPrice, showChipsInFormat } from '../../utils/helper'
+import PurchaseModal from '../PurchaseModal'
 
 // coinData replaced by API-driven packages
-const WalletPopupContent = ({ setWalletPopup }) => {
-  const dispatch = useDispatch()
-  const [paymentPage, setPaymentPage] = useState(false)
+const WalletPopupContent = () => {
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const { user } = useSelector((state) => state.user)
   const { list: packages = [] } = useSelector(state => state.purchase)
   const [selectedCurrency, setSelectedCurrency] = useState(null)
+  const [showPurchaseModal, setShowPurchaseModal] = useState(false)
+  const [selectedPkg, setSelectedPkg] = useState(null)
 
   useEffect(() => {
     // filter out crypto currencies and map with user wallet's respective currency also set initial selected currency
@@ -31,28 +28,8 @@ const WalletPopupContent = ({ setWalletPopup }) => {
   }, [allCurrencies, user?.wallets])
 
   const handlePurchasePage = (pkg) => {
-    setPaymentPage(true)
-    const payload = {
-      currencyCode: 'USD',
-      amount: 100, // +pkg?.amountInUsd,
-      packageId: +pkg.id
-    }
-    dispatch(loadBreezeCashPurchasePage({ payload }))
-  }
-
-  useEffect(() => {
-    return () => {
-      setPaymentPage(false)
-    }
-  }, [])
-
-  if (paymentPage) {
-    return (
-      <PurchasePagePopup
-        paymentPage={paymentPage}
-        setPaymentPage={setPaymentPage}
-      />
-    )
+    setSelectedPkg(pkg)
+    setShowPurchaseModal(true)
   }
 
   const filteredPackages = packages.filter(pkg => !pkg?.moreDetails?.firstPurchaseBonusPackage)
@@ -146,6 +123,13 @@ const WalletPopupContent = ({ setWalletPopup }) => {
               )}
         </div>
       </div>
+      <PurchaseModal
+        show={showPurchaseModal}
+        onClose={() => setShowPurchaseModal(false)}
+        pkg={selectedPkg}
+        currencyCode='USD'
+        title='Checkout'
+      />
     </>
   )
 }

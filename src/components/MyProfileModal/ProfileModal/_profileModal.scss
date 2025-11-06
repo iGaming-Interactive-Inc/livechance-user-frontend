@@ -16,6 +16,11 @@
     padding: 10px 40px;
     gap: 30px;
 
+    > svg {
+      width: 80px;
+      height: 80px;
+    }
+
     .username {
       font-weight: 600;
       font-size: 20px;
@@ -241,6 +246,11 @@
         justify-content: flex-end;
         font-weight: bold;
         padding: 0.4rem 2rem;
+
+        &:disabled {
+          opacity: 0.3;
+          cursor: not-allowed;
+        }
       }
     }
     @media (max-width: 576px) {
@@ -269,6 +279,8 @@
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
+      width: 100%;
+      padding: 5px 0;
     }
   }
 }

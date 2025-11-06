@@ -3,7 +3,7 @@ import { InfoTooltipIcon } from '../../../icons'
 import React from 'react'
 import Tooltip from 'rc-tooltip'
 
-const RedeemBalanceSection = ({ user }) => {
+const RedeemBalanceSection = ({ user, onRedeem }) => {
   const redeemableBalance = user?.wallets?.find(w => w.currencyId === '1')?.scCoin?.wsc || 0
 
   const overlayText = 'This is your redeemable balance. Newly purchased LiveCash must be played at least 1x before being redeemed. LiveCash earned through bonuses must be be played through their specified requirement before being redeemed.'
@@ -29,7 +29,7 @@ const RedeemBalanceSection = ({ user }) => {
             {redeemableBalance.toFixed(2)}
           </div>
         </div>
-        <button className='redeem-button'>REDEEM</button>
+        <button className='redeem-button' disabled={redeemableBalance < 100} onClick={() => onRedeem && onRedeem(redeemableBalance)}>REDEEM</button>
       </div>
     </div>
   )
