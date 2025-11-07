@@ -76,7 +76,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
                                 Total Play:
                               </b>
                               <span>
-                               &nbsp; Earn 0.5% of all players Total Play in your Lobbies. Both BlueChips and LiveCash
+                               &nbsp; Earn 1.5% of all players Total Play in your Lobbies. Both BlueChips and LiveCash
                               </span>
                             </li>
 
@@ -94,7 +94,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
                                 Cover Fees:
                               </b>
                               <span>
-                                &nbsp;Earn 1k BlueChips and 1 LiveCash for every 1k BLueChips
+                                &nbsp;Earn 1k BlueChips and 1 LiveCash for every 1k BlueChips
                               </span>
                             </li>
 
