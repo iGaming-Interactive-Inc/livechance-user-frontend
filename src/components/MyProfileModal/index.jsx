@@ -15,7 +15,7 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
   const [redeemAmount, setRedeemAmount] = useState(0)
 
   const handleRedeem = (amount) => {
-    setRedeemAmount(amount || 0)
+    setRedeemAmount(amount.toFixed(2) || 0)
     setShowRedeemModal(true)
   }
 
