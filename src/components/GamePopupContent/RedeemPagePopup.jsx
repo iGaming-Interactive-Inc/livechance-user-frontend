@@ -10,15 +10,20 @@ const RedeemPagePopup = () => {
 
   if (!breezeCashDetails) return null
 
+  const pageId = breezeCashDetails?.data?.data?.id
+  const clientSecret = breezeCashDetails?.data?.data?.clientSecret
+  const amount = breezeCashDetails?.data?.data?.amount
+
   return (
     <BreezePaymentPage
-      pageId={breezeCashDetails?.data?.data?.id}
-      clientSecret={breezeCashDetails?.data?.data?.clientSecret}
+      key={pageId}
+      pageId={pageId}
+      clientSecret={clientSecret}
       onPaymentStatusChange={(status) => {
         const payload = {
-          pageId: breezeCashDetails?.data?.data?.id,
+          pageId,
           status: status,
-          amount: breezeCashDetails?.data?.data?.amount
+          amount
         }
         dispatch(breezeCashDepositCallBack({ payload }))
       }}

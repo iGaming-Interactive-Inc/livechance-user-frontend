@@ -1,13 +1,19 @@
-import { useEffect } from 'react'
+import { useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import CommonPopup from '../CommonPopup'
 import PurchasePagePopup from '../GamePopupContent/PurchasePagePopup'
 import { loadBreezeCashPurchasePage } from '../../redux-store/redux/thunk/BreezeCash/BreezeCash'
+import { clearBreezeCashDetails } from '../../redux-store/redux-slices/BreezeCash/breezeCash.slice'
 
 const PurchaseModal = ({ show, onClose, pkg, currencyCode = 'USD', title = 'Checkout' }) => {
   const dispatch = useDispatch()
-  const { breezeCashDetails } = useSelector((state) => state.breezeCash)
+  const { breezeCashDetails, loading } = useSelector((state) => state.breezeCash)
+
+  const handleClose = useCallback(() => {
+    dispatch(clearBreezeCashDetails())
+    onClose && onClose()
+  }, [dispatch, onClose])
 
   useEffect(() => {
     if (show && pkg) {
@@ -24,7 +30,7 @@ const PurchaseModal = ({ show, onClose, pkg, currencyCode = 'USD', title = 'Chec
 
   return (
     <CommonPopup
-      modalCloseHandler={onClose}
+      modalCloseHandler={handleClose}
       id='breeze_cash_popup'
       modalContentClass='purchase-modal-body'
       classes='fairnessModal'
@@ -36,14 +42,14 @@ const PurchaseModal = ({ show, onClose, pkg, currencyCode = 'USD', title = 'Chec
       {/* )} */}
       {pkg
         ? (
-            breezeCashDetails
+            (loading || !breezeCashDetails)
               ? (
-                <PurchasePagePopup />
-                )
-              : (
                 <div className='text-center w-100 my-4'>
                   <p>Loading checkout...</p>
                 </div>
+                )
+              : (
+                <PurchasePagePopup onPaid={handleClose} />
                 )
           )
         : (

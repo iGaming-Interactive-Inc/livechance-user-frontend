@@ -2,32 +2,58 @@ import { createSlice } from '@reduxjs/toolkit'
 import { loadBreezeCashPurchasePage, loadBreezeCashPayoutPage } from '../../redux/thunk/BreezeCash/BreezeCash'
 
 const initialState = {
-  breezeCashDetails: null
+  breezeCashDetails: null,
+  loading: false,
+  error: null
 }
 
-const {
-  reducer
-} = createSlice({
+const { reducer, actions } = createSlice({
   name: 'breezeCash',
-  initialState: initialState,
+  initialState,
   reducers: {
+    clearBreezeCashDetails: (state) => {
+      state.breezeCashDetails = null
+      state.loading = false
+      state.error = null
+    }
   },
   extraReducers: (builder) => {
     builder
+      // Purchase page
+      .addCase(loadBreezeCashPurchasePage.pending, (state) => {
+        state.loading = true
+        state.error = null
+        state.breezeCashDetails = null
+      })
       .addCase(loadBreezeCashPurchasePage.fulfilled, (state, action) => {
-        return {
-          ...state,
-          breezeCashDetails: action?.payload
-        }
+        state.loading = false
+        state.error = null
+        state.breezeCashDetails = action?.payload
+      })
+      .addCase(loadBreezeCashPurchasePage.rejected, (state, action) => {
+        state.loading = false
+        state.breezeCashDetails = null
+        state.error = action?.payload || action?.error?.message || 'Failed to load purchase page'
+      })
+      // Payout page
+      .addCase(loadBreezeCashPayoutPage.pending, (state) => {
+        state.loading = true
+        state.error = null
+        state.breezeCashDetails = null
       })
       .addCase(loadBreezeCashPayoutPage.fulfilled, (state, action) => {
-        return {
-          ...state,
-          breezeCashDetails: action?.payload
-        }
+        state.loading = false
+        state.error = null
+        state.breezeCashDetails = action?.payload
+      })
+      .addCase(loadBreezeCashPayoutPage.rejected, (state, action) => {
+        state.loading = false
+        state.breezeCashDetails = null
+        state.error = action?.payload || action?.error?.message || 'Failed to load payout page'
       })
   }
-
 })
+
+export const { clearBreezeCashDetails } = actions
 
 export default reducer
