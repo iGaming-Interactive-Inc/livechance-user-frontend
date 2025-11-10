@@ -47,3 +47,66 @@
     }
   }
 }
+
+
+#redeem-amount-popup {
+  // Match action buttons styling used in other popups (CommonButton primary/outline)
+  .modal-content.purchase-modal-body {
+    .modal-body {
+      .btn {
+        font-weight: 700;
+        font-size: 1rem;
+        line-height: 1.6875rem;
+        min-height: 2.5rem;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+      }
+
+      // Continue button
+      .btn.btn-primary {
+        background-color: #00E0EA;
+        color: #020922;
+        border-color: #00E0EA;
+      }
+      .btn.btn-primary:disabled,
+      .btn.btn-primary.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      // Cancel button (outline style)
+      .btn.btn-secondary {
+        background-color: transparent;
+        border: 1px solid #C0CEFF;
+        color: #C0CEFF;
+        border-radius: 0.75rem;
+      }
+      .btn.btn-secondary:hover {
+        background-color: rgba(192, 206, 255, 0.08);
+      }
+    }
+  }
+}
+
+
+/* Scoped overrides for Redeem Amount popup actions */
+#redeem-amount-popup {
+  .modal-content.purchase-modal-body {
+    .modal-body {
+      // Text-only "Go Back" button style per spec
+      .go-back-btn {
+        background: transparent !important;
+        border: none !important;
+        color: #C0CEFF !important;
+        font-weight: 700;
+        font-size: 1rem;
+        line-height: 1.6875rem;
+        padding: 0; // text-only
+        min-height: unset;
+        border-radius: 0; // text-only
+        &:hover { opacity: 0.9; }
+        &:active { opacity: 0.8; }
+      }
+    }
+  }
+}

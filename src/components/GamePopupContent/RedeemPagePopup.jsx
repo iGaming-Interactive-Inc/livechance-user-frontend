@@ -1,32 +1,34 @@
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import './purchasePage.scss'
 
-import { BreezePaymentPage } from '@breeze.cash/ui'
-import { breezeCashDepositCallBack } from '../../redux-store/redux/thunk/BreezeCash/BreezeCash'
-
 const RedeemPagePopup = () => {
-  const dispatch = useDispatch()
   const { breezeCashDetails } = useSelector((state) => state.breezeCash)
 
-  if (!breezeCashDetails) return null
+  if (!breezeCashDetails) {
+    return (
+      <div className='text-center w-100 my-4'>
+        <p>Loading redeem page...</p>
+      </div>
+    )
+  }
 
-  const pageId = breezeCashDetails?.data?.data?.id
-  const clientSecret = breezeCashDetails?.data?.data?.clientSecret
-  const amount = breezeCashDetails?.data?.data?.amount
+  // Use the payout URL returned by create-payout-page
+  const url = breezeCashDetails?.data?.data?.url
+
+  if (!url) {
+    return (
+      <div className='text-center w-100 my-4'>
+        <p>Unable to load payout page.</p>
+      </div>
+    )
+  }
 
   return (
-    <BreezePaymentPage
-      key={pageId}
-      pageId={pageId}
-      clientSecret={clientSecret}
-      onPaymentStatusChange={(status) => {
-        const payload = {
-          pageId,
-          status: status,
-          amount
-        }
-        dispatch(breezeCashDepositCallBack({ payload }))
-      }}
+    <iframe
+      title='BreezeCash Payout'
+      src={url}
+      // Allowlist common capabilities used by hosted payment pages
+      allow='payment *; clipboard-write *; accelerometer; autoplay; camera; gyroscope; encrypted-media; microphone'
     />
   )
 }

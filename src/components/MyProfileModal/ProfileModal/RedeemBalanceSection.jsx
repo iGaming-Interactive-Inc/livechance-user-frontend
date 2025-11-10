@@ -23,13 +23,18 @@ const RedeemBalanceSection = ({ user, onRedeem }) => {
         </Tooltip>
       </div>
       <div className='redeemer-details-bottom-section'>
-        <div className='d-flex align-items-center balance-container'>
-          <Icon name='live-cash' />
-          <div className='balance-value'>
-            {redeemableBalance.toFixed(2)}
+        <div className='d-flex justify-content-between w-100 align-items-center'>
+          <div className='d-flex align-items-center balance-container'>
+            <Icon name='live-cash' />
+            <div className='balance-value'>
+              {redeemableBalance.toFixed(2)}
+            </div>
           </div>
+          <button className='redeem-button' disabled={redeemableBalance < 100} onClick={() => onRedeem && onRedeem(redeemableBalance)}>REDEEM</button>
         </div>
-        <button className='redeem-button' disabled={redeemableBalance < 100} onClick={() => onRedeem && onRedeem(redeemableBalance)}>REDEEM</button>
+        <div className='min-max-redeem-balance'>
+          Min: 100 | Max: {redeemableBalance.toFixed(2)}
+        </div>
       </div>
     </div>
   )

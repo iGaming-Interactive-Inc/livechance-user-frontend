@@ -219,11 +219,12 @@
 
     .redeemer-details-bottom-section {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       width: 100%;
       margin-top: 10px;
-      gap: 10px;
+      gap: 0;
+      flex-direction: column;
+
       .balance-container {
         padding-left: 70px;
         gap: 15px;
@@ -251,6 +252,11 @@
           opacity: 0.3;
           cursor: not-allowed;
         }
+      }
+
+      .min-max-redeem-balance {
+        font-size: 12px;
+        color: #c0ceff;
       }
     }
     @media (max-width: 576px) {

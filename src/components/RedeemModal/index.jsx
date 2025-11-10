@@ -13,7 +13,7 @@ const RedeemModal = ({ show, onClose, redeemAmount, currencyCode = 'USD', title 
     if (show && redeemAmount >= 0) {
       const payload = {
         currencyCode,
-        amount: Number(redeemAmount)
+        amount: Number(redeemAmount).toFixed(2)
       }
       dispatch(loadBreezeCashPayoutPage({ payload }))
     }
