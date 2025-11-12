@@ -110,3 +110,123 @@
     }
   }
 }
+
+
+/* Redeem Amount popup refinements to align with Figma */
+#redeem-amount-popup {
+  .redeem-amount-dialog {
+    width: 420px; // desktop width similar to other popups
+    max-width: calc(100% - 24px);
+    margin-top: 21rem;
+  }
+
+  .modal-content.purchase-modal-body {
+    padding: 0; // use inner container spacing
+
+    .modal-body {
+      padding: 20px 16px; // base spacing consistent with popups
+
+      .popup-title {
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 24px;
+        color: #E8EDFF;
+      }
+
+      .helper-text {
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 18px;
+        color: rgba(232, 237, 255, 0.7);
+      }
+
+      .form-label {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        color: #E8EDFF;
+        margin-bottom: 6px;
+      }
+
+      .amount-input-group {
+        display: block;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+
+        .amount-input {
+          width: 100%;
+          background: var(--Card-BG-2, #020922);
+          border: 1px solid rgba(232, 237, 255, 0.05);
+          border-radius: 8px;
+          color: #E8EDFF;
+          font-weight: 600;
+          font-size: 16px;
+          line-height: 24px;
+          padding: 10px 12px;
+          outline: none;
+          box-shadow: none;
+          &::placeholder {
+            color: rgba(232, 237, 255, 0.5);
+          }
+        }
+
+        // Optional subtle focus ring
+        .amount-input:focus {
+          border-color: rgba(0, 224, 234, 0.4);
+          box-shadow: 0 0 0 2px rgba(0, 224, 234, 0.1);
+        }
+      }
+
+      .error-text {
+        color: #FF6B6B;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .actions {
+        .btn.btn-primary {
+          background-color: #00E0EA;
+          color: #020922;
+          border-color: #00E0EA;
+          font-weight: 700;
+          font-size: 1rem;
+          line-height: 1.6875rem;
+          min-height: 2.5rem;
+          border-radius: 40px;
+        }
+        .btn.btn-primary:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+
+        .go-back-btn {
+          background: transparent !important;
+          border: none !important;
+          color: #C0CEFF !important;
+          font-weight: 700;
+          font-size: 1rem;
+          line-height: 1.6875rem;
+          padding: 0;
+        }
+      }
+
+      .redeem-balance-text {
+        color: #8697B0;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 16.8px;
+        display: flex;
+        align-items: center;
+
+        .balance-amount {
+          color: #2AC050;
+          opacity: 1;
+          margin-left: 8px;
+        }
+      }
+    }
+  }
+}

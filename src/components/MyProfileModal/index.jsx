@@ -8,6 +8,7 @@ import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
 import RedeemModal from '../RedeemModal'
 import { useToast } from '../CustomAddToast'
 import { getRedemptionEligibilityService } from '../../network/services/redemption.service'
+import Icon from '../Icon'
 
 const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) => {
   const dispatch = useDispatch()
@@ -105,40 +106,55 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
         <CommonPopup
           modalCloseHandler={() => setShowAmountPopup(false)}
           id='redeem-amount-popup'
+          modalDialogClass='redeem-amount-dialog'
           modalContentClass='purchase-modal-body'
           classes='fairnessModal'
         >
-          <div className='w-100 my-2'>
-            <h5 className='mb-3'>Enter redemption amount</h5>
-            <div className='mb-2 text-muted' style={{ fontSize: '0.9rem' }}>
-              Min: {eligibilityLimits.min.toFixed(2)} | Max: {eligibilityLimits.max.toFixed(2)}
-            </div>
-            <div className='d-flex align-items-center gap-2'>
+          <div className='redeem-amount-form w-100 my-2'>
+            <h5 className='popup-title mb-2'>Redeem Amount</h5>
+
+            <label htmlFor='redeem-amount-input' className='form-label'>Redeem Amount:</label>
+            <div className='input-group amount-input-group mb-1'>
               <input
+                id='redeem-amount-input'
                 type='number'
-                className='form-control'
+                className='form-control amount-input'
                 value={amountInput}
                 onChange={(e) => {
-                  // enforce two decimals visually
                   const v = e.target.value
                   const cleaned = v.replace(/[^0-9.]/g, '')
                   const parts = cleaned.split('.')
                   const normalized = parts.length > 1 ? `${parts[0]}.${parts[1].slice(0, 2)}` : parts[0]
                   setAmountInput(normalized)
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !amountError && !eligibilityLoading) {
+                    submitAmount()
+                  }
+                }}
                 min={eligibilityLimits.min}
                 max={eligibilityLimits.max}
                 step='0.01'
                 placeholder={eligibilityLimits.min.toFixed(2)}
+                inputMode='decimal'
+                aria-label='Redemption amount'
               />
-              {/* <button className='btn btn-outline-secondary' onClick={() => setAmountInput(eligibilityLimits.max.toFixed(2))}>Max</button> */}
             </div>
-            {amountError && <div className='text-danger mt-2' style={{ fontSize: '0.9rem' }}>{amountError}</div>}
-            <div className='d-flex flex-column justify-content-end gap-2 mt-3'>
+            <div className='d-flex justify-content-end align-items-center'>
+              <p className='mb-0 text-end redeem-balance-text'>
+                Redeemable balance:
+                <span className='balance-amount'>{eligibilityLimits.max.toFixed(2)}</span>
+                <Icon name='live-cash' height='17' width='20' />
+              </p>
+            </div>
+
+            {amountError && <div className='error-text mt-1'>{amountError}</div>}
+
+            <div className='actions d-flex flex-column gap-2 mt-4'>
               <button className='btn btn-primary' disabled={!!amountError || eligibilityLoading} onClick={submitAmount}>
-                {eligibilityLoading ? 'Please wait...' : 'Continue'}
+                {eligibilityLoading ? 'Please wait...' : 'Redeem'}
               </button>
-              <button className='btn go-back-btn' onClick={() => setShowAmountPopup(false)}>Go Back</button>
+              <button className='btn go-back-btn' onClick={() => setShowAmountPopup(false)}>Close</button>
             </div>
           </div>
         </CommonPopup>

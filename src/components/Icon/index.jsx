@@ -192,7 +192,7 @@ const Icon = ({ name, fill, width, height }) => {
       )
     case 'live-cash':
       return (
-        <svg width='56' height='51' viewBox='0 0 56 51' fill='none' xmlns='http://www.w3.org/2000/svg'>
+        <svg width={width || '56'} height={height || '51'} viewBox='0 0 56 51' fill='none' xmlns='http://www.w3.org/2000/svg'>
           <g opacity='0.6' filter='url(#filter0_f_5623_123761)'>
             <path d='M27.68 38.08C36.0747 38.08 42.88 32.3492 42.88 25.28C42.88 18.2107 36.0747 12.48 27.68 12.48C19.2853 12.48 12.48 18.2107 12.48 25.28C12.48 32.3492 19.2853 38.08 27.68 38.08Z' fill='#59A57C' />
           </g>

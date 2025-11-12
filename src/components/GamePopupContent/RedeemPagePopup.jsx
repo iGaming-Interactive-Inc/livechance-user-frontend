@@ -29,6 +29,14 @@ const RedeemPagePopup = () => {
       src={url}
       // Allowlist common capabilities used by hosted payment pages
       allow='payment *; clipboard-write *; accelerometer; autoplay; camera; gyroscope; encrypted-media; microphone'
+      onLoad={() => {
+        window.addEventListener('message', (event) => {
+          if (event.origin === new URL(url).origin) {
+            // Handle message from iframe here
+            console.log('Message received from iframe:', event.data)
+          }
+        })
+      }}
     />
   )
 }
