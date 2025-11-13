@@ -13,6 +13,7 @@ import HomeBannerSection from './HomeBannerSection'
 import { GameFilter } from './homeFilterList'
 import HomeFilterSection from './HomeFilterSection'
 import HomeTabContentSection from './HomeTabContentSection'
+import BetaBanner from './BetaBanner'
 
 function Home (props) {
   const { child: Child } = props
@@ -51,6 +52,7 @@ function Home (props) {
       <main className='main-section'>
         <div className='custom-wrapper'>
           <>
+            <BetaBanner />
             {/* Home Banner Section */}
             <HomeBannerSection />
 
