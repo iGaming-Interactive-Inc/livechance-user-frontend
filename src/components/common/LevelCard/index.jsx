@@ -13,7 +13,7 @@ const LevelCard = ({ level = 1, nextLevel }) => {
       {/* Main Level Card Container */}
       <div className='level-card-container'>
         <div className='level-card-level-icon'>
-          <LevelIcon level={level <= 6 ? level : 6} />
+          <LevelIcon level={level} />
         </div>
         <div className='level-icon-wrapper' />
 

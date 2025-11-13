@@ -26,7 +26,7 @@ const PurchasePagePopup = ({ setPaymentPage, onPaid }) => {
             data: {
               pageId,
               status,
-              amount,
+              amount
             },
             ...(status === 'PAID' ? { type: 'PAYMENT_SUCCEEDED' } : {})
           }
