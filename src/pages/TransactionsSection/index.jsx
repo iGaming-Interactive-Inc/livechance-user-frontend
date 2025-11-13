@@ -6,19 +6,24 @@ import './transaction.scss'
 // } from '@fortawesome/free-solid-svg-icons'
 import { useDispatch, useSelector } from 'react-redux'
 
-import moment from 'moment'
 import { useToast } from '../../components/CustomAddToast'
-import Loader from '../../components/Loader'
 import Pagination from '../../components/Pagination'
 import { TransactionIcon2 } from '../../icons'
-import { getBonusTransactions, getUserTransactions } from '../../redux-store/redux/thunk/Users/User'
-import { LOADER, PAGINATION_LIMIT } from '../../utils/constants'
+import {
+  getBonusTransactions,
+  getUserTransactions
+} from '../../redux-store/redux/thunk/Users/User'
+import { PAGINATION_LIMIT } from '../../utils/constants'
 import RolloverDetails from './rolloverDetails'
+import TransactionTable from './TransactionTable'
+import BonusTable from './BonusTable'
+import StreamerTable from './StreamerTable'
 
 const TRANSACTION_TYPE_TABS = Object.freeze({
   DEPOSIT: Symbol('deposit'),
   WITHDRAW: Symbol('withdraw'),
-  BONUS: Symbol('bonus')
+  BONUS: Symbol('bonus'),
+  STREAMER: Symbol('streamer')
 })
 
 const TRANSACTION_MODE_TABS = Object.freeze({
@@ -29,7 +34,8 @@ const TRANSACTION_MODE_TABS = Object.freeze({
 const TRANSACTION_ENUM_TYPE_MAPPING = {
   [TRANSACTION_TYPE_TABS.DEPOSIT]: 'deposit',
   [TRANSACTION_TYPE_TABS.WITHDRAW]: 'withdraw',
-  [TRANSACTION_TYPE_TABS.BONUS]: 'bonus'
+  [TRANSACTION_TYPE_TABS.BONUS]: 'bonus',
+  [TRANSACTION_TYPE_TABS.STREAMER]: 'streamer'
 }
 
 const TRANSACTION_MODE_ENUM_MODE_MAPPING = {
@@ -39,15 +45,27 @@ const TRANSACTION_MODE_ENUM_MODE_MAPPING = {
 
 const currentTabInfoReducer = (state, action) => {
   switch (action.type) {
-    case 'SET_CURRENT_TAB': return { ...state, selectedType: action.value.tabType, selectedMode: action.value.modeType }
-    default: return { ...state }
+    case 'SET_CURRENT_TAB':
+      return {
+        ...state,
+        selectedType: action.value.tabType,
+        selectedMode: action.value.modeType
+      }
+    default:
+      return { ...state }
   }
 }
 
 const TransactionsSection = () => {
   const dispatch = useDispatch()
 
-  const [currentTabInfo, currentTabInfoDispatch] = useReducer(currentTabInfoReducer, { selectedType: TRANSACTION_TYPE_TABS.DEPOSIT, selectedMode: TRANSACTION_MODE_TABS.CRYPTO })
+  const [currentTabInfo, currentTabInfoDispatch] = useReducer(
+    currentTabInfoReducer,
+    {
+      selectedType: TRANSACTION_TYPE_TABS.DEPOSIT,
+      selectedMode: TRANSACTION_MODE_TABS.CRYPTO
+    }
+  )
 
   const [currentOffset, setCurrentOffset] = useState(0)
   const [showPagination, setShowPagination] = useState(false)
@@ -55,32 +73,53 @@ const TransactionsSection = () => {
   const [rolloverModal, setRolloverModal] = useState(false)
   const [rolloverData, setRolloverData] = useState(false)
 
-  const { transactions, transactionLoading, bonusTransactions } = useSelector((state) => state.user)
+  const { transactions, transactionLoading, bonusTransactions } = useSelector(
+    (state) => state.user
+  )
   const { allCurrencies } = useSelector((state) => state.gameSetting)
 
   const { addToast } = useToast()
   const handleTabAndModeChange = (tabType, modeType) => {
-    currentTabInfoDispatch({ type: 'SET_CURRENT_TAB', value: { tabType, modeType } })
+    currentTabInfoDispatch({
+      type: 'SET_CURRENT_TAB',
+      value: { tabType, modeType }
+    })
+
+    if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'streamer') {
+      return
+    }
     if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'bonus') {
       dispatch(getBonusTransactions({}, addToast))
     } else {
-      dispatch(getUserTransactions({
-        limit: PAGINATION_LIMIT,
-        offset: 0,
-        transactionType: TRANSACTION_ENUM_TYPE_MAPPING[tabType],
-        paymentGateway: TRANSACTION_MODE_ENUM_MODE_MAPPING[modeType]
-      }, addToast))
+      dispatch(
+        getUserTransactions(
+          {
+            limit: PAGINATION_LIMIT,
+            offset: 0,
+            transactionType: TRANSACTION_ENUM_TYPE_MAPPING[tabType],
+            paymentGateway: TRANSACTION_MODE_ENUM_MODE_MAPPING[modeType]
+          },
+          addToast
+        )
+      )
     }
     setCurrentOffset(0)
   }
 
   useEffect(async () => {
-    dispatch(getUserTransactions({
-      limit: PAGINATION_LIMIT,
-      offset: currentOffset,
-      transactionType: TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType],
-      paymentGateway: TRANSACTION_MODE_ENUM_MODE_MAPPING[currentTabInfo.selectedMode]
-    }, addToast))
+    dispatch(
+      getUserTransactions(
+        {
+          limit: PAGINATION_LIMIT,
+          offset: currentOffset,
+          transactionType:
+            TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType],
+          paymentGateway:
+            TRANSACTION_MODE_ENUM_MODE_MAPPING[currentTabInfo.selectedMode]
+        },
+        addToast
+      )
+    )
   }, [])
 
   const handleTabCryptoCurrency = (item) => {
@@ -91,7 +130,10 @@ const TransactionsSection = () => {
   }
 
   useEffect(() => {
-    if (currentTabInfo?.selectedType && (transactions?.rows?.length || currentOffset > 0)) {
+    if (
+      currentTabInfo?.selectedType &&
+      (transactions?.rows?.length || currentOffset > 0)
+    ) {
       setShowPagination(true)
       if (transactions?.rows?.length < PAGINATION_LIMIT) {
         setShowNextBtn(true)
@@ -104,12 +146,19 @@ const TransactionsSection = () => {
   }, [currentTabInfo?.selectedType, transactions])
 
   const onPageChange = async (offsetData) => {
-    dispatch(getUserTransactions({
-      limit: PAGINATION_LIMIT,
-      offset: offsetData,
-      transactionType: TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType],
-      paymentGateway: TRANSACTION_MODE_ENUM_MODE_MAPPING[currentTabInfo.selectedMode]
-    }, addToast))
+    dispatch(
+      getUserTransactions(
+        {
+          limit: PAGINATION_LIMIT,
+          offset: offsetData,
+          transactionType:
+            TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType],
+          paymentGateway:
+            TRANSACTION_MODE_ENUM_MODE_MAPPING[currentTabInfo.selectedMode]
+        },
+        addToast
+      )
+    )
 
     setCurrentOffset(offsetData)
   }
@@ -131,304 +180,190 @@ const TransactionsSection = () => {
             <div className='tabs-nav-wrap'>
               <ul className='nav' id='pills-tab' role='tablist'>
                 <li className='nav-item' role='presentation'>
-                  <button className='nav-link active' id='pills-deposits-tab' data-bs-toggle='pill' data-bs-target='#pills-deposits' type='button' role='tab' aria-controls='pills-deposits' aria-selected='true' onClick={() => handleTabAndModeChange(TRANSACTION_TYPE_TABS.DEPOSIT, TRANSACTION_MODE_TABS.CRYPTO)}>Deposits</button>
+                  <button
+                    className='nav-link active'
+                    id='pills-deposits-tab'
+                    data-bs-toggle='pill'
+                    data-bs-target='#pills-deposits'
+                    type='button'
+                    role='tab'
+                    aria-controls='pills-deposits'
+                    aria-selected='true'
+                    onClick={() =>
+                      handleTabAndModeChange(
+                        TRANSACTION_TYPE_TABS.DEPOSIT,
+                        TRANSACTION_MODE_TABS.CRYPTO
+                      )}
+                  >
+                    Purchases
+                  </button>
                 </li>
                 <li className='nav-item' role='presentation'>
-                  <button className='nav-link' id='pills-withdrawals-tab' data-bs-toggle='pill' data-bs-target='#pills-withdrawals' type='button' role='tab' aria-controls='pills-withdrawals' aria-selected='false' onClick={() => handleTabAndModeChange(TRANSACTION_TYPE_TABS.WITHDRAW, TRANSACTION_MODE_TABS.CRYPTO)}>Withdrawals</button>
+                  <button
+                    className='nav-link'
+                    id='pills-withdrawals-tab'
+                    data-bs-toggle='pill'
+                    data-bs-target='#pills-withdrawals'
+                    type='button'
+                    role='tab'
+                    aria-controls='pills-withdrawals'
+                    aria-selected='false'
+                    onClick={() =>
+                      handleTabAndModeChange(
+                        TRANSACTION_TYPE_TABS.WITHDRAW,
+                        TRANSACTION_MODE_TABS.CRYPTO
+                      )}
+                  >
+                    Redemptions
+                  </button>
                 </li>
                 <li className='nav-item' role='presentation'>
-                  <button className='nav-link' id='pills-bonus-tab' data-bs-toggle='pill' data-bs-target='#pills-bonus' type='button' role='tab' aria-controls='pills-bonus' aria-selected='false' onClick={() => handleTabAndModeChange(TRANSACTION_TYPE_TABS.BONUS, TRANSACTION_MODE_TABS.CRYPTO)}>Bonus</button>
+                  <button
+                    className='nav-link'
+                    id='pills-bonus-tab'
+                    data-bs-toggle='pill'
+                    data-bs-target='#pills-bonus'
+                    type='button'
+                    role='tab'
+                    aria-controls='pills-bonus'
+                    aria-selected='false'
+                    onClick={() =>
+                      handleTabAndModeChange(
+                        TRANSACTION_TYPE_TABS.BONUS,
+                        TRANSACTION_MODE_TABS.CRYPTO
+                      )}
+                  >
+                    Bonus
+                  </button>
+                </li>
+                <li className='nav-item' role='presentation'>
+                  <button
+                    className='nav-link'
+                    id='pills-bonus-tab'
+                    data-bs-toggle='pill'
+                    data-bs-target='#pills-bonus'
+                    type='button'
+                    role='tab'
+                    aria-controls='pills-bonus'
+                    aria-selected='false'
+                    onClick={() =>
+                      handleTabAndModeChange(
+                        TRANSACTION_TYPE_TABS.STREAMER,
+                        TRANSACTION_MODE_TABS.CRYPTO
+                      )}
+                  >
+                    Streamer
+                  </button>
                 </li>
               </ul>
             </div>
             <div className='tabs-content-wrap'>
-              {
-                currentTabInfo.selectedType !== TRANSACTION_TYPE_TABS.BONUS &&
-                  <ul className='nav transaction-tab' id='pills-tab' role='tablist'>
-                    <li className='nav-item' role='presentation'>
-                      <button className={`nav-link ${currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.CRYPTO ? 'active' : ''}`} id='pills-depositsCrypto-tab' data-bs-toggle='pill' type='button' role='tab' aria-controls='pills-depositsCrypto' aria-selected='true' onClick={() => handleTabAndModeChange(currentTabInfo.selectedType, TRANSACTION_MODE_TABS.CRYPTO)}>CRYPTO</button>
-                    </li>
-                    <li className='nav-item' role='presentation'>
-                      <button className={`nav-link ${currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.FIAT ? 'active' : ''}`} id='pills-depositsBanking-tab' data-bs-toggle='pill' type='button' role='tab' aria-controls='pills-depositsBanking' aria-selected='false' onClick={() => handleTabAndModeChange(currentTabInfo.selectedType, TRANSACTION_MODE_TABS.FIAT)}>FIAT</button>
-                    </li>
-                  </ul>
-              }
+              {(currentTabInfo.selectedType !== TRANSACTION_TYPE_TABS.BONUS && currentTabInfo.selectedType !== TRANSACTION_TYPE_TABS.STREAMER) && (
+                <ul
+                  className='nav transaction-tab'
+                  id='pills-tab'
+                  role='tablist'
+                >
+                  <li className='nav-item' role='presentation'>
+                    <button
+                      className={`nav-link ${
+                        currentTabInfo?.selectedMode ===
+                        TRANSACTION_MODE_TABS.CRYPTO
+                          ? 'active'
+                          : ''
+                      }`}
+                      id='pills-depositsCrypto-tab'
+                      data-bs-toggle='pill'
+                      type='button'
+                      role='tab'
+                      aria-controls='pills-depositsCrypto'
+                      aria-selected='true'
+                      onClick={() =>
+                        handleTabAndModeChange(
+                          currentTabInfo.selectedType,
+                          TRANSACTION_MODE_TABS.CRYPTO
+                        )}
+                    >
+                      CRYPTO
+                    </button>
+                  </li>
+                  <li className='nav-item' role='presentation'>
+                    <button
+                      className={`nav-link ${
+                        currentTabInfo?.selectedMode ===
+                        TRANSACTION_MODE_TABS.FIAT
+                          ? 'active'
+                          : ''
+                      }`}
+                      id='pills-depositsBanking-tab'
+                      data-bs-toggle='pill'
+                      type='button'
+                      role='tab'
+                      aria-controls='pills-depositsBanking'
+                      aria-selected='false'
+                      onClick={() =>
+                        handleTabAndModeChange(
+                          currentTabInfo.selectedType,
+                          TRANSACTION_MODE_TABS.FIAT
+                        )}
+                    >
+                      FIAT
+                    </button>
+                  </li>
+                </ul>
+              )}
               <div className='tabs-content-box transaction-table'>
                 <div className='tab-content' id='pills-tabContent'>
-                  <div className='tab-pane fade show active' id='pills-deposits' role='tabpanel' aria-labelledby='pills-deposits-tab'>
+                  <div
+                    className='tab-pane fade show active'
+                    id='pills-deposits'
+                    role='tabpanel'
+                    aria-labelledby='pills-deposits-tab'
+                  >
                     <div className='tab-content' id='pills-tabContent'>
-                      {currentTabInfo.selectedType === TRANSACTION_TYPE_TABS.BONUS
-                        ? (
-                          <div className='tab-pane fade show active' aria-labelledby='pills-depositsCrypto-tab'>
-                            <div className='content-box'>
-                              <div className='table-wrap'>
-                                <div className='table-responsive'>
-                                  <table className='table table-striped table-default'>
-                                    <colgroup>
-                                      <col span='5' className='table-head-width' />
-                                    </colgroup>
-                                    <thead>
-                                      <tr>
-                                        <th scope='col' className='justify-content-center'>Type</th>
-                                        <th scope='col' className='justify-content-center'>Time</th>
-                                        <th scope='col' className='justify-content-center'>Amount</th>
-                                        <th scope='col' className='justify-content-center'>Status</th>
-                                        <th scope='col' className='text-end'>More Details</th>
-                                      </tr>
-                                    </thead>
-                                    <tbody>
-                                      {bonusTransactions?.userbonusDetails?.length > 0
-                                        ? bonusTransactions?.userbonusDetails?.map((item) => {
-                                            const currencyCode = item?.bonus?.currencyCode?.toLowerCase()
-                                            return (
-                                              <tr key={item?.id}>
-                                                <td>
-                                                  <div className='text-box'>
-                                                    {/* <span className='icon'>
-                                                        <FontAwesomeIcon icon={faFlagCheckered} />
-                                                      </span> */}
-                                                    <span className='text'>{item?.bonusType}</span>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <div className='text-box'>
-                                                    <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <div className='text-box justify-content-center'>
-                                                    <span className='text'>{item?.bonusAmount?.toFixed(2)}</span>
-                                                    <span className='icon'>
-                                                      <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
-                                                    </span>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <div className='text-box justify-content-center'>
-                                                    <span className='text'>{item.status}</span>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <div className='text-box justify-content-end'>
-                                                    <button onClick={() => showInfoHandler(item)}>
-                                                      <span className='icon'>
-                                                        i
-                                                      </span>
-                                                    </button>
-                                                  </div>
-                                                </td>
-                                              </tr>
-                                            )
-                                          })
-                                        : (
-                                          <tr className='text-center'>
-                                            <td colSpan='6'>
-                                              {transactionLoading
-                                                ? (
-                                                  <Loader component={LOADER.TABLE_CELL} />
-                                                  )
-                                                : 'No data found.'}
-                                            </td>
-                                          </tr>
-                                          )}
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </div>
-                              {/* <div className='btn-box'>
-                                  <button type='button' className='btn secondary-btn'>Download All Deposits</button>
-                                </div> */}
-                            </div>
-                          </div>)
-                        : currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.CRYPTO
-                          ? (
-                            <div className='tab-pane fade show active' aria-labelledby='pills-depositsCrypto-tab'>
-                              <div className='content-box'>
-                                <div className='table-wrap'>
-                                  <div className='table-responsive'>
-                                    <table className='table table-striped table-default'>
-                                      <colgroup>
-                                        <col span='6' className='table-head-width' />
-                                      </colgroup>
-                                      <thead>
-                                        <tr>
-                                          <th scope='col' className='justify-content-center'>Transaction ID</th>
-                                          <th scope='col' className='justify-content-center'>Time</th>
-                                          <th scope='col' className='justify-content-center'>Amount</th>
-                                          <th scope='col' className='justify-content-center'>Amount In USD</th>
-                                          <th scope='col' className='justify-content-center'>Status</th>
-                                          <th scope='col' className='justify-content-center'>Comment</th>
-                                          {/* <th scope='col' className='text-end'>More Details</th> */}
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        {transactions?.rows?.length > 0
-                                          ? transactions?.rows?.map((item) => {
-                                              const currencyCode = allCurrencies
-                                                .find((currency) => currency.id === item.currencyId)
-                                                ?.code.toLowerCase()
-                                              return (
-                                                <tr key={item?.id}>
-                                                  <td>
-                                                    <div className='text-box'>
-                                                      {/* <span className='icon'>
-                                                        <FontAwesomeIcon icon={faFlagCheckered} />
-                                                      </span> */}
-                                                      <span className='text'>{item?.transactionId}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box'>
-                                                      <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-center'>
-                                                      <span className='text'>{handleTabCryptoCurrency(item)}</span>
-                                                      <span className='icon'>
-                                                        <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
-                                                      </span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-center'>
-                                                      <span className='text'>{item?.amount?.toFixed(2)}</span>
-                                                      <span className='icon'>
-                                                        <img src='/assets/images/currency/currency-usd.png' className='img-fluid' alt='Icon' />
-                                                      </span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-center'>
-                                                      <span className='text'>{item.status}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-center'>
-                                                      <span className='text'>{item.comments || 'No comment added'}</span>
-                                                    </div>
-                                                  </td>
-                                                  {/* <td>
-                                                    <div className='text-box justify-content-end'>
-                                                      <span className='text'>-1250.000000</span>
-                                                      <span className='icon'>
-                                                        <img src='/assets/images/stock-images/currency-eth.png' className='img-fluid' alt='Icon' />
-                                                      </span>
-                                                    </div>
-                                                  </td> */}
-                                                </tr>
-                                              )
-                                            })
-                                          : (
-                                            <tr className='text-center'>
-                                              <td colSpan='6'>
-                                                {transactionLoading
-                                                  ? (
-                                                    <Loader component={LOADER.TABLE_CELL} />
-                                                    )
-                                                  : 'No data found.'}
-                                              </td>
-                                            </tr>
-                                            )}
-                                      </tbody>
-                                    </table>
-                                  </div>
-                                </div>
-                                {/* <div className='btn-box'>
-                                  <button type='button' className='btn secondary-btn'>Download All Deposits</button>
-                                </div> */}
-                              </div>
-                            </div>
-                            )
-                          : (
-                            <div className='tab-pane fade show active' role='tabpanel' aria-labelledby='pills-depositsBanking-tab'>
-                              <div className='content-box'>
-                                <div className='table-wrap'>
-                                  <div className='table-responsive'>
-                                    <table className='table table-striped table-default'>
-                                      <colgroup>
-                                        <col span='5' className='w-130' />
-                                      </colgroup>
-                                      <thead>
-                                        <tr>
-                                          <th scope='col'>Transaction ID</th>
-                                          <th scope='col'>Time</th>
-                                          <th scope='col'>Amount</th>
-                                          <th scope='col'>Status</th>
-                                          <th scope='col'>Comment</th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        {transactions?.rows?.length > 0
-                                          ? transactions?.rows?.map((item) => {
-                                              const currencyCode = allCurrencies
-                                                .find((currency) => currency.id === item.currencyId)
-                                                ?.code.toLowerCase()
-                                              return (
-                                                <tr key={item?.id}>
-                                                  <td>
-                                                    <div className='text-box'>
-                                                      {/* <span className='icon'>
-                                                        <FontAwesomeIcon icon={faFlagCheckered} />
-                                                      </span> */}
-                                                      <span className='text'>{item?.transactionId}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box'>
-                                                      <span className='text'>{moment(item.updatedAt).format('MMM DD YYYY, h:mm:ss a')}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-end'>
-                                                      <span className='text'>{item?.amount}</span>
-                                                      <span className='icon'>
-                                                        <img src={`/assets/images/currency/currency-${currencyCode}.png`} className='img-fluid' alt='Icon' />
-                                                      </span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-end'>
-                                                      <span className='text'>{item.status}</span>
-                                                    </div>
-                                                  </td>
-                                                  <td>
-                                                    <div className='text-box justify-content-end'>
-                                                      <span className='text'>{item.comments || 'No comment added'}</span>
-                                                    </div>
-                                                  </td>
-                                                  {/* <td>
-                                                    <div className='text-box justify-content-end'>
-                                                      <span className='text'>-1250.000000</span>
-                                                      <span className='icon'>
-                                                        <img src='/assets/images/stock-images/currency-eth.png' className='img-fluid' alt='Icon' />
-                                                      </span>
-                                                    </div>
-                                                  </td> */}
-                                                </tr>
-                                              )
-                                            })
-                                          : (
-                                            <tr className='text-center'>
-                                              <td colSpan='6'>
-                                                {transactionLoading
-                                                  ? (
-                                                    <Loader component={LOADER.TABLE_CELL} />
-                                                    )
-                                                  : 'No data found.'}
-                                              </td>
-                                            </tr>
-                                            )}
-                                      </tbody>
-                                    </table>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            )}
+
+                      {/* BONUS TABLE */}
+                      {currentTabInfo.selectedType ===
+                        TRANSACTION_TYPE_TABS.BONUS && (
+                          <BonusTable
+                            bonusTransactions={bonusTransactions}
+                            showInfoHandler={showInfoHandler}
+                            transactionLoading={transactionLoading}
+                          />
+                      )}
+
+                      {/* TRANSACTION TABLE */}
+                      {(currentTabInfo.selectedType ===
+                        TRANSACTION_TYPE_TABS.DEPOSIT ||
+                        currentTabInfo.selectedType ===
+                          TRANSACTION_TYPE_TABS.WITHDRAW) && (
+                            <TransactionTable
+                              transactionLoading={transactionLoading}
+                              currentTabInfo={currentTabInfo}
+                              TRANSACTION_MODE_TABS={TRANSACTION_MODE_TABS}
+                              transactions={transactions}
+                              allCurrencies={allCurrencies}
+                              handleTabCryptoCurrency={handleTabCryptoCurrency}
+                            />
+                      )}
+
+                      {/* STREAMER TABLE */}
+                      {currentTabInfo.selectedType ===
+                        TRANSACTION_TYPE_TABS.STREAMER && (
+                          <StreamerTable
+                            transactionLoading={transactionLoading}
+                          />
+                      )}
+
                     </div>
                     <div className='d-flex justify-content-center'>
-                      {showPagination && (<Pagination currentOffset={currentOffset} onPageChange={onPageChange} disableNext={showNextBtn} />)}
+                      {showPagination && (
+                        <Pagination
+                          currentOffset={currentOffset}
+                          onPageChange={onPageChange}
+                          disableNext={showNextBtn}
+                        />
+                      )}
                     </div>
                   </div>
 
@@ -594,7 +529,12 @@ const TransactionsSection = () => {
           </div>
         </div>
       </section>
-      {rolloverModal && <RolloverDetails data={rolloverData} setRolloverModal={setRolloverModal} />}
+      {rolloverModal && (
+        <RolloverDetails
+          data={rolloverData}
+          setRolloverModal={setRolloverModal}
+        />
+      )}
     </main>
   )
 }

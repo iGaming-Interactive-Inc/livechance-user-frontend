@@ -1,0 +1,65 @@
+.streamer-status-wrapper {
+  .streamer-badge {
+    width: 98px;
+    height: 29px;
+    border-radius: 12px;
+    padding: 4px;
+    // background: rgba(12, 175, 132, 0.4);
+    border-radius: 12px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    display: inline-flex;
+
+    &.completed {
+      background-color: rgba(12, 175, 132, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 110px;
+      text-align: center;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+      color: #0beaaf !important;
+      font-size: 14px;
+      font-family: Montserrat;
+      font-weight: 600;
+      line-height: 21px;
+      word-wrap: break-word;
+    }
+
+    &.failed {
+      background: rgba(239, 84, 81, 0.3);
+      width: 110px;
+      text-align: center;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+      color: #ff4b47 !important;
+      font-size: 14px;
+      font-family: Montserrat;
+      font-weight: 600;
+      line-height: 21px;
+      word-wrap: break-word;
+    }
+
+    &.pending {
+      background-color: rgba(255, 159, 61, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 110px;
+      text-align: center;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+      color: #ffa447 !important;
+      font-size: 14px;
+      font-family: Montserrat;
+      font-weight: 600;
+      line-height: 21px;
+      word-wrap: break-word;
+    }
+  }
+}
