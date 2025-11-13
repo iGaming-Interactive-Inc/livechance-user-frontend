@@ -23,9 +23,11 @@ const PurchasePagePopup = ({ setPaymentPage, onPaid }) => {
         console.log('✌️ Payment Status --->', status)
         if (status === 'PAID') {
           const payload = {
-            pageId,
-            status: status,
-            amount,
+            data: {
+              pageId,
+              status,
+              amount,
+            },
             ...(status === 'PAID' ? { type: 'PAYMENT_SUCCEEDED' } : {})
           }
           dispatch(breezeCashDepositCallBack({ payload }))
