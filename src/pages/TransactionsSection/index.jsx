@@ -11,6 +11,7 @@ import Pagination from '../../components/Pagination'
 import { TransactionIcon2 } from '../../icons'
 import {
   getBonusTransactions,
+  getStreamerTransactions,
   getUserTransactions
 } from '../../redux-store/redux/thunk/Users/User'
 import { PAGINATION_LIMIT } from '../../utils/constants'
@@ -73,7 +74,7 @@ const TransactionsSection = () => {
   const [rolloverModal, setRolloverModal] = useState(false)
   const [rolloverData, setRolloverData] = useState(false)
 
-  const { transactions, transactionLoading, bonusTransactions } = useSelector(
+  const { transactions, transactionLoading, bonusTransactions, streamerTransactions } = useSelector(
     (state) => state.user
   )
   const { allCurrencies } = useSelector((state) => state.gameSetting)
@@ -86,7 +87,16 @@ const TransactionsSection = () => {
     })
 
     if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'streamer') {
-      return
+      dispatch(
+        getStreamerTransactions(
+          {
+            limit: PAGINATION_LIMIT,
+            offset: 0,
+            transactionType: 'host_compensation'
+          },
+          addToast
+        )
+      )
     }
     if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'bonus') {
       dispatch(getBonusTransactions({}, addToast))
@@ -169,7 +179,7 @@ const TransactionsSection = () => {
   }
 
   return (
-    <main className='main-section'>
+    <main className='main-section transactions-section-wrapper'>
       <section className='transactions-section profile-inner-section'>
         <div className='container'>
           <h1 className='section-heading'>
@@ -238,7 +248,7 @@ const TransactionsSection = () => {
                 </li>
                 <li className='nav-item' role='presentation'>
                   <button
-                    className='nav-link'
+                    className='nav-link nav-link-last'
                     id='pills-bonus-tab'
                     data-bs-toggle='pill'
                     data-bs-target='#pills-bonus'
@@ -351,6 +361,8 @@ const TransactionsSection = () => {
                       {currentTabInfo.selectedType ===
                         TRANSACTION_TYPE_TABS.STREAMER && (
                           <StreamerTable
+                            streamerTransactions={streamerTransactions}
+                            showInfoHandler={showInfoHandler}
                             transactionLoading={transactionLoading}
                           />
                       )}

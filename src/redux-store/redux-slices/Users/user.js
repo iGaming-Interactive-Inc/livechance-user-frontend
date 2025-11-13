@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { getLocalWalletSetting, setLocalWalletSetting } from '../../../utils/common-services/localstorage.services'
-import { fetchUserInformation, getActiveJoiningBonus, getActiveReferralBonus, getBonusTransactions, getLiveWins, getUserPlacedBets, getWithdrawRequest, updateProfilePic } from '../../redux/thunk/Users/User'
+import { fetchUserInformation, getActiveJoiningBonus, getActiveReferralBonus, getBonusTransactions, getStreamerTransactions, getLiveWins, getUserPlacedBets, getWithdrawRequest, updateProfilePic } from '../../redux/thunk/Users/User'
 
 const initialState = {
   user: null,
@@ -11,6 +11,7 @@ const initialState = {
     count: 0
   },
   bonusTransactions: null,
+  streamerTransactions: null,
   topBetTransactions: {
     rows: [],
     count: 0
@@ -202,6 +203,12 @@ const {
         return {
           ...state,
           bonusTransactions: action.payload
+        }
+      })
+      .addCase(getStreamerTransactions.fulfilled, (state, action) => {
+        return {
+          ...state,
+          streamerTransactions: action.payload
         }
       })
       .addCase(getLiveWins.fulfilled, (state, action) => {

@@ -1,5 +1,27 @@
-@import '../../sass/_variables';
+@import "../../sass/_variables";
 
 .nav-pills {
-    color: #ffffff;
+  color: #ffffff;
+}
+
+.transactions-section-wrapper {
+  .tabs-content-wrap {
+    .tabs-content-box {
+      padding: 0 !important;
+      border-top-right-radius: 8px;
+      border-top-left-radius: 8px;
+
+      .table-wrap {
+        border-top-right-radius: 8px;
+        border-top-left-radius: 8px;
+        overflow: hidden;
+        margin-top: unset !important;
+      }
+
+      thead {
+        background-color:rgb(2, 9, 34);
+        
+      }
+    }
+  }
 }

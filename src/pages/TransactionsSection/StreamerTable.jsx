@@ -3,66 +3,15 @@ import './streamerTable.scss'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
 
-const StreamerTable = ({ transactionLoading }) => {
-  const streamerTransactions = [
-    {
-      id: 1001,
-      Type: 'STREAM',
-      Time: '2025-11-06T10:29:04.772Z',
-      Amount: '20.00',
-      Status: 'Completed'
-    },
-    {
-      id: 1002,
-      Type: 'STREAM',
-      Time: '2025-11-06T10:29:04.772Z',
-      Amount: '20.00',
-      Status: 'Pending'
-    },
-    {
-      id: 1003,
-      Type: 'TIP',
-      Time: '2025-11-06T10:29:04.772Z',
-      Amount: '20.00',
-      Status: 'Failed'
-    },
-    {
-      id: 1004,
-      Type: 'TIP',
-      Time: '2025-11-06T10:29:04.772Z',
-      Amount: '20.00',
-      Status: 'Completed'
-    },
-    {
-      id: 1005,
-      Type: 'SUBSCRIPTION',
-      Time: '2025-11-06T10:29:04.772Z',
-      Amount: '5.99',
-      Status: 'Completed'
-    },
-    {
-      id: 1006,
-      Type: 'TIP',
-      Time: '2025-11-06T10:29:04.772Z',
-      Amount: '10.00',
-      Status: 'Pending'
-    },
-    {
-      id: 1007,
-      Type: 'STREAM',
-      Time: '2025-11-06T10:29:04.772Z',
-      Amount: '35.00',
-      Status: 'Failed'
-    },
-    {
-      id: 1008,
-      Type: 'PURCHASE',
-      Time: '2025-11-06T10:29:04.772Z',
-      Amount: '12.50',
-      Status: 'Completed'
-    }
-  ]
+const TRANSACTION_TYPE_MAP = {
+  host_compensation: 'STREAM',
+  tip_transaction: 'TIP'
+}
+const TRANSACTION_STATUS_MAP = {
+  paid: 'Completed'
+}
 
+const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
   return (
     <div
       className='tab-pane fade show active'
@@ -92,20 +41,20 @@ const StreamerTable = ({ transactionLoading }) => {
                 </tr>
               </thead>
               <tbody>
-                {streamerTransactions?.length > 0
+                {streamerTransactions?.rows?.length > 0
                   ? (
-                      streamerTransactions?.map((item) => {
+                      streamerTransactions.rows?.map((item) => {
                         return (
                           <tr key={item?.id}>
                             <td>
                               <div className='text-box'>
-                                <span className='text'>{item?.Type}</span>
+                                <span className='text'>{TRANSACTION_TYPE_MAP[item?.transactionType]}</span>
                               </div>
                             </td>
                             <td>
                               <div className='text-box'>
                                 <span className='text'>
-                                  {moment(item.Time).format(
+                                  {moment(item.createdAt).format(
                                     'MMM DD YYYY, h:mm:ss a'
                                   )}
                                 </span>
@@ -114,13 +63,13 @@ const StreamerTable = ({ transactionLoading }) => {
                             <td>
                               <div className='text-box justify-content-center'>
                                 <span className='text'>
-                                  {item?.Amount}
+                                  {item?.amount?.toFixed(2)}
                                 </span>
                               </div>
                             </td>
                             <td>
                               <div className='text-box justify-content-center streamer-status-wrapper'>
-                                <span className={`text streamer-badge badge text-white ${item.Status?.toLowerCase()}`}>{item.Status}</span>
+                                <span className={`text streamer-badge badge text-white ${TRANSACTION_STATUS_MAP[item.status]?.toLowerCase()}`}>{TRANSACTION_STATUS_MAP[item.status]}</span>
                               </div>
                             </td>
                           </tr>
