@@ -9,7 +9,7 @@ import './home.scss'
 import { addFavoriteGame, removeFavoriteGame } from '../../redux-store/redux/thunk/game'
 import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
-import { ROUTE_PATHS } from '../../utils/constants'
+import { LOADER, ROUTE_PATHS } from '../../utils/constants'
 
 const HomeCasinoGamePlay = () => {
   const [iframeLoading, setIframeLoading] = useState(true)
@@ -134,7 +134,7 @@ const HomeCasinoGamePlay = () => {
         <div className={`${!isTheatreMode ? 'shrink-container' : ''}`}>
           <div className='game-wrap overflow-visible'>
             <div className='casino-iframe-container'>
-              {iframeLoading && !gameUrl && <Loader />}
+              {iframeLoading && !gameUrl && <Loader component={LOADER.CASINO_GAME_PAGE} />}
               <iframe
                 src={gameUrl}
                 loading='eager'

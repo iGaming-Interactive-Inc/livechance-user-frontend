@@ -52,7 +52,8 @@ Loader types
 const LOADER = {
   BUTTON: 'button',
   CONTENT: 'content',
-  TABLE_CELL: 'tableCell'
+  TABLE_CELL: 'tableCell',
+  CASINO_GAME_PAGE: 'casinoGamePage'
 }
 
 /* ==========================================================================

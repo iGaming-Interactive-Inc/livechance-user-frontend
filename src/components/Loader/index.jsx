@@ -2,6 +2,12 @@ import React, { memo } from 'react'
 import { LOADER } from '../../utils/constants'
 const Loader = ({ component }) => {
   switch (component) {
+    case LOADER.CASINO_GAME_PAGE:
+      return (
+        <div className='vh-100 d-flex justify-content-center align-items-center py-2'>
+          <img alt='' src='/loader_1.gif' className='loader-effect' />
+        </div>
+      )
     case LOADER.CONTENT:
       return (
         <div className='vh-100 vw-100 d-flex justify-content-center align-items-center py-2'>
