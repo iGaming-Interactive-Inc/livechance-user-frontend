@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 
 import { useToast } from '../../../../../../../components/CustomAddToast'
 import { ChipsIcon, ClosedIcn } from '../../../../../../../icons'
@@ -12,7 +12,7 @@ const HostTipModal = () => {
   const [tipAmount, setTipAmount] = useState(1)
   const [tipSuccessMsg, setTipSuccessMsg] = useState(false)
   const [showTipModal, setShowTipModal] = useState(false)
-  const { selectedWallet } = useSelector((state) => state.user)
+  // const { selectedWallet } = useSelector((state) => state.user)
 
   const hostId = getHostId()
   const liveStreamId = getLiveStreamingId()
@@ -23,7 +23,7 @@ const HostTipModal = () => {
         hostId,
         tipAmount,
         liveStreamId,
-        currencyId: selectedWallet?.currencyId
+        currencyId: '2' // selectedWallet?.currencyId
       }
       dispatch(sendHostTip({ payload, addToast }))
       setTipSuccessMsg(true)

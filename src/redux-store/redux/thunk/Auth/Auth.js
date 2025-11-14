@@ -53,7 +53,7 @@ export const gameClose = createAsyncThunk('user/game-close', async (data, thunkA
   }
 })
 
-export const usersignUp = createAsyncThunk('user/signUp', async ({ userDetails, addToast, setShowPopup, history, setError, setOpenPromo }, thunkApi) => {
+export const userSignUp = createAsyncThunk('user/signUp', async ({ userDetails, addToast, setShowPopup, history, setError, setOpenPromo }, thunkApi) => {
   try {
     const res = await signUpService(userDetails)
     thunkApi.dispatch(setLoader(false))

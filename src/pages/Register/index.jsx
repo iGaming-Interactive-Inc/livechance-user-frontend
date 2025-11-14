@@ -8,7 +8,7 @@ import { useToast } from '../../components/CustomAddToast'
 import GamePopup from '../../components/GamePopup'
 import RegisterPopupContent from '../../components/GamePopupContent/RegisterPopupContent'
 import { setLoader } from '../../redux-store/redux-slices/Users/user'
-import { usersignUp } from '../../redux-store/redux/thunk/Auth/Auth'
+import { userSignUp } from '../../redux-store/redux/thunk/Auth/Auth'
 import { closeBootStrapModal } from '../../utils/helper'
 import './register.scss'
 
@@ -31,7 +31,7 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
       const { setError, setOpenPromo } = ctx
       dispatch(setLoader(true))
       dispatch(
-        usersignUp({
+        userSignUp({
           userDetails,
           addToast,
           setShowPopup,

@@ -9,7 +9,7 @@ import Tooltip from 'rc-tooltip'
 const ReferralDetails = ({ user }) => {
   const { t } = useTranslation('profile')
   const { addToast } = useToast()
-  const referralLink = `${window.location.origin}/invite/${user?.referrerCode || user?.userName}`
+  const referralLink = `${window.location.origin}/invite/${user?.referralCode || user?.userName}`
 
   const handleOnReferralLinkCopy = () => {
     const isSuccess = copyToClipboard(referralLink)
