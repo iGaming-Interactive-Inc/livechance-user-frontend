@@ -76,7 +76,7 @@ const LiveWins = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const data = { dateOptions: 'day' }
+      const data = { dateOptions: 'week' }
       await dispatch(getLiveWins(data))
     }
 
