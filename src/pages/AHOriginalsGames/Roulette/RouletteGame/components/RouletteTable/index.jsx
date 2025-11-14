@@ -5,6 +5,7 @@ import { v4 as uuid } from 'uuid'
 import { useSelector } from 'react-redux'
 import { DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_BET_TYPES, ROULETTE_COLORS_INDICES, defaultBetDetails } from '../../game-helpers'
 import { showChipsInFormat } from '../../../../../../utils/helper'
+import { getCurrentSelectedCurrency } from '../../../../../../utils/common-services/cookie.services'
 
 const RouletteTable = ({
   isReadOnly,
@@ -45,6 +46,8 @@ const RouletteTable = ({
       }
     }))
   }
+  const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
+
   return (
     <div className={`roulette-table ${autoBet ? 'roulette-table-auto' : ''}`}>
       {/* <div className='roulette-board' data-test='board'> */}
@@ -166,7 +169,7 @@ const RouletteTable = ({
                     style={{ gridArea: `${ROULETTE_BET_TYPES[betType]}_${typeDetail}` }}
                     data-chips={betDetailsMap[item].chips}
                   >
-                    <div className='text'>{content}</div><div className={`chip ${betDetailsMap[item].chips === 0 ? '' : 'd-flex'}`}>{betDetailsMap[item].chips === 0 ? '' : <div className='chips-coin'>{showChipsInFormat(betDetailsMap[item].chips)}</div>}</div>
+                    <div className='text'>{content}</div><div className={`chip ${betDetailsMap[item].chips === 0 ? '' : 'd-flex'}`}>{betDetailsMap[item].chips === 0 ? '' : <div className={`chips-coin ${currentSelectedCurrency === 2 ? 'blue-chip' : 'green-chip'}`}>{showChipsInFormat(betDetailsMap[item].chips)}</div>}</div>
                   </button>)
                 : (
                   <button

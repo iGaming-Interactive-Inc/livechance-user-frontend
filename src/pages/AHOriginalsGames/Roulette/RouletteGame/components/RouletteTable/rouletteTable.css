@@ -156,13 +156,26 @@
   height: 2.75rem;
   padding: 0;
   border: 2px solid transparent;
-  background-image: url("/public/assets/images/chipcoin.png");
+  /* background-image: url("/public/assets/images/chipcoin.png"); */
   display: flex;
   justify-content: center;
   align-items: center;
   &.active {
     border: 2px solid #fff;
     border-radius: 50%;
+  }
+
+  &.blue-chip {
+    background-image: url("/public/assets/images/chips.svg") !important;
+    &.active{
+      border: 2px solid #00E0EA !important;
+    }
+  }
+  &.green-chip {
+    background-image: url("/public/assets/images/greenChips.svg") !important;
+     &.active{
+      border: 2px solid #26F0B6 !important;
+     }
   }
 
   @media screen and (max-width: 1370.99px) {

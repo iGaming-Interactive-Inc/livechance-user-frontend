@@ -27,7 +27,7 @@ import { userLogin } from '../../../../redux-store/redux/thunk/Auth/Auth'
 import { getMyBetsRoulette, placedBetRouletteGame } from '../../../../redux-store/redux/thunk/Games/rouletteGame'
 // import { addFavouriteCustomGame, removeFavouriteCustomGame } from '../../../../redux-store/redux/thunk/game'
 import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
-import { getAuthToken } from '../../../../utils/common-services/cookie.services'
+import { getAuthToken, getCurrentSelectedCurrency } from '../../../../utils/common-services/cookie.services'
 import { openErrorToaster } from '../../../../utils/common-services/toaster.services'
 import {
   DEFAULT_GAME_ID,
@@ -250,10 +250,18 @@ const RouletteGame = (props) => {
 
   const chips = useMemo(() => [1, 10, 100, 1000, 10000], [])
 
+  const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
+  const chipIcon = currentSelectedCurrency === 2
+    ? '/assets/images/chips.svg'
+    : '/assets/images/greenChips.svg'
+
   const chipElement = useMemo(() => chips.map(ele => (
     <button
       key={uuid()}
-      disabled={!user || parseFloat(rouletteGameSetting?.maxBetData || 0) < ele || parseFloat(betAmount) + ele > parseFloat(rouletteGameSetting?.maxBetData || 0)} className={`chips-coin game-control-slide-coin ${ele <= 9 ? '' : ele <= 99 ? 'chips-10k' : 'chips-100k'} ${ele === selectedChip ? 'active' : ''}`} onClick={(e) => setSelectedChip(ele)}
+      disabled={!user || parseFloat(rouletteGameSetting?.maxBetData || 0) < ele || parseFloat(betAmount) + ele > parseFloat(rouletteGameSetting?.maxBetData || 0)}
+      className={`chips-coin game-control-slide-coin ${ele <= 9 ? '' : ele <= 99 ? 'chips-10k' : 'chips-100k'} ${ele === selectedChip ? 'active' : ''} ${currentSelectedCurrency === 2 ? 'blue-chip' : 'green-chip'}`}
+      onClick={(e) => setSelectedChip(ele)}
+      style={{ '--chip-icon': `url(${chipIcon})` }}
     >
       <span className='chip-value'>
         {showChipsInFormat(ele)}
