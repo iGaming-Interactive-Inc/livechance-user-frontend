@@ -1,16 +1,21 @@
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import { useUtcTime } from '../../pages/AHOriginalsGames/AtomicRouletteGame/game-helper/useUtcTime'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import './homebanner.scss'
 import { ROUTE_PATHS } from '../../utils/constants'
-import { useSelector } from 'react-redux'
-
+import './homebanner.scss'
 import Icon from '../Icon'
+import { getAtomicRouletteLobbyListing } from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 
 const HomeBanner = () => {
-  const history = useHistory()
-  const { user } = useSelector((state) => state.user)
   const time = useUtcTime()
+  const history = useHistory()
+  const dispatch = useDispatch()
+
+  const { user } = useSelector((state) => state.user)
+  const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
+  console.log('✌️atomicRouletteRunningRounds --->', atomicRouletteRunningRounds)
 
   const utcSeconds = time.getUTCSeconds()
   const utcMilliseconds = time.getUTCMilliseconds()
@@ -28,6 +33,9 @@ const HomeBanner = () => {
     loginModal.show()
   }
 
+  useEffect(() =>
+    dispatch(getAtomicRouletteLobbyListing({ filterBy: 'atoz' }))
+  , [])
   return (
     <section>
       <div className='banner-wrapper'>
