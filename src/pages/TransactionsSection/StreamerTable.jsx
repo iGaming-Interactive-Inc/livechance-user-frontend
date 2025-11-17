@@ -2,6 +2,7 @@ import moment from 'moment'
 import './streamerTable.scss'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
+import { ChipsIcon, NoteIcon } from '../../icons'
 
 const TRANSACTION_TYPE_MAP = {
   host_compensation: 'STREAM',
@@ -65,6 +66,7 @@ const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
                                 <span className='text'>
                                   {item?.amount?.toFixed(2)}
                                 </span>
+                                {item.currencyId === 2 ? <ChipsIcon /> : <NoteIcon />}
                               </div>
                             </td>
                             <td>

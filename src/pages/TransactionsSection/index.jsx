@@ -11,6 +11,7 @@ import Pagination from '../../components/Pagination'
 import { TransactionIcon2 } from '../../icons'
 import {
   getBonusTransactions,
+  getReferralTransactions,
   getStreamerTransactions,
   getUserTransactions
 } from '../../redux-store/redux/thunk/Users/User'
@@ -19,12 +20,14 @@ import RolloverDetails from './rolloverDetails'
 import TransactionTable from './TransactionTable'
 import BonusTable from './BonusTable'
 import StreamerTable from './StreamerTable'
+import ReferralTable from './ReferralTable'
 
 const TRANSACTION_TYPE_TABS = Object.freeze({
   DEPOSIT: Symbol('deposit'),
   WITHDRAW: Symbol('withdraw'),
   BONUS: Symbol('bonus'),
-  STREAMER: Symbol('streamer')
+  STREAMER: Symbol('streamer'),
+  REFERRAL: Symbol('referral')
 })
 
 const TRANSACTION_MODE_TABS = Object.freeze({
@@ -36,12 +39,8 @@ const TRANSACTION_ENUM_TYPE_MAPPING = {
   [TRANSACTION_TYPE_TABS.DEPOSIT]: 'deposit',
   [TRANSACTION_TYPE_TABS.WITHDRAW]: 'withdraw',
   [TRANSACTION_TYPE_TABS.BONUS]: 'bonus',
-  [TRANSACTION_TYPE_TABS.STREAMER]: 'streamer'
-}
-
-const TRANSACTION_MODE_ENUM_MODE_MAPPING = {
-  [TRANSACTION_MODE_TABS.CRYPTO]: 'cryptoPay',
-  [TRANSACTION_MODE_TABS.FIAT]: 'game'
+  [TRANSACTION_TYPE_TABS.STREAMER]: 'streamer',
+  [TRANSACTION_TYPE_TABS.REFERRAL]: 'referral'
 }
 
 const currentTabInfoReducer = (state, action) => {
@@ -74,7 +73,7 @@ const TransactionsSection = () => {
   const [rolloverModal, setRolloverModal] = useState(false)
   const [rolloverData, setRolloverData] = useState(false)
 
-  const { transactions, transactionLoading, bonusTransactions, streamerTransactions } = useSelector(
+  const { transactions, transactionLoading, bonusTransactions, streamerTransactions, referralTransactions } = useSelector(
     (state) => state.user
   )
   const { allCurrencies } = useSelector((state) => state.gameSetting)
@@ -86,7 +85,18 @@ const TransactionsSection = () => {
       value: { tabType, modeType }
     })
 
-    if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'streamer') {
+    if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'referral') {
+      dispatch(
+        getReferralTransactions(
+          {
+            limit: PAGINATION_LIMIT,
+            offset: 0,
+            transactionType: 'referral_commission'
+          },
+          addToast
+        )
+      )
+    } else if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'streamer') {
       dispatch(
         getStreamerTransactions(
           {
@@ -97,8 +107,7 @@ const TransactionsSection = () => {
           addToast
         )
       )
-    }
-    if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'bonus') {
+    } else if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'bonus') {
       dispatch(getBonusTransactions({}, addToast))
     } else {
       dispatch(
@@ -106,8 +115,7 @@ const TransactionsSection = () => {
           {
             limit: PAGINATION_LIMIT,
             offset: 0,
-            transactionType: TRANSACTION_ENUM_TYPE_MAPPING[tabType],
-            paymentGateway: TRANSACTION_MODE_ENUM_MODE_MAPPING[modeType]
+            transactionType: TRANSACTION_ENUM_TYPE_MAPPING[tabType]
           },
           addToast
         )
@@ -123,9 +131,7 @@ const TransactionsSection = () => {
           limit: PAGINATION_LIMIT,
           offset: currentOffset,
           transactionType:
-            TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType],
-          paymentGateway:
-            TRANSACTION_MODE_ENUM_MODE_MAPPING[currentTabInfo.selectedMode]
+            TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType]
         },
         addToast
       )
@@ -162,9 +168,7 @@ const TransactionsSection = () => {
           limit: PAGINATION_LIMIT,
           offset: offsetData,
           transactionType:
-            TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType],
-          paymentGateway:
-            TRANSACTION_MODE_ENUM_MODE_MAPPING[currentTabInfo.selectedMode]
+            TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType]
         },
         addToast
       )
@@ -265,63 +269,27 @@ const TransactionsSection = () => {
                     Streamer
                   </button>
                 </li>
+                <li className='nav-item' role='presentation'>
+                  <button
+                    className='nav-link nav-link-last'
+                    id='pills-bonus-tab'
+                    data-bs-toggle='pill'
+                    data-bs-target='#pills-bonus'
+                    type='button'
+                    role='tab'
+                    aria-controls='pills-bonus'
+                    aria-selected='false'
+                    onClick={() =>
+                      handleTabAndModeChange(
+                        TRANSACTION_TYPE_TABS.REFERRAL
+                      )}
+                  >
+                    Referral
+                  </button>
+                </li>
               </ul>
             </div>
             <div className='tabs-content-wrap'>
-              {(currentTabInfo.selectedType !== TRANSACTION_TYPE_TABS.BONUS && currentTabInfo.selectedType !== TRANSACTION_TYPE_TABS.STREAMER) && (
-                <ul
-                  className='nav transaction-tab'
-                  id='pills-tab'
-                  role='tablist'
-                >
-                  <li className='nav-item' role='presentation'>
-                    <button
-                      className={`nav-link ${
-                        currentTabInfo?.selectedMode ===
-                        TRANSACTION_MODE_TABS.CRYPTO
-                          ? 'active'
-                          : ''
-                      }`}
-                      id='pills-depositsCrypto-tab'
-                      data-bs-toggle='pill'
-                      type='button'
-                      role='tab'
-                      aria-controls='pills-depositsCrypto'
-                      aria-selected='true'
-                      onClick={() =>
-                        handleTabAndModeChange(
-                          currentTabInfo.selectedType,
-                          TRANSACTION_MODE_TABS.CRYPTO
-                        )}
-                    >
-                      CRYPTO
-                    </button>
-                  </li>
-                  <li className='nav-item' role='presentation'>
-                    <button
-                      className={`nav-link ${
-                        currentTabInfo?.selectedMode ===
-                        TRANSACTION_MODE_TABS.FIAT
-                          ? 'active'
-                          : ''
-                      }`}
-                      id='pills-depositsBanking-tab'
-                      data-bs-toggle='pill'
-                      type='button'
-                      role='tab'
-                      aria-controls='pills-depositsBanking'
-                      aria-selected='false'
-                      onClick={() =>
-                        handleTabAndModeChange(
-                          currentTabInfo.selectedType,
-                          TRANSACTION_MODE_TABS.FIAT
-                        )}
-                    >
-                      FIAT
-                    </button>
-                  </li>
-                </ul>
-              )}
               <div className='tabs-content-box transaction-table'>
                 <div className='tab-content' id='pills-tabContent'>
                   <div
@@ -362,6 +330,15 @@ const TransactionsSection = () => {
                         TRANSACTION_TYPE_TABS.STREAMER && (
                           <StreamerTable
                             streamerTransactions={streamerTransactions}
+                            showInfoHandler={showInfoHandler}
+                            transactionLoading={transactionLoading}
+                          />
+                      )}
+
+                      {currentTabInfo.selectedType ===
+                        TRANSACTION_TYPE_TABS.REFERRAL && (
+                          <ReferralTable
+                            referralTransactions={referralTransactions}
                             showInfoHandler={showInfoHandler}
                             transactionLoading={transactionLoading}
                           />

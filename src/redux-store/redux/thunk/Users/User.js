@@ -274,6 +274,22 @@ export const getStreamerTransactions = createAsyncThunk(
   }
 )
 
+export const getReferralTransactions = createAsyncThunk(
+  'user/referralTransactions',
+  async (data, addToast, thunkApi) => {
+    try {
+      const res = await getTransactions(data)
+      // onSuccess()
+      return res
+    } catch (error) {
+      addToast({ message: error[0].description, appearance: 'error' })
+
+      // onError()
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
 export const generateWalletAddress = createAsyncThunk(
   'user/generateWalletAddress',
   async ({ params, addToast }, thunkApi) => {

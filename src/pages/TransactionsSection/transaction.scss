@@ -19,8 +19,16 @@
       }
 
       thead {
-        background-color:rgb(2, 9, 34);
-        
+        background-color: rgb(2, 9, 34);
+      }
+    }
+  }
+
+  .bonus-table-wrapper {
+    .dollar-icon {
+      .dollar-image {
+        height: 16px !important;
+        width: 16px !important;
       }
     }
   }
