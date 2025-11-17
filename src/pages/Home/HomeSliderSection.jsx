@@ -89,7 +89,7 @@ const HomeSilderSection = ({ allFilter = false }) => {
           <Slider {...gameSlider}>
             {allGameImages?.length > 0 && [...gameDefaultDetails, ...gameDefaultDetails]?.map((gameDetail, i) => {
               const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]
-              if (game) {
+              if (game && game?.id !== '5') {
                 return (
                   <div key={game?.id} className='theme-card-wrap'>
                     <div className='theme-card'>

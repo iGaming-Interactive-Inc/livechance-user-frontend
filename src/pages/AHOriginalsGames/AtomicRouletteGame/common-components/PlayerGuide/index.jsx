@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom/cjs/react-router-dom.min'
-import { InfoIcon } from '../../../../../icons'
+import { ChipsIcon, InfoIcon } from '../../../../../icons'
 import './playerguide.scss'
+import { formatWalletAmount } from '../../../../../utils/common-functions'
 
-const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
+const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
   return (
     <section>
       <div className=''>
@@ -160,8 +161,18 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView }) => {
               By clicking this button you agree to the terms and conditions and certify you are over 21 years old
             </p>
           </div>
+          {!hostView &&
+            <div>
+              <p className='text-center cost-to-enter'>
+                {`The cost to enter the lobby you selected is: ${formatWalletAmount(costToEnter)}`} <ChipsIcon />
+              </p>
+            </div>}
           <div>
-            <button onClick={() => setOpenPlayersGuide(false)}>
+            <button onClick={() => {
+              if (!hostView) handleEnterGame()
+              setOpenPlayersGuide(false)
+            }}
+            >
               Let's Play
             </button>
           </div>
