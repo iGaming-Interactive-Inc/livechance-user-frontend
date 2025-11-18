@@ -1613,8 +1613,6 @@ body.overflowHidden {
         flex-direction: column;
         gap: 1px;
         padding: 0.5rem 0;
-        // position: sticky;
-        // top: 6.5rem;
 
         .nav-item {
           .nav-link {
@@ -1629,6 +1627,7 @@ body.overflowHidden {
             color: rgba(232, 237, 255, 1);
             padding: .75rem 1rem;
 
+            // Default hover/focus/active for middle items → NO RADIUS
             &:hover,
             &:focus,
             &:active,
@@ -1636,30 +1635,33 @@ body.overflowHidden {
               background-color: rgba(0, 224, 234, 1);
               color: rgba(2, 9, 34, 1);
               padding: .75rem 1rem;
-              border-radius: 8px 8px 0 0;
-            }
-
-            &.active {
-              &::before {
-                display: block;
-              }
+              border-radius: 0;
             }
           }
 
-          .nav-link-last {
+          /* FIRST ITEM — round top corners */
+          &:first-child .nav-link {
             &:hover,
             &:focus,
             &:active,
             &.active {
-              background-color: rgba(0, 224, 234, 1);
-              color: rgba(2, 9, 34, 1);
-              padding: .75rem 1rem;
+              border-radius: 8px 8px 0 0;
+            }
+          }
+
+          /* LAST ITEM — round bottom corners */
+          &:last-child .nav-link {
+            &:hover,
+            &:focus,
+            &:active,
+            &.active {
               border-radius: 0 0 8px 8px;
             }
           }
         }
-      }
-    }
+  }
+}
+
 
     .tabs-content-wrap {
       width: calc(100% - 12.75rem);

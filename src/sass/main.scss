@@ -1,9 +1,9 @@
-@import '_variables';
-@import 'diceGame';
-@import 'crashGame';
-// @import 'mineGame';
-@import 'casinoPage';
-@import 'sideNavBar';
-@import 'responsive';
-@import 'index';
-@import 'common';
+@use '_variables';
+@use 'diceGame';
+@use 'crashGame';
+// @use 'mineGame';
+@use 'casinoPage';
+@use 'sideNavBar';
+@use 'responsive';
+@use 'index';
+@use 'common';
