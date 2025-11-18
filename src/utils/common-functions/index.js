@@ -1,6 +1,6 @@
 import { ChipsIcon, NoteIcon } from '../../icons'
 import { getCurrentSelectedCurrency } from '../common-services/cookie.services'
-import { LEVELS } from '../constants'
+import { LEVELS, TRANSACTION_STATUS } from '../constants'
 
 /**
  * Generate a random card number between [1,52]
@@ -100,4 +100,13 @@ export const getCurrentLevelProgressPercentage = (currentXP) => {
 
   const rawPercent = denom > 0 ? ((currentXP - lastLevelBreakpoint) / denom) * 100 : 100
   return Math.max(0, Math.min(100, rawPercent))
+}
+
+export const getTransactionStatusClass = (status) => {
+  switch (status?.toLowerCase()) {
+    case (TRANSACTION_STATUS.COMPLETED || TRANSACTION_STATUS.CREATED || TRANSACTION_STATUS.CREATED || TRANSACTION_STATUS.PROCESSED || TRANSACTION_STATUS.REFUNDED): return 'completed'
+    case (TRANSACTION_STATUS.PENDING || TRANSACTION_STATUS.PROCESSING || TRANSACTION_STATUS.ON_HOLD): return 'pending'
+    case (TRANSACTION_STATUS.CANCELLED || TRANSACTION_STATUS.FAILED || TRANSACTION_STATUS.EXPIRED): return 'failed'
+    default: return ''
+  }
 }

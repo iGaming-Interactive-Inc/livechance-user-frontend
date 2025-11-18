@@ -23,10 +23,13 @@ const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
           <div className='table-responsive'>
             <table className='table table-striped table-default'>
               <colgroup>
-                <col span='4' className='table-head-width' />
+                <col span='5' className='table-head-width' />
               </colgroup>
               <thead>
                 <tr>
+                  <th scope='col' className='justify-content-center'>
+                    Transaction ID
+                  </th>
                   <th scope='col' className='justify-content-center'>
                     Type
                   </th>
@@ -47,6 +50,16 @@ const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
                       streamerTransactions.rows?.map((item) => {
                         return (
                           <tr key={item?.id}>
+                            <td>
+                              <div className='text-box'>
+                                {/* <span className='icon'>
+                                                        <FontAwesomeIcon icon={faFlagCheckered} />
+                                                      </span> */}
+                                <span className='text'>
+                                  {item?.transactionId}
+                                </span>
+                              </div>
+                            </td>
                             <td>
                               <div className='text-box'>
                                 <span className='text'>{TRANSACTION_TYPE_MAP[item?.transactionType]}</span>

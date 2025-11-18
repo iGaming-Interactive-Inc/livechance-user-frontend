@@ -14,10 +14,13 @@ const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) 
           <div className='table-responsive'>
             <table className='table table-striped table-default'>
               <colgroup>
-                <col span='4' className='table-head-width' />
+                <col span='5' className='table-head-width' />
               </colgroup>
               <thead>
                 <tr>
+                  <th scope='col' className='justify-content-center'>
+                    Transaction ID
+                  </th>
                   <th scope='col' className='justify-content-center'>
                     Type
                   </th>
@@ -41,6 +44,16 @@ const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) 
                             <td>
                               <div className='text-box'>
                                 {/* <span className='icon'>
+                                                  <FontAwesomeIcon icon={faFlagCheckered} />
+                                                </span> */}
+                                <span className='text'>
+                                  {item?.transactionId}
+                                </span>
+                              </div>
+                            </td>
+                            <td>
+                              <div className='text-box'>
+                                {/* <span className='icon'>
                                                         <FontAwesomeIcon icon={faFlagCheckered} />
                                                       </span> */}
                                 <span className='text'>{item?.bonusType}</span>
@@ -57,15 +70,15 @@ const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) 
                             </td>
                             <td>
                               <div className='text-box justify-content-center'>
-                                <div className='justify-content-center'>
-                                  <span className='text' />
+                                <div className='d-flex justify-content-center gap-2'>
+                                  <span className='text'>{item?.bonus?.joiningBonusChips || 0} </span>
                                   <span className='icon'>
                                     <ChipsIcon />
                                   </span>
                                 </div>
                                 +
-                                <div className='justify-content-center'>
-                                  <span className='text' />
+                                <div className='d-flex justify-content-center gap-2'>
+                                  <span className='text'>{item?.bonus?.joiningBonusAmount || 0}</span>
                                   <span className='icon'>
                                     <NoteIcon />
                                   </span>

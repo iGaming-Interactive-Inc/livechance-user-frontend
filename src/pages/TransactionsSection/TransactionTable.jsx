@@ -2,6 +2,7 @@ import moment from 'moment'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
 import { ChipsIcon, NoteIcon } from '../../icons'
+import { formatWalletAmount, getTransactionStatusClass } from '../../utils/common-functions'
 
 const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions, allCurrencies, transactionLoading, handleTabCryptoCurrency }) => {
   return (
@@ -65,25 +66,30 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                                     </div>
                                   </td>
                                   <td>
-                                    <div className='text-box justify-content-center'>
-                                      <div className='justify-content-center'>
-                                        <span className='text'>
-                                          {handleTabCryptoCurrency(item)}
-                                        </span>
-                                        <span className='icon'>
-                                          <ChipsIcon />
-                                        </span>
-                                      </div>
-                                      +
-                                      <div className='justify-content-center'>
-                                        <span className='text'>
-                                          {handleTabCryptoCurrency(item)}
-                                        </span>
-                                        <span className='icon'>
-                                          <NoteIcon />
-                                        </span>
-                                      </div>
-                                    </div>
+                                    {
+                                      (item?.paymentGatewayTxnId) && (
+                                        <div className='text-box justify-content-center'>
+                                          <div className='d-flex justify-content-center gap-2'>
+                                            <span className='text'>
+                                              {formatWalletAmount(item?.moreDetails?.goldCoin || 0)}
+                                            </span>
+                                            <span className='icon'>
+                                              <ChipsIcon />
+                                            </span>
+                                          </div>
+                                          +
+                                          <div className='d-flex justify-content-center gap-2'>
+                                            {'FREE '}
+                                            <span className='text'>
+                                              {formatWalletAmount(item?.moreDetails?.sweepCoin || 0)}
+                                            </span>
+                                            <span className='icon'>
+                                              <NoteIcon />
+                                            </span>
+                                          </div>
+                                        </div>
+                                      )
+                                    }
                                   </td>
                                   <td>
                                     <div className='text-box justify-content-center'>
@@ -95,7 +101,7 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                                   <td>
                                     <div className='text-box justify-content-center streamer-status-wrapper'>
                                       {/* TODO: Add badge color class */}
-                                      <span className='text streamer-badge badge text-white completed'>{item.status?.toUpperCase()}</span>
+                                      <span className={`text streamer-badge badge text-white ${getTransactionStatusClass(item?.status)}`}>{item.status?.toUpperCase()}</span>
                                     </div>
                                   </td>
                                   {/* <td>

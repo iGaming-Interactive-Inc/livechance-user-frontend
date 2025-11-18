@@ -543,3 +543,20 @@ export const LEVELS = [
     rewards: ['Monthly Reward', 'Weekly Reward', 'VIP Host']
   }
 ]
+
+export const TRANSACTION_STATUS = {
+  PENDING: 'pending',
+  COMPLETED: 'completed',
+  CANCELLED: 'cancelled',
+  ON_HOLD: 'on_hold',
+  REFUNDED: 'refunded',
+  FAILED: 'failed',
+  SENT: 'sent',
+  PROCESSING: 'processing',
+  NEW: 'new',
+  EXPIRED: 'expired',
+  UNPAID: 'unpaid',
+  PAID: 'paid',
+  CREATED: 'created',
+  PROCESSED: 'processed'
+}

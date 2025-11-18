@@ -22,10 +22,13 @@ const ReferralTable = ({ referralTransactions, transactionLoading }) => {
           <div className='table-responsive'>
             <table className='table table-striped table-default'>
               <colgroup>
-                <col span='5' className='table-head-width' />
+                <col span='6' className='table-head-width' />
               </colgroup>
               <thead>
                 <tr>
+                  <th scope='col' className='justify-content-center'>
+                    Transaction ID
+                  </th>
                   <th scope='col' className='justify-content-center'>
                     Type
                   </th>
@@ -49,6 +52,16 @@ const ReferralTable = ({ referralTransactions, transactionLoading }) => {
                       referralTransactions.rows?.map((item) => {
                         return (
                           <tr key={item?.id}>
+                            <td>
+                              <div className='text-box'>
+                                {/* <span className='icon'>
+                                                        <FontAwesomeIcon icon={faFlagCheckered} />
+                                                      </span> */}
+                                <span className='text'>
+                                  {item?.transactionId}
+                                </span>
+                              </div>
+                            </td>
                             <td>
                               <div className='text-box'>
                                 <span className='text'>{ACTIONEE_TYPE_MAP[item?.actioneeType]}</span>
