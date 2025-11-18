@@ -11,7 +11,7 @@ import CommonPopup from '../../../../../components/CommonPopup'
 // import { CommonInput } from '../../../../../components/CustomInput'
 // import CustomSelect from '../../../../../components/CustomSelect'
 import { joinStream } from '../../../../../redux-store/redux/thunk/Users/User'
-import { ROUTE_PATHS } from '../../../../../utils/constants'
+import { LOADER, ROUTE_PATHS } from '../../../../../utils/constants'
 // import TimeSpin from '../../common-components/CustomTimeSpin'
 import {
   getAtomicRouletteDefaultGameDetailsForPlayer
@@ -23,6 +23,7 @@ import {
   setNumberOfFreeSpins
 } from '../../utils/sessionStorage'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
+import Loader from '../../../../../components/Loader'
 
 // The default values of the host streaming lobby will be stored in the session storage
 const PlayerGameLobbyPage = () => {
@@ -68,6 +69,7 @@ const PlayerGameLobbyPage = () => {
 
   return (
     <>
+      <Loader component={LOADER.CASINO_GAME_PAGE} />
       {/* <section className='host-streaming position-relative'>
 
         <div className='host-streaming-wrapper'>

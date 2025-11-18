@@ -38,9 +38,9 @@ const HostTipModal = () => {
 
   return (
     <div className='tip-section'>
-      <button className='tip-button' onClick={() => setShowTipModal(!showTipModal)}>
+      {/* <button className='tip-button' onClick={() => setShowTipModal(!showTipModal)}>
         TIP
-      </button>
+      </button> */}
       {showTipModal && (
         !tipSuccessMsg
           ? (

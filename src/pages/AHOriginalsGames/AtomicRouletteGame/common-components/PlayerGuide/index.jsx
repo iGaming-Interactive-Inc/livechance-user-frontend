@@ -46,19 +46,19 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
                       </span>
                     </li>
 
-                    <li>
+                    {/* <li>
                       <span>
                         <b className='me-1'>
                           Step 2:
                         </b>
                         Set your default play per round and # of rounds
                       </span>
-                    </li>
+                    </li> */}
 
                     <li>
                       <span>
                         <b className='me-1'>
-                          Step 3:
+                          Step 2:
                         </b>
                         Start Playing. Leave the game at any time
                       </span>
