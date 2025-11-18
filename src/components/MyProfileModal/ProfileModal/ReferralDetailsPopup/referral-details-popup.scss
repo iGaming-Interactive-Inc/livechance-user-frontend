@@ -105,6 +105,10 @@
     inset: 0;
     width: 0%;
     background: linear-gradient(270deg, #00E0EA 0%, #007E84 96.08%);
+
+    &.referral-details-popup__progress-bar-complete {
+      background: linear-gradient(0deg, #26F0B6 0%, #26F0B6 100%);
+    }
   }
 
   &__metrics {

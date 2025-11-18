@@ -10,7 +10,7 @@ const ProgressBar = ({ value = 0, max = 1000 }) => {
   return (
     <div className='referral-details-popup__progress' aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} role='progressbar'>
       <div className='referral-details-popup__progress-bg' />
-      <div className='referral-details-popup__progress-bar' style={{ width: `${pct}%` }} />
+      <div className={`referral-details-popup__progress-bar ${Number(value) >= Number(max) ? 'referral-details-popup__progress-bar-complete' : ''}`} style={{ width: `${pct}%` }} />
     </div>
   )
 }
