@@ -4,7 +4,9 @@ import { LOADER } from '../../utils/constants'
 import { ChipsIcon, NoteIcon } from '../../icons'
 import { formatWalletAmount, getTransactionStatusClass } from '../../utils/common-functions'
 
-const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions, allCurrencies, transactionLoading, handleTabCryptoCurrency }) => {
+const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, transactions, allCurrencies, transactionLoading, handleTabCryptoCurrency }) => {
+  const isDepositTable = currentTabInfo.selectedType ===
+                        tabSymbols.DEPOSIT
   return (
     <>
       {currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.CRYPTO
@@ -18,7 +20,7 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                 <div className='table-responsive'>
                   <table className='table table-striped table-default'>
                     <colgroup>
-                      <col span='5' className='table-head-width' />
+                      <col span={isDepositTable ? '5' : '4'} className='table-head-width' />
                     </colgroup>
                     <thead>
                       <tr>
@@ -31,9 +33,14 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                         <th scope='col' className='justify-content-center'>
                           Amount
                         </th>
-                        <th scope='col' className='justify-content-center'>
-                          Amount In USD
-                        </th>
+                        {
+                        isDepositTable &&
+                         (
+                           <th scope='col' className='justify-content-center'>
+                             Amount In USD
+                           </th>
+                         )
+                        }
                         <th scope='col' className='justify-content-center'>
                           Status
                         </th>
@@ -91,13 +98,18 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                                       )
                                     }
                                   </td>
-                                  <td>
-                                    <div className='text-box justify-content-center'>
-                                      <span className='text'>
-                                        {`$ ${item?.amount?.toFixed(2)}`}
-                                      </span>
-                                    </div>
-                                  </td>
+                                  {
+                                  isDepositTable &&
+                                   (
+                                     <td>
+                                       <div className='text-box justify-content-center'>
+                                         <span className='text'>
+                                           {`$ ${item?.amount?.toFixed(2)}`}
+                                         </span>
+                                       </div>
+                                     </td>
+                                   )
+                                  }
                                   <td>
                                     <div className='text-box justify-content-center streamer-status-wrapper'>
                                       {/* TODO: Add badge color class */}

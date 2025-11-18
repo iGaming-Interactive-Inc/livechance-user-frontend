@@ -316,6 +316,7 @@ const TransactionsSection = () => {
                         currentTabInfo.selectedType ===
                           TRANSACTION_TYPE_TABS.WITHDRAW) && (
                             <TransactionTable
+                              tabSymbols={TRANSACTION_TYPE_TABS}
                               transactionLoading={transactionLoading}
                               currentTabInfo={currentTabInfo}
                               TRANSACTION_MODE_TABS={TRANSACTION_MODE_TABS}
