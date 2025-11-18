@@ -87,12 +87,8 @@ const ReferralDetailsPopup = ({ show, onClose, referrals = [], totals = {} }) =>
             </div>
             <div className='referral-details-popup__metrics'>
               <div className='referral-details-popup__metric'>
-                <span className='referral-details-popup__metric-value'>{item.chips}</span>
-                <img src='/assets/images/common/bluechip-glow-icon.png' alt='chip' className='referral-details-popup__metric-icon' />
-              </div>
-              <div className='referral-details-popup__metric'>
                 <span className='referral-details-popup__metric-value'>{item.cash}</span>
-                <img src='/assets/images/common/live-cash-glow.png' alt='cash' className='referral-details-popup__metric-icon' />
+                <img src='/assets/images/common/livecash.png' alt='cash' className='referral-details-popup__metric-icon' />
               </div>
             </div>
           </div>
