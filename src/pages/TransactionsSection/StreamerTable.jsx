@@ -71,7 +71,7 @@ const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
                             </td>
                             <td>
                               <div className='text-box justify-content-center streamer-status-wrapper'>
-                                <span className={`text streamer-badge badge text-white ${TRANSACTION_STATUS_MAP[item.status]?.toLowerCase()}`}>{TRANSACTION_STATUS_MAP[item.status]}</span>
+                                <span className={`text streamer-badge badge text-white ${TRANSACTION_STATUS_MAP[item.status]?.toLowerCase()}`}>{item.status?.toUpperCase()}</span>
                               </div>
                             </td>
                           </tr>

@@ -7,6 +7,10 @@ const REFERRAL_STATUS_MAP = {
   SUCCESS: 'Completed'
 }
 
+const ACTIONEE_TYPE_MAP = {
+  USER: 'REFERRAL'
+}
+
 const ReferralTable = ({ referralTransactions, transactionLoading }) => {
   return (
     <div
@@ -18,7 +22,7 @@ const ReferralTable = ({ referralTransactions, transactionLoading }) => {
           <div className='table-responsive'>
             <table className='table table-striped table-default'>
               <colgroup>
-                <col span='4' className='table-head-width' />
+                <col span='5' className='table-head-width' />
               </colgroup>
               <thead>
                 <tr>
@@ -34,6 +38,9 @@ const ReferralTable = ({ referralTransactions, transactionLoading }) => {
                   <th scope='col' className='justify-content-center'>
                     Status
                   </th>
+                  <th scope='col' className='justify-content-center'>
+                    Comments
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -44,7 +51,7 @@ const ReferralTable = ({ referralTransactions, transactionLoading }) => {
                           <tr key={item?.id}>
                             <td>
                               <div className='text-box'>
-                                <span className='text'>{item?.actioneeType}</span>
+                                <span className='text'>{ACTIONEE_TYPE_MAP[item?.actioneeType]}</span>
                               </div>
                             </td>
                             <td>
@@ -66,6 +73,11 @@ const ReferralTable = ({ referralTransactions, transactionLoading }) => {
                             <td>
                               <div className='text-box justify-content-center streamer-status-wrapper'>
                                 <span className={`text streamer-badge badge text-white ${REFERRAL_STATUS_MAP[item.status]?.toLowerCase()}`}>{REFERRAL_STATUS_MAP[item.status]}</span>
+                              </div>
+                            </td>
+                            <td>
+                              <div className='text-box justify-content-center'>
+                                <span className='text'>{item.comments || 'No comment added'}</span>
                               </div>
                             </td>
                           </tr>

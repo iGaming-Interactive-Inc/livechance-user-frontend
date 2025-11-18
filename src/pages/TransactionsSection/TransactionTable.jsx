@@ -1,6 +1,7 @@
 import moment from 'moment'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
+import { ChipsIcon, NoteIcon } from '../../icons'
 
 const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions, allCurrencies, transactionLoading, handleTabCryptoCurrency }) => {
   return (
@@ -16,7 +17,7 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                 <div className='table-responsive'>
                   <table className='table table-striped table-default'>
                     <colgroup>
-                      <col span='6' className='table-head-width' />
+                      <col span='5' className='table-head-width' />
                     </colgroup>
                     <thead>
                       <tr>
@@ -35,9 +36,6 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                         <th scope='col' className='justify-content-center'>
                           Status
                         </th>
-                        <th scope='col' className='justify-content-center'>
-                          Comment
-                        </th>
                         {/* <th scope='col' className='text-end'>More Details</th> */}
                       </tr>
                     </thead>
@@ -45,9 +43,6 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                       {transactions?.rows?.length > 0
                         ? (
                             transactions?.rows?.map((item) => {
-                              const currencyCode = allCurrencies
-                                .find((currency) => currency.id === item.currencyId)
-                                ?.code.toLowerCase()
                               return (
                                 <tr key={item?.id}>
                                   <td>
@@ -71,42 +66,36 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                                   </td>
                                   <td>
                                     <div className='text-box justify-content-center'>
-                                      <span className='text'>
-                                        {handleTabCryptoCurrency(item)}
-                                      </span>
-                                      <span className='icon'>
-                                        <img
-                                          src={`/assets/images/currency/currency-${currencyCode}.png`}
-                                          className='img-fluid'
-                                          alt='Icon'
-                                        />
-                                      </span>
+                                      <div className='justify-content-center'>
+                                        <span className='text'>
+                                          {handleTabCryptoCurrency(item)}
+                                        </span>
+                                        <span className='icon'>
+                                          <ChipsIcon />
+                                        </span>
+                                      </div>
+                                      +
+                                      <div className='justify-content-center'>
+                                        <span className='text'>
+                                          {handleTabCryptoCurrency(item)}
+                                        </span>
+                                        <span className='icon'>
+                                          <NoteIcon />
+                                        </span>
+                                      </div>
                                     </div>
                                   </td>
                                   <td>
                                     <div className='text-box justify-content-center'>
                                       <span className='text'>
-                                        {item?.amount?.toFixed(2)}
-                                      </span>
-                                      <span className='icon'>
-                                        <img
-                                          src='/assets/images/currency/currency-usd.png'
-                                          className='img-fluid'
-                                          alt='Icon'
-                                        />
+                                        {`$ ${item?.amount?.toFixed(2)}`}
                                       </span>
                                     </div>
                                   </td>
                                   <td>
-                                    <div className='text-box justify-content-center'>
-                                      <span className='text'>{item.status}</span>
-                                    </div>
-                                  </td>
-                                  <td>
-                                    <div className='text-box justify-content-center'>
-                                      <span className='text'>
-                                        {item.comments || 'No comment added'}
-                                      </span>
+                                    <div className='text-box justify-content-center streamer-status-wrapper'>
+                                      {/* TODO: Add badge color class */}
+                                      <span className='text streamer-badge badge text-white completed'>{item.status?.toUpperCase()}</span>
                                     </div>
                                   </td>
                                   {/* <td>
@@ -207,15 +196,9 @@ const TransactionTable = ({ currentTabInfo, TRANSACTION_MODE_TABS, transactions,
                                     </div>
                                   </td>
                                   <td>
-                                    <div className='text-box justify-content-end'>
-                                      <span className='text'>{item.status}</span>
-                                    </div>
-                                  </td>
-                                  <td>
-                                    <div className='text-box justify-content-end'>
-                                      <span className='text'>
-                                        {item.comments || 'No comment added'}
-                                      </span>
+                                    <div className='text-box justify-content-end streamer-status-wrapper'>
+                                      {/* TODO: Add color class */}
+                                      <span className='text streamer-badge badge text-white completed'>{item.status?.toUpperCase()}</span>
                                     </div>
                                   </td>
                                   {/* <td>

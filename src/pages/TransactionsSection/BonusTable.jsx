@@ -1,7 +1,7 @@
 import moment from 'moment'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
-import { InfoTooltipIcon } from '../../icons'
+import { ChipsIcon, NoteIcon } from '../../icons'
 
 const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) => {
   return (
@@ -14,7 +14,7 @@ const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) 
           <div className='table-responsive'>
             <table className='table table-striped table-default'>
               <colgroup>
-                <col span='5' className='table-head-width' />
+                <col span='4' className='table-head-width' />
               </colgroup>
               <thead>
                 <tr>
@@ -30,17 +30,12 @@ const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) 
                   <th scope='col' className='justify-content-center'>
                     Status
                   </th>
-                  <th scope='col' className='text-end'>
-                    More Details
-                  </th>
                 </tr>
               </thead>
               <tbody>
                 {bonusTransactions?.userbonusDetails?.length > 0
                   ? (
                       bonusTransactions?.userbonusDetails?.map((item) => {
-                        const currencyCode =
-                      item?.bonus?.currencyCode?.toLowerCase()
                         return (
                           <tr key={item?.id}>
                             <td>
@@ -62,26 +57,25 @@ const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) 
                             </td>
                             <td>
                               <div className='text-box justify-content-center'>
-                                <span className='text'>
-                                  {item?.bonusAmount?.toFixed(2)}
-                                </span>
-                                <span className='icon dollar-icon'>
-                                  <img
-                                    src={`/assets/images/currency/currency-${currencyCode}.png`}
-                                    className='img-fluid dollar-image'
-                                    alt='Icon'
-                                  />
-                                </span>
+                                <div className='justify-content-center'>
+                                  <span className='text' />
+                                  <span className='icon'>
+                                    <ChipsIcon />
+                                  </span>
+                                </div>
+                                +
+                                <div className='justify-content-center'>
+                                  <span className='text' />
+                                  <span className='icon'>
+                                    <NoteIcon />
+                                  </span>
+                                </div>
                               </div>
                             </td>
                             <td>
-                              <div className='text-box justify-content-center'>
-                                <span className='text'>{item.status}</span>
-                              </div>
-                            </td>
-                            <td>
-                              <div className='justify-content-end'>
-                                <span onClick={() => showInfoHandler(item)} className='cursor-pointer'><InfoTooltipIcon /></span>
+                              <div className='text-box justify-content-center streamer-status-wrapper'>
+                                {/* TODO: Add Badge color class */}
+                                <span className='text streamer-badge badge text-white completed'>{item.status?.toUpperCase()}</span>
                               </div>
                             </td>
                           </tr>
