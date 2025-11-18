@@ -1329,3 +1329,12 @@
     }
   }
 }
+
+  .game-section {
+    margin-top: 1.8rem !important;
+
+    @media screen and (max-width: 991px) {
+      width: 100%;
+      margin-top: .5rem !important;
+    }
+  }
