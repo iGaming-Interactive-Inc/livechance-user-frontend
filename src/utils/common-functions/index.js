@@ -104,9 +104,27 @@ export const getCurrentLevelProgressPercentage = (currentXP) => {
 
 export const getTransactionStatusClass = (status) => {
   switch (status?.toLowerCase()) {
-    case (TRANSACTION_STATUS.COMPLETED || TRANSACTION_STATUS.CREATED || TRANSACTION_STATUS.CREATED || TRANSACTION_STATUS.PROCESSED || TRANSACTION_STATUS.REFUNDED): return 'completed'
-    case (TRANSACTION_STATUS.PENDING || TRANSACTION_STATUS.PROCESSING || TRANSACTION_STATUS.ON_HOLD): return 'pending'
-    case (TRANSACTION_STATUS.CANCELLED || TRANSACTION_STATUS.FAILED || TRANSACTION_STATUS.EXPIRED): return 'failed'
-    default: return ''
+    case TRANSACTION_STATUS.PAID:
+    case TRANSACTION_STATUS.SUCCESS:
+    case TRANSACTION_STATUS.CLAIMED:
+    case TRANSACTION_STATUS.COMPLETED:
+    case TRANSACTION_STATUS.CREATED:
+    case TRANSACTION_STATUS.PROCESSED:
+    case TRANSACTION_STATUS.REFUNDED:
+      return 'completed'
+
+    case TRANSACTION_STATUS.PENDING:
+    case TRANSACTION_STATUS.PROCESSING:
+    case TRANSACTION_STATUS.ON_HOLD:
+      return 'pending'
+
+    case TRANSACTION_STATUS.UNPAID:
+    case TRANSACTION_STATUS.CANCELLED:
+    case TRANSACTION_STATUS.FAILED:
+    case TRANSACTION_STATUS.EXPIRED:
+      return 'failed'
+
+    default:
+      return ''
   }
 }

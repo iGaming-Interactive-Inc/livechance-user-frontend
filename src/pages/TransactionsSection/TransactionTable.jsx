@@ -5,8 +5,7 @@ import { ChipsIcon, NoteIcon } from '../../icons'
 import { formatWalletAmount, getTransactionStatusClass } from '../../utils/common-functions'
 
 const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, transactions, allCurrencies, transactionLoading, handleTabCryptoCurrency }) => {
-  const isDepositTable = currentTabInfo.selectedType ===
-                        tabSymbols.DEPOSIT
+  const isDepositTable = currentTabInfo.selectedType === tabSymbols.DEPOSIT
   return (
     <>
       {currentTabInfo?.selectedMode === TRANSACTION_MODE_TABS.CRYPTO
@@ -112,7 +111,6 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                                   }
                                   <td>
                                     <div className='text-box justify-content-center streamer-status-wrapper'>
-                                      {/* TODO: Add badge color class */}
                                       <span className={`text streamer-badge badge text-white ${getTransactionStatusClass(item?.status)}`}>{item.status?.toUpperCase()}</span>
                                     </div>
                                   </td>
@@ -215,8 +213,7 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                                   </td>
                                   <td>
                                     <div className='text-box justify-content-end streamer-status-wrapper'>
-                                      {/* TODO: Add color class */}
-                                      <span className='text streamer-badge badge text-white completed'>{item.status?.toUpperCase()}</span>
+                                      <span className={`text streamer-badge badge text-white ${getTransactionStatusClass(item?.status)}`}>{item.status?.toUpperCase()}</span>
                                     </div>
                                   </td>
                                   {/* <td>

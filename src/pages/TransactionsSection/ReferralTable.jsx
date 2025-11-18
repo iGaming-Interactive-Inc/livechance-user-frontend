@@ -2,10 +2,7 @@ import moment from 'moment'
 import './streamerTable.scss'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
-
-const REFERRAL_STATUS_MAP = {
-  SUCCESS: 'Completed'
-}
+import { getTransactionStatusClass } from '../../utils/common-functions'
 
 const ACTIONEE_TYPE_MAP = {
   USER: 'REFERRAL'
@@ -85,7 +82,7 @@ const ReferralTable = ({ referralTransactions, transactionLoading }) => {
                             </td>
                             <td>
                               <div className='text-box justify-content-center streamer-status-wrapper'>
-                                <span className={`text streamer-badge badge text-white ${REFERRAL_STATUS_MAP[item.status]?.toLowerCase()}`}>{REFERRAL_STATUS_MAP[item.status]}</span>
+                                <span className={`text streamer-badge badge text-white ${getTransactionStatusClass(item?.status)}`}>{item.status?.toUpperCase()}</span>
                               </div>
                             </td>
                             <td>

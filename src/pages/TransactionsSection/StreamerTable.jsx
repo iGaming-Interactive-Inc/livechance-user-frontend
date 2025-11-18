@@ -3,13 +3,11 @@ import './streamerTable.scss'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
 import { ChipsIcon, NoteIcon } from '../../icons'
+import { getTransactionStatusClass } from '../../utils/common-functions'
 
 const TRANSACTION_TYPE_MAP = {
   host_compensation: 'STREAM',
   tip_transaction: 'TIP'
-}
-const TRANSACTION_STATUS_MAP = {
-  paid: 'Completed'
 }
 
 const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
@@ -84,7 +82,7 @@ const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
                             </td>
                             <td>
                               <div className='text-box justify-content-center streamer-status-wrapper'>
-                                <span className={`text streamer-badge badge text-white ${TRANSACTION_STATUS_MAP[item.status]?.toLowerCase()}`}>{item.status?.toUpperCase()}</span>
+                                <span className={`text streamer-badge badge text-white ${getTransactionStatusClass(item?.status)}`}>{item.status?.toUpperCase()}</span>
                               </div>
                             </td>
                           </tr>

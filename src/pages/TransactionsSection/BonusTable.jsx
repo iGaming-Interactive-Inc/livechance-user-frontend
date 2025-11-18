@@ -2,6 +2,7 @@ import moment from 'moment'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
 import { ChipsIcon, NoteIcon } from '../../icons'
+import { getTransactionStatusClass } from '../../utils/common-functions'
 
 const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) => {
   return (
@@ -87,8 +88,7 @@ const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) 
                             </td>
                             <td>
                               <div className='text-box justify-content-center streamer-status-wrapper'>
-                                {/* TODO: Add Badge color class */}
-                                <span className='text streamer-badge badge text-white completed'>{item.status?.toUpperCase()}</span>
+                                <span className={`text streamer-badge badge text-white ${getTransactionStatusClass(item?.status)}`}>{item.status?.toUpperCase()}</span>
                               </div>
                             </td>
                           </tr>
