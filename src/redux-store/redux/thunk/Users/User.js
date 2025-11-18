@@ -23,7 +23,8 @@ import {
   getBonusTransactionsService,
   togglePrimaryWalletService,
   joinStreamService,
-  getLiveWinsService
+  getLiveWinsService,
+  getUserReferralDetailsService
 } from '../../../../network/services/users.service'
 // import setUserData from '../../user'
 import { getMetaUser, loginWithOtpService, verifyMetaSignature } from '../../../../network/services/auth.service'
@@ -343,6 +344,19 @@ export const getActiveReferralBonus = createAsyncThunk('bonus/get-active-referra
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
+
+// Fetch user's referral details
+export const fetchUserReferralDetails = createAsyncThunk(
+  'user/referral-details',
+  async (_, thunkApi) => {
+    try {
+      const res = await getUserReferralDetailsService()
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0]?.description || 'Failed to fetch referral details')
+    }
+  }
+)
 
 export const getUserPlacedBets = createAsyncThunk(
   'user/withdraw',

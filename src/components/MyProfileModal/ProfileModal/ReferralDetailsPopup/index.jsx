@@ -1,6 +1,8 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import CommonPopup from '../../../CommonPopup'
 import './referral-details-popup.scss'
+import { fetchUserReferralDetails } from '../../../../redux-store/redux/thunk/Users/User'
 
 // Small helper component to render a progress bar
 const ProgressBar = ({ value = 0, max = 1000 }) => {
@@ -28,30 +30,42 @@ const ProgressBar = ({ value = 0, max = 1000 }) => {
     - totals: { totalReturned?: number, totalEarned?: number }
 */
 const ReferralDetailsPopup = ({ show, onClose, referrals = [], totals = {} }) => {
-  const normalized = useMemo(() => {
-    if (!Array.isArray(referrals) || referrals.length === 0) {
-      // Fallback sample list so UI still appears during integration
-      return [
-        { name: 'Player X', returned: 1000, target: 1000, chips: '12k', cash: '16' },
-        { name: 'Player X', returned: 200, target: 1000, chips: '12k', cash: '16' },
-        { name: 'Diane Chambers', returned: 200, target: 1000, chips: '12k', cash: '16' },
-        { name: 'Geoffrey Butler', returned: 200, target: 1000, chips: '12k', cash: '16' },
-        { name: 'Ross Geller', returned: 200, target: 1000, chips: '12k', cash: '16' },
-        { name: 'Chandler Bing', returned: 200, target: 1000, chips: '12k', cash: '16' }
-      ]
+  const dispatch = useDispatch()
+  const { data: referralData } = useSelector(state => state.user.referralDetails || { data: null, loading: false })
+
+  // Fetch referral details from backend when popup is shown using Redux thunk
+  useEffect(() => {
+    if (show) {
+      dispatch(fetchUserReferralDetails())
     }
-    return referrals
-  }, [referrals])
+  }, [show, dispatch])
+
+  const referredUsers = Array.isArray(referralData?.referredUsers) ? referralData.referredUsers : []
+  const mappedFromApi = referredUsers.map(user => ({
+    name: user?.userName || `User ${user?.id ?? ''}`,
+    returned: Number(user?.transactionsCount || 0),
+    target: 1000,
+    cash: Number(user?.commissionTotal || 0)
+  }))
+
+  const sourceReferrals = mappedFromApi.length ? mappedFromApi : referrals
 
   const computedTotals = useMemo(() => {
-    const totalReturned = totals?.totalReturned ?? normalized.length
+    if (referralData) {
+      return {
+        totalReturned: Array.isArray(referralData?.referredUsers) ? referralData.referredUsers.length : 0,
+        totalEarned: Number(referralData?.summary?.totalReferralCommission || 0)
+      }
+    }
+
+    const totalReturned = totals?.totalReturned ?? sourceReferrals.length
     // Sum of cash numbers if numeric
-    const totalEarned = totals?.totalEarned ?? normalized.reduce((acc, r) => {
+    const totalEarned = totals?.totalEarned ?? sourceReferrals.reduce((acc, r) => {
       const n = Number(String(r.cash || 0).replace(/[^0-9.]/g, ''))
       return acc + (Number.isFinite(n) ? n : 0)
     }, 0)
     return { totalReturned, totalEarned }
-  }, [normalized, totals])
+  }, [referralData, sourceReferrals, totals])
 
   if (!show) return null
 
@@ -76,7 +90,7 @@ const ReferralDetailsPopup = ({ show, onClose, referrals = [], totals = {} }) =>
       </div>
 
       <div className='referral-details-popup__list'>
-        {normalized.map((item, idx) => (
+        {sourceReferrals.map((item, idx) => (
           <div className='referral-details-popup__row' key={`${item.name}-${idx}`}>
             <div className='referral-details-popup__name'>{item.name}</div>
             <div className='referral-details-popup__return'>

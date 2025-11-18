@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { getLocalWalletSetting, setLocalWalletSetting } from '../../../utils/common-services/localstorage.services'
-import { fetchUserInformation, getActiveJoiningBonus, getActiveReferralBonus, getBonusTransactions, getStreamerTransactions, getLiveWins, getUserPlacedBets, getWithdrawRequest, updateProfilePic, getReferralTransactions } from '../../redux/thunk/Users/User'
+import { fetchUserInformation, getActiveJoiningBonus, getActiveReferralBonus, getBonusTransactions, getStreamerTransactions, getLiveWins, getUserPlacedBets, getWithdrawRequest, updateProfilePic, getReferralTransactions, fetchUserReferralDetails } from '../../redux/thunk/Users/User'
 
 const initialState = {
   user: null,
@@ -29,7 +29,12 @@ const initialState = {
   activeReferralBonus: null,
   emailVerificationError: null,
   serverSeedHashes: null,
-  liveWins: []
+  liveWins: [],
+  referralDetails: {
+    data: null,
+    loading: false,
+    error: null
+  }
 }
 const {
   actions: {
@@ -221,6 +226,27 @@ const {
         return {
           ...state,
           liveWins: action.payload
+        }
+      })
+      // Referral details reducers
+      .addCase(fetchUserReferralDetails.pending, (state) => {
+        return {
+          ...state,
+          referralDetails: { data: state.referralDetails.data, loading: true, error: null }
+        }
+      })
+      .addCase(fetchUserReferralDetails.fulfilled, (state, action) => {
+        return {
+          ...state,
+          referralDetails: { data: action.payload, loading: false, error: null },
+          // also store summary under user if desired
+          user: state.user ? { ...state.user, referralDetails: action.payload } : state.user
+        }
+      })
+      .addCase(fetchUserReferralDetails.rejected, (state, action) => {
+        return {
+          ...state,
+          referralDetails: { data: state.referralDetails.data, loading: false, error: action.payload || true }
         }
       })
   }

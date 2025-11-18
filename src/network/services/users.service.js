@@ -189,3 +189,11 @@ export const getLiveWinsService = (data) => {
     params: data
   })
 }
+
+// Referral: get user's referral details
+export const getUserReferralDetailsService = () => {
+  return axiosInstance(METHOD_TYPES.get, 'user/user-referral-details', {}, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}
