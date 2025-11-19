@@ -1606,10 +1606,6 @@ body.overflowHidden {
       .nav {
         background-color: var(--mainDarkColor);
         border-radius: 0.625rem;
-        -webkit-border-radius: 0.625rem;
-        -moz-border-radius: 0.625rem;
-        -ms-border-radius: 0.625rem;
-        -o-border-radius: 0.625rem;
         flex-direction: column;
         gap: 1px;
         padding: 0.5rem 0;
@@ -1619,27 +1615,23 @@ body.overflowHidden {
             width: 100%;
             background-color: transparent;
             border: 0;
-            color: var(--white);
+            color: rgba(232, 237, 255, 1);
             text-align: left;
             position: relative;
             font-size: 14px;
             font-weight: 700;
-            color: rgba(232, 237, 255, 1);
             padding: .75rem 1rem;
 
-            // Default hover/focus/active for middle items → NO RADIUS
             &:hover,
             &:focus,
             &:active,
             &.active {
               background-color: rgba(0, 224, 234, 1);
               color: rgba(2, 9, 34, 1);
-              padding: .75rem 1rem;
               border-radius: 0;
             }
           }
 
-          /* FIRST ITEM — round top corners */
           &:first-child .nav-link {
             &:hover,
             &:focus,
@@ -1649,7 +1641,6 @@ body.overflowHidden {
             }
           }
 
-          /* LAST ITEM — round bottom corners */
           &:last-child .nav-link {
             &:hover,
             &:focus,
@@ -1787,7 +1778,69 @@ body.overflowHidden {
         }
       }
     }
+
+  /* ===========================
+     MOBILE — horizontal tabs
+  ============================*/
+
+  @media screen and (max-width: 991.98px) {
+    & {
+      flex-direction: column;
+
+      .tabs-nav-wrap {
+        max-width: 100%;
+        width: 100%;
+
+        .nav {
+          display: flex;
+          flex-direction: row;
+          overflow-x: auto;
+          white-space: nowrap;
+          padding: 0.5rem;
+          gap: 0.5rem;
+          border-radius: 0.75rem;
+
+          &::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+          }
+
+          .nav-item {
+            flex: 0 0 auto;
+            width: auto;
+
+            .nav-link {
+              text-align: center;
+              padding: 0.5rem 1rem;
+              border-radius: 0.5rem;
+
+              &:hover,
+              &:focus,
+              &:active,
+              &.active {
+                border-radius: 0.5rem;
+              }
+            }
+
+            /* MOBILE — give first & last items rounded edges */
+            &:first-child .nav-link {
+              border-radius: 0.75rem !important;
+            }
+            &:last-child .nav-link {
+              border-radius: 0.75rem !important;
+            }
+          }
+        }
+      }
+
+      .tabs-content-wrap {
+        width: 100%;
+        margin-top: 1rem;
+      }
+    }
   }
+}
+
 
   .content-box {
     max-width: 500px;
