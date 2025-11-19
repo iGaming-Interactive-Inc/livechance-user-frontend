@@ -111,11 +111,14 @@ export const getTransactionStatusClass = (status) => {
     case TRANSACTION_STATUS.CREATED:
     case TRANSACTION_STATUS.PROCESSED:
     case TRANSACTION_STATUS.REFUNDED:
+    case TRANSACTION_STATUS.SENT:
+    case TRANSACTION_STATUS.NEW:
       return 'completed'
 
     case TRANSACTION_STATUS.PENDING:
     case TRANSACTION_STATUS.PROCESSING:
     case TRANSACTION_STATUS.ON_HOLD:
+
       return 'pending'
 
     case TRANSACTION_STATUS.UNPAID:
