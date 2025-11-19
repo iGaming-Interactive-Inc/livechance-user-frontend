@@ -110,7 +110,7 @@ const LiveWins = () => {
                   }
                 }}
               />
-              <p className='win-amount'>{Number(win.amount).toFixed(2)}</p>
+              <p className={`win-amount ${win?.currencyId === '1' ? 'win-amount-green' : 'win-amount-blue'}`}>{Number(win.amount).toFixed(2)}</p>
             </div>
           )
         })}

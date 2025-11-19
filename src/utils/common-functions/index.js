@@ -71,10 +71,10 @@ export const mergeLiveWinsArrayObjectsToOne = (data) => {
     id: index + 1,
     img: '/assets/images/casinoGameFallback.jpg',
     amount: Number(item.amount).toFixed(3),
-    className: item.transactionType === 'win' ? 'win-amount-green' : '',
     gameId: item.gameId,
     createdAt: item.createdAt,
-    casinoGame: !!item.casinoGame // preserve true for casino ones
+    casinoGame: !!item.casinoGame, // preserve true for casino ones
+    currencyId: item.currencyId
   }))
 
   // sort descending by createdAt

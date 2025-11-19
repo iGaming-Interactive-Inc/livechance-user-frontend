@@ -32,11 +32,14 @@
             margin-bottom: 0;
             font-weight: 500;
             font-size: .875rem;
-            color: rgba(0, 224, 234, 1);
             padding-top: .5rem;
 
-            .win-amount-green {
-                color: rgba(42, 192, 80, 1)
+
+            &.win-amount-green {
+                color: #2AC050;
+            }
+            &.win-amount-blue {
+               color: #00E0EA;
             }
         }
     }
