@@ -513,7 +513,7 @@
 }
 
 .lobby-search-filter {
-  margin: 15px 0 1.5rem;
+  margin: 15px 0 18px;
 
   @media screen and (max-width:767px) {}
 
@@ -640,7 +640,9 @@
 
   .slick-slider {
     position: static;
-
+    @media screen and (max-width: 767.98px) {
+      margin: 0 16px 0 8px;
+    }
     .slick-list {
       @media screen and (max-width: 767) {
         margin: 0 -13px;
@@ -652,7 +654,7 @@
     margin-bottom: 1rem;
 
     @media screen and (max-width: 767.98px) {
-      margin-top: 2rem;
+      margin-top: 0;
     }
 
     .section-icon-title {
@@ -662,8 +664,12 @@
       color: #D9EEFD;
       display: flex;
       align-items: center;
-      gap: .6875rem;
+      gap: 8px;
       margin-bottom: 0;
+      @media screen and (max-width: 767.98px) {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
     }
 
     .see-more {
@@ -676,7 +682,9 @@
       gap: .6875rem;
       text-decoration: none;
       margin-right: 4rem;
-
+      @media screen and (max-width: 767.98px) {
+        margin-right: 5rem;
+      }
       svg {
         width: 10px;
         height: 15px;
@@ -702,13 +710,16 @@
   .slick-list {
 
     @media screen and (max-width: 767.98px) {
-      margin: 0 -13px;
+      margin: 0 0px;
     }
   }
 
   .slick-track {
     display: flex;
     gap: .6875rem;
+    @media screen and (max-width: 767.98px) {
+      gap: 8px;
+    }
 
     div {
       height: 100%;
@@ -747,6 +758,9 @@
       -o-border-radius: 1rem 0 0 1rem;
       left: auto;
       right: 2.5rem;
+      @media screen and (max-width: 767.98px) {
+        right: 3.5rem;
+      }
     }
 
     &.slick-next {
@@ -756,6 +770,9 @@
       -ms-border-radius: 0 1rem 1rem 0;
       -o-border-radius: 0 1rem 1rem 0;
       right: 0;
+      @media screen and (max-width: 767.98px) {
+        right: 24px;
+      }
     }
 
     &:hover {
@@ -818,7 +835,7 @@
     //   display: none !important;
     // }
     @media screen and (max-width:767.98px) {
-      margin-bottom: 0;
+      margin-bottom: 16px;
     }
   }
 }
@@ -966,6 +983,8 @@
 
   @media screen and (max-width: 575px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: 16px;
+    margin-right: 16px;
   }
 
   // display: flex;
@@ -1303,13 +1322,14 @@
   .beta-banner__text {
     margin: 0;
     border-radius: 12px;
-    padding: 0.75rem 1rem;
+    padding: 6px;
     text-align: center;
     box-shadow: 0 2px 20px rgba(0, 224, 234, 0.25);
     border: 1px solid rgba(0, 224, 234, 0.50);
     background: rgba(0, 224, 234, 0.10);
     color: #FFF;
     font-size: 12px;
+    font-weight: 600;
     font-style: normal;
     line-height: 24px;
   }
@@ -1325,8 +1345,8 @@
   @media screen and (max-width: 575.98px) {
     padding: 0.25rem 0.5rem;
     .beta-banner__text {
-      font-size: 0.875rem;
-      padding: 0.6rem 0.75rem;
+      padding: 6px 16px;
+      line-height: 16px;
     }
   }
 }
