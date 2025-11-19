@@ -73,29 +73,29 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                                   </td>
                                   <td>
                                     {
-                                      (item?.paymentGatewayTxnId) && (
-                                        <div className='text-box justify-content-center'>
-                                          <div className='d-flex justify-content-center gap-2'>
-                                            <span className='text'>
-                                              {formatWalletAmount(item?.moreDetails?.goldCoin || 0)}
-                                            </span>
-                                            <span className='icon'>
-                                              <ChipsIcon />
-                                            </span>
-                                          </div>
-                                          +
-                                          <div className='d-flex justify-content-center gap-2'>
-                                            {'FREE '}
-                                            <span className='text'>
-                                              {formatWalletAmount(item?.moreDetails?.sweepCoin || 0)}
-                                            </span>
-                                            <span className='icon'>
-                                              <NoteIcon />
-                                            </span>
-                                          </div>
+                                    (item?.paymentGatewayTxnId) && (
+                                      <div className='text-box justify-content-center'>
+                                        <div className='d-flex justify-content-center gap-2'>
+                                          <span className='text'>
+                                            {formatWalletAmount(item?.moreDetails?.goldCoin || 0)}
+                                          </span>
+                                          <span className='icon'>
+                                            <ChipsIcon />
+                                          </span>
                                         </div>
-                                      )
-                                    }
+                                        +
+                                        <div className='d-flex justify-content-center gap-2'>
+                                          {'FREE '}
+                                          <span className='text'>
+                                            {formatWalletAmount(item?.moreDetails?.sweepCoin || 0)}
+                                          </span>
+                                          <span className='icon'>
+                                            <NoteIcon />
+                                          </span>
+                                        </div>
+                                      </div>
+                                    )
+                                  }
                                   </td>
                                   {
                                   isDepositTable &&
@@ -103,7 +103,7 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                                      <td>
                                        <div className='text-box justify-content-center'>
                                          <span className='text'>
-                                           {`$ ${item?.amount?.toFixed(2)}`}
+                                           {`$ ${item?.amount?.toFixed(2) / 100}`}
                                          </span>
                                        </div>
                                      </td>
