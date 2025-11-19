@@ -6,7 +6,7 @@ import PurchasePagePopup from '../GamePopupContent/PurchasePagePopup'
 import { loadBreezeCashPurchasePage } from '../../redux-store/redux/thunk/BreezeCash/BreezeCash'
 import { clearBreezeCashDetails } from '../../redux-store/redux-slices/BreezeCash/breezeCash.slice'
 
-const PurchaseModal = ({ show, onClose, pkg, currencyCode = 'USD', title = 'Checkout' }) => {
+const PurchaseModal = ({ show, onClose, onSuccess, pkg, currencyCode = 'USD', title = 'Checkout' }) => {
   const dispatch = useDispatch()
   const { breezeCashDetails, loading } = useSelector((state) => state.breezeCash)
 
@@ -49,7 +49,7 @@ const PurchaseModal = ({ show, onClose, pkg, currencyCode = 'USD', title = 'Chec
                 </div>
                 )
               : (
-                <PurchasePagePopup onPaid={handleClose} />
+                <PurchasePagePopup onPaid={() => { handleClose(); onSuccess && onSuccess() }} />
                 )
           )
         : (

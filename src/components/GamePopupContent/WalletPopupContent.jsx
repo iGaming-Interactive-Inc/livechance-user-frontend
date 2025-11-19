@@ -6,7 +6,7 @@ import { formatPrice, showChipsInFormat } from '../../utils/helper'
 import PurchaseModal from '../PurchaseModal'
 
 // coinData replaced by API-driven packages
-const WalletPopupContent = () => {
+const WalletPopupContent = ({ setWalletPopup }) => {
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const { user } = useSelector((state) => state.user)
   const { list: packages = [] } = useSelector(state => state.purchase)
@@ -126,6 +126,19 @@ const WalletPopupContent = () => {
       <PurchaseModal
         show={showPurchaseModal}
         onClose={() => setShowPurchaseModal(false)}
+        onSuccess={() => {
+          // Close the Bootstrap modal reliably instead of relying solely on React state
+          try {
+            const closeBtn = document.querySelector("#walletModal [data-bs-dismiss='modal'], #walletModal .btn-close")
+            if (closeBtn) {
+              closeBtn.click()
+            }
+          } catch (e) {
+            console.error('Error closing Wallet modal:', e)
+          } finally {
+            setWalletPopup && setWalletPopup(false)
+          }
+        }}
         pkg={selectedPkg}
         currencyCode='USD'
         title='Checkout'
