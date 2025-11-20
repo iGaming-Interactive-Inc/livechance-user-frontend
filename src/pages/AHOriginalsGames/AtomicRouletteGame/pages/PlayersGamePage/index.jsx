@@ -593,12 +593,12 @@ const PlayersGamePage = (props) => {
                     </span>
                   </div>
                 </div>
-                <CommonButton
+                {/* <CommonButton
                   label='Play more (random lobby)'
                   variant='primary'
                   className='mb-3 mt-3 w-100 border-0'
                   onClick={() => handleKickedToGamesLobbyPage()}
-                />
+                /> */}
 
                 <CommonButton
                   label='Back to lobby list'
@@ -633,12 +633,12 @@ const PlayersGamePage = (props) => {
                     </span>
                   </div>
                 </div>
-                <CommonButton
+                {/* <CommonButton
                   label='Play more (random lobby)'
                   variant='primary'
                   className='mb-3 mt-3 w-100 border-0'
                   onClick={() => handleGoToGamesLobbyPage()}
-                />
+                /> */}
 
                 <CommonButton
                   label='Back to lobby list'

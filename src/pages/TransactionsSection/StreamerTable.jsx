@@ -77,7 +77,7 @@ const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
                                 <span className='text'>
                                   {item?.amount?.toFixed(2)}
                                 </span>
-                                {item.currencyId === 2 ? <ChipsIcon /> : <NoteIcon />}
+                                {item.currencyId === '2' ? <ChipsIcon /> : <NoteIcon />}
                               </div>
                             </td>
                             <td>
