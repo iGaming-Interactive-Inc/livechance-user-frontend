@@ -73,7 +73,7 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                                   </td>
                                   <td>
                                     {
-                                    (item?.paymentGatewayTxnId) && (
+                                    (item?.paymentGatewayTxnId && isDepositTable) && (
                                       <div className='text-box justify-content-center'>
                                         <div className='d-flex justify-content-center gap-2'>
                                           <span className='text'>
@@ -93,6 +93,15 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                                             <NoteIcon />
                                           </span>
                                         </div>
+                                      </div>
+                                    )
+                                  }
+                                    {
+                                    !isDepositTable && (
+                                      <div className='text-box justify-content-center'>
+                                        <span className='text'>
+                                          {`$ ${item?.amount?.toFixed(2) / 100}`}
+                                        </span>
                                       </div>
                                     )
                                   }
