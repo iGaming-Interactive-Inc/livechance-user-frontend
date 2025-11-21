@@ -45,7 +45,8 @@ const ReferralDetailsPopup = ({ show, onClose, referrals = [], totals = {} }) =>
     name: user?.userName || `User ${user?.id ?? ''}`,
     returned: Number(user?.transactionsCount || 0),
     target: 1000,
-    cash: Number(user?.commissionTotal || 0)
+    cash: Number(user?.commissionTotal || 0),
+    totalPurchase: user?.totalPurchase || '0'
   }))
 
   const sourceReferrals = mappedFromApi.length ? mappedFromApi : referrals
@@ -90,23 +91,25 @@ const ReferralDetailsPopup = ({ show, onClose, referrals = [], totals = {} }) =>
       </div>
 
       <div className='referral-details-popup__list'>
-        {sourceReferrals.map((item, idx) => (
-          <div className='referral-details-popup__row' key={`${item.name}-${idx}`}>
-            <div className='referral-details-popup__name'>{item.name}</div>
-            <div className='referral-details-popup__return'>
-              <span className='referral-details-popup__return-text'>
-                {Number(item.returned ?? 0)}/{Number(item.target ?? 1000)}
-              </span>
-              <ProgressBar value={Number(item.returned ?? 0)} max={Number(item.target ?? 1000)} />
-            </div>
-            <div className='referral-details-popup__metrics'>
-              <div className='referral-details-popup__metric'>
-                <span className='referral-details-popup__metric-value'>{item.cash}</span>
-                <img src='/assets/images/common/livecash.png' alt='cash' className='referral-details-popup__metric-icon' />
+        {sourceReferrals.map((item, idx) => {
+          return (
+            <div className='referral-details-popup__row' key={`${item.name}-${idx}`}>
+              <div className='referral-details-popup__name'>{item.name}</div>
+              <div className='referral-details-popup__return'>
+                <span className='referral-details-popup__return-text'>
+                  {Number(item.totalPurchase ?? 0) / 100}/{Number(item.target ?? 1000)}
+                </span>
+                <ProgressBar value={Number(item.totalPurchase ?? 0) / 100} max={Number(item.target ?? 1000)} />
+              </div>
+              <div className='referral-details-popup__metrics'>
+                <div className='referral-details-popup__metric'>
+                  <span className='referral-details-popup__metric-value'>{item.cash}</span>
+                  <img src='/assets/images/common/livecash.png' alt='cash' className='referral-details-popup__metric-icon' />
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       <div className='referral-details-popup__actions'>
