@@ -32,6 +32,7 @@ const WalletSubscription = (props) => {
   }, [token])
 
   const handleUserWalletData = ({ data }) => {
+    console.log('Wallet socket data received:', data)
     if (data) {
       setUpdatedWalletData(data)
     }
