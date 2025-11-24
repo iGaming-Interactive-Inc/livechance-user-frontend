@@ -17,6 +17,7 @@ import CustomSelect from '../../../../../components/CustomSelect'
 import RadioTabs from '../../../../../components/RadioTabs'
 import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../../../../icons'
 import PlayerGuide from '../../common-components/PlayerGuide'
+import KycVerification from '../../../../KycVerification'
 
 const StartAStream = () => {
   const {
@@ -74,7 +75,9 @@ const StartAStream = () => {
     setOpenRuleRegulationsPopUp,
     openRuleRegulationsPopUp,
     openPlayersGuide,
-    setOpenPlayersGuide
+    setOpenPlayersGuide,
+    openHostKycPopup,
+    handleKycPopupClose
   } = useStartAStreamController()
 
   return (
@@ -562,6 +565,20 @@ const StartAStream = () => {
             hostView
           />
         </CommonPopup>}
+
+       {
+          openHostKycPopup &&
+            <CommonPopup
+              modalCloseHandler={handleKycPopupClose}
+              id='kycpopup'
+              modalBodyClasses='p-0'
+              modalDialogClass='how-to-play-dialog justify-content-center'
+              modalContentClass='how-to-play'
+              RulesModal
+            >
+              <KycVerification />
+            </CommonPopup>
+        }
     </>
   )
 }

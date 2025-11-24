@@ -645,3 +645,15 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
     }
   }
 ]
+export const KYC_STATUS = {
+  NOT_STARTED: 'not_started',
+  IN_PROGRESS: 'in_progress',
+  COMPLETED: 'completed',
+  FAILED: 'failed',
+  REVIEWING: 'reviewing'
+}
+
+export const KYC_LEVELS = {
+  BASIC: 'basic-kyc-level',
+  ADVANCED: 'advanced-kyc-level'
+}

@@ -6,6 +6,7 @@ import { setSelectedWallet, setUserData } from '../../redux-store/redux-slices/U
 import { clearBreezeCashDetails, signalCloseRedeemModal } from '../../redux-store/redux-slices/BreezeCash/breezeCash.slice'
 import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import useWalletSocketNameSpace from '../../socket-resources/hooks/useWalletSocketNameSpace'
+import { setHostKycPopup } from '../../redux-store/redux-slices/sumsub.slice'
 
 const CurrencyDropdown = lazy(() => import('../CurrencyDropdown'))
 const WalletSubscription = (props) => {
@@ -35,6 +36,10 @@ const WalletSubscription = (props) => {
   const handleUserWalletData = ({ data }) => {
     console.log('Wallet socket data received:', data)
     if (!data) return
+
+    if (data?.closeKycPopup) {
+      dispatch(setHostKycPopup(false))
+    }
 
     // If backend instructs to close payout flow, trigger modal close and clear Breeze Cash state
     if (data?.closePayoutPage) {

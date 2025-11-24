@@ -2,196 +2,213 @@ import { Link } from 'react-router-dom/cjs/react-router-dom.min'
 import { ChipsIcon, InfoIcon } from '../../../../../icons'
 import './playerguide.scss'
 import { formatWalletAmount } from '../../../../../utils/common-functions'
+import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
+import { useDispatch, useSelector } from 'react-redux'
+import { setHostKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
+  const storeUser = useSelector(state => state.user?.user)
+  const dispatch = useDispatch()
+
+  const handleLetsPlay = () => {
+    if (!hostView) handleEnterGame()
+    const requiredKycLevel = KYC_LEVELS.ADVANCED
+    const kycStatus = storeUser?.sumsubKycStatus?.advancedKyc
+    if (kycStatus !== KYC_STATUS.COMPLETED) {
+      dispatch(setSumsubKycLevelName(requiredKycLevel))
+      dispatch(setHostKycPopup(true))
+      return
+    }
+    setOpenPlayersGuide(false)
+  }
+
   return (
-    <section>
-      <div className=''>
-        <div className='text-center heading-section'>
-          {hostView
-            ? (
-              <p className='how-to-heading'>
-                Play Live & Earn
-              </p>)
-            : (
-              <p className='how-to-heading'>
-                How to play
-              </p>)}
-          <p className='mb-0'>
-            <span className='me-1'>LIVE</span>Atomic Roulette
-          </p>
-        </div>
-        <div className='body-section'>
-          <p className='text-center'>
-            Atomic Roulette is a Live Player Automatic Roulette Game synced to the Atomic Clock - the clock we use to determine real time. The ball spins every 30 seconds
-            at :00 and :30
-          </p>
-
-          {hostView &&
-            <p className='text-center'>
-              By Playing Live, you can earn money based on your audience
-            </p>}
-
-          <div>
-            {!hostView
+    <>
+      <section>
+        <div className=''>
+          <div className='text-center heading-section'>
+            {hostView
               ? (
-                <div>
-                  <ul className='text-center list-unstyled d-flex flex-column gap-3'>
-                    <li>
-                      <span>
-                        <b className='me-1'>
-                          Step 1:
-                        </b>
-                        Select your Hosted Lobby
-                      </span>
-                    </li>
-
-                    {/* <li>
-                      <span>
-                        <b className='me-1'>
-                          Step 2:
-                        </b>
-                        Set your default play per round and # of rounds
-                      </span>
-                    </li> */}
-
-                    <li>
-                      <span>
-                        <b className='me-1'>
-                          Step 2:
-                        </b>
-                        Start Playing. Leave the game at any time
-                      </span>
-                    </li>
-                  </ul>
-                </div>)
+                <p className='how-to-heading'>
+                  Play Live & Earn
+                </p>)
               : (
-                <div>
-                  <ul className='text-center list-unstyled d-flex flex-column gap-1 position-relative'>
-                    <div className='info-icon position-absolute'>
-                      <div className='position-relative'>
-                        <div className='position-absolute tooltip-modal-content'>
-                          <ul className='list-unstyled'>
-                            <li>
-                              <b>
-                                Total Play:
-                              </b>
-                              <span>
-                               &nbsp; Earn 1.5% of all players Total Play in your Lobbies. Both BlueChips and LiveCash
-                              </span>
-                            </li>
-
-                            {/* <li>
-                              <b>
-                                Headcount X Spins:
-                              </b>
-                              <span>
-                               &nbsp; Earn 10k BlueChips and 1 LiveCash for every 1000 Player Spins
-                              </span>
-                            </li> */}
-
-                            <li>
-                              <b>
-                                Cover Fees:
-                              </b>
-                              <span>
-                                &nbsp;Earn 1k BlueChips and 1 LiveCash for every 1k BlueChips
-                              </span>
-                            </li>
-
-                            <li>
-                              <b>
-                                Tips:
-                              </b>
-                              <span>
-                                &nbsp;Earn 80% of all Tips
-                              </span>
-                            </li>
-                          </ul>
-                        </div>
-                        <InfoIcon />
-                      </div>
-                    </div>
-                    <li>
-                      <span>
-                        <b>
-                          Total Amount Played
-                        </b>
-                      </span>
-                    </li>
-
-                    {/* <li>
-                      <span>
-                        <b>
-                          Headcount X Spins
-                        </b>
-                      </span>
-                    </li> */}
-
-                    <li>
-                      <span>
-                        <b>
-                          Cover Fees
-                        </b>
-                      </span>
-                    </li>
-
-                    <li>
-                      <span>
-                        <b>
-                          Tips
-                        </b>
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-                )}
-
+                <p className='how-to-heading'>
+                  How to play
+                </p>)}
+            <p className='mb-0'>
+              <span className='me-1'>LIVE</span>Atomic Roulette
+            </p>
           </div>
+          <div className='body-section'>
+            <p className='text-center'>
+              Atomic Roulette is a Live Player Automatic Roulette Game synced to the Atomic Clock - the clock we use to determine real time. The ball spins every 30 seconds
+              at :00 and :30
+            </p>
 
-          {hostView &&
+            {hostView &&
+              <p className='text-center'>
+                By Playing Live, you can earn money based on your audience
+              </p>}
+
+            <div>
+              {!hostView
+                ? (
+                  <div>
+                    <ul className='text-center list-unstyled d-flex flex-column gap-3'>
+                      <li>
+                        <span>
+                          <b className='me-1'>
+                            Step 1:
+                          </b>
+                          Select your Hosted Lobby
+                        </span>
+                      </li>
+
+                      {/* <li>
+                        <span>
+                          <b className='me-1'>
+                            Step 2:
+                          </b>
+                          Set your default play per round and # of rounds
+                        </span>
+                      </li> */}
+
+                      <li>
+                        <span>
+                          <b className='me-1'>
+                            Step 2:
+                          </b>
+                          Start Playing. Leave the game at any time
+                        </span>
+                      </li>
+                    </ul>
+                  </div>)
+                : (
+                  <div>
+                    <ul className='text-center list-unstyled d-flex flex-column gap-1 position-relative'>
+                      <div className='info-icon position-absolute'>
+                        <div className='position-relative'>
+                          <div className='position-absolute tooltip-modal-content'>
+                            <ul className='list-unstyled'>
+                              <li>
+                                <b>
+                                  Total Play:
+                                </b>
+                                <span>
+                                &nbsp; Earn 1.5% of all players Total Play in your Lobbies. Both BlueChips and LiveCash
+                                </span>
+                              </li>
+
+                              {/* <li>
+                                <b>
+                                  Headcount X Spins:
+                                </b>
+                                <span>
+                                &nbsp; Earn 10k BlueChips and 1 LiveCash for every 1000 Player Spins
+                                </span>
+                              </li> */}
+
+                              <li>
+                                <b>
+                                  Cover Fees:
+                                </b>
+                                <span>
+                                  &nbsp;Earn 1k BlueChips and 1 LiveCash for every 1k BlueChips
+                                </span>
+                              </li>
+
+                              <li>
+                                <b>
+                                  Tips:
+                                </b>
+                                <span>
+                                  &nbsp;Earn 80% of all Tips
+                                </span>
+                              </li>
+                            </ul>
+                          </div>
+                          <InfoIcon />
+                        </div>
+                      </div>
+                      <li>
+                        <span>
+                          <b>
+                            Total Amount Played
+                          </b>
+                        </span>
+                      </li>
+
+                      {/* <li>
+                        <span>
+                          <b>
+                            Headcount X Spins
+                          </b>
+                        </span>
+                      </li> */}
+
+                      <li>
+                        <span>
+                          <b>
+                            Cover Fees
+                          </b>
+                        </span>
+                      </li>
+
+                      <li>
+                        <span>
+                          <b>
+                            Tips
+                          </b>
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  )}
+
+            </div>
+
+            {hostView &&
+              <div>
+                <p className='text-center'>
+                  To continue, you will need to submit additional information to receive a 1099 for your earnings
+                </p>
+              </div>}
+
             <div>
               <p className='text-center'>
-                To continue, you will need to submit additional information to receive a 1099 for your earnings
+                By clicking this button you agree to the terms and conditions and certify you are over 21 years old
               </p>
-            </div>}
-
-          <div>
-            <p className='text-center'>
-              By clicking this button you agree to the terms and conditions and certify you are over 21 years old
-            </p>
-          </div>
-          {!hostView &&
+            </div>
+            {!hostView &&
+              <div>
+                <p className='text-center cost-to-enter'>
+                  {`The cost to enter the lobby you selected is: ${formatWalletAmount(costToEnter)}`} <ChipsIcon />
+                </p>
+              </div>}
             <div>
-              <p className='text-center cost-to-enter'>
-                {`The cost to enter the lobby you selected is: ${formatWalletAmount(costToEnter)}`} <ChipsIcon />
-              </p>
-            </div>}
-          <div>
-            <button onClick={() => {
-              if (typeof handleEnterGame === 'function') handleEnterGame()
-            }}
-            >
-              Let's Play
-            </button>
-          </div>
-          <div>
-            <p className='footer-links'>
-              <Link to='/'>
-                Privacy Policy <span> | </span>
-              </Link>
+              <button onClick={handleLetsPlay}>
+                Let's Play
+              </button>
+            </div>
+            <div>
+              <p className='footer-links'>
+                <Link to='/'>
+                  Privacy Policy <span> | </span>
+                </Link>
 
-              <Link to='/'>
-                Terms of Service  <span> | </span>
-              </Link>
-              <Link to='/'>
-                Sweeps rules
-              </Link>
-            </p>
+                <Link to='/'>
+                  Terms of Service  <span> | </span>
+                </Link>
+                <Link to='/'>
+                  Sweeps rules
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
 
