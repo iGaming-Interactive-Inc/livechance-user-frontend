@@ -12,50 +12,10 @@ export const gameSlider = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 8,
-  slidesToScroll: 6,
   initialSlide: 0,
+  variableWidth: true,
   prevArrow: <button type='button'><RightIcon /></button>,
-  nextArrow: <button type='button'><LeftIcon /></button>,
-  responsive: [
-    {
-      breakpoint: 1299,
-      settings: {
-        slidesToShow: 5,
-        slidesToScroll: 5
-      }
-    },
-    {
-      breakpoint: 1024,
-      settings: {
-        slidesToShow: 5,
-        slidesToScroll: 5
-      }
-    },
-    {
-      breakpoint: 991,
-      settings: {
-        slidesToShow: 3,
-        slidesToScroll: 3
-      }
-    },
-    {
-      breakpoint: 767,
-      settings: {
-        slidesToShow: 4,
-        slidesToScroll: 4,
-        rows: 2
-      }
-    },
-    {
-      breakpoint: 575,
-      settings: {
-        slidesToShow: 3,
-        slidesToScroll: 3,
-        rows: 2
-      }
-    }
-  ]
+  nextArrow: <button type='button'><LeftIcon /></button>
 }
 
 const HomeAllGameSliderSection = ({ pathname }) => {
@@ -149,7 +109,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                   </NavLink>
                 </div>
                 {
-                  filteredGames?.length > 4
+                  filteredGames?.length > 0
                     ? (
                       <Slider {...gameSlider}>
                         {filteredGames?.length > 0

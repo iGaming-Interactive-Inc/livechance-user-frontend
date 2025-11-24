@@ -11,57 +11,14 @@ import { FireIcon, LeftIcon, RightIcon } from '../../icons'
 
 const gameSlider = {
   dots: false,
-  // infinite: false,
   speed: 500,
-  slidesToShow: 6,
-  slidesToScroll: 1,
   initialSlide: 0,
   variableWidth: true,
   prevArrow: <button type='button'><RightIcon /></button>,
-  nextArrow: <button type='button'><LeftIcon /></button>,
-  responsive: [
-    {
-      breakpoint: 1299,
-      settings: {
-        slidesToShow: 4,
-        slidesToScroll: 4
-      }
-    },
-    {
-      breakpoint: 1024,
-      settings: {
-        slidesToShow: 4,
-        slidesToScroll: 4
-      }
-    },
-    {
-      breakpoint: 991,
-      settings: {
-        slidesToShow: 2,
-        slidesToScroll: 2
-      }
-    },
-    {
-      breakpoint: 767,
-      settings: {
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        rows: 2
-      }
-    },
-
-    {
-      breakpoint: 575,
-      settings: {
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        rows: 2
-      }
-    }
-  ]
+  nextArrow: <button type='button'><LeftIcon /></button>
 }
 
-const HomeSilderSection = ({ allFilter = false }) => {
+const HomeSliderSection = ({ allFilter = false }) => {
   const dispatch = useDispatch()
   const { allGameImages } = useSelector(state => state.gameSetting)
 
@@ -74,7 +31,7 @@ const HomeSilderSection = ({ allFilter = false }) => {
   return (
     <section className='game-slider-section all-game-slider-section mb-0'>
       <div className=''>
-        <div className='casino-game '>
+        <div className='original-casino-game'>
           {
             allFilter && (
               <div className='game-heading'>
@@ -134,4 +91,4 @@ const HomeSilderSection = ({ allFilter = false }) => {
   )
 }
 
-export default HomeSilderSection
+export default HomeSliderSection
