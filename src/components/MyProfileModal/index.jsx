@@ -9,6 +9,9 @@ import RedeemModal from '../RedeemModal'
 import { useToast } from '../CustomAddToast'
 import { getRedemptionEligibilityService } from '../../network/services/redemption.service'
 import Icon from '../Icon'
+// import { useHistory } from 'react-router-dom'
+// import { KYC_LEVELS, KYC_STATUS, ROUTE_PATHS } from '../../utils/constants'
+// import { setSumsubKycLevelName } from '../../redux-store/redux-slices/sumsub.slice'
 
 const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) => {
   const dispatch = useDispatch()
@@ -18,6 +21,8 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
   const [showRedeemModal, setShowRedeemModal] = useState(false)
   const [redeemAmount, setRedeemAmount] = useState(0)
   const closeRedeemModalSignal = useSelector(state => state.breezeCash?.closeRedeemModalSignal || 0)
+  const [redemptionEligibilityResponse, setRedemptionEligibilityResponse] = useState(null)
+  // const history = useHistory()
 
   // Amount entry popup state
   const [showAmountPopup, setShowAmountPopup] = useState(false)
@@ -40,8 +45,7 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
   const handleRedeem = async () => {
     try {
       setEligibilityLoading(true)
-      const res = await getRedemptionEligibilityService()
-      const { isEligible, minimumRequired, redeemableBalance } = res || {}
+      const { isEligible, minimumRequired, redeemableBalance } = redemptionEligibilityResponse || {}
       if (!isEligible) {
         addToast && addToast({ message: 'You are not eligible for the redemption', appearance: 'error' })
         return
@@ -64,6 +68,18 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
   const submitAmount = () => {
     if (amountError) return
     const val = Number(amountInput)
+    // if (storeUser && storeUser?.sumsubKycStatus) {
+    //   const requiredKycLevel = storeUser?.redeemedAmount >= 600 || val >= 600 ? KYC_LEVELS.ADVANCED : KYC_LEVELS.BASIC
+    //   const kycStatus = requiredKycLevel === KYC_LEVELS.ADVANCED 
+    //     ? storeUser?.sumsubKycStatus?.advancedKyc 
+    //     : storeUser?.sumsubKycStatus?.basicKyc
+    //   if (kycStatus !== KYC_STATUS.COMPLETED) {
+    //     dispatch(setSumsubKycLevelName(requiredKycLevel))
+    //     history.push(ROUTE_PATHS.KYC)
+    //     onClose()
+    //     return
+    //   }
+    // }
     setRedeemAmount(Number.isFinite(val) ? Number(val.toFixed(2)) : 0)
     setShowAmountPopup(false)
     setShowRedeemModal(true)
@@ -91,6 +107,13 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
   if (!showModal) return null
 
   const resolvedUser = storeUser || user || {}
+
+  useEffect(async () => {
+    const res = await getRedemptionEligibilityService()
+    if (res) {
+      setRedemptionEligibilityResponse(res)
+    }
+  }, [])
 
   return (
     <CommonPopup

@@ -9,6 +9,8 @@ import { useUtcTime } from '../../game-helper/useUtcTime'
 import { addStreamPoster, fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } from '../../utils/constants'
 import { setDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../utils/sessionStorage'
+import { useUtcTime } from '../../game-helper/useUtcTime'
+import { setHostKycPopup } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const useStartAStreamController = () => {
   // const timer = new EasyTimer()
@@ -16,6 +18,7 @@ const useStartAStreamController = () => {
   const dispatch = useDispatch()
   const meetingId = generateStreamId()
   const { addToast } = useToast()
+  const { openHostKycPopup } = useSelector((state) => state.sumsub)
 
   const { user } = useSelector((state) => state.user)
   const { hostAllRoundDetails, defaultGameDetails: defaultBetDetailsOfStreamer } = useSelector((state) => state.atomicRouletteGame)
@@ -98,6 +101,11 @@ const useStartAStreamController = () => {
     ...(lobbyPassword && { password: lobbyPassword }),
     ...(defaultEntryFees && { entryFees: defaultEntryFees?.value }),
     ratingId: ratingTab
+  }
+
+  const handleKycPopupClose = () => {
+    // Close KYC Popup
+    dispatch(setHostKycPopup(false))
   }
 
   // This will validate the image file
@@ -386,7 +394,9 @@ const useStartAStreamController = () => {
     setOpenRuleRegulationsPopUp,
     openRuleRegulationsPopUp,
     openPlayersGuide,
-    setOpenPlayersGuide
+    setOpenPlayersGuide,
+    openHostKycPopup,
+    handleKycPopupClose
   }
 }
 

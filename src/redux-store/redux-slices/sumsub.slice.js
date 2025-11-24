@@ -1,12 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { getSumsubToken } from '../redux/thunk/sumsub.thunk'
+import { KYC_LEVELS } from '../../utils/constants'
 
 const initialState = {
-  sumsubTokens: null
+  sumsubTokens: null,
+  kycLevelName: KYC_LEVELS.BASIC,
+  openHostKycPopup: false
 }
 
 const {
-  actions: { setSumsubToken },
+  actions: { setSumsubToken, setSumsubKycLevelName, setHostKycPopup },
   reducer
 } = createSlice({
   name: 'sumsub',
@@ -15,6 +18,14 @@ const {
     setSumsubToken: (state, action) => ({
       ...state,
       sumsubTokens: action.payload
+    }),
+    setSumsubKycLevelName: (state, action) => ({
+      ...state,
+      kycLevelName: action.payload
+    }),
+    setHostKycPopup: (state, action) => ({
+      ...state,
+      openHostKycPopup: action.payload
     })
   },
   extraReducers: (builder) => {
@@ -28,5 +39,5 @@ const {
   }
 })
 
-export { setSumsubToken }
+export { setSumsubToken, setSumsubKycLevelName, setHostKycPopup }
 export default reducer

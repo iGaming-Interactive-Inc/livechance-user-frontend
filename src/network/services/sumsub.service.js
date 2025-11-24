@@ -3,7 +3,7 @@ import { LOADER_HANDLER_TYPES, METHOD_TYPES } from '../../utils/constants'
 import axiosInstanceService, { microServices } from '../apis'
 
 export const getSumsubTokenService = (data) => {
-  return axiosInstanceService(METHOD_TYPES.get, '/kyc-verification/create-access-token', {}, {
+  return axiosInstanceService(METHOD_TYPES.post, '/kyc-verification/create-access-token', data, {
     server: microServices.SERVICE_URL_1
   })
 }

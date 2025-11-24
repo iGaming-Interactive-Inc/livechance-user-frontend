@@ -7,26 +7,28 @@ import { getSumsubToken } from '../../redux-store/redux/thunk/sumsub.thunk'
 import { setSumsubToken } from '../../redux-store/redux-slices/sumsub.slice'
 import { ROUTE_PATHS } from '../../utils/constants'
 
-const SettingsSection = () => {
+const KycVerification = () => {
   const dispatch = useDispatch()
   const { pathname } = useLocation()
   const { user } = useSelector((state) => state.user)
-  const { sumsubTokens } = useSelector((state) => state.sumsub)
+  const { sumsubTokens, kycLevelName } = useSelector((state) => state.sumsub)
 
   useEffect(() => {
-    if (pathname === ROUTE_PATHS.KYC) {
-      dispatch(getSumsubToken())
-    }
+    // if (pathname === ROUTE_PATHS.KYC) {
+      dispatch(getSumsubToken({
+        levelName: kycLevelName
+      }))
+    // }
     return () => {
       dispatch(setSumsubToken(null))
     }
-  }, [pathname])
+  }, [pathname, kycLevelName])
 
   const config = {
     lang: 'en',
-    country: 'USA',
+    country: user?.country || 'USA',
     email: user?.email,
-    phone: '4989898989'
+    phone: user?.phone || '4989898989'
   }
 
   const messageHandler = useCallback((data, payload) => {
@@ -37,14 +39,17 @@ const SettingsSection = () => {
     console.log('sumsub error: ', error)
   }, [])
 
-  const accessTokenExpirationHandler = (tokenLevel) => {
-    const promise = getSumsubTokenService()
+  const accessTokenExpirationHandler = () => {
+    const promise = getSumsubTokenService({
+      levelName: 'basic-kyc-level'
+    })
     return promise
       .then((data) => {
-        return data[tokenLevel].token
+        return data?.token || data
       })
       .catch((error) => {
-        return error
+        console.error('Error refreshing Sumsub token:', error)
+        return Promise.reject(error)
       })
   }
 
@@ -57,7 +62,7 @@ const SettingsSection = () => {
           {sumsubTokens &&
             <SumsubWebSdk
               accessToken={sumsubTokens?.token}
-              expirationHandler={() => accessTokenExpirationHandler()}
+              expirationHandler={accessTokenExpirationHandler}
               config={config}
               onMessage={messageHandler}
               onError={errorHandler}
@@ -69,4 +74,4 @@ const SettingsSection = () => {
   )
 }
 
-export default SettingsSection
+export default KycVerification
