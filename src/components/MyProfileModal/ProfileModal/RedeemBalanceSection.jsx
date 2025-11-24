@@ -33,7 +33,8 @@ const RedeemBalanceSection = ({ user, onRedeem }) => {
           <button className='redeem-button' disabled={redeemableBalance < 100} onClick={() => onRedeem && onRedeem(redeemableBalance)}>REDEEM</button>
         </div>
         <div className='min-max-redeem-balance'>
-          Min: 100 | Max: {redeemableBalance.toFixed(2)}
+          <p>Min: 100 | Max: 5000</p>
+          <p>Daily Redemption Limit is 5000</p>
         </div>
       </div>
     </div>

@@ -30,7 +30,7 @@ const HomeSliderSection = ({ allFilter = false }) => {
 
   return (
     <section className='game-slider-section all-game-slider-section mb-0'>
-      <div className=''>
+      <div className='position-relative'>
         <div className='original-casino-game'>
           {
             allFilter && (
