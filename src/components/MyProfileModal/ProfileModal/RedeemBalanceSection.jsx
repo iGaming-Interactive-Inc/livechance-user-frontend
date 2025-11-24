@@ -6,7 +6,7 @@ import Tooltip from 'rc-tooltip'
 const RedeemBalanceSection = ({ user, onRedeem }) => {
   const redeemableBalance = user?.wallets?.find(w => w.currencyId === '1')?.scCoin?.wsc || 0
 
-  const overlayText = 'This is your redeemable balance. Newly purchased LiveCash must be played at least 1x before being redeemed. LiveCash earned through bonuses must be be played through their specified requirement before being redeemed.'
+  const overlayText = 'This is your redeemable balance. Newly purchased LiveCash must be played at least 1x before being redeemed. LiveCash earned through bonuses must be be played through their specified requirement before being redeemed. Daily Redemption Limit is 5000'
 
   return (
     <div className='redeem-balance-section'>
@@ -34,7 +34,6 @@ const RedeemBalanceSection = ({ user, onRedeem }) => {
         </div>
         <div className='min-max-redeem-balance'>
           <p>Min: 100 | Max: 5000</p>
-          <p>Daily Redemption Limit is 5000</p>
         </div>
       </div>
     </div>

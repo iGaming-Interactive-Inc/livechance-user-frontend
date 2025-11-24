@@ -46,7 +46,7 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
         return
       }
       const min = Number(minimumRequired || 0)
-      const max = Number(redeemableBalance || 0)
+      const max = Math.min(Number(redeemableBalance || 0), 5000)
       setEligibilityLimits({ min, max })
       // Prefill amount with min, clamped to max
       const prefill = Math.min(Math.max(min, 0), max)

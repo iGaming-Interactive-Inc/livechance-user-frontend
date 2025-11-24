@@ -1,5 +1,6 @@
 #my-profile-modal {
   cursor: unset;
+  overflow: hidden;
 
   .my-profile-dialog {
     width: 566px;
@@ -13,7 +14,7 @@
 
     @media (max-width: 768px) {
       max-height: calc(100dvh - 25px) !important;
-      top: 20px;
+      top: 10px;
     }
 
     .my-profile-content {
