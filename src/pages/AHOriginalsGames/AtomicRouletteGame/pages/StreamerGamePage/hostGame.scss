@@ -46,7 +46,7 @@ video {
     padding: 2rem 0;
     z-index: 999;
     position: relative;
-    max-width: 100%;
+    max-width: 95%;
     border-radius: 1rem;
     text-align: center;
     min-height: 21rem;
@@ -63,13 +63,13 @@ video {
     .number {
       border: 1px solid #0F7F84;
       color: #E8EDFF;
-      font-weight: 700;
+      font-weight: 550;
       font-size: 38px;
       border-radius: 8px;
       padding: 0.1rem 1.35rem;
       margin: 0 auto 1.25rem auto;
-      height: max-content;
-      width: max-content;
+      height: 75%;
+      width: 25%;
 
       &.red {
         background-color: rgb(225 68 105);

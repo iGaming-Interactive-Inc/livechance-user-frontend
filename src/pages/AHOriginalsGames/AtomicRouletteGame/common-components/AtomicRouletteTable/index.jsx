@@ -108,7 +108,7 @@ const AtomicRouletteTable = ({
       {resultAnnounced &&
         <div className='position-absolute inset-0 winning-score-model'>
           <div className={`score-popup d-grid align-items-center ${+rouletteResult?.currencyId === 2 ? 'blue-glow' : 'green-glow'}`}>
-            <p className={`number d-flex align-items-center ${checkRouletteNumberColor(rouletteResult?.winningNumber)}`}>
+            <p className={`number d-flex align-items-center justify-content-center ${checkRouletteNumberColor(rouletteResult?.winningNumber)}`}>
               {Number(rouletteResult?.winningNumber) === 37 ? '00' : rouletteResult?.winningNumber}
             </p>
             <p className='multiplier'>
