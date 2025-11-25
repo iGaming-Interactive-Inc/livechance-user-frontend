@@ -1,4 +1,4 @@
-import { AtomicRouletteGameIcon, BlackjackGameIcon, CrashGameIcon, DiceGameIcon, RouletteGameIcon } from '../icons'
+import { AtomicRouletteGameIcon, BlackjackGameIcon, CrashGameIcon, DiceGameIcon, RouletteGameIcon, SlotIcon } from '../icons'
 
 export const GameIconMapping = (game) => {
   if (game === 'blackjack') return <BlackjackGameIcon className='icon-blackjack' />
@@ -6,4 +6,5 @@ export const GameIconMapping = (game) => {
   else if (game === 'atomicRoulette') return <AtomicRouletteGameIcon className='icon-atomic-roulette' />
   else if (game === 'crash') return <CrashGameIcon className='icon-crash' />
   else if (game === 'dice') return <DiceGameIcon className='icon-dice' />
+  else return <SlotIcon className='icon-slot' />
 }
