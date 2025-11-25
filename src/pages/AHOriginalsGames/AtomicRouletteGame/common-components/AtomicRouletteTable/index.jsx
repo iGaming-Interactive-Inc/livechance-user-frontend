@@ -115,7 +115,7 @@ const AtomicRouletteTable = ({
               {(rouletteResult?.winningAmount / rouletteResult?.betAmount).toFixed(2)} <span>x</span>
 
             </p>
-            <p className='chip-score'>
+            <p className={`chip-score ${+rouletteResult?.currencyId === 2 ? 'blue-glow' : 'green-glow'}`}>
               {rouletteResult?.winningAmount}
               <div className='blur-icon'>
                 {+rouletteResult?.currencyId === 2 ? <ChipsIcon /> : <NoteIcon />}

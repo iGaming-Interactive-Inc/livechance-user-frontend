@@ -113,7 +113,6 @@ video {
       margin: 0;
       font-weight: 700;
       font-size: 38px;
-      color: rgba(0, 224, 234, 1);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -122,6 +121,12 @@ video {
 
       @media screen and (max-width: 767px) {
         font-size: 16px;
+      }
+      &.blue-glow {
+        color: rgba(0, 224, 234, 1);
+      }
+      &.green-glow {
+        color: #26f0b6;
       }
 
       .blur-icon {
