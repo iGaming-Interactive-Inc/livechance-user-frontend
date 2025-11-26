@@ -1,13 +1,11 @@
 #my-profile-modal {
   cursor: unset;
-  overflow: hidden;
 
   .my-profile-dialog {
     width: 566px;
     max-width: calc(100% - 10px) !important;
     max-height: calc(100dvh - 50px) !important;
     top: 0;
-    overflow-y: auto;
     border-radius: 12px;
     background: var(--LC-Menu-Bg, #0A153C);
     box-shadow: 15px 4px 113.4px 0 rgba(55, 202, 255, 0.15);
