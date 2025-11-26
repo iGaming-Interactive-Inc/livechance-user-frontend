@@ -16,7 +16,7 @@ const RouletteGameCategory = () => {
   const { casinoGameList } = useSelector(state => state.casinoGame)
 
   useEffect(() => {
-    dispatch(getAllCasinoGameFromProvider({ gameCategory: 'Live Roulette', offset: 0, limit: 20 }))
+    dispatch(getAllCasinoGameFromProvider({ gameCategory: 'roulette', offset: 0, limit: 20 }))
   }, [])
 
   const goToPlayGamePage = useCallback(async (gameData) => {
@@ -39,7 +39,7 @@ const RouletteGameCategory = () => {
                   <NavLink to={ROUTE_PATHS.ROULETTE} className='img-box'>
                     <ImageLazyLoad
                       src={gameDefaultDetails[3]?.nameUrl}
-                      placeholderImg='/assets/images/stock-images/girl-1.png'
+                      placeholderImg='/assets/images/banner/RouletteGame.png'
                       className='img-fluid'
                       alt='Img'
                     />

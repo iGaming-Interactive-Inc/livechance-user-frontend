@@ -137,9 +137,9 @@ const ROUTE_PATHS = {
   // ATOMIC_ROULETTE_ROOMS_LIST: '/casino/game/atomic-roulette/list',
   // ATOMIC_ROULETTE_GAME: '/casino/game/atomic-roulette/:hostId/:streamId/game',
 
-  BACCARAT: '/casino/game/baccarat',
-  SLOTS: '/casino/game/video-slot',
-  GAME_SHOW: '/casino/game/game-show',
+  BACCARAT: '/casino/games/baccarat',
+  SLOTS: '/casino/games/slots',
+  GAME_SHOW: '/casino/games/game-show',
   RECENTLY_PLAYED: '/games/recently-played',
   PROFILE: {
     ROOT: '/profile',

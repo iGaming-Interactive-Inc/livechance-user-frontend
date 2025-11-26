@@ -6,6 +6,7 @@ import AllGamesCard from '../../../components/GamesCard'
 import { setSelectedCasinoGame } from '../../../redux-store/redux-slices/Games/casinoGame'
 import { getAllCasinoPageGames } from '../../../redux-store/redux/thunk/Games/casinoGame'
 import { getAuthToken } from '../../../utils/common-services/cookie.services'
+import { giveNamesInProperFormat } from '../../../utils/common-functions'
 
 const CasinoGamesCategoryWise = () => {
   const dispatch = useDispatch()
@@ -53,7 +54,7 @@ const CasinoGamesCategoryWise = () => {
       <section className='main-section'>
         <section className='home-filter-section'>
           <div className='container'>
-            <h2 className='text-white mb-4'>{lastPart}</h2>
+            <h2 className='text-white mb-4'>{giveNamesInProperFormat(lastPart)}</h2>
             {filteredGames?.length &&
               <section className='global-casino-section mb-2 pb-2'>
                 {filteredGames?.length === 0

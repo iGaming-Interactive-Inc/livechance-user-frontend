@@ -83,7 +83,7 @@ const CasinoPage = () => {
   )
 
   useEffect(() => {
-    if ((routePath.includes('baccarat') || routePath.includes('video-slot') || routePath.includes('game-show')) && selectedCasinoGameType === 'All') { return }
+    if ((routePath.includes('baccarat') || routePath.includes('slots') || routePath.includes('game-show')) && selectedCasinoGameType === 'All') { return }
     dispatch(
       getAllCasinoPageGames({
         limit,

@@ -26,12 +26,12 @@ const CasinoPage = () => {
       <main className='main-section'>
         <section className='custom-wrapper'>
           <div>
-            {path !== 'video-slot' && path !== 'game-show' && path !== 'baccarat' &&
+            {path !== 'slots' && path !== 'game-show' && path !== 'baccarat' &&
               <>
                 <HomeFilterSection selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
                 <HomeSliderSection allFilter />
               </>}
-            <HomeAllGameSliderSection pathname={path === 'video-slot' ? 'Video Slots' : path === 'game-show' ? 'Game Show' : path === 'baccarat' && 'Live Baccarat'} />
+            <HomeAllGameSliderSection pathname={path === 'slots' ? 'Video Slots' : path === 'game-show' ? 'Game Show' : path === 'baccarat' && 'Live Baccarat'} />
             {/* {path !== 'video-slot' && path !== 'game-show' && path !== 'baccarat' && <HomeProviderSection />} */}
           </div>
         </section>

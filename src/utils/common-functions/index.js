@@ -74,7 +74,8 @@ export const mergeLiveWinsArrayObjectsToOne = (data) => {
     gameId: item.gameId,
     createdAt: item.createdAt,
     casinoGame: !!item.casinoGame, // preserve true for casino ones
-    currencyId: item.currencyId
+    currencyId: item.currencyId,
+    gameInfo: item.casinoGame ? item.game : null
   }))
 
   // sort descending by createdAt
@@ -130,4 +131,25 @@ export const getTransactionStatusClass = (status) => {
     default:
       return ''
   }
+}
+
+export const giveNamesInProperFormat = (input) => {
+  if (!input || typeof input !== 'string') return ''
+
+  // Step 1: Replace snake_case underscores with space
+  let str = input.replace(/_/g, ' ')
+
+  // Step 2: Add space before camelCase capital letters (e.g., casualGame → casual Game)
+  str = str.replace(/([a-z])([A-Z])/g, '$1 $2')
+
+  // Step 3: Convert multiple spaces to one
+  str = str.replace(/\s+/g, ' ').trim()
+
+  // Step 4: Capitalize each word
+  str = str
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+
+  return str
 }

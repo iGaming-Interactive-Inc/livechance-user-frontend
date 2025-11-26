@@ -99,12 +99,12 @@ const LiveWins = () => {
           return (
             <div key={win.id} className='win-content-section'>
               <img
-                src={gameDetails?.gameSquareIcon || win.img}
+                src={!win.casinoGame ? gameDetails?.gameSquareIcon : win?.gameInfo?.image}
                 alt='Win'
                 className='win-img'
                 onClick={() => {
                   if (win.casinoGame) {
-                    console.log('✌️casino game --->')
+                    history.push({ pathname: `/casino/play-game/${win?.gameInfo?.id}/${win?.gameInfo?.gameCode}` })
                   } else {
                     history.push({ pathname: gameDetails?.route })
                   }
