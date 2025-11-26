@@ -20,7 +20,6 @@ const PurchasePagePopup = ({ setPaymentPage, onPaid }) => {
       pageId={pageId}
       clientSecret={clientSecret}
       onPaymentStatusChange={(status) => {
-        console.log('✌️ Payment Status --->', status)
         if (status === 'PAID') {
           const payload = {
             data: {

@@ -30,7 +30,6 @@ export const loadBreezeCashPayoutPage = createAsyncThunk(
 export const breezeCashDepositCallBack = createAsyncThunk(
   'breeze/deposit-callback',
   async ({ payload, addToast }, thunkApi) => {
-    console.log('✌️payload --->', payload)
     try {
       const res = await breezeCashDepositCallBackService(payload)
       return res

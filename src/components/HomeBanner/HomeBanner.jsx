@@ -8,6 +8,24 @@ import './homebanner.scss'
 import Icon from '../Icon'
 import { getAtomicRouletteLobbyListing } from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 
+const staticItems = [
+  {
+    id: 'static-1',
+    name: 'FranchinoCozZz',
+    description: 'Atomic Roulette'
+  },
+  {
+    id: 'static-2',
+    name: 'itsMikeDDD',
+    description: 'Atomic Roulette'
+  },
+  {
+    id: 'static-3',
+    name: 'Riggi & Piros',
+    description: 'Atomic Roulette'
+  }
+]
+
 const HomeBanner = () => {
   const time = useUtcTime()
   const history = useHistory()
@@ -15,7 +33,6 @@ const HomeBanner = () => {
 
   const { user } = useSelector((state) => state.user)
   const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
-  console.log('✌️atomicRouletteRunningRounds --->', atomicRouletteRunningRounds)
 
   const utcSeconds = time.getUTCSeconds()
   const utcMilliseconds = time.getUTCMilliseconds()
@@ -34,8 +51,33 @@ const HomeBanner = () => {
   }
 
   useEffect(() =>
-    dispatch(getAtomicRouletteLobbyListing({ filterBy: 'atoz' }))
-  , [])
+    dispatch(getAtomicRouletteLobbyListing({ filterBy: 'atoz' })), [])
+
+  // API data
+  const lobbyData = atomicRouletteRunningRounds?.data?.lobbyListing || []
+
+  // FIRST 3 items (API or static)
+  let firstThree = []
+
+  if (lobbyData.length >= 3) {
+    firstThree = lobbyData.slice(0, 3)
+  } else {
+    // Fill missing slots with static items
+    firstThree = [
+      ...lobbyData,
+      ...staticItems.slice(0, 3 - lobbyData.length)
+    ]
+  }
+
+  // REMAINING ITEMS (API or static fallback)
+  let remaining = []
+
+  if (lobbyData.length > 3) {
+    remaining = lobbyData.slice(3)
+  } else {
+    remaining = staticItems // or staticItems.slice(0, 4) if you prefer
+  }
+
   return (
     <section>
       <div className='banner-wrapper'>
@@ -70,7 +112,7 @@ const HomeBanner = () => {
             >View all
             </button>
           </div>
-          <div className='slider'>
+          {/* <div className='slider'>
             <div className='item'>
               <div className='img-box'>
                 <img src='/assets/images/crash-game/user.png' alt='' />
@@ -127,7 +169,57 @@ const HomeBanner = () => {
               <p>Riggi & Piros</p>
               <p>Atomic Roulette</p>
             </div>
+          </div> */}
+          <div className='slider'>
+
+            {/* 1) FIRST 3 SLOTS */}
+            {firstThree.map((data, idx) => (
+              <div
+                key={`first-${data.id}-${idx}`}
+                className='item'
+                onClick={() =>
+                  !data.id.startsWith('static') &&
+                  history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
+              >
+                <div className='img-box'>
+                  <img src='/assets/images/crash-game/user.png' alt='' />
+                </div>
+                <p>{data.name}</p>
+                <p>{data.description}</p>
+              </div>
+            ))}
+
+            {/* 2) YOU CARD */}
+            <div
+              className='item cursor-pointer'
+              onClick={() =>
+                handleProtectedRoutes(
+                  `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`
+                )}
+            >
+              <div className='img-box red'>[ YOU ]</div>
+              <p>Play live & earn</p>
+            </div>
+
+            {/* 3) REMAINING STREAMS (API or static fallback) */}
+            {remaining.map((data, idx) => (
+              <div
+                key={`rem-${data.id}-${idx}`}
+                className='item'
+                onClick={() =>
+                  !data.id.startsWith('static') &&
+                  history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
+              >
+                <div className='img-box'>
+                  <img src='/assets/images/crash-game/user.png' alt='' />
+                </div>
+                <p>{data.name}</p>
+                <p>{data.description}</p>
+              </div>
+            ))}
+
           </div>
+
         </div>
 
         <div className='box box-three'>

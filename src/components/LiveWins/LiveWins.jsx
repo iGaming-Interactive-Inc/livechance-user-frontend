@@ -15,10 +15,8 @@ const LiveWins = () => {
 
   const dispatch = useDispatch()
   const { liveWins } = useSelector((state) => state.user)
-  console.log('✌️liveWins --->', liveWins)
 
   const wins = mergeLiveWinsArrayObjectsToOne(liveWins)
-  console.log('✌️wins --->', wins)
 
   const settings = {
     infinite: true,
