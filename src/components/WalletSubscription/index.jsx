@@ -2,7 +2,7 @@ import React, { lazy, memo, useEffect, useState } from 'react'
 // import useWalletSocket from '../../Hooks/useWalletSocket'
 import { useLocation } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { setSelectedWallet, setUserData } from '../../redux-store/redux-slices/Users/user'
+import { setSelectedWallet, setSumsubKycStatus, setUserData } from '../../redux-store/redux-slices/Users/user'
 import { clearBreezeCashDetails, signalCloseRedeemModal } from '../../redux-store/redux-slices/BreezeCash/breezeCash.slice'
 import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import useWalletSocketNameSpace from '../../socket-resources/hooks/useWalletSocketNameSpace'
@@ -36,6 +36,11 @@ const WalletSubscription = (props) => {
   const handleUserWalletData = ({ data }) => {
     console.log('Wallet socket data received:', data)
     if (!data) return
+
+    if (data?.sumsubKycStatus) {
+      console.log('Updating sumsubKycStatus in user slice:', data.sumsubKycStatus)
+      dispatch(setSumsubKycStatus(data.sumsubKycStatus))
+    }
 
     if (data?.closeKycPopup) {
       dispatch(setHostKycPopup(false))

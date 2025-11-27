@@ -648,6 +648,7 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
 export const KYC_STATUS = {
   NOT_STARTED: 'not_started',
   IN_PROGRESS: 'in_progress',
+  PENDING: 'pending',
   COMPLETED: 'completed',
   FAILED: 'failed',
   REVIEWING: 'reviewing'
