@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import * as yup from 'yup'
 import { LOADER } from '../../utils/constants'
-import { checkIfLocationInGeoFence } from '../../utils/radar-functions/radarGeoFencing'
+// import { checkIfLocationInGeoFence } from '../../utils/radar-functions/radarGeoFencing'
 import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
 
@@ -94,7 +94,7 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC }) => {
   const handleLocationCheckBeforeLogin = async (formData) => {
     dispatch(setLoader(true))
     try {
-      const isAllowed = await checkIfLocationInGeoFence()
+      const isAllowed = true // await checkIfLocationInGeoFence()
       if (!isAllowed) {
         addToast({ message: 'Login is not allowed in this location', appearance: 'warning' })
         console.log('Location not allowed for login')
