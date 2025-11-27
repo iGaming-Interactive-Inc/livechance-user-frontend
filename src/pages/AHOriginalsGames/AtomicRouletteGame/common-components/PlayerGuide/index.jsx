@@ -7,16 +7,20 @@ import { useDispatch, useSelector } from 'react-redux'
 import { setHostKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
-  const storeUser = useSelector(state => state.user?.user)
+  const { sumsubKycStatus } = useSelector(state => state.user)
   const dispatch = useDispatch()
 
+  console.log('sumsubKycStatus in PlayerGuide:', sumsubKycStatus)
   const handleLetsPlay = () => {
     if (!hostView) handleEnterGame()
     const requiredKycLevel = KYC_LEVELS.ADVANCED
-    const kycStatus = storeUser?.sumsubKycStatus?.advancedKyc
+    const kycStatus = sumsubKycStatus?.advancedKyc
     if (kycStatus !== KYC_STATUS.COMPLETED) {
       dispatch(setSumsubKycLevelName(requiredKycLevel))
       dispatch(setHostKycPopup(true))
+      return
+    } else if (kycStatus === KYC_STATUS.IN_PROGRESS || kycStatus === KYC_STATUS.PENDING) {
+      alert('Your KYC verification is still in progress. Please wait until it is completed to proceed.')
       return
     }
     setOpenPlayersGuide(false)

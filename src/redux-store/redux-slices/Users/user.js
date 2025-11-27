@@ -34,11 +34,16 @@ const initialState = {
     data: null,
     loading: false,
     error: null
+  },
+  sumsubKycStatus: {
+    basicKyc: '',
+    advancedKyc: ''
   }
 }
 const {
   actions: {
-    resetUserStates, setUserData, setQrcodeUrl, setLoader, setSelectedWallet, setRedirectToAfterLogin, setAfterResetPassword, setTransactions, showLoginOtpHandle, setRoundData, setWalletSetting, setTopBetTransactions
+    resetUserStates, setUserData, setQrcodeUrl, setLoader, setSelectedWallet, setRedirectToAfterLogin, setAfterResetPassword, setTransactions, showLoginOtpHandle, setRoundData, setWalletSetting, setTopBetTransactions,
+    setSumsubKycStatus
   },
   reducer
 } = createSlice({
@@ -101,7 +106,11 @@ const {
         displayFiatCurrency: action.payload.displayFiat,
         selectedFiat: action.payload.selectedFiatCurrency
       })
-    }
+    },
+    setSumsubKycStatus: (state, action) => ({
+      ...state,
+      sumsubKycStatus: action.payload
+    })
   },
   extraReducers: (builder) => {
     builder
@@ -112,7 +121,11 @@ const {
           serverSeedHashes: action.payload.serverSeedHash,
           welcomeBonus: action.payload.welcomeBonus,
           // selectedWallet: action.payload.user.wallets.find(ele => ele.primary) || action.payload.user.wallets[0],
-          loading: false
+          loading: false,
+          sumsubKycStatus: {
+            ...state.sumsubKycStatus,
+            ...action.payload.user.sumsubKycStatus
+          }
         }
       })
       .addCase(updateProfilePic.fulfilled, (state, action) => {
@@ -254,5 +267,6 @@ const {
 
 export default reducer
 export {
-  resetUserStates, setAfterResetPassword, setLoader, setQrcodeUrl, setRedirectToAfterLogin, setRoundData, setSelectedWallet, setTopBetTransactions, setTransactions, setUserData, setWalletSetting, showLoginOtpHandle
+  resetUserStates, setAfterResetPassword, setLoader, setQrcodeUrl, setRedirectToAfterLogin, setRoundData, setSelectedWallet, setTopBetTransactions, setTransactions, setUserData, setWalletSetting, showLoginOtpHandle,
+  setSumsubKycStatus
 }
