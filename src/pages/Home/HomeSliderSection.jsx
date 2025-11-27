@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom'
 import Slider from 'react-slick'
 import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { getGameImages } from '../../redux-store/redux/thunk/gameSetting'
-import { gameDefaultDetails } from '../../utils/constants'
+import { GAME_SLIDER_RESPONSIVE_BREAKPOINTS, gameDefaultDetails } from '../../utils/constants'
 
 import { capitalize } from 'lodash'
 import { FireIcon, LeftIcon, RightIcon } from '../../icons'
@@ -15,7 +15,8 @@ const gameSlider = {
   initialSlide: 0,
   variableWidth: true,
   prevArrow: <button type='button'><RightIcon /></button>,
-  nextArrow: <button type='button'><LeftIcon /></button>
+  nextArrow: <button type='button'><LeftIcon /></button>,
+  responsive: GAME_SLIDER_RESPONSIVE_BREAKPOINTS
 }
 
 const HomeSliderSection = ({ allFilter = false }) => {

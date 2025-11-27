@@ -4,7 +4,8 @@ import { loadBreezeCashPurchasePage, loadBreezeCashPayoutPage } from '../../redu
 const initialState = {
   breezeCashDetails: null,
   loading: false,
-  error: null
+  error: null,
+  closeRedeemModalSignal: 0
 }
 
 const { reducer, actions } = createSlice({
@@ -15,6 +16,9 @@ const { reducer, actions } = createSlice({
       state.breezeCashDetails = null
       state.loading = false
       state.error = null
+    },
+    signalCloseRedeemModal: (state) => {
+      state.closeRedeemModalSignal = (state.closeRedeemModalSignal || 0) + 1
     }
   },
   extraReducers: (builder) => {
@@ -54,6 +58,6 @@ const { reducer, actions } = createSlice({
   }
 })
 
-export const { clearBreezeCashDetails } = actions
+export const { clearBreezeCashDetails, signalCloseRedeemModal } = actions
 
 export default reducer

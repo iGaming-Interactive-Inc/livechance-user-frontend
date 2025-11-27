@@ -562,3 +562,94 @@ export const TRANSACTION_STATUS = {
   SUCCESS: 'success',
   CLAIMED: 'claimed'
 }
+
+export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
+  {
+    breakpoint: 767,
+    settings: {
+      slidesToShow: 3.8,
+      slidesToScroll: 3,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 700,
+    settings: {
+      slidesToShow: 3.5,
+      slidesToScroll: 3,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 640,
+    settings: {
+      slidesToShow: 3.2,
+      slidesToScroll: 3,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 590,
+    settings: {
+      slidesToShow: 3.1,
+      slidesToScroll: 3,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 570,
+    settings: {
+      slidesToShow: 3,
+      slidesToScroll: 3,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 550,
+    settings: {
+      slidesToShow: 2.8,
+      slidesToScroll: 2,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 520,
+    settings: {
+      slidesToShow: 2.6,
+      slidesToScroll: 2,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 490,
+    settings: {
+      slidesToShow: 2.4,
+      slidesToScroll: 2,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 460,
+    settings: {
+      slidesToShow: 2.3,
+      slidesToScroll: 2,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 420,
+    settings: {
+      slidesToShow: 2.1,
+      slidesToScroll: 2,
+      rows: 2
+    }
+  },
+  {
+    breakpoint: 390,
+    settings: {
+      slidesToShow: 2,
+      slidesToScroll: 2,
+      rows: 2
+    }
+  }
+]

@@ -1,8 +1,9 @@
 #breeze_cash_popup {
   .modal-dialog {
-    margin-top: 5rem;
     width: 400px;
     height: 80%;
+    max-width: calc(100vw - 10px);
+    margin: 5rem auto auto;
 
     .modal-content.purchase-modal-body {
       height: 100%;

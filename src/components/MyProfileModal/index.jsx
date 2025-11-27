@@ -17,6 +17,7 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
   const [isLoading, setIsLoading] = useState(false)
   const [showRedeemModal, setShowRedeemModal] = useState(false)
   const [redeemAmount, setRedeemAmount] = useState(0)
+  const closeRedeemModalSignal = useSelector(state => state.breezeCash?.closeRedeemModalSignal || 0)
 
   // Amount entry popup state
   const [showAmountPopup, setShowAmountPopup] = useState(false)
@@ -79,6 +80,13 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
       })
     return () => { isMounted = false }
   }, [showModal, dispatch])
+
+  // Close Redeem modal when wallet socket signals payout closure
+  useEffect(() => {
+    if (showRedeemModal && closeRedeemModalSignal) {
+      setShowRedeemModal(false)
+    }
+  }, [closeRedeemModalSignal, showRedeemModal])
 
   if (!showModal) return null
 

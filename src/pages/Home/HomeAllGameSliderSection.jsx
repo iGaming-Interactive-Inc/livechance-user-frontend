@@ -8,6 +8,7 @@ import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casin
 import { capitalize } from 'lodash'
 import { LeftIcon, RightIcon, SlotIcon, SlotsIcon } from '../../icons'
 import { giveNamesInProperFormat } from '../../utils/common-functions'
+import { GAME_SLIDER_RESPONSIVE_BREAKPOINTS } from '../../utils/constants'
 
 export const gameSlider = {
   dots: false,
@@ -16,7 +17,8 @@ export const gameSlider = {
   initialSlide: 0,
   variableWidth: true,
   prevArrow: <button type='button'><RightIcon /></button>,
-  nextArrow: <button type='button'><LeftIcon /></button>
+  nextArrow: <button type='button'><LeftIcon /></button>,
+  responsive: GAME_SLIDER_RESPONSIVE_BREAKPOINTS
 }
 
 const HomeAllGameSliderSection = ({ pathname }) => {
