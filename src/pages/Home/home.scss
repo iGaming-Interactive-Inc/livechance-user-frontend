@@ -18,6 +18,22 @@
         cursor: pointer;
         aspect-ratio: 3/4;
         object-fit: cover;
+
+        @media screen and (max-width: 370px) {
+          height: 220px;
+        }
+
+        @media screen and (max-width: 355px) {
+          height: 210px;
+        }
+
+        @media screen and (max-width: 340px) {
+          height: 200px;
+        }
+
+        @media screen and (max-width: 320px) {
+          height: 190px;
+        }
       }
 
       .card-overlay {
@@ -710,6 +726,9 @@
   }
 
   .slick-list {
+    .slick-track {
+      margin: unset;
+    }
 
     @media screen and (max-width: 767.98px) {
       margin: 0 0px;
