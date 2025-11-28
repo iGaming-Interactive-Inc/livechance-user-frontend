@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 import { getSumsubTokenService } from '../../network/services/sumsub.service'
 import { getSumsubToken } from '../../redux-store/redux/thunk/sumsub.thunk'
 import { setSumsubToken } from '../../redux-store/redux-slices/sumsub.slice'
-import { ROUTE_PATHS } from '../../utils/constants'
+// import { ROUTE_PATHS } from '../../utils/constants'
 
 const KycVerification = () => {
   const dispatch = useDispatch()
@@ -14,6 +14,7 @@ const KycVerification = () => {
   const { sumsubTokens, kycLevelName } = useSelector((state) => state.sumsub)
 
   useEffect(() => {
+    if (!user || !kycLevelName) return
     // if (pathname === ROUTE_PATHS.KYC) {
       dispatch(getSumsubToken({
         levelName: kycLevelName
@@ -22,14 +23,7 @@ const KycVerification = () => {
     return () => {
       dispatch(setSumsubToken(null))
     }
-  }, [pathname, kycLevelName])
-
-  const config = {
-    lang: 'en',
-    country: user?.country || 'USA',
-    email: user?.email,
-    phone: user?.phone || '4989898989'
-  }
+  }, [pathname, user, kycLevelName])
 
   const messageHandler = useCallback((data, payload) => {
     // console.log({ data, payload })
@@ -57,16 +51,23 @@ const KycVerification = () => {
     <main className='main-section'>
       <section className='transaction-section profile-inner-section'>
         <div className='container'>
-          <h1 className='section-heading'>KYC-Verification</h1>
+          <h1 className='section-heading'>Verify Identity</h1>
           {/* <div className='profile-inner-wrap'> */}
-          {sumsubTokens &&
-            <SumsubWebSdk
-              accessToken={sumsubTokens?.token}
-              expirationHandler={accessTokenExpirationHandler}
-              config={config}
-              onMessage={messageHandler}
-              onError={errorHandler}
-            />}
+          {
+            (sumsubTokens && sumsubTokens?.token) ?
+              <SumsubWebSdk
+                accessToken={sumsubTokens?.token}
+                expirationHandler={accessTokenExpirationHandler}
+                config={{
+                  lang: 'en',
+                  country: user?.country || 'USA',
+                  email: user?.email,
+                  phone: user?.phone || '4989898989'
+                }}
+                onMessage={messageHandler}
+                onError={errorHandler}
+              /> :
+              <p>Loading...</p>}
           {/* </div> */}
         </div>
       </section>
