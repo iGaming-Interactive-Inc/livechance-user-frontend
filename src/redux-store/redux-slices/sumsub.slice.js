@@ -3,8 +3,8 @@ import { getSumsubToken } from '../redux/thunk/sumsub.thunk'
 import { KYC_LEVELS } from '../../utils/constants'
 
 const initialState = {
-  sumsubTokens: null,
-  kycLevelName: KYC_LEVELS.BASIC,
+  sumsubToken: null,
+  kycLevelName: KYC_LEVELS.ADVANCED,
   openHostKycPopup: false
 }
 
@@ -17,7 +17,7 @@ const {
   reducers: {
     setSumsubToken: (state, action) => ({
       ...state,
-      sumsubTokens: action.payload
+      sumsubToken: action.payload
     }),
     setSumsubKycLevelName: (state, action) => ({
       ...state,
@@ -33,7 +33,7 @@ const {
       .addCase(getSumsubToken.fulfilled, (state, action) => {
         return {
           ...state,
-          sumsubTokens: action?.payload
+          sumsubToken: action?.payload
         }
       })
   }
