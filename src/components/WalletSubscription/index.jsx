@@ -7,11 +7,14 @@ import { clearBreezeCashDetails, signalCloseRedeemModal } from '../../redux-stor
 import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import useWalletSocketNameSpace from '../../socket-resources/hooks/useWalletSocketNameSpace'
 import { setHostKycPopup } from '../../redux-store/redux-slices/sumsub.slice'
+import { KYC_LEVELS } from '../../utils/constants'
+import { useToast } from '../CustomAddToast'
 
 const CurrencyDropdown = lazy(() => import('../CurrencyDropdown'))
 const WalletSubscription = (props) => {
   // const updatedWalletData = useWalletSocket()
   const listenUserWallet = useWalletSocketNameSpace()
+  const { addToast } = useToast()
 
   const dispatch = useDispatch()
   const location = useLocation()
@@ -38,12 +41,15 @@ const WalletSubscription = (props) => {
     if (!data) return
 
     if (data?.sumsubKycStatus) {
-      console.log('Updating sumsubKycStatus in user slice:', data.sumsubKycStatus)
+      if (data?.sumsubKycStatus[KYC_LEVELS.ADVANCED] === 'completed') {
+        addToast({ message: 'Identity verification completed successfully!', appearance: 'success' })
+      } else if (data?.sumsubKycStatus[KYC_LEVELS.ADVANCED] === 'pending') {
+        addToast({ message: 'Identity verification is under review, please wait for approval.', appearance: 'success' })
+      }
       dispatch(setSumsubKycStatus(data.sumsubKycStatus))
     }
 
     if (data?.closeKycPopup) {
-      console.log('close kyc popup')
       dispatch(setHostKycPopup(false))
     }
 
