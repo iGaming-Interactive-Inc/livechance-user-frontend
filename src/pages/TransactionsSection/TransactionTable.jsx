@@ -100,7 +100,7 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                                     !isDepositTable && (
                                       <div className='text-box justify-content-center'>
                                         <span className='text'>
-                                          {`$ ${item?.amount?.toFixed(2) / 100}`}
+                                          {`$ ${item?.amount?.toFixed(2)}`}
                                         </span>
                                       </div>
                                     )
@@ -112,7 +112,7 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                                      <td>
                                        <div className='text-box justify-content-center'>
                                          <span className='text'>
-                                           {`$ ${item?.amount?.toFixed(2) / 100}`}
+                                           {`$ ${item?.amount?.toFixed(2)}`}
                                          </span>
                                        </div>
                                      </td>

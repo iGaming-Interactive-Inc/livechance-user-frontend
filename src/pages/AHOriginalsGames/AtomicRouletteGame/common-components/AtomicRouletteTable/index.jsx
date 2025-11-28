@@ -6,13 +6,13 @@ import { v4 as uuid } from 'uuid'
 
 import './style.scss'
 
-import { ChipsIcon, NoteIcon } from '../../../../../icons'
+import { ChipWithGlowIcon, LiveCashWithGlowIcon } from '../../../../../icons'
 import { getCurrentSelectedCurrency } from '../../../../../utils/common-services/cookie.services'
 import { defaultBetDetails, DOZEN_MAP, LOW_HIGH_MAP, ROULETTE, ROULETTE_COLORS_INDICES, showChipsInFormat } from '../../game-helper'
 import { playPlaceChipSound, playWinSound } from '../../game-helper/soundManagerHook'
+import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { ROULETTE_BET_TYPES } from '../../utils/constants'
 import UtcClock from '../UtcClock'
-import { checkRouletteNumberColor } from '../../utils/common-functions'
 
 const AtomicRouletteTable = ({
   betLock,
@@ -118,7 +118,7 @@ const AtomicRouletteTable = ({
             <p className={`chip-score ${+rouletteResult?.currencyId === 2 ? 'blue-win-glow' : 'green-win-glow'}`}>
               {rouletteResult?.winningAmount}
               <div className='blur-icon'>
-                {+rouletteResult?.currencyId === 2 ? <ChipsIcon /> : <NoteIcon />}
+                {+rouletteResult?.currencyId === 2 ? <ChipWithGlowIcon width={40} height={40} /> : <LiveCashWithGlowIcon />}
               </div>
             </p>
           </div>

@@ -45,13 +45,12 @@ export const getCurrentSelectedCurrencyIcon = () => {
 export const formatWalletAmount = (amount) => {
   if (amount >= 1000000) {
     return (amount / 1000000).toFixed(1).replace(/\.0$/, '') + 'M'
-  }
-  if (amount >= 1000) {
+  } else if (amount >= 1000) {
     return (amount / 1000).toFixed(1).replace(/\.0$/, '') + 'K'
-  }
-  return amount.toString()
+  } else if (!amount) {
+    return '0'
+  } else return amount.toString()
 }
-
 export const mergeLiveWinsArrayObjectsToOne = (data) => {
   if (!data || !data.casinoWinners || !data.transactions) return []
 
