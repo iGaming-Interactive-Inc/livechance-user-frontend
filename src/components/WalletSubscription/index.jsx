@@ -43,6 +43,7 @@ const WalletSubscription = (props) => {
     }
 
     if (data?.closeKycPopup) {
+      console.log('close kyc popup')
       dispatch(setHostKycPopup(false))
     }
 
