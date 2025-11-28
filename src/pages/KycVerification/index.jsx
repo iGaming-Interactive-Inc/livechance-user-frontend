@@ -1,41 +1,32 @@
 import React, { useCallback, useEffect } from 'react'
 import SumsubWebSdk from '@sumsub/websdk-react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useLocation } from 'react-router-dom'
 import { getSumsubTokenService } from '../../network/services/sumsub.service'
 import { getSumsubToken } from '../../redux-store/redux/thunk/sumsub.thunk'
-import { setSumsubToken } from '../../redux-store/redux-slices/sumsub.slice'
 // import { ROUTE_PATHS } from '../../utils/constants'
 
 const KycVerification = () => {
   const dispatch = useDispatch()
-  const { pathname } = useLocation()
   const { user } = useSelector((state) => state.user)
-  const { sumsubTokens, kycLevelName } = useSelector((state) => state.sumsub)
+  const { sumsubToken, kycLevelName } = useSelector((state) => state.sumsub)
 
   useEffect(() => {
-    if (!user || !kycLevelName) return
-    // if (pathname === ROUTE_PATHS.KYC) {
-      dispatch(getSumsubToken({
-        levelName: kycLevelName
-      }))
-    // }
-    return () => {
-      dispatch(setSumsubToken(null))
-    }
-  }, [pathname, user, kycLevelName])
+    if (kycLevelName)
+      dispatch(getSumsubToken({ levelName: kycLevelName}))
+  }, [kycLevelName])
 
   const messageHandler = useCallback((data, payload) => {
-    // console.log({ data, payload })
+    console.log('kyc message handler', { data, payload })
   }, [])
 
   const errorHandler = useCallback((error) => {
     console.log('sumsub error: ', error)
   }, [])
+  console.log('sumsub========', { sumsubToken, kycLevelName })
 
   const accessTokenExpirationHandler = () => {
     const promise = getSumsubTokenService({
-      levelName: 'basic-kyc-level'
+      levelName: kycLevelName
     })
     return promise
       .then((data) => {
@@ -54,9 +45,9 @@ const KycVerification = () => {
           <h1 className='section-heading'>Verify Identity</h1>
           {/* <div className='profile-inner-wrap'> */}
           {
-            (sumsubTokens && sumsubTokens?.token) ?
+            (sumsubToken && sumsubToken?.token) ?
               <SumsubWebSdk
-                accessToken={sumsubTokens?.token}
+                accessToken={sumsubToken?.token}
                 expirationHandler={accessTokenExpirationHandler}
                 config={{
                   lang: 'en',
