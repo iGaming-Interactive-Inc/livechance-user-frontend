@@ -79,7 +79,7 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
               className='mp4-video'
               ref={videoRef}
               // src={mp4StreamUrl.replace(s3BucketLocation, cloudFrontUrl) + '.mp4'}
-              src={cloudFrontUrl + mp4StreamUrl.split('/input')[1]}
+              src={cloudFrontUrl + mp4StreamUrl.split('/input')[1] + '.mp4'}
               width='100%'
               height='100%'
               style={{ border: 'none', objectFit: 'cover' }}

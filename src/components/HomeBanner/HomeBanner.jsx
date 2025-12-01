@@ -53,29 +53,35 @@ const HomeBanner = () => {
   useEffect(() =>
     dispatch(getAtomicRouletteLobbyListing({ filterBy: 'atoz' })), [])
 
-  // API data
-  const lobbyData = atomicRouletteRunningRounds?.data?.lobbyListing || []
+  // Lobby Listing with fallbacks
+  const lobby = atomicRouletteRunningRounds?.data?.lobbyListing || []
+  const special = atomicRouletteRunningRounds?.data?.liveChanceSpecial || []
 
-  // FIRST 3 items (API or static)
+  // Combine fallbacks in priority order
+  const combinedFallback = [...special, ...staticItems]
+
+  // First 3 slots
   let firstThree = []
 
-  if (lobbyData.length >= 3) {
-    firstThree = lobbyData.slice(0, 3)
+  if (lobby.length >= 3) {
+    firstThree = lobby.slice(0, 3)
   } else {
-    // Fill missing slots with static items
+    const needed = 3 - lobby.length
     firstThree = [
-      ...lobbyData,
-      ...staticItems.slice(0, 3 - lobbyData.length)
+      ...lobby,
+      ...combinedFallback.slice(0, needed)
     ]
   }
 
-  // REMAINING ITEMS (API or static fallback)
+  // Remaining items after YOU card
   let remaining = []
 
-  if (lobbyData.length > 3) {
-    remaining = lobbyData.slice(3)
+  if (lobby.length > 3) {
+  // real lobby extra
+    remaining = lobby.slice(3)
   } else {
-    remaining = staticItems // or staticItems.slice(0, 4) if you prefer
+  // use fallback: special first, then static
+    remaining = combinedFallback.slice(3 - lobby.length)
   }
 
   return (
@@ -172,49 +178,49 @@ const HomeBanner = () => {
           </div> */}
           <div className='slider'>
 
-            {/* 1) FIRST 3 SLOTS */}
+            {/* FIRST 3 SLOTS */}
             {firstThree.map((data, idx) => (
               <div
-                key={`first-${data.id}-${idx}`}
+                key={`f-${data.id}-${idx}`}
                 className='item'
                 onClick={() =>
-                  !data.id.startsWith('static') &&
-                  history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
+                  !String(data.id).startsWith('static') &&
+        history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
               >
                 <div className='img-box'>
                   <img src='/assets/images/crash-game/user.png' alt='' />
                 </div>
-                <p>{data.name}</p>
-                <p>{data.description}</p>
+                <p>{data.name || 'Unknown Stream'}</p>
+                <p>{data.description || 'Atomic Roulette'}</p>
               </div>
             ))}
 
-            {/* 2) YOU CARD */}
+            {/* YOU CARD */}
             <div
               className='item cursor-pointer'
               onClick={() =>
                 handleProtectedRoutes(
-                  `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`
+        `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`
                 )}
             >
               <div className='img-box red'>[ YOU ]</div>
               <p>Play live & earn</p>
             </div>
 
-            {/* 3) REMAINING STREAMS (API or static fallback) */}
+            {/* REMAINING STREAMS */}
             {remaining.map((data, idx) => (
               <div
-                key={`rem-${data.id}-${idx}`}
+                key={`r-${data.id}-${idx}`}
                 className='item'
                 onClick={() =>
-                  !data.id.startsWith('static') &&
-                  history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
+                  !String(data.id).startsWith('static') &&
+        history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
               >
                 <div className='img-box'>
                   <img src='/assets/images/crash-game/user.png' alt='' />
                 </div>
-                <p>{data.name}</p>
-                <p>{data.description}</p>
+                <p>{data.name || 'Unknown Stream'}</p>
+                <p>{data.description || 'Atomic Roulette'}</p>
               </div>
             ))}
 
