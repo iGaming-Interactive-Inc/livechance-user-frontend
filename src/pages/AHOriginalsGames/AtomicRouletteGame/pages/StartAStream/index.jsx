@@ -566,9 +566,10 @@ const StartAStream = () => {
           />
         </CommonPopup>}
 
-       {
+      {
           openHostKycPopup &&
             <CommonPopup
+              closeOnOutsideClick
               modalCloseHandler={handleKycPopupClose}
               id='kycpopup'
               modalBodyClasses='p-0'

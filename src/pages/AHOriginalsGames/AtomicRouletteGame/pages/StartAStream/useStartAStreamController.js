@@ -5,12 +5,11 @@ import { useHistory, useLocation } from 'react-router-dom'
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
 import { useToast } from '../../../../../components/CustomAddToast'
+import { setHostKycPopup } from '../../../../../redux-store/redux-slices/sumsub.slice'
 import { useUtcTime } from '../../game-helper/useUtcTime'
 import { addStreamPoster, fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } from '../../utils/constants'
 import { setDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../utils/sessionStorage'
-import { useUtcTime } from '../../game-helper/useUtcTime'
-import { setHostKycPopup } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const useStartAStreamController = () => {
   // const timer = new EasyTimer()

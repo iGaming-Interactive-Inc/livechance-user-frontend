@@ -42,7 +42,7 @@ const userSlice = createSlice({
         ...state.userInfo,
         wallet: action.payload
       }
-    }),
+    })
   },
   extraReducers: (builder) => {
     builder
@@ -56,7 +56,7 @@ const userSlice = createSlice({
           currencyId,
           currencyCode,
           userInfo: { user, wallet },
-          isLoggedIn: true,
+          isLoggedIn: true
         }
       })
       .addCase(fetchUserInformation.fulfilled, (state, action) => {
