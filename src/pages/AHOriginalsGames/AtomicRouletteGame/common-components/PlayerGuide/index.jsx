@@ -169,8 +169,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
             </div>}
           <div>
             <button onClick={() => {
-              if (!hostView) handleEnterGame()
-              setOpenPlayersGuide(false)
+              if (typeof handleEnterGame === 'function') handleEnterGame()
             }}
             >
               Let's Play

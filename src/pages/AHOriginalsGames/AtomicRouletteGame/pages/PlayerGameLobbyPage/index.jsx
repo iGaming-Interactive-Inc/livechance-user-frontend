@@ -171,7 +171,18 @@ const PlayerGameLobbyPage = () => {
 
       {openPlayersGuide &&
         <CommonPopup
-          modalCloseHandler={() => { setOpenRuleRegulationsPopUp(false) }}
+          closeOnOutsideClick
+          modalCloseHandler={() => {
+            history.goBack()
+            // Adding timeout to close the modal because of the game page
+            // becomes visible after closing the modal
+            setTimeout(() => {
+              setOpenRuleRegulationsPopUp(false)
+            }, 1000)
+          }}
+          handleEnterGame={() => {
+            setOpenPlayersGuide(false)
+          }}
           id='howtoplay'
           modalBodyClasses='p-0'
           modalDialogClass='how-to-play-dialog justify-content-center'

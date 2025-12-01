@@ -11,7 +11,8 @@ const CommonPopup = (props) => {
     modalBodyClasses,
     modalDialogClass,
     modalContentClass,
-    hideCloseButton
+    hideCloseButton,
+    closeOnOutsideClick = false
   } = props
   useEffect(() => {
     const body = document.body
@@ -26,7 +27,7 @@ const CommonPopup = (props) => {
       className={`modal fade show ${classes || ''}`}
       style={{ display: 'block' }}
       id={id}
-      onClick={modalCloseHandler}
+      onClick={closeOnOutsideClick ? modalCloseHandler : undefined}
     >
       <div className={`modal-dialog ${modalDialogClass || ''}`}>
         <div

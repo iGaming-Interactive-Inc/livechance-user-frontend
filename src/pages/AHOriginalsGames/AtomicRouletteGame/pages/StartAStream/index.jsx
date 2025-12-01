@@ -519,8 +519,10 @@ const StartAStream = () => {
       {openRuleRegulationsPopUp &&
         <CommonPopup
           modalCloseHandler={() => {
+            history.back()
             setOpenRuleRegulationsPopUp(false)
           }}
+          closeOnOutsideClick
           id='rules-modal'
           modalBodyClasses='p-0'
           modalDialogClass='rules-modal-dialog justify-content-center'
@@ -537,7 +539,15 @@ const StartAStream = () => {
 
       {openPlayersGuide &&
         <CommonPopup
-          modalCloseHandler={() => { setOpenRuleRegulationsPopUp(false) }}
+          modalCloseHandler={() => {
+            history.back()
+            // Adding timeout to close the modal because of the game page
+            // becomes visible after closing the modal
+            setTimeout(() => {
+              setOpenPlayersGuide(false)
+            }, 1000)
+          }}
+          closeOnOutsideClick
           id='howtoplay'
           modalBodyClasses='p-0'
           modalDialogClass='how-to-play-dialog justify-content-center'
@@ -546,6 +556,9 @@ const StartAStream = () => {
         >
           <PlayerGuide
             setOpenPlayersGuide={setOpenPlayersGuide}
+            handleEnterGame={() => {
+              setOpenPlayersGuide(false)
+            }}
             hostView
           />
         </CommonPopup>}
