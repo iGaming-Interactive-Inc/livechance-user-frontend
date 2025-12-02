@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useHistory } from 'react-router-dom'
+import { useHistory, useLocation } from 'react-router-dom'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
@@ -14,6 +14,7 @@ import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, se
 
 const useLiveStreamingHook = () => {
   const { addToast } = useToast()
+  const location = useLocation()
   const history = useHistory()
   const dispatch = useDispatch()
 
@@ -42,6 +43,8 @@ const useLiveStreamingHook = () => {
   const [microphoneDevicesVal, setMicrophoneDevicesVal] = useState(null)
   const [cameraDevicesVal, setCameraDevicesVal] = useState('')
   const [publishedStream, setPublishedStream] = useState(null)
+
+  const currentPath = location.pathname
 
   const enumDevices = async () => {
     const deviceInfo = await zg.enumDevices()
@@ -148,7 +151,11 @@ const useLiveStreamingHook = () => {
     await zg.logoutRoom(roomID)
     dispatch(hostStopPublishStream({ meetingId: roomID }))
     dispatch(resetRouletteRoundDetails())
-    history.push(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)
+    await zg.destroyStream(publishedStream)
+    history.push({
+      pathname: `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`,
+      state: { previousPath: currentPath }
+    })
     if (streamData?.saveSetupForNextTime) {
       removeDefaultBetDetailsForStreamer()
     }

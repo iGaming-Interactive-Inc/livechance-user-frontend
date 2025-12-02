@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useHistory } from 'react-router-dom'
+import { useHistory, useLocation } from 'react-router-dom'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
 import { useToast } from '../../../../../components/CustomAddToast'
+import { useUtcTime } from '../../game-helper/useUtcTime'
 import { addStreamPoster, fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } from '../../utils/constants'
 import { setDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../utils/sessionStorage'
-import { useUtcTime } from '../../game-helper/useUtcTime'
 
 const useStartAStreamController = () => {
   // const timer = new EasyTimer()
@@ -26,6 +26,10 @@ const useStartAStreamController = () => {
   const [isOn, setIsOn] = useState(true)
   const toggle = () => setIsOn(prev => !prev)
 
+  const location = useLocation()
+  const { previousPath } = location.state || {}
+  const LOBBY_BASE = '/casino/game/atomic-roulette/host-lobby'
+
   // const defaultBetDetailsOfStreamer = getDefaultBetDetailsForStreamer()
 
   // const [timeLeft, setTimeLeft] = useState(0)
@@ -38,6 +42,12 @@ const useStartAStreamController = () => {
   const [defaultBetAmount, setDefaultBetAmount] = useState({ id: '1', value: '1', label: '1' })
   const [defaultEntryFees, setDefaultEntryFees] = useState({ id: 1, value: '0', label: 'Free' })
   const [openPlayersGuide, setOpenPlayersGuide] = useState(true)
+
+  useEffect(() => {
+    if (previousPath && previousPath.startsWith(LOBBY_BASE)) {
+      setOpenPlayersGuide(false)
+    }
+  }, [previousPath])
 
   const [micOn, setMicOn] = useState(true)
   const [cameraOn, setCameraOn] = useState(true)
