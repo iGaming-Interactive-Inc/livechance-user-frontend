@@ -25,56 +25,65 @@
 // }
 
 // (Method-2 NTP)
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export const useUtcTime = () => {
   const [utcDate, setUtcDate] = useState(new Date())
-  const baseUtcMsRef = useRef(null) // server UTC timestamp (in ms)
-  const basePerfRef = useRef(null) // client performance.now() at sync
-  const isSyncedRef = useRef(false) // switched to atomic?
+
+  const baseUtcMsRef = useRef(null) // server UTC timestamp in ms
+  const basePerfRef = useRef(null) // performance.now() at sync
+  const isSyncedRef = useRef(false)
 
   const backendURL = process.env.REACT_APP_BACKEND_URL_HTTP
 
   useEffect(() => {
-    let timeoutId
+    let timeoutId = null
 
     const tick = () => {
       let now
 
-      if (isSyncedRef.current && baseUtcMsRef.current !== null && basePerfRef.current !== null) {
+      if (isSyncedRef.current) {
         const elapsed = performance.now() - basePerfRef.current
-        now = new Date(baseUtcMsRef.current + elapsed)
+        now = new Date(baseUtcMsRef.current + elapsed) // always VALID now
       } else {
         now = new Date()
       }
 
       setUtcDate(now)
 
-      const msUntilNextSecond = 1000 - now.getMilliseconds()
-      timeoutId = setTimeout(tick, msUntilNextSecond)
+      const msToNextSecond = 1000 - now.getMilliseconds()
+      timeoutId = setTimeout(tick, msToNextSecond)
     }
 
     const syncWithServer = async () => {
       try {
-        const response = await fetch(`${backendURL}/atomic-roulette/ntp-server-time`)
-        const { data } = await response.json()
+        const res = await fetch(`${backendURL}/atomic-roulette/ntp-server-time`)
 
-        // Ensure correct data format
-        if (!data.timestamp) throw new Error('No timestamp in response')
+        const json = await res.json()
 
-        baseUtcMsRef.current = data.timestamp
+        if (!json.data || !json.data.utcTime) {
+          throw new Error('API missing utcTime')
+        }
+
+        const serverMs = new Date(json.data.utcTime).getTime() // <-- FIXED
+
+        if (!serverMs || isNaN(serverMs)) {
+          throw new Error('Invalid server time')
+        }
+
+        baseUtcMsRef.current = serverMs
         basePerfRef.current = performance.now()
         isSyncedRef.current = true
-        console.log('✅ Synced with atomic clock:', new Date(data.timestamp).toISOString())
+
+        console.log('Synced @', new Date(serverMs).toISOString())
       } catch (err) {
-        console.error('❌ Failed to sync with clock server:', err.message)
-        // Optional: Retry sync after some time
+        console.error('sync failed:', err)
         setTimeout(syncWithServer, 5000)
       }
     }
 
-    tick() // Start ticking immediately with local time
-    syncWithServer() // Begin async sync
+    tick()
+    syncWithServer()
 
     return () => clearTimeout(timeoutId)
   }, [])
