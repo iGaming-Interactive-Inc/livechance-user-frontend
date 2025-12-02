@@ -645,13 +645,36 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
     }
   }
 ]
+
 export const KYC_STATUS = {
-  NOT_STARTED: 'not_started',
-  IN_PROGRESS: 'in_progress',
+  // Pending states (user should return home)
   PENDING: 'pending',
+  ON_HOLD: 'onHold',
+  // Success (proceed to live stream)
   COMPLETED: 'completed',
-  FAILED: 'failed',
-  REVIEWING: 'reviewing'
+  // Failure states (return home)
+  REJECTED: 'rejected'
+}
+
+export const KYC_STATUS_MESSAGES = {
+  // Pending states (user should return home)
+  PENDING_OR_ON_HOLD: {
+    title: 'Verification Pending Or On Hold',
+    message: 'Your KYC verification is under review or on hold. We will notify you once it\'s completed.',
+    type: 'warning'
+  },
+  // Success (proceed to live stream)
+  COMPLETED: {
+    title: 'Verification Successful!',
+    message: 'KYC verification successful!',
+    type: 'success'
+  },
+  // Failure states (return home)
+  REJECTED: {
+    title: 'Verification Rejected',
+    message: 'KYC verification failed. Please contact support.',
+    type: 'error'
+  },
 }
 
 export const KYC_LEVELS = {

@@ -18,6 +18,7 @@ import RadioTabs from '../../../../../components/RadioTabs'
 import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../../../../icons'
 import PlayerGuide from '../../common-components/PlayerGuide'
 import KycVerification from '../../../../KycVerification'
+import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
 
 const StartAStream = () => {
   const {
@@ -77,7 +78,11 @@ const StartAStream = () => {
     openPlayersGuide,
     setOpenPlayersGuide,
     openHostKycPopup,
-    handleKycPopupClose
+    handleKycPopupClose,
+    openPendingKycPopup,
+    openRejectedKycPopup,
+    openApprovedKycPopup,
+    handleCloseApprovedKYCPopup
   } = useStartAStreamController()
 
   return (
@@ -522,10 +527,8 @@ const StartAStream = () => {
       {openRuleRegulationsPopUp &&
         <CommonPopup
           modalCloseHandler={() => {
-            history.back()
             setOpenRuleRegulationsPopUp(false)
           }}
-          closeOnOutsideClick
           id='rules-modal'
           modalBodyClasses='p-0'
           modalDialogClass='rules-modal-dialog justify-content-center'
@@ -542,15 +545,7 @@ const StartAStream = () => {
 
       {openPlayersGuide &&
         <CommonPopup
-          modalCloseHandler={() => {
-            history.back()
-            // Adding timeout to close the modal because of the game page
-            // becomes visible after closing the modal
-            setTimeout(() => {
-              setOpenPlayersGuide(false)
-            }, 1000)
-          }}
-          closeOnOutsideClick
+          modalCloseHandler={() => { setOpenRuleRegulationsPopUp(false) }}
           id='howtoplay'
           modalBodyClasses='p-0'
           modalDialogClass='how-to-play-dialog justify-content-center'
@@ -559,9 +554,6 @@ const StartAStream = () => {
         >
           <PlayerGuide
             setOpenPlayersGuide={setOpenPlayersGuide}
-            handleEnterGame={() => {
-              setOpenPlayersGuide(false)
-            }}
             hostView
           />
         </CommonPopup>}
@@ -578,6 +570,54 @@ const StartAStream = () => {
             >
               <KycVerification />
             </CommonPopup>
+        }
+        {
+          openPendingKycPopup && (
+            <CommonPopup
+              closeOnOutsideClick
+              modalCloseHandler={() => handleKycPopupClose(KYC_STATUS.PENDING)}
+              id='pending-kyc-popup'
+              modalBodyClasses='p-0'
+              modalDialogClass='how-to-play-dialog justify-content-center'
+              modalContentClass='how-to-play'
+              RulesModal
+            >
+              <h3>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.title}</h3>
+              <p className='text-light'>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.message}</p>
+            </CommonPopup>
+          )
+        }
+        {
+          openRejectedKycPopup && (
+            <CommonPopup
+              closeOnOutsideClick
+              modalCloseHandler={() => handleKycPopupClose(KYC_STATUS.REJECTED)}
+              id='rejected-kyc-popup'
+              modalBodyClasses='p-0'
+              modalDialogClass='how-to-play-dialog justify-content-center'
+              modalContentClass='how-to-play'
+              RulesModal
+            >
+              <h3>{KYC_STATUS_MESSAGES.REJECTED.title}</h3>
+              <p className='text-light'>{KYC_STATUS_MESSAGES.REJECTED.message}</p>
+            </CommonPopup>
+          )
+        }
+        {
+          openApprovedKycPopup && (
+            <CommonPopup
+              closeOnOutsideClick
+              modalCloseHandler={handleCloseApprovedKYCPopup}
+              id='approved-kyc-popup'
+              modalBodyClasses='p-0'
+              modalDialogClass='how-to-play-dialog justify-content-center'
+              modalContentClass='how-to-play'
+              RulesModal
+            >
+              <h3>{KYC_STATUS_MESSAGES.COMPLETED.title}</h3>
+              <p className='text-light'>{KYC_STATUS_MESSAGES.COMPLETED.message}</p>
+            </CommonPopup>
+          )
         }
     </>
   )

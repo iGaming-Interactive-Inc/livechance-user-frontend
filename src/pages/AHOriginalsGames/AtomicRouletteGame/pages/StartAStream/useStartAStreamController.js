@@ -9,7 +9,8 @@ import { useUtcTime } from '../../game-helper/useUtcTime'
 import { addStreamPoster, fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } from '../../utils/constants'
 import { setDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../utils/sessionStorage'
-import { setHostKycPopup } from '../../../../../redux-store/redux-slices/sumsub.slice'
+import { setApprovedKycPopup, setHostKycPopup, setPendingKycPopup, setRejectedKycPopup } from '../../../../../redux-store/redux-slices/sumsub.slice'
+import { KYC_STATUS, ROUTE_PATHS } from '../../../../../utils/constants'
 
 const useStartAStreamController = () => {
   // const timer = new EasyTimer()
@@ -17,7 +18,7 @@ const useStartAStreamController = () => {
   const dispatch = useDispatch()
   const meetingId = generateStreamId()
   const { addToast } = useToast()
-  const { openHostKycPopup } = useSelector((state) => state.sumsub)
+  const { openHostKycPopup, openPendingKycPopup, openRejectedKycPopup, openApprovedKycPopup } = useSelector((state) => state.sumsub)
 
   const { user } = useSelector((state) => state.user)
   const { hostAllRoundDetails, defaultGameDetails: defaultBetDetailsOfStreamer } = useSelector((state) => state.atomicRouletteGame)
@@ -102,9 +103,27 @@ const useStartAStreamController = () => {
     ratingId: ratingTab
   }
 
-  const handleKycPopupClose = () => {
+  const handleKycPopupClose = (kycPopUp) => {
+    if (kycPopUp === KYC_STATUS.PENDING) {
+      // Close Pending KYC Popup
+      dispatch(setPendingKycPopup(false))
+      history.push(ROUTE_PATHS.HOME)
+      return
+    }
+
+    if (kycPopUp === KYC_STATUS.REJECTED) {
+      // Close Rejected KYC Popup
+      dispatch(setRejectedKycPopup(false))
+      history.push(ROUTE_PATHS.HOME)
+      return
+    }
+
     // Close KYC Popup
     dispatch(setHostKycPopup(false))
+  }
+
+  const handleCloseApprovedKYCPopup = () => {
+    dispatch(setApprovedKycPopup(false))
   }
 
   // This will validate the image file
@@ -147,223 +166,197 @@ const useStartAStreamController = () => {
     setPreview(null)
   }
 
-  const enumDevices = async () => {
-    const deviceInfo = await zg.enumDevices()
-    const audioDeviceList = deviceInfo?.microphones.map((item, index) => {
-      if (!item.deviceName) item.deviceName = `microphone${index}`
-      return item
-    }) || []
-    audioDeviceList.push({ deviceID: 0, deviceName: '禁止' })
+  const validateSubmit = () => {
+    // setDefaultBetError('')
+    // setDefaultBetAmountError('')
+    setLobbyNameError('')
+    // setLobbyPasswordError('')
+    setLobbyDescriptionError('')
+    // setSetupNextError('')
+    setAgreementError('')
+    setDefaultEntryFeesError('')
 
-    const videoDeviceList = deviceInfo?.cameras.map((item, index) => {
-      if (!item.deviceName) item.deviceName = `camera${index}`
-      return item
-    }) || []
-    videoDeviceList.push({ deviceID: 0, deviceName: '禁止' })
-
-    // const speakerDeviceList = deviceInfo?.speakers.map((item, index) => {
-    //   if (!item.deviceName) item.deviceName = `speakers${index}`
-    //   return item
-    // }) || []
-    // speakerDeviceList.push({ deviceID: 0, deviceName: '禁止' })
-
-    setAudioDeviceList(audioDeviceList)
-    setVideoDeviceList(videoDeviceList)
-  }
-
-  const createZegoExpressEngineOption = () => {
-    const zg = new ZegoExpressEngine(appID, server)
-    setVersion(zg.getVersion() || 0)
-    window.zg = zg
-    setZg(zg)
-  }
-
-  const checkSystemRequirements = async () => {
-    try {
-      const result = await zg.checkSystemRequirements()
-      if (
-        !result.webRTC ||
-        (!result.videoCodec.H264 && !result.videoCodec.VP8) ||
-        (!result.camera && !result.microphone)
-      ) {
-        return false
-      }
-      enumDevices()
-      return true
-    } catch (err) {
-      console.error('checkSystemRequirements', err)
+    if (!lobbyName) {
+      setLobbyNameError('Please enter lobby name')
       return false
     }
-  }
 
-  const checkIfSystemIsFit = async () => {
-    if (!zg) {
-      console.log('📷zg First connect the engine --->', zg)
-    } else {
-      const result = await checkSystemRequirements()
-      if (result) {
-        enumDevices()
-      } else {
-        console.log('📷result --->', result)
-      }
-    }
-  }
-
-  const handleSetDefaultBetStates = () => {
-    const defaultSettings = {
-      defaultBet: defaultBet,
-      defaultBetAmount: defaultBetAmount,
-      lobbyName: lobbyName,
-      lobbyDescription: lobbyDescription,
-      lobbyPassword: lobbyPassword,
-      micOn: micOn,
-      cameraOn: cameraOn,
-      agreement: agreement,
-      userId: user?.id,
-      defaultEntryFees: defaultEntryFees
-    }
-    setDefaultBetDetailsForStreamer(defaultSettings)
-    dispatch(saveAtomicRouletteDefaultGameDetails(defaultSettings))
-  }
-
-  const handleValidate = () => {
-    let isValid = false
-    // if (!defaultBet) {
-    //   setDefaultBetError('Please select a default bet.')
-    // }
-    // if (!defaultBetAmount) {
-    //   setDefaultBetAmountError('Please select a default amount.')
-    // }
-    if (!lobbyName) {
-      setLobbyNameError('Please select a lobby name')
-    }
-    // if (activeTab === 'private' && !lobbyPassword) {
-    //   setLobbyPasswordError('Please select a lobby password')
-    // }
     if (!lobbyDescription) {
-      setLobbyDescriptionError('Please select a lobby description')
+      setLobbyDescriptionError('Please enter lobby description')
+      return false
     }
-    // if (!hostName) {
-    //   setHostNameError('Please select a host name')
+
+    // if (activeTab === 'private' && !lobbyPassword) {
+    //   setLobbyPasswordError('Please enter lobby password')
+    //   return false
     // }
-    // if (!image) {
-    //   setFileError('Please select a image')
-    // }
-    if (!agreement) {
-      setAgreementError('Please select a checkbox')
-    }
 
     if (!defaultEntryFees) {
-      setDefaultEntryFeesError('Please select entry fees')
+      setDefaultEntryFeesError('Please select your entry fees')
+      return false
     }
-    if (lobbyName && lobbyDescription && agreement && defaultEntryFees) {
-      // if (activeTab === 'private') {
-      //   if (lobbyPassword) {
-      //     isValid = true
-      //   }
-      // } else {
-      isValid = true
-      // }
+
+    // if (!defaultBet) {
+    //   setDefaultBetError('Please select your default bet')
+    //   return false
+    // }
+
+    // if (!defaultBetAmount) {
+    //   setDefaultBetAmountError('Please select your default bet amount')
+    //   return false
+    // }
+
+    // if (!saveSetupForNextTime) {
+    //   setSetupNextError('Please check this option')
+    //   return false
+    // }
+
+    if (!agreement) {
+      setAgreementError('Please check this option')
+      return false
     }
-    return isValid
+
+    return true
   }
 
-  const handlePublishStream = async () => {
-    if (handleValidate()) {
-      handleSetDefaultBetStates()
-      dispatch(hostPublishStream(publishStreamParams))
-
-      const location = {
-        pathname: `/casino/game/atomic-roulette/host-lobby/${user?.id}/${meetingId}/game`,
-        state: {
-          microphoneDevicesVal: audioDeviceList[0]?.deviceName,
-          // speakerDeviceVal: speakerDeviceVal?.deviceName || speakerDeviceList[0]?.deviceName,
-          cameraDevicesVal: videoDeviceList[0]?.deviceName,
-          version: version,
-          cameraOn: cameraOn,
-          micOn: micOn
-        }
-      }
-
-      history.push(location)
-    }
-  }
+  const hostView = previousPath && previousPath.startsWith(LOBBY_BASE)
 
   // useEffect(() => {
-  //   setTimeLeft(calculateTimeLeft())
-
-  //   timer.start({ precision: 'seconds' })
-  //   timer.addEventListener('secondsUpdated', () => {
-  //     setTimeLeft(calculateTimeLeft())
-  //   })
-
-  //   return () => timer.stop()
+  //   const savedDefaultBets = getDefaultBetDetailsForStreamer()
+  //   if (savedDefaultBets?.bet && savedDefaultBets?.amount) {
+  //     const betObject = DEFAULT_BETS_OPTIONS.find((item) => item?.value === savedDefaultBets?.bet)
+  //     const betAmountObject = DEFAULT_BETS_AMOUNT_OPTIONS.find((item) => item?.value === savedDefaultBets?.amount)
+  //     setDefaultBet(betObject)
+  //     setDefaultBetAmount(betAmountObject)
+  //   }
   // }, [])
 
   useEffect(() => {
-    checkIfSystemIsFit()
-  }, [zg])
+    // call getAtomicRouletteLastRoundsDetails api, on component mount
+    dispatch(getAtomicRouletteDefaultGameDetails())
+    dispatch(getAtomicRouletteLastRoundsDetails({ page: 1 }))
+  }, [dispatch])
 
   useEffect(() => {
-    if (fileError) {
-      addToast({ message: 'Please upload a image file ', appearance: 'error' })
+    if (defaultBetDetailsOfStreamer && !hostView) {
+      const betObject = DEFAULT_BETS_OPTIONS.find((item) => item?.value === defaultBetDetailsOfStreamer?.bet)
+      const betAmountObject = DEFAULT_BETS_AMOUNT_OPTIONS.find((item) => item?.value === defaultBetDetailsOfStreamer?.amount)
+      setDefaultBet(betObject)
+      setDefaultBetAmount(betAmountObject)
     }
-  }, [fileError])
+  }, [defaultBetDetailsOfStreamer, hostView])
 
-  useEffect(() => {
-    createZegoExpressEngineOption()
-    dispatch(fetchZegoCloudToken())
-    dispatch(getAtomicRouletteLastRoundsDetails())
+  const handleEnterGame = () => {
+    history.push('/casino/game/atomic-roulette/play', { meetingId: meetingId, hostView })
+  }
 
+  const handleSubmit = async () => {
+    const isValid = validateSubmit()
+    if (!isValid) return
+
+    const params = {
+      bet: defaultBet.value,
+      amount: defaultBetAmount.value
+    }
+
+    dispatch(saveAtomicRouletteDefaultGameDetails(params))
+
+    // if (saveSetupForNextTime) {
+    setNumberOfFreeSpins(3)
     setIsThisFirstStream(true)
-    setNumberOfFreeSpins(0)
-  }, [])
+    setDefaultBetDetailsForStreamer(params)
+    // }
+
+    const result = await dispatch(hostPublishStream(publishStreamParams)).unwrap()
+
+    if (result.success) {
+      await dispatch(fetchZegoCloudToken({ meetingId: meetingId })).unwrap()
+      if (!hostView) handleEnterGame()
+    }
+  }
+
+  const handleSubmitPrevious = () => {
+    const isValid = validateSubmit()
+    if (!isValid) return
+
+    // if (saveSetupForNextTime) {
+    const params = {
+      bet: defaultBet.value,
+      amount: defaultBetAmount.value
+    }
+    setDefaultBetDetailsForStreamer(params)
+    // }
+    handleEnterGame()
+  }
 
   useEffect(() => {
-    if (user?.id) {
-      dispatch(getAtomicRouletteDefaultGameDetails({ userId: user?.id }))
-    }
-  }, [user?.id])
+    const zg = new ZegoExpressEngine(appID, server)
+    setZg(zg)
 
-  useEffect(() => {
-    if (defaultBetDetailsOfStreamer) {
-      setLobbyName(defaultBetDetailsOfStreamer?.lobbyName)
-      setLobbyDescription(defaultBetDetailsOfStreamer?.lobbyDescription)
-      setLobbyPassword(defaultBetDetailsOfStreamer?.lobbyPassword)
-      setDefaultBet(DEFAULT_BETS_OPTIONS.find(opt => opt.betDetail === defaultBetDetailsOfStreamer?.betDetails))
-      setDefaultBetAmount(DEFAULT_BETS_AMOUNT_OPTIONS.find(opt => opt.value === defaultBetDetailsOfStreamer?.defaultBetAmount?.value))
-      setMicOn(defaultBetDetailsOfStreamer?.micOn || true)
-      setCameraOn(defaultBetDetailsOfStreamer?.cameraOn || true)
-      setAgreement(defaultBetDetailsOfStreamer?.agreement || false)
-    }
-  }, [defaultBetDetailsOfStreamer])
+    const version = zg.getVersion()
+    setVersion(version)
+
+    const audioDeviceList = []
+    const videoDeviceList = []
+
+    zg.enumDevices().then((devices) => {
+      devices &&
+        devices.microphones.map((item, index) => {
+          if (!item.deviceName) {
+            item.deviceName = 'microphone' + index
+          }
+
+          audioDeviceList.push({
+            ...item,
+            type: 'audioInput'
+          })
+
+          return item
+        })
+
+      devices &&
+        devices.cameras.map((item, index) => {
+          if (!item.deviceName) {
+            item.deviceName = 'camera' + index
+          }
+
+          videoDeviceList.push({
+            ...item,
+            type: 'videoInput'
+          })
+
+          return item
+        })
+
+      setAudioDeviceList(audioDeviceList)
+      setVideoDeviceList(videoDeviceList)
+    })
+  }, [appID, server])
 
   return {
-    user,
-    toggle,
     isOn,
-    // defaultBet,
-    // defaultBetAmount,
-    // setDefaultBet,
-    // setDefaultBetAmount,
-    // activeTab,
-    // setActiveTab,
+    toggle,
     ratingTab,
     setRatingTab,
+    lobbyName,
     setLobbyName,
-    // setLobbyPassword,
+    lobbyDescription,
     setLobbyDescription,
-    // setSaveSetupForNextTime,
-    setAgreement,
-    micOn,
-    setMicOn,
+    lobbyPassword,
+    setLobbyPassword,
+    defaultBet,
+    setDefaultBet,
+    defaultBetAmount,
+    setDefaultBetAmount,
     cameraOn,
     setCameraOn,
-    handlePublishStream,
-    preview,
-    image,
-    handleRemovePoster,
-    fileValidation,
+    micOn,
+    setMicOn,
+    // saveSetupForNextTime,
+    // setSaveSetupForNextTime,
+    agreement,
+    setAgreement,
+    handleSubmit,
     // defaultBetError,
     // setDefaultBetError,
     // defaultBetAmountError,
@@ -395,7 +388,11 @@ const useStartAStreamController = () => {
     openPlayersGuide,
     setOpenPlayersGuide,
     openHostKycPopup,
-    handleKycPopupClose
+    handleKycPopupClose,
+    openPendingKycPopup,
+    openRejectedKycPopup,
+    openApprovedKycPopup,
+    handleCloseApprovedKYCPopup
   }
 }
 

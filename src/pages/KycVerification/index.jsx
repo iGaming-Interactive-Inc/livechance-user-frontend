@@ -85,7 +85,7 @@ const KycVerification = () => {
                 expirationHandler={accessTokenExpirationHandler}
                 config={{
                   lang: 'en',
-                  country: user?.country || 'USA',
+                  country: 'USA',
                   email: user?.email,
                   phone: user?.phone || '4989898989'
                 }}

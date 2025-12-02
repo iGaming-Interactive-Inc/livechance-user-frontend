@@ -6,15 +6,13 @@ import { setSelectedWallet, setSumsubKycStatus, setUserData } from '../../redux-
 import { clearBreezeCashDetails, signalCloseRedeemModal } from '../../redux-store/redux-slices/BreezeCash/breezeCash.slice'
 import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import useWalletSocketNameSpace from '../../socket-resources/hooks/useWalletSocketNameSpace'
-import { setHostKycPopup } from '../../redux-store/redux-slices/sumsub.slice'
-import { KYC_LEVELS } from '../../utils/constants'
-import { useToast } from '../CustomAddToast'
+import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setApprovedKycPopup } from '../../redux-store/redux-slices/sumsub.slice'
+import { KYC_STATUS } from '../../utils/constants'
 
 const CurrencyDropdown = lazy(() => import('../CurrencyDropdown'))
 const WalletSubscription = (props) => {
   // const updatedWalletData = useWalletSocket()
   const listenUserWallet = useWalletSocketNameSpace()
-  const { addToast } = useToast()
 
   const dispatch = useDispatch()
   const location = useLocation()
@@ -37,14 +35,22 @@ const WalletSubscription = (props) => {
   }, [token])
 
   const handleUserWalletData = ({ data }) => {
-    console.log('Wallet socket data received:', data)
+    console.log('Wallet socket data received:', data, data?.sumsubKycStatus?.advancedKyc)
     if (!data) return
-
+    
     if (data?.sumsubKycStatus) {
-      if (data?.sumsubKycStatus[KYC_LEVELS.ADVANCED] === 'completed') {
-        addToast({ message: 'Identity verification completed successfully!', appearance: 'success' })
-      } else if (data?.sumsubKycStatus[KYC_LEVELS.ADVANCED] === 'pending') {
-        addToast({ message: 'Identity verification is under review, please wait for approval.', appearance: 'success' })
+      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.PENDING || data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.ON_HOLD) {
+        dispatch(setHostKycPopup(false))
+        dispatch(setPendingKycPopup(true))
+      }
+      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.REJECTED) {
+        dispatch(setHostKycPopup(false))
+        dispatch(setRejectedKycPopup(true))
+      }
+      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.COMPLETED) {
+        dispatch(setApprovedKycPopup(true))
+        dispatch(setPendingKycPopup(false))
+        dispatch(setRejectedKycPopup(false))
       }
       dispatch(setSumsubKycStatus(data.sumsubKycStatus))
     }

@@ -4,7 +4,7 @@ import './playerguide.scss'
 import { formatWalletAmount } from '../../../../../utils/common-functions'
 import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
 import { useDispatch, useSelector } from 'react-redux'
-import { setHostKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
+import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
   const { sumsubKycStatus } = useSelector(state => state.user)
@@ -13,15 +13,22 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
   console.log('sumsubKycStatus in PlayerGuide:', sumsubKycStatus)
 
   const handleLetsPlay = () => {
-    if (!hostView) handleEnterGame()
+    if (!hostView) handleEnterGame()    
     const requiredKycLevel = KYC_LEVELS.ADVANCED
     const kycStatus = sumsubKycStatus?.advancedKyc
+    if (kycStatus === KYC_STATUS.ON_HOLD || kycStatus === KYC_STATUS.PENDING) {
+      // dispatch pending status popup
+      dispatch(setPendingKycPopup(true))
+      return
+    }
+    if (kycStatus === KYC_STATUS.REJECTED || kycStatus === KYC_STATUS.FAILED) {
+      // dispatch rejection status popup
+      dispatch(setRejectedKycPopup(true))
+      return
+    }
     if (kycStatus !== KYC_STATUS.COMPLETED) {
       dispatch(setSumsubKycLevelName(requiredKycLevel))
       dispatch(setHostKycPopup(true))
-      return
-    } else if (kycStatus === KYC_STATUS.IN_PROGRESS || kycStatus === KYC_STATUS.PENDING) {
-      alert('Your KYC verification is still in progress. Please wait until it is completed to proceed.')
       return
     }
     setOpenPlayersGuide(false)
