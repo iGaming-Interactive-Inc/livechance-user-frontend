@@ -189,8 +189,10 @@ const Header = (props) => {
           setShowFirstPurchaseBonusPopup(true)
         }
       }
+    } else if (user?.isPurchasePackageDone && showFirstPurchaseBonusPopup) {
+      setShowFirstPurchaseBonusPopup(false)
     }
-  }, [user, pathname, token, showFistBonusPopup])
+  }, [user, pathname, token, showFistBonusPopup, user?.isPurchasePackageDone])
 
   useEffect(() => {
     if (user) {
@@ -498,6 +500,7 @@ const Header = (props) => {
             onPurchaseSuccess={() => {
               setShowFirstPurchaseBonusPopup(false)
               setFirstBonusPurchasedFlag()
+              dispatch(fetchUserInformation())
             }}
           />
         )

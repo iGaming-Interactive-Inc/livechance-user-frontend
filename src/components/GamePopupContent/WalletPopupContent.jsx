@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 import { formatPrice, showChipsInFormat } from '../../utils/helper'
 import PurchaseModal from '../PurchaseModal'
+import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
 
 // coinData replaced by API-driven packages
 const WalletPopupContent = ({ setWalletPopup }) => {
@@ -12,6 +13,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
   const { list: packages = [] } = useSelector(state => state.purchase)
   const [selectedCurrency, setSelectedCurrency] = useState(null)
   const [showPurchaseModal, setShowPurchaseModal] = useState(false)
+  const dispatch = useDispatch()
   const [selectedPkg, setSelectedPkg] = useState(null)
 
   useEffect(() => {
@@ -136,6 +138,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
           } catch (e) {
             console.error('Error closing Wallet modal:', e)
           } finally {
+            dispatch(fetchUserInformation())
             setWalletPopup && setWalletPopup(false)
           }
         }}
