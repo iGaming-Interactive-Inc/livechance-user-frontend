@@ -192,12 +192,13 @@ const useStartAStreamController = () => {
   const checkIfSystemIsFit = async () => {
     if (!zg) {
       console.log('📷zg First connect the engine --->', zg)
-    }
-    const result = await checkSystemRequirements()
-    if (result) {
-      enumDevices()
     } else {
-      console.log('📷result --->', result)
+      const result = await checkSystemRequirements()
+      if (result) {
+        enumDevices()
+      } else {
+        console.log('📷result --->', result)
+      }
     }
   }
 

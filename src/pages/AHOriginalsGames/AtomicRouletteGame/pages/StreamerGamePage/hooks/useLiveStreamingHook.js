@@ -11,12 +11,17 @@ import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteG
 import { hostStopPublishStream } from '../../../redux/thunk/atomicRouletteGame'
 import { getHostStreamId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
+import { removeAllChatsData } from '../../../redux/slices/chat.slice'
 
 const useLiveStreamingHook = () => {
   const { addToast } = useToast()
   const location = useLocation()
   const history = useHistory()
+  const isStreamingStoppedRef = useRef(false)
+
   const dispatch = useDispatch()
+
+  const currentPath = location.pathname
 
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
@@ -43,8 +48,6 @@ const useLiveStreamingHook = () => {
   const [microphoneDevicesVal, setMicrophoneDevicesVal] = useState(null)
   const [cameraDevicesVal, setCameraDevicesVal] = useState('')
   const [publishedStream, setPublishedStream] = useState(null)
-
-  const currentPath = location.pathname
 
   const enumDevices = async () => {
     const deviceInfo = await zg.enumDevices()
@@ -89,9 +92,10 @@ const useLiveStreamingHook = () => {
 
   const handleLogin = async () => {
     try {
-      const x = await loginRoom(roomID, userID, userName, token)
-      setIsLogin(x)
+      const loginInfo = await loginRoom(roomID, userID, userName, token)
+      setIsLogin(loginInfo)
     } catch (err) {
+      console.log('✌️err --->', err)
       if (err.errorCode === 1102018) {
         addToast({ message: 'Your streaming tokens are expired please login again', appearance: 'error' })
       }
@@ -147,11 +151,16 @@ const useLiveStreamingHook = () => {
   }
 
   const handleStopStreaming = async () => {
+    if (isStreamingStoppedRef.current) return
+    isStreamingStoppedRef.current = true
+
+    dispatch(hostStopPublishStream({ meetingId: roomID }))
+
     const stopPublishingStream = zg.stopPublishingStream(roomID)
     await zg.logoutRoom(roomID)
-    dispatch(hostStopPublishStream({ meetingId: roomID }))
+
     dispatch(resetRouletteRoundDetails())
-    await zg.destroyStream(publishedStream)
+    dispatch(removeAllChatsData())
     history.push({
       pathname: `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`,
       state: { previousPath: currentPath }
@@ -161,6 +170,26 @@ const useLiveStreamingHook = () => {
     }
     setIsThisFirstStream(true)
     setNumberOfFreeSpins(0)
+
+    return stopPublishingStream
+  }
+
+  const handleEndStreamingWhenRerouting = async () => {
+    if (isStreamingStoppedRef.current) return
+    isStreamingStoppedRef.current = true
+    const stopPublishingStream = zg.stopPublishingStream(roomID)
+    await zg.logoutRoom(roomID)
+
+    dispatch(hostStopPublishStream({ meetingId: roomID }))
+    dispatch(resetRouletteRoundDetails())
+    dispatch(removeAllChatsData())
+
+    if (streamData?.saveSetupForNextTime) {
+      removeDefaultBetDetailsForStreamer()
+    }
+    setIsThisFirstStream(true)
+    setNumberOfFreeSpins(0)
+
     return stopPublishingStream
   }
 
@@ -249,6 +278,25 @@ const useLiveStreamingHook = () => {
       zg.updatePublishingStream(publishedStream)
     }
   }, [publishedStream])
+
+  // This code is used to block the navigation when streaming is live
+  useEffect(() => {
+    if (!zg) return // Wait until Zego object exists
+
+    const unblock = history.block(async (transition) => {
+      console.log('➡️ User tried to navigate to:', transition.pathname)
+
+      await handleEndStreamingWhenRerouting() // <--- now zg is guaranteed NOT NULL
+      history.push({
+        pathname: transition.pathname,
+        state: { previousPath: currentPath }
+      })
+
+      return false
+    })
+
+    return () => unblock()
+  }, [history, zg])
 
   return {
     localVideoRef,

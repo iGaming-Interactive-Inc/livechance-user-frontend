@@ -7,7 +7,8 @@ const initialState = {
 
 const {
   actions: {
-    setAllChatsData
+    setAllChatsData,
+    removeAllChatsData
   },
   reducer
 } = createSlice({
@@ -24,6 +25,9 @@ const {
       //     messages: [...state.allChats, action.payload]
       //   }
       // }
+    },
+    removeAllChatsData: (state) => {
+      state.allChats = null
     }
 
   },
@@ -38,5 +42,6 @@ const {
 
 export default reducer
 export {
-  setAllChatsData
+  setAllChatsData,
+  removeAllChatsData
 }
