@@ -182,7 +182,12 @@ const Header = (props) => {
       const isFirstBonusPurchased = getFirstBonusPurchasedFlag()
 
       if (isFirstBonusPurchased !== 'true') {
-        setShowFirstPurchaseBonusPopup(true)
+        const isFirstBonusDisplayed = sessionStorage.getItem('isFirstBonusDisplayed')
+        if (user.signInCount && user.signInCount === 1 && isFirstBonusDisplayed) {
+          setShowFirstPurchaseBonusPopup(true)
+        } else if (user.signInCount && user.signInCount > 1) {
+          setShowFirstPurchaseBonusPopup(true)
+        }
       }
     }
   }, [user, pathname, token, showFistBonusPopup])

@@ -34,6 +34,7 @@ const PurchaseModal = ({ show, onClose, onSuccess, pkg, currencyCode = 'USD', ti
       id='breeze_cash_popup'
       modalContentClass='purchase-modal-body'
       classes='fairnessModal'
+      closeOnOutsideClick
     >
       {/* {title && ( */}
       {/*  <div className='popup-header'> */}

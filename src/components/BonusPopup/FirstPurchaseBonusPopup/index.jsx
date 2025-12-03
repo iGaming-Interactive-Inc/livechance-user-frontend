@@ -149,7 +149,10 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onPurchaseSuccess = () =
       {/* Purchase modal for checkout */}
       <PurchaseModal
         show={showPurchaseModal}
-        onClose={() => setShowPurchaseModal(false)}
+        onClose={() => {
+          setShowPurchaseModal(false)
+          onCancel()
+        }}
         onSuccess={() => { onPurchaseSuccess() }}
         pkg={selectedPkg}
         currencyCode='USD'
