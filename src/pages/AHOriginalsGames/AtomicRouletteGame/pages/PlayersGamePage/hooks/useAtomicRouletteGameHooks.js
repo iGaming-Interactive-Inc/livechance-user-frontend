@@ -880,6 +880,7 @@ const useAtomicRouletteGameHooks = () => {
             handleRemoveWinningNumber(key)
             setAtomicRouletteHostsPlacedBetsData(null)
             setAtomicRouletteRoundResultData(null)
+            setRoundResult(null)
           }, 4000)
         }
       } else {
@@ -892,6 +893,7 @@ const useAtomicRouletteGameHooks = () => {
           setTimeout(() => {
             handleRemoveWinningNumber(key)
             setAtomicRouletteRoundResultData(null)
+            setRoundResult(null)
           }, 2000)
         }
         // End display Winning Number

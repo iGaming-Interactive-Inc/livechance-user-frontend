@@ -512,6 +512,7 @@ const useAtomicRouletteHooks = () => {
             })
             handleRemoveWinningNumber(key)
             setAtomicRouletteHostsPlacedBetsData(null)
+            setRoundResult(null)
           }, 4000)
         } else {
         // This code here is responsible for displaying the winning number on the roulette board
@@ -524,6 +525,7 @@ const useAtomicRouletteHooks = () => {
           setTimeout(() => {
             handleRemoveWinningNumber(key)
             setAtomicRouletteRoundResultData(null)
+            setRoundResult(null)
           }, 4000)
           // }
         // End display Winning Number
