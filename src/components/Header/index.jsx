@@ -37,7 +37,7 @@ import {
 } from '../../redux-store/redux/thunk/gameSetting'
 import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
 import useCurrentGameAllBetsSocket from '../../socket-resources/hooks/useCurrentGameAllBetsSocket'
-import { getAuthToken, setCurrentSelectedCurrency, getFirstPurchaseBonusFlag, setFirstPurchaseBonusFlag, removeFirstPurchaseBonusFlag } from '../../utils/common-services/cookie.services'
+import { getAuthToken, setCurrentSelectedCurrency, getFirstBonusPurchasedFlag, setFirstBonusPurchasedFlag } from '../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../utils/constants'
 import WalletSetting from '../CurrencyDropdown/WalletSetting'
 import GamePopup from '../GamePopup'
@@ -150,9 +150,6 @@ const Header = (props) => {
   }
 
   useEffect(() => {
-    // Reset first purchase bonus display flag on fresh page load so modal can reappear after a refresh
-    removeFirstPurchaseBonusFlag()
-
     musicSoundRef.current = new Audio()
     musicSoundRef.current.src = '/assets/images/file_example_MP3_700KB.mp3'
     musicSoundRef.current.loop = true
@@ -181,6 +178,16 @@ const Header = (props) => {
   }, [walletPopup])
 
   useEffect(() => {
+    if (user && !user?.isPurchasePackageDone && pathname === ROUTE_PATHS.HOME && token && !showFistBonusPopup) {
+      const isFirstBonusPurchased = getFirstBonusPurchasedFlag()
+
+      if (isFirstBonusPurchased !== 'true') {
+        setShowFirstPurchaseBonusPopup(true)
+      }
+    }
+  }, [user, pathname, token, showFistBonusPopup])
+
+  useEffect(() => {
     if (user) {
       if (!selectedWallet) {
         if (user?.userSetting?.currencyId) {
@@ -201,12 +208,6 @@ const Header = (props) => {
       if (shouldShowWelcomeBonus) {
         setShowFistBonusPopup(true)
         sessionStorage.setItem('isFirstBonusDisplayed', 'true')
-      }
-      // Show First Purchase Bonus Popup after login when purchase package is not done
-      // But only if Welcome Bonus is not being shown right now; otherwise, defer until it's closed
-      const isFirstPurchaseBonusDisplayed = getFirstPurchaseBonusFlag()
-      if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true' && !shouldShowWelcomeBonus && pathname === ROUTE_PATHS.HOME) {
-        setShowFirstPurchaseBonusPopup(true)
       }
     }
   }, [user])
@@ -473,36 +474,28 @@ const Header = (props) => {
         />
       )}
       {
-        showFistBonusPopup && <FirstBonusPopup
-          welcomeBonus={welcomeBonus}
-          onCancel={() => {
-            setShowFistBonusPopup(false)
-            const isFirstPurchaseBonusDisplayed = getFirstPurchaseBonusFlag()
-            if (token && !user?.isPurchasePackageDone && isFirstPurchaseBonusDisplayed !== 'true' && pathname === ROUTE_PATHS.HOME) {
-              setShowFirstPurchaseBonusPopup(true)
-            }
-          }}
-                              />
+        showFistBonusPopup && (
+          <FirstBonusPopup
+            welcomeBonus={welcomeBonus}
+            onCancel={() => {
+              setShowFistBonusPopup(false)
+            }}
+          />
+        )
       }
       {
-        showFirstPurchaseBonusPopup && <FirstPurchaseBonusPopup
-          onCancel={() => {
-            // Close only when clicking outside; do not set the flag here
-            setShowFirstPurchaseBonusPopup(false)
-          }}
-          onAccept={() => {
-            // User explicitly chose to claim: close popup, set flag, and open wallet modal
-            setShowFirstPurchaseBonusPopup(false)
-            setFirstPurchaseBonusFlag()
-            try {
-              // Open wallet modal programmatically
-              const trigger = document.querySelector("[data-bs-target='#walletModal']")
-              trigger?.click()
-            } catch {
-              // no-op: if Bootstrap JS isn't available, ignore
-            }
-          }}
-                                       />
+        showFirstPurchaseBonusPopup && (
+          <FirstPurchaseBonusPopup
+            onCancel={() => {
+            // Close only when clicking outside
+              setShowFirstPurchaseBonusPopup(false)
+            }}
+            onPurchaseSuccess={() => {
+              setShowFirstPurchaseBonusPopup(false)
+              setFirstBonusPurchasedFlag()
+            }}
+          />
+        )
       }
       {showRoundHistoryModel && <RoundHistoryModal />}
       {showDiceSelectBetHistory && <SelectedMyBetHistory />}

@@ -8,7 +8,7 @@ import { formatWalletAmount } from '../../../utils/common-functions'
 import { useSelector } from 'react-redux'
 import PurchaseModal from '../../PurchaseModal'
 
-const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onAccept = () => {} }) => {
+const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onPurchaseSuccess = () => {} }) => {
   const { list: packages = [] } = useSelector(state => state.purchase)
 
   const [firstPurchaseBonusData, setFirstPurchaseBonusData] = useState(null)
@@ -59,6 +59,7 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onAccept = () => {} }) =
       hideCloseButton
       showHeader={false}
       modalCloseHandler={onCancel}
+      closeOnOutsideClick
       classes='first-purchase-bonus-popup-wrapper'
     >
       <div className='bonus-container'>
@@ -149,7 +150,7 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onAccept = () => {} }) =
       <PurchaseModal
         show={showPurchaseModal}
         onClose={() => setShowPurchaseModal(false)}
-        onSuccess={onCancel}
+        onSuccess={() => { onPurchaseSuccess() }}
         pkg={selectedPkg}
         currencyCode='USD'
         title='Checkout'
