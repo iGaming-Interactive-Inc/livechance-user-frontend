@@ -1,19 +1,19 @@
 import { Link } from 'react-router-dom/cjs/react-router-dom.min'
 import { ChipsIcon, InfoIcon } from '../../../../../icons'
-import './playerguide.scss'
 import { formatWalletAmount } from '../../../../../utils/common-functions'
-import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
-import { useDispatch, useSelector } from 'react-redux'
-import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
+import './playerguide.scss'
+// import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
+import { useSelector } from 'react-redux'
+// import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
   const { sumsubKycStatus } = useSelector(state => state.user)
-  const dispatch = useDispatch()
+  // const dispatch = useDispatch()
 
   console.log('sumsubKycStatus in PlayerGuide:', sumsubKycStatus)
 
   const handleLetsPlay = () => {
-    if (!hostView) handleEnterGame()    
+    if (!hostView) handleEnterGame()
     // const requiredKycLevel = KYC_LEVELS.ADVANCED
     // const kycStatus = sumsubKycStatus?.advancedKyc
     // if (kycStatus === KYC_STATUS.ON_HOLD || kycStatus === KYC_STATUS.PENDING) {

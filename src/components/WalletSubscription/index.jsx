@@ -6,8 +6,11 @@ import { setSelectedWallet, setSumsubKycStatus, setUserData } from '../../redux-
 import { clearBreezeCashDetails, signalCloseRedeemModal } from '../../redux-store/redux-slices/BreezeCash/breezeCash.slice'
 import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import useWalletSocketNameSpace from '../../socket-resources/hooks/useWalletSocketNameSpace'
-import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setApprovedKycPopup } from '../../redux-store/redux-slices/sumsub.slice'
-import { KYC_STATUS } from '../../utils/constants'
+import {
+  setHostKycPopup
+  //  setPendingKycPopup, setRejectedKycPopup, setApprovedKycPopup
+} from '../../redux-store/redux-slices/sumsub.slice'
+// import { KYC_STATUS } from '../../utils/constants'
 
 const CurrencyDropdown = lazy(() => import('../CurrencyDropdown'))
 const WalletSubscription = (props) => {
@@ -37,7 +40,7 @@ const WalletSubscription = (props) => {
   const handleUserWalletData = ({ data }) => {
     console.log('Wallet socket data received:', data, data?.sumsubKycStatus?.advancedKyc)
     if (!data) return
-    
+
     if (data?.sumsubKycStatus) {
       // if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.PENDING || data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.ON_HOLD) {
       //   dispatch(setHostKycPopup(false))

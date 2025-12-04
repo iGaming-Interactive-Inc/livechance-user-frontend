@@ -70,8 +70,8 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
     const val = Number(amountInput)
     // if (storeUser && storeUser?.sumsubKycStatus) {
     //   const requiredKycLevel = storeUser?.redeemedAmount >= 600 || val >= 600 ? KYC_LEVELS.ADVANCED : KYC_LEVELS.BASIC
-    //   const kycStatus = requiredKycLevel === KYC_LEVELS.ADVANCED 
-    //     ? storeUser?.sumsubKycStatus?.advancedKyc 
+    //   const kycStatus = requiredKycLevel === KYC_LEVELS.ADVANCED
+    //     ? storeUser?.sumsubKycStatus?.advancedKyc
     //     : storeUser?.sumsubKycStatus?.basicKyc
     //   if (kycStatus !== KYC_STATUS.COMPLETED) {
     //     dispatch(setSumsubKycLevelName(requiredKycLevel))

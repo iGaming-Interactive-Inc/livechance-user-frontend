@@ -674,7 +674,7 @@ export const KYC_STATUS_MESSAGES = {
     title: 'Verification Rejected',
     message: 'KYC verification failed. Please contact support.',
     type: 'error'
-  },
+  }
 }
 
 export const KYC_LEVELS = {

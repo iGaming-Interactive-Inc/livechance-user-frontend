@@ -16,7 +16,7 @@ const KycVerification = () => {
     if (kycLevelName) {
       setIsTokenLoading(true)
       setTokenError(null)
-      dispatch(getSumsubToken({ levelName: kycLevelName}))
+      dispatch(getSumsubToken({ levelName: kycLevelName }))
         .unwrap()
         .then(() => {
           setIsTokenLoading(false)
@@ -36,7 +36,6 @@ const KycVerification = () => {
   const errorHandler = useCallback((error) => {
     console.error('Sumsub SDK error: ', error)
   }, [])
-
 
   // IMPORTANT: Must return a Promise that resolves to the token STRING only
   const accessTokenExpirationHandler = useCallback(() => {
@@ -65,34 +64,40 @@ const KycVerification = () => {
           <h1 className='section-heading'>Verify Identity</h1>
           {/* <div className='profile-inner-wrap'> */}
           {
-            tokenError ? (
-              <div style={{ padding: '20px', textAlign: 'center' }}>
-                <p style={{ color: 'red' }}>Error loading verification: {tokenError}</p>
-                <button onClick={() => {
-                  setTokenError(null)
-                  if (kycLevelName) {
-                    dispatch(getSumsubToken({ levelName: kycLevelName }))
-                  }
-                }}>Retry</button>
-              </div>
-            ) : isTokenLoading || !sumsubToken?.token ? (
-              <div style={{ padding: '20px', textAlign: 'center' }}>
-                <p>Loading verification...</p>
-              </div>
-            ) : (
-              <SumsubWebSdk
-                accessToken={sumsubToken.token}
-                expirationHandler={accessTokenExpirationHandler}
-                config={{
-                  lang: 'en',
-                  country: 'USA',
-                  email: user?.email,
-                  phone: user?.phone || '4989898989'
-                }}
-                onMessage={messageHandler}
-                onError={errorHandler}
-              />
-            )
+            tokenError
+              ? (
+                <div style={{ padding: '20px', textAlign: 'center' }}>
+                  <p style={{ color: 'red' }}>Error loading verification: {tokenError}</p>
+                  <button onClick={() => {
+                    setTokenError(null)
+                    if (kycLevelName) {
+                      dispatch(getSumsubToken({ levelName: kycLevelName }))
+                    }
+                  }}
+                  >Retry
+                  </button>
+                </div>
+                )
+              : isTokenLoading || !sumsubToken?.token
+                ? (
+                  <div style={{ padding: '20px', textAlign: 'center' }}>
+                    <p>Loading verification...</p>
+                  </div>
+                  )
+                : (
+                  <SumsubWebSdk
+                    accessToken={sumsubToken.token}
+                    expirationHandler={accessTokenExpirationHandler}
+                    config={{
+                      lang: 'en',
+                      country: 'USA',
+                      email: user?.email,
+                      phone: user?.phone || '4989898989'
+                    }}
+                    onMessage={messageHandler}
+                    onError={errorHandler}
+                  />
+                  )
           }
           {/* </div> */}
         </div>

@@ -54,5 +54,5 @@ const {
   }
 })
 
-export { setSumsubToken, setSumsubKycLevelName, setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setApprovedKycPopup}
+export { setSumsubToken, setSumsubKycLevelName, setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setApprovedKycPopup }
 export default reducer

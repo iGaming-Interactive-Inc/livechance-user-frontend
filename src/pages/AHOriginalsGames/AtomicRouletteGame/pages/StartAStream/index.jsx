@@ -17,8 +17,8 @@ import CustomSelect from '../../../../../components/CustomSelect'
 import RadioTabs from '../../../../../components/RadioTabs'
 import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../../../../icons'
 import PlayerGuide from '../../common-components/PlayerGuide'
-import KycVerification from '../../../../KycVerification'
-import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
+// import KycVerification from '../../../../KycVerification'
+// import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
 
 const StartAStream = () => {
   const {
@@ -76,13 +76,13 @@ const StartAStream = () => {
     setOpenRuleRegulationsPopUp,
     openRuleRegulationsPopUp,
     openPlayersGuide,
-    setOpenPlayersGuide,
-    openHostKycPopup,
-    handleKycPopupClose,
-    openPendingKycPopup,
-    openRejectedKycPopup,
-    openApprovedKycPopup,
-    handleCloseApprovedKYCPopup
+    setOpenPlayersGuide
+    // openHostKycPopup,
+    // handleKycPopupClose,
+    // openPendingKycPopup,
+    // openRejectedKycPopup,
+    // openApprovedKycPopup,
+    // handleCloseApprovedKYCPopup
   } = useStartAStreamController()
 
   return (
@@ -527,8 +527,10 @@ const StartAStream = () => {
       {openRuleRegulationsPopUp &&
         <CommonPopup
           modalCloseHandler={() => {
+            history.back()
             setOpenRuleRegulationsPopUp(false)
           }}
+          closeOnOutsideClick
           id='rules-modal'
           modalBodyClasses='p-0'
           modalDialogClass='rules-modal-dialog justify-content-center'
@@ -545,7 +547,10 @@ const StartAStream = () => {
 
       {openPlayersGuide &&
         <CommonPopup
-          modalCloseHandler={() => { setOpenRuleRegulationsPopUp(false) }}
+          modalCloseHandler={() => {
+            setOpenRuleRegulationsPopUp(false)
+          }}
+          closeOnOutsideClick
           id='howtoplay'
           modalBodyClasses='p-0'
           modalDialogClass='how-to-play-dialog justify-content-center'
@@ -554,11 +559,14 @@ const StartAStream = () => {
         >
           <PlayerGuide
             setOpenPlayersGuide={setOpenPlayersGuide}
+            handleEnterGame={() => {
+              setOpenPlayersGuide(false)
+            }}
             hostView
           />
         </CommonPopup>}
 
-       {/* {
+      {/* {
           openHostKycPopup &&
             <CommonPopup
               modalCloseHandler={handleKycPopupClose}
