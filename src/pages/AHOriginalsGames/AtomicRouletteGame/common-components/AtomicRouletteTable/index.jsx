@@ -120,7 +120,7 @@ const AtomicRouletteTable = ({
             <p className={`chip-score ${+rouletteResult?.currencyId === 2 ? 'blue-win-glow' : 'green-win-glow'}`}>
               {rouletteResult?.winningAmount}
               <div className='blur-icon'>
-                {+rouletteResult?.currencyId === 2 ? <ChipWithGlowIcon width={40} height={40} /> : <LiveCashWithGlowIcon width={40} height={40} />}
+                {+rouletteResult?.currencyId === 2 ? <ChipWithGlowIcon width={50} height={50} /> : <LiveCashWithGlowIcon width={50} height={50} />}
               </div>
             </p>
           </div>
