@@ -558,7 +558,7 @@ const StartAStream = () => {
           />
         </CommonPopup>}
 
-       {
+       {/* {
           openHostKycPopup &&
             <CommonPopup
               modalCloseHandler={handleKycPopupClose}
@@ -618,7 +618,7 @@ const StartAStream = () => {
               <p className='text-light'>{KYC_STATUS_MESSAGES.COMPLETED.message}</p>
             </CommonPopup>
           )
-        }
+        } */}
     </>
   )
 }

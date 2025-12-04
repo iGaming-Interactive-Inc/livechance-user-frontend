@@ -39,19 +39,19 @@ const WalletSubscription = (props) => {
     if (!data) return
     
     if (data?.sumsubKycStatus) {
-      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.PENDING || data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.ON_HOLD) {
-        dispatch(setHostKycPopup(false))
-        dispatch(setPendingKycPopup(true))
-      }
-      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.REJECTED) {
-        dispatch(setHostKycPopup(false))
-        dispatch(setRejectedKycPopup(true))
-      }
-      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.COMPLETED) {
-        dispatch(setApprovedKycPopup(true))
-        dispatch(setPendingKycPopup(false))
-        dispatch(setRejectedKycPopup(false))
-      }
+      // if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.PENDING || data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.ON_HOLD) {
+      //   dispatch(setHostKycPopup(false))
+      //   dispatch(setPendingKycPopup(true))
+      // }
+      // if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.REJECTED) {
+      //   dispatch(setHostKycPopup(false))
+      //   dispatch(setRejectedKycPopup(true))
+      // }
+      // if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.COMPLETED) {
+      //   dispatch(setApprovedKycPopup(true))
+      //   dispatch(setPendingKycPopup(false))
+      //   dispatch(setRejectedKycPopup(false))
+      // }
       dispatch(setSumsubKycStatus(data.sumsubKycStatus))
     }
 

@@ -14,23 +14,23 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
 
   const handleLetsPlay = () => {
     if (!hostView) handleEnterGame()    
-    const requiredKycLevel = KYC_LEVELS.ADVANCED
-    const kycStatus = sumsubKycStatus?.advancedKyc
-    if (kycStatus === KYC_STATUS.ON_HOLD || kycStatus === KYC_STATUS.PENDING) {
-      // dispatch pending status popup
-      dispatch(setPendingKycPopup(true))
-      return
-    }
-    if (kycStatus === KYC_STATUS.REJECTED || kycStatus === KYC_STATUS.FAILED) {
-      // dispatch rejection status popup
-      dispatch(setRejectedKycPopup(true))
-      return
-    }
-    if (kycStatus !== KYC_STATUS.COMPLETED) {
-      dispatch(setSumsubKycLevelName(requiredKycLevel))
-      dispatch(setHostKycPopup(true))
-      return
-    }
+    // const requiredKycLevel = KYC_LEVELS.ADVANCED
+    // const kycStatus = sumsubKycStatus?.advancedKyc
+    // if (kycStatus === KYC_STATUS.ON_HOLD || kycStatus === KYC_STATUS.PENDING) {
+    //   // dispatch pending status popup
+    //   dispatch(setPendingKycPopup(true))
+    //   return
+    // }
+    // if (kycStatus === KYC_STATUS.REJECTED || kycStatus === KYC_STATUS.FAILED) {
+    //   // dispatch rejection status popup
+    //   dispatch(setRejectedKycPopup(true))
+    //   return
+    // }
+    // if (kycStatus !== KYC_STATUS.COMPLETED) {
+    //   dispatch(setSumsubKycLevelName(requiredKycLevel))
+    //   dispatch(setHostKycPopup(true))
+    //   return
+    // }
     setOpenPlayersGuide(false)
   }
 
