@@ -158,6 +158,7 @@ const useLiveStreamingHook = () => {
 
     const stopPublishingStream = zg.stopPublishingStream(roomID)
     await zg.logoutRoom(roomID)
+    await zg.destroyEngine()
 
     dispatch(resetRouletteRoundDetails())
     dispatch(removeAllChatsData())
@@ -179,6 +180,7 @@ const useLiveStreamingHook = () => {
     isStreamingStoppedRef.current = true
     const stopPublishingStream = zg.stopPublishingStream(roomID)
     await zg.logoutRoom(roomID)
+    await zg.destroyEngine()
 
     dispatch(hostStopPublishStream({ meetingId: roomID }))
     dispatch(resetRouletteRoundDetails())
