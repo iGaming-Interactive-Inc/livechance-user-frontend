@@ -50,8 +50,8 @@ const DiceGame = () => {
   return (
     <main className='main-section pt-0'>
       <div className={`dice-game-wrap container ${enableTheatreMode ? 'dice-container px-3 px-xxl-5' : 'p-3 p-md-2'}`}>
-        <div className='game-box-wrapper'>
-          <div className='place-bet-section'>
+        <div className='game-box-wrapper dice-game-box-wrapper'>
+          <div className='place-bet-section dice-place-bet-section'>
             <BetSidebar
               betAmount={betAmount}
               setBetAmount={setBetAmount}

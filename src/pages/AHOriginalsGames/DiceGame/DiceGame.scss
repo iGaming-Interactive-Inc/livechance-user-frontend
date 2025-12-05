@@ -3,6 +3,8 @@
   position: relative;
   border-radius: 8px;
 
+  margin-top: unset !important;
+
   &::after {
     content: " ";
     position: absolute;
@@ -17,6 +19,16 @@
     right: 0;
     z-index: 0;
   }
+}
+
+.dice-place-bet-section {
+  @media screen and (max-width: 991px) {
+    margin-top: 1rem;
+  }
+}
+
+.dice-game-box-wrapper {
+  gap: unset;
 }
 
 .dice-game-position {

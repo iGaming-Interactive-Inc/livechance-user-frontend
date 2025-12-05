@@ -46,4 +46,22 @@
   .form-control{
     background-color: var(--inputBg);
   }
+
+  .bet-slider-wrapper {
+
+    .manual-bet-wrapper, .strategy-bet-wrapper, .auto-bet-wrapper, .bet-type-form-wrapper {
+      display: flex;
+      flex-direction: column;
+
+      @media screen and (max-width: 991px) {
+        flex-direction: column-reverse;
+      }
+    }
+
+    @media screen and (max-width: 991px) {
+      .bet-type-form-wrapper {
+        margin-bottom: .5rem;
+      }
+    }
+  }
 }
