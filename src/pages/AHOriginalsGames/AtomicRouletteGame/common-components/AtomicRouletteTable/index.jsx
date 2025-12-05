@@ -109,18 +109,18 @@ const AtomicRouletteTable = ({
 
       {resultAnnounced &&
         <div className='position-absolute inset-0 winning-score-model'>
-          <div className={`score-popup d-grid align-items-center ${+rouletteResult?.currencyId === 2 ? 'blue-glow' : 'green-glow'}`}>
+          <div className={`score-popup d-flex flex-column align-items-center ${+rouletteResult?.currencyId === 2 ? 'blue-glow' : 'green-glow'}`}>
             <p className={`number d-flex align-items-center justify-content-center ${checkRouletteNumberColor(rouletteResult?.winningNumber)}`}>
               {Number(rouletteResult?.winningNumber) === 37 ? '00' : rouletteResult?.winningNumber}
             </p>
-            <p className='multiplier'>
-              {(rouletteResult?.winningAmount / rouletteResult?.betAmount).toFixed(2)} <span>x</span>
-
+            <p className={`multiplier ${+rouletteResult?.currencyId === 2 ? 'multiplier__blue' : 'multiplier__green'}`}>
+              <span className='multiplier-value'>{(rouletteResult?.winningAmount / rouletteResult?.betAmount).toFixed(2)}</span>
+              <span className='multiplier-x'>x</span>
             </p>
             <p className={`chip-score ${+rouletteResult?.currencyId === 2 ? 'blue-win-glow' : 'green-win-glow'}`}>
               {rouletteResult?.winningAmount}
               <div className='blur-icon'>
-                {+rouletteResult?.currencyId === 2 ? <ChipWithGlowIcon width={50} height={50} /> : <LiveCashWithGlowIcon width={50} height={50} />}
+                {+rouletteResult?.currencyId === 2 ? <ChipWithGlowIcon width={35} height={35} /> : <LiveCashWithGlowIcon width={26} height={26} />}
               </div>
             </p>
           </div>
