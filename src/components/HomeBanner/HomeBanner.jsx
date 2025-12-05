@@ -188,7 +188,7 @@ const HomeBanner = () => {
         history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
               >
                 <div className='img-box'>
-                  <img src='/assets/images/crash-game/user.png' alt='' />
+                  <img src='/assets/images/streamerIcon.png' alt='' />
                 </div>
                 <p>{data.name || 'Unknown Stream'}</p>
                 <p>{data.description || 'Atomic Roulette'}</p>
@@ -217,7 +217,7 @@ const HomeBanner = () => {
         history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
               >
                 <div className='img-box'>
-                  <img src='/assets/images/crash-game/user.png' alt='' />
+                  <img src='/assets/images/streamerIcon.png' alt='' />
                 </div>
                 <p>{data.name || 'Unknown Stream'}</p>
                 <p>{data.description || 'Atomic Roulette'}</p>

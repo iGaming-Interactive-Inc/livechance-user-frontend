@@ -23,9 +23,9 @@
 
   .theme-card{
     height: 100%;
-    // .casino-img-wrap {
-    //   height: 100%;
-    // }
+    .casino-img-wrap {
+      height: 100%;
+    }
   }
 }
 
@@ -37,7 +37,7 @@
     gap: 12px;
     // column-gap: 12px;
     overflow: auto;
-    min-height: 1000px;
+    // min-height: 1000px;
 
     &::-webkit-scrollbar-thumb {
       background: var(--secondaryButtonColor);

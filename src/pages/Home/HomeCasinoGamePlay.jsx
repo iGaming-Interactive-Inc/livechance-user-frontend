@@ -128,6 +128,12 @@ const HomeCasinoGamePlay = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
+  useEffect(() => {
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+  }, [])
+
   return (
     <section className='custom-wrapper'>
       <div className='game-section blackjack-section'>
