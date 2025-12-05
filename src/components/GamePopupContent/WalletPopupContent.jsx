@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { useHistory } from 'react-router-dom'
 
 import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 import { formatPrice, showChipsInFormat } from '../../utils/helper'
 import PurchaseModal from '../PurchaseModal'
 import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
 import { setFirstBonusPurchasedFlag } from '../../utils/common-services/cookie.services'
+import { ROUTE_PATHS } from '../../utils/constants'
 
 // coinData replaced by API-driven packages
 const WalletPopupContent = ({ setWalletPopup }) => {
@@ -16,6 +18,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
   const [showPurchaseModal, setShowPurchaseModal] = useState(false)
   const dispatch = useDispatch()
   const [selectedPkg, setSelectedPkg] = useState(null)
+  const history = useHistory()
 
   useEffect(() => {
     // filter out crypto currencies and map with user wallet's respective currency also set initial selected currency
@@ -36,12 +39,38 @@ const WalletPopupContent = ({ setWalletPopup }) => {
   }
 
   const filteredPackages = packages.filter(pkg => !pkg?.moreDetails?.firstPurchaseBonusPackage)
+
+  const handlePlayForFree = useCallback((e) => {
+    e.preventDefault()
+    try {
+      const modalEl = document.getElementById('walletModal')
+      if (modalEl && window?.bootstrap?.Modal) {
+        // Hide if shown
+        const instance = window.bootstrap.Modal.getInstance(modalEl) || new window.bootstrap.Modal(modalEl)
+        instance.hide()
+      } else {
+        // Fallback: click on any close button available
+        const closeBtn = document.querySelector("#walletModal [data-bs-dismiss='modal'], #walletModal .btn-close")
+        if (closeBtn) closeBtn.click()
+      }
+    } catch (_) {}
+    // Also update React state so popup content can reset
+    setWalletPopup && setWalletPopup(false)
+    history.push(ROUTE_PATHS.GET_COINS)
+  }, [history, setWalletPopup])
   return (
     <>
       <div>
         <div>
           <p>
-            Purchase BlueChips
+            Purchase BlueChips <span className='mx-1'>or</span>
+            <a
+              href={ROUTE_PATHS.GET_COINS}
+              onClick={handlePlayForFree}
+              style={{ color: 'var(--buttonBg)', fontWeight: 700, textDecoration: 'underline' }}
+            >
+              Play for Free
+            </a>
           </p>
         </div>
         <div className='d-flex justify-content-between align-items-end wallet-bundle-section flex-column flex-lg-row'>

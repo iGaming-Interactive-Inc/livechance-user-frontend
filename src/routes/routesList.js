@@ -69,6 +69,7 @@ const CasinoLandingPage = lazy(() => import('../pages/Casino'))
 const ResetPassword = lazy(() => import('../pages/ResetPassword'))
 const UserFeedBackPage = lazy(() => import('../pages/UserFeedBack'))
 const Rewards = lazy(() => import('../pages/Rewards'))
+const GetCoins = lazy(() => import('../pages/GetCoins'))
 
 const InviteRedirect = lazy(() => import('../pages/Invite'))
 // const AtomicRoulette = lazy(() =>
@@ -113,6 +114,11 @@ const routesList = [
     isPrivate: false,
     showHeader: true,
     showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.GET_COINS,
+    component: GetCoins,
+    showFooter: false
   },
   {
     path: ROUTE_PATHS.HOME_SIGNUP,
