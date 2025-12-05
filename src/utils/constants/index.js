@@ -109,6 +109,8 @@ const ROUTE_PATHS = {
   PROMOTION: '/promotion',
   SPONSORSHIP: '/sponsorship',
   PARTNER_TYPE: '/user/become-partner/:id',
+  // Get Coins flow
+  GET_COINS: '/get-coins',
   CRASH_GAME: '/casino/game/crash-game',
   DICE_GAME: '/casino/game/dice-game',
   DICE_GAME_DEMO: '/dice-game/demo',

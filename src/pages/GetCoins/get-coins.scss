@@ -1,0 +1,63 @@
+.get-coins-page {
+  padding: 24px;
+
+  .page-title {
+    color: #fff;
+    font-size: 24px;
+    margin: 8px 0 24px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    @media screen and (max-width: 767px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .get-coins-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      svg { width: 28px; height: 28px; }
+    }
+
+    .card-content {
+      flex: 1;
+      h3 { color: #fff; font-size: 18px; margin: 0 0 4px; }
+      p { color: #cbd5e1; margin: 0; font-size: 14px; }
+    }
+
+    .card-cta {
+      color: var(--headerBg);
+      background: var(--buttonBg);
+      padding: 8px 12px;
+      border-radius: var(--borderRadius12);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  }
+}
