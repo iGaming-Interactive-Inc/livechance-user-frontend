@@ -93,7 +93,7 @@ const Header = (props) => {
   const musicSoundRef = useRef(null)
 
   const dispatch = useDispatch()
-  const { user, selectedWallet } = useSelector((state) => state.user)
+  const { user, selectedWallet, fetchingUserInfo } = useSelector((state) => state.user)
   const { systemGameData, allCurrencies, showsignUpPopup, showLoginPopup } = useSelector((state) => state.gameSetting)
   const { showSearchPopup } = useSelector(state => state?.settings)
 
@@ -164,6 +164,7 @@ const Header = (props) => {
       musicSoundRef.current.pause()
     }
   }, [])
+
   useEffect(() => {
     // Set user to redux
     if (gameMusic) {
@@ -178,7 +179,7 @@ const Header = (props) => {
   }, [walletPopup])
 
   useEffect(() => {
-    if (user && !user?.isPurchasePackageDone && pathname === ROUTE_PATHS.HOME && token && !showFistBonusPopup) {
+    if (user?.isPurchasePackageDone === false && fetchingUserInfo === false && pathname === ROUTE_PATHS.HOME && token && !showFistBonusPopup) {
       const isFirstBonusPurchased = getFirstBonusPurchasedFlag()
 
       if (isFirstBonusPurchased !== 'true') {
@@ -192,7 +193,7 @@ const Header = (props) => {
     } else if (user?.isPurchasePackageDone && showFirstPurchaseBonusPopup) {
       setShowFirstPurchaseBonusPopup(false)
     }
-  }, [user, pathname, token, showFistBonusPopup, user?.isPurchasePackageDone])
+  }, [pathname, token, showFistBonusPopup, user?.isPurchasePackageDone])
 
   useEffect(() => {
     if (user) {

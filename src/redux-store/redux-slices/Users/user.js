@@ -114,9 +114,14 @@ const {
   },
   extraReducers: (builder) => {
     builder
+      .addCase(fetchUserInformation.pending, (state, action) => ({
+        ...state,
+        fetchingUserInfo: true
+      }))
       .addCase(fetchUserInformation.fulfilled, (state, action) => {
         return {
           ...state,
+          fetchingUserInfo: false,
           user: action.payload.user,
           serverSeedHashes: action.payload.serverSeedHash,
           welcomeBonus: action.payload.welcomeBonus,
@@ -128,6 +133,10 @@ const {
           }
         }
       })
+      .addCase(fetchUserInformation.rejected, (state) => ({
+        ...state,
+        fetchingUserInfo: false
+      }))
       .addCase(updateProfilePic.fulfilled, (state, action) => {
         return {
           ...state,

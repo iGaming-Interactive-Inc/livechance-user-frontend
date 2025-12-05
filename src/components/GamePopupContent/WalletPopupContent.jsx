@@ -5,6 +5,7 @@ import { ChipsIcon, NoteIcon, PlusIcon } from '../../icons'
 import { formatPrice, showChipsInFormat } from '../../utils/helper'
 import PurchaseModal from '../PurchaseModal'
 import { fetchUserInformation } from '../../redux-store/redux/thunk/Users/User'
+import { setFirstBonusPurchasedFlag } from '../../utils/common-services/cookie.services'
 
 // coinData replaced by API-driven packages
 const WalletPopupContent = ({ setWalletPopup }) => {
@@ -139,6 +140,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
             console.error('Error closing Wallet modal:', e)
           } finally {
             dispatch(fetchUserInformation())
+            setFirstBonusPurchasedFlag()
             setWalletPopup && setWalletPopup(false)
           }
         }}
