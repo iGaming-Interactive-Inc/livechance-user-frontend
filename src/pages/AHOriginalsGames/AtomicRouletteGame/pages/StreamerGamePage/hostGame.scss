@@ -52,7 +52,7 @@ video {
     width: fit-content;
 
     @media screen and (max-width: 767px) {
-      padding: 24px 48px;
+      padding: 21px 45px 1px;
     }
 
     .number {
@@ -90,6 +90,7 @@ video {
         line-height: 36px; /* 150% */
         width: 46px;
         height: 41px;
+        margin: 0 auto 15px auto;
       }
     }
 
@@ -138,6 +139,7 @@ video {
 
       @media screen and (max-width: 767px) {
         font-size: 16px;
+        padding-top: 0;
       }
 
       &.blue-win-glow {
