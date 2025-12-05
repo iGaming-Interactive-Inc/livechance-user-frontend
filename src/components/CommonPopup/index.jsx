@@ -29,7 +29,7 @@ const CommonPopup = (props) => {
       id={id}
       onClick={closeOnOutsideClick ? modalCloseHandler : undefined}
     >
-      <div className={`modal-dialog ${modalDialogClass || ''}`}>
+      <div className={`modal-dialog modal-dialog-centered ${modalDialogClass || ''}`}>
         <div
           className={`modal-content ${modalContentClass || ''}`}
           onClick={(e) => e.stopPropagation()}
