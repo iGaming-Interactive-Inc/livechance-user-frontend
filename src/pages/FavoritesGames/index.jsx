@@ -95,7 +95,6 @@ const favoritesGamesSection = () => {
                             className='position-absolute bottom-0 mb-2 px-1'
                           /> */}
                           <ImageLazyLoad
-                            style={{ objectFit: 'contain' }}
                             src={customGamesPage[normalizeGameName(game?.Game?.name)]?.bgImg}
                             placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
                           />

@@ -96,17 +96,11 @@ const RecentlyPlayedGamesSection = () => {
                         <div className='theme-card-wrap'>
                           <div className='theme-card'>
                             <div className='casino-img-wrap'>
-                              <div className='position-relative'>
+                              <div className='position-relative overflow-hidden'>
                                 <ImageLazyLoad
-                                  style={{ objectFit: 'contain' }}
-                                  src='/assets/images/stock-images/livechance-fallback.png'
-                                  placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                                />
-                                <ImageLazyLoad
-                                  style={{ objectFit: 'contain', height: '100%', width: '100%' }}
                                   src={customGamesPage[game?.gameName]?.imgUrl}
-                                  placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
-                                  className='position-absolute bottom-0 mb-2 px-1'
+                                  placeholderImg='/assets/images/stock-images/livechance-fallback.png'
+                                  className='px-1'
                                 />
                                 <div className='card-overlay'>
                                   <h4>{capitalize('play now')}</h4>
