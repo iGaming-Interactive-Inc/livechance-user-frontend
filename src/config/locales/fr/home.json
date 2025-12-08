@@ -3,6 +3,24 @@
   "login": "Se connecter",
   "register": "Registre",
   "submit": "Soumettre",
+  "common": {
+    "or": "ou"
+  },
+  "getCoins": {
+    "pageTitle": "Obtenir des pièces",
+    "purchaseBlueChips": "Acheter des BlueChips",
+    "playForFree": "Jouer gratuitement",
+    "purchaseCard": {
+      "title": "Acheter des pièces",
+      "desc": "Ouvrez le paiement pour acheter des BlueChips en toute sécurité.",
+      "cta": "Ouvrir le paiement"
+    },
+    "guideCard": {
+      "title": "Ouvrir le guide",
+      "desc": "Ouvrir un guide PDF dans un nouvel onglet. Ceci est un fichier d'exemple pour l'instant.",
+      "cta": "Ouvrir le PDF"
+    }
+  },
   "footer": {
     "copyright": "©2023 | "
   },

@@ -332,14 +332,14 @@ const routesList = [
   {
     path: ROUTE_PATHS.SETTINGS,
     component: SettingsSection,
-    // isPrivate: true,
+    isPrivate: true,
     showHeader: true,
     showFooter: true
   },
   {
     path: ROUTE_PATHS.TRANSACTIONS,
     component: TransactionsSection,
-    // isPrivate: true,
+    isPrivate: true,
     showHeader: true,
     showFooter: true
   },

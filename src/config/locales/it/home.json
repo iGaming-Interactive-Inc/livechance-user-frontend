@@ -3,6 +3,24 @@
   "login": "Registrazione",
   "register": "Registrati",
   "submit": "Invia",
+  "common": {
+    "or": "o"
+  },
+  "getCoins": {
+    "pageTitle": "Ottieni monete",
+    "purchaseBlueChips": "Acquista BlueChips",
+    "playForFree": "Gioca gratis",
+    "purchaseCard": {
+      "title": "Acquista monete",
+      "desc": "Apri il checkout per acquistare BlueChips in modo sicuro.",
+      "cta": "Apri checkout"
+    },
+    "guideCard": {
+      "title": "Apri guida",
+      "desc": "Apri una guida PDF in una nuova scheda. Questo è un file di esempio per ora.",
+      "cta": "Apri PDF"
+    }
+  },
   "footer": {
     "copyright": "©2023 | "
   },

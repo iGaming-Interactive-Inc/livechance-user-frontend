@@ -2,6 +2,24 @@
   "login": "Sign In ",
   "register": "Register",
   "submit": "Submit",
+  "common": {
+    "or": "or"
+  },
+  "getCoins": {
+    "pageTitle": "Get Coins",
+    "purchaseBlueChips": "Purchase BlueChips",
+    "playForFree": "Play for Free",
+    "purchaseCard": {
+      "title": "Purchase Coins",
+      "desc": "Open the checkout to purchase BlueChips securely.",
+      "cta": "Open Checkout"
+    },
+    "guideCard": {
+      "title": "Open Guide",
+      "desc": "Open a PDF guide in a new tab. This is a sample file for now.",
+      "cta": "Open PDF"
+    }
+  },
   "footer": {
     "copyright": "| All Rights Reserved"
   },

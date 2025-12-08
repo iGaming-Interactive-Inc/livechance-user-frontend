@@ -6,7 +6,7 @@ const PrivateRoute = ({ Component, isAuthenticated, child }) => {
     ? (
       <Component child={child} />
       )
-    : <Redirect to={{ pathname: '/' }} />
+    : <Redirect to={{ pathname: '/login' }} />
 }
 
 export default PrivateRoute

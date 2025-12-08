@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useHistory, useLocation, useParams } from 'react-router-dom'
 import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
@@ -14,6 +14,7 @@ import { GameFilter } from './homeFilterList'
 import HomeFilterSection from './HomeFilterSection'
 import HomeTabContentSection from './HomeTabContentSection'
 import BetaBanner from './BetaBanner'
+import { setShowLoginPopup } from '../../redux-store/redux-slices/gameSetting'
 
 function Home (props) {
   const { child: Child } = props
@@ -23,6 +24,7 @@ function Home (props) {
   const history = useHistory()
   const { pathname } = useLocation()
   const { userId, verificationToken } = useParams()
+  const isLoggedIn = useSelector(state => Boolean(state?.user?.user?.id))
 
   const [selectedFilter, setSelectedFilter] = useState(GameFilter[4].id)
 
@@ -47,6 +49,14 @@ function Home (props) {
       }
     }
   }, [pathname])
+
+  useEffect(() => {
+    if (pathname === ROUTE_PATHS.LOGIN && isLoggedIn) {
+      dispatch(setShowLoginPopup(false))
+      history.push(ROUTE_PATHS.HOME)
+    }
+  }, [isLoggedIn, pathname])
+
   return (
     <>
       <main className='main-section'>

@@ -25,7 +25,6 @@ const RouteRenderer = (route, showLandingPage) => {
 
   return (
     <>
-
       {route?.isPrivate
         ? (
           <PrivateRoute
