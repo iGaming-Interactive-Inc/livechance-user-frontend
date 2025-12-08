@@ -150,15 +150,18 @@ const Header = (props) => {
   }
 
   useEffect(() => {
+    if (pathname === '/signUp') {
+      dispatch(setShowsignUpPopup(true))
+    } else if (pathname === '/login') {
+      dispatch(setShowLoginPopup(true))
+    }
+  }, [pathname])
+
+  useEffect(() => {
     musicSoundRef.current = new Audio()
     musicSoundRef.current.src = '/assets/images/file_example_MP3_700KB.mp3'
     musicSoundRef.current.loop = true
     dispatch(getCustomGameDetails())
-    if (window.location.pathname === '/signUp') {
-      dispatch(setShowsignUpPopup(true))
-    } else if (window.location.pathname === '/login') {
-      dispatch(setShowLoginPopup(true))
-    }
 
     return () => {
       musicSoundRef.current.pause()

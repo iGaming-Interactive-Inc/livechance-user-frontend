@@ -422,9 +422,13 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   title='Notifications'
                   onClick={(e) => {
                     e.preventDefault()
-                    dispatch(setShowSideBetList(false))
-                    dispatch(setShowSearchPopup(false))
-                    dispatch(setShowNotification(!showNotification))
+                    if (isLoggedIn) {
+                      dispatch(setShowSideBetList(false))
+                      dispatch(setShowSearchPopup(false))
+                      dispatch(setShowNotification(!showNotification))
+                    } else {
+                      handleProtectedRoutes(ROUTE_PATHS.LOGIN)
+                    }
                     closeMobileMenu()
                   }}
                 >

@@ -1,8 +1,10 @@
 import React, { useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ChipsIcon, NoteIcon } from '../../icons'
 import './get-coins.scss'
 
 const GetCoins = () => {
+  const { t } = useTranslation('home')
   const handleOpenPurchase = useCallback(() => {
     try {
       // Open existing Wallet/Purchase popup used in header
@@ -20,7 +22,7 @@ const GetCoins = () => {
   }, [])
 
   const openSamplePdf = useCallback(async () => {
-    const staticUrl = '/assets/docs/get-coins.pdf'
+    const staticUrl = '/assets/docs/get-coins-mail-in.pdf'
 
     // Try to open directly in a new tab
     const win = window.open(staticUrl, '_blank', 'noopener,noreferrer')
@@ -53,24 +55,24 @@ const GetCoins = () => {
     <div className='get-coins-page container-fluid'>
       <div className='row justify-content-center'>
         <div className='col-12 col-lg-10'>
-          <h1 className='page-title'>Get Coins</h1>
+          <h1 className='page-title'>{t('getCoins.pageTitle')}</h1>
           <div className='cards-grid'>
             <div className='get-coins-card' role='button' onClick={handleOpenPurchase}>
               <div className='card-icon'><ChipsIcon /></div>
               <div className='card-content'>
-                <h3>Purchase Coins</h3>
-                <p>Open the checkout to purchase BlueChips securely.</p>
+                <h3>{t('getCoins.purchaseCard.title')}</h3>
+                <p>{t('getCoins.purchaseCard.desc')}</p>
               </div>
-              <div className='card-cta'>Open Checkout</div>
+              <div className='card-cta'>{t('getCoins.purchaseCard.cta')}</div>
             </div>
 
             <div className='get-coins-card' role='button' onClick={openSamplePdf}>
               <div className='card-icon'><NoteIcon /></div>
               <div className='card-content'>
-                <h3>Open Guide</h3>
-                <p>Open a PDF guide in a new tab. This is a sample file for now.</p>
+                <h3>{t('getCoins.guideCard.title')}</h3>
+                <p>{t('getCoins.guideCard.desc')}</p>
               </div>
-              <div className='card-cta'>Open PDF</div>
+              <div className='card-cta'>{t('getCoins.guideCard.cta')}</div>
             </div>
           </div>
         </div>

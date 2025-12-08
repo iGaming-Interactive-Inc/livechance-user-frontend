@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 
@@ -11,6 +12,7 @@ import { ROUTE_PATHS } from '../../utils/constants'
 
 // coinData replaced by API-driven packages
 const WalletPopupContent = ({ setWalletPopup }) => {
+  const { t } = useTranslation('home')
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const { user } = useSelector((state) => state.user)
   const { list: packages = [] } = useSelector(state => state.purchase)
@@ -63,13 +65,13 @@ const WalletPopupContent = ({ setWalletPopup }) => {
       <div>
         <div>
           <p>
-            Purchase BlueChips <span className='mx-1'>or</span>
+            {t('getCoins.purchaseBlueChips')} <span className='mx-1'>{t('common.or')}</span>
             <a
               href={ROUTE_PATHS.GET_COINS}
               onClick={handlePlayForFree}
               style={{ color: 'var(--buttonBg)', fontWeight: 700, textDecoration: 'underline' }}
             >
-              Play for Free
+              {t('getCoins.playForFree')}
             </a>
           </p>
         </div>
