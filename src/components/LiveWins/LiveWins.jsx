@@ -90,7 +90,7 @@ const LiveWins = () => {
   return (
     <div className='live-wins-wrapper'>
       <h3 className='heading'>Live wins</h3>
-      <Slider {...settings}>
+      <Slider {...settings} className='live-wins-slider'>
         {wins.map((win) => {
           const gameDetails = gameDefaultDetails.find(game => game.id === win.gameId)
 

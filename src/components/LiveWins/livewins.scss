@@ -1,46 +1,54 @@
 .live-wins-wrapper {
-    background: rgba(2, 9, 34, 1);
-    border-radius: .75rem;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    position: relative;
+  background: rgba(2, 9, 34, 1);
+  border-radius: .75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  position: relative;
 
-    .heading {
-        font-weight: 600;
-        font-size: 1rem;
-        letter-spacing: 0%;
-        color: rgba(0, 224, 234, 1);
-        background-color: rgba(2, 9, 34, 1);
-        border-radius: .25rem;
-        padding: 1rem .625rem;
-        position: absolute;
-        left: 1rem;
-        top: 0;
-        z-index: 9;
-    }
+  .heading {
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0%;
+    color: rgba(0, 224, 234, 1);
+    background-color: rgba(2, 9, 34, 1);
+    border-radius: .25rem;
+    padding: 1rem .625rem;
+    position: absolute;
+    left: 1rem;
+    top: 0;
+    z-index: 9;
+  }
 
-    .win-content-section {
+  .live-wins-slider {
+    .slick-slide {
+      > div {
+        margin: 0 3px;
+      }
+
+      .win-content-section {
         text-align: center;
 
         .win-img {
-            border-radius: 10px;
-            width: 100%;
-            padding-right: 10px;
+          border-radius: 10px;
+          width: 100%;
         }
 
         .win-amount {
-            margin-bottom: 0;
-            font-weight: 500;
-            font-size: .875rem;
-            padding-top: .5rem;
+          margin-bottom: 0;
+          font-weight: 500;
+          font-size: .875rem;
+          padding-top: .5rem;
 
 
-            &.win-amount-green {
-                color: #26F0B6;
-            }
-            &.win-amount-blue {
-               color: #00E0EA;
-            }
+          &.win-amount-green {
+            color: #26F0B6;
+          }
+
+          &.win-amount-blue {
+            color: #00E0EA;
+          }
         }
+      }
     }
+  }
 }
