@@ -12,7 +12,8 @@ const CommonPopup = (props) => {
     modalDialogClass,
     modalContentClass,
     hideCloseButton,
-    closeOnOutsideClick = false
+    closeOnOutsideClick = false,
+    headerImage = false,
   } = props
   useEffect(() => {
     const body = document.body
@@ -34,7 +35,17 @@ const CommonPopup = (props) => {
           className={`modal-content ${modalContentClass || ''}`}
           onClick={(e) => e.stopPropagation()}
         >
-
+          {
+            headerImage && (
+              <div className="modal-header custom-modal-header">
+                <img
+                  src={headerImage}
+                  alt="modal-header-image"
+                  className="modal-header-image"
+                />
+              </div>
+            )
+          }
           <button
             type='button'
             className='btn-close esc-btn button-close'

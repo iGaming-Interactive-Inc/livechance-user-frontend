@@ -308,6 +308,7 @@ const useStartAStreamController = () => {
 
   const handleCloseApprovedKYCPopup = () => {
     dispatch(setApprovedKycPopup(false))
+    setOpenPlayersGuide(false)
   }
   // useEffect(() => {
   //   setTimeLeft(calculateTimeLeft())

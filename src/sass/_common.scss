@@ -858,6 +858,38 @@ select {
   background: rgba(2, 9, 33, 0.8);
   backdrop-filter: blur(4px);
 
+  .custom-modal-header {
+    position: relative;
+    padding: 0;
+    background: #0c1226; /* adjust based on your design */
+    text-align: center;
+  }
+  
+  .modal-header-image {
+    position: absolute;
+    right: 8%;
+    bottom: -2em;
+    object-fit: contain;
+  }
+  
+  @media (max-width: 768px) {
+    .modal-header-image {
+      bottom: -3em;
+    }
+  }
+
+  .btn.btn-primary {
+      background-color: #00E0EA;
+      color: #020922;
+      border-color: #00E0EA;
+  }
+  
+  .btn.btn-primary:disabled,
+  .btn.btn-primary.disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
   .modal-content {
     background-color: var(--modalBG);
     border-radius: 0.625rem;

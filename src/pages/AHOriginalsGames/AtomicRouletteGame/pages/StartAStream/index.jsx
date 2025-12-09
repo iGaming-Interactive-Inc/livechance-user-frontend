@@ -564,14 +564,14 @@ const StartAStream = () => {
             }}
             hostView
           />
-        </CommonPopup>}
+        </CommonPopup>
+      }
 
       {/* {
           openHostKycPopup &&
             <CommonPopup
               modalCloseHandler={handleKycPopupClose}
               id='kycpopup'
-              modalBodyClasses='p-0'
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
@@ -585,13 +585,20 @@ const StartAStream = () => {
               closeOnOutsideClick
               modalCloseHandler={() => handleKycPopupClose(KYC_STATUS.PENDING)}
               id='pending-kyc-popup'
-              modalBodyClasses='p-0'
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
+              headerImage={'/assets/images/png/pending-orange-icon.png'}
             >
-              <h3>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.title}</h3>
-              <p className='text-light'>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.message}</p>
+              <p style={{ fontSize: '0.9rem' }}>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.title}</p>
+              <h2 className='fw-bolder'>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.subTitle}</h2>
+              <p className='text-light mt-1'>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.message}</p>
+              <button 
+                className='btn btn-primary w-100'
+                onClick={() => handleKycPopupClose(KYC_STATUS.PENDING)}
+              >
+                Return Home
+              </button>
             </CommonPopup>
           )
         }
@@ -601,13 +608,20 @@ const StartAStream = () => {
               closeOnOutsideClick
               modalCloseHandler={() => handleKycPopupClose(KYC_STATUS.REJECTED)}
               id='rejected-kyc-popup'
-              modalBodyClasses='p-0'
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
+              headerImage={'/assets/images/png/rejected-red-icon.png'}
             >
-              <h3>{KYC_STATUS_MESSAGES.REJECTED.title}</h3>
-              <p className='text-light'>{KYC_STATUS_MESSAGES.REJECTED.message}</p>
+              <p style={{ fontSize: '0.9rem' }}>{KYC_STATUS_MESSAGES.REJECTED.title}</p>
+              <h2 className='fw-bolder'>{KYC_STATUS_MESSAGES.REJECTED.subTitle}</h2>
+              <p className='text-light mt-1'>{KYC_STATUS_MESSAGES.REJECTED.message}</p>
+              <button 
+                className='btn btn-primary w-100'
+                onClick={() => handleKycPopupClose(KYC_STATUS.REJECTED)}
+              >
+                Return Home
+              </button>
             </CommonPopup>
           )
         }
@@ -617,13 +631,14 @@ const StartAStream = () => {
               closeOnOutsideClick
               modalCloseHandler={handleCloseApprovedKYCPopup}
               id='approved-kyc-popup'
-              modalBodyClasses='p-0'
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
+              headerImage={'/assets/images/png/verified-green-tick.png'}
             >
-              <h3>{KYC_STATUS_MESSAGES.COMPLETED.title}</h3>
-              <p className='text-light'>{KYC_STATUS_MESSAGES.COMPLETED.message}</p>
+              <p style={{ fontSize: '0.9rem' }}>{KYC_STATUS_MESSAGES.COMPLETED.title}</p>
+              <h2 className='fw-bolder'>{KYC_STATUS_MESSAGES.COMPLETED.subTitle}</h2>
+              <p className='text-light mt-1'>{KYC_STATUS_MESSAGES.COMPLETED.message}</p>
             </CommonPopup>
           )
         } */}
