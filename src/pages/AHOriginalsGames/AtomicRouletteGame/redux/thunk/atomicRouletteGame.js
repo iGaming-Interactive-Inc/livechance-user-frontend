@@ -4,6 +4,7 @@ import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamO
 import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
 import { setCurrentSelectedCurrency, setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
 import { delay } from '../../../../../utils/helper'
+import { updateCreatorModeBlueChipWallet, updateCreatorModeLiveCashWallet } from '../slices/atomicRouletteGame.slice'
 
 const updateUserBalanceOnWallet = (thunkApi, payload) => {
   const { user, selectedWallet } = thunkApi?.getState()?.user
@@ -69,6 +70,20 @@ export const hostPlacedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette
       if (res?.winningNumber !== undefined) {
         updateUserBalanceOnWallet(thunkApi, payload)
         if (isAutoBet) addToast({ message: 'Auto Bet Started', appearance: 'success' })
+
+        const state = thunkApi?.getState()?.atomicRouletteGame
+        const creatorModeState = state?.creatorModeState || {}
+
+        if (creatorModeState?.isCreatorModeEnabled) {
+          const hostPlacedBetsByRoundId = creatorModeState?.hostPlacedBetsByRoundId
+          const currentRoundId = creatorModeState?.currentRoundId
+          const currentRoundPlacedBets = hostPlacedBetsByRoundId[currentRoundId]
+          if (currentRoundPlacedBets?.currencyId === '2') {
+            thunkApi?.dispatch(updateCreatorModeBlueChipWallet(-Number(currentRoundPlacedBets.betAmount)))
+          } else if (currentRoundPlacedBets?.currencyId === '1') {
+            thunkApi?.dispatch(updateCreatorModeLiveCashWallet(-Number(currentRoundPlacedBets.betAmount)))
+          }
+        }
         setTimeout(() => {
           addToast({ message: 'Bet Place Successfully', appearance: 'success' })
         }, 4000)

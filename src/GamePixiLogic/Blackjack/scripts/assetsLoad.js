@@ -11,7 +11,6 @@ export let promiseAssets
 
 export function startLoadingAssets (setIsGameAssetLoaded, setIsGameUILoaded) {
   // assetsLoaded = false
-  console.log('isGameAssetLoadedaaaaaaaaaaaaaaaa')
   loadAssets()
     .then(function () {
       onAssetsLoaded(setIsGameUILoaded)

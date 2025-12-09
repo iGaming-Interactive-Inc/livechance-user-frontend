@@ -3,6 +3,36 @@ import { getWinningBetTypes } from '../../game-helper'
 import { DEFAULT_PAGE_CALLS } from '../../utils/constants'
 import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicRouletteDefaultGameDetailsForPlayer, getAtomicRouletteLastRoundsDetails, getAtomicRouletteLobbyListing, getLiveStreamingListing, getRoundTopWins, getUserTopBets, placedBetAtomicRouletteGame } from '../thunk/atomicRouletteGame'
 
+// Local persistence for creator mode
+const CREATOR_MODE_STORAGE_KEY = 'atomicRouletteCreatorModeState'
+
+const DEFAULT_CREATOR_MODE_STATE = {
+  isCreatorModeEnabled: true,
+  selectedWallet: { currencyId: '2', amount: 10000 },
+  liveCashWallet: { currencyId: '1', amount: 500 },
+  blueChipWallet: { currencyId: '2', amount: 10000 },
+  liveCashTransactions: [],
+  blueChipTransactions: [],
+  hostPlacedBetsByRoundId: {},
+  currentRoundId: null
+}
+
+const loadCreatorModeState = () => {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const data = window.localStorage.getItem(CREATOR_MODE_STORAGE_KEY)
+      if (data) {
+        const parsed = JSON.parse(data)
+        // Shallow merge to keep compatibility with future defaults
+        return { ...DEFAULT_CREATOR_MODE_STATE, ...parsed }
+      }
+    }
+  } catch (e) {
+    // ignore parse/storage errors and fallback to defaults
+  }
+  return DEFAULT_CREATOR_MODE_STATE
+}
+
 const initialState = {
   placedBetData: null,
   betLock: true,
@@ -24,7 +54,8 @@ const initialState = {
   likedStream: null,
   hostAllRoundDetails: null,
   defaultGameDetails: null,
-  defaultPlayerGameDetails: null
+  defaultPlayerGameDetails: null,
+  creatorModeState: loadCreatorModeState()
 }
 
 const {
@@ -39,7 +70,13 @@ const {
     setCurrentRouletteRound,
     setAtomicRouletteRoundResults,
     resetRouletteRoundDetails,
-    setLikedStream
+    setLikedStream,
+    setCreatorMode,
+    setCreatorModeCurrentRoundId,
+    setCreatorModeHostPlacedBetsByRoundId,
+    updateCreatorModeBlueChipWallet,
+    updateCreatorModeLiveCashWallet,
+    setCreatorModeSelectedWallet
   },
   reducer
 } = createSlice({
@@ -137,6 +174,85 @@ const {
       return {
         ...state,
         likedStream: !state.likedStream
+      }
+    },
+    setCreatorMode: (state, action) => {
+      return {
+        ...state,
+        creatorModeState: {
+          ...state.creatorModeState,
+          isCreatorModeEnabled: action.payload
+        }
+      }
+    },
+    setCreatorModeCurrentRoundId: (state, action) => {
+      return {
+        ...state,
+        creatorModeState: {
+          ...state.creatorModeState,
+          currentRoundId: action.payload
+        }
+      }
+    },
+    setCreatorModeHostPlacedBetsByRoundId: (state, action) => {
+      return {
+        ...state,
+        creatorModeState: {
+          ...state.creatorModeState,
+          hostPlacedBetsByRoundId: {
+            ...state?.creatorModeState?.hostPlacedBetsByRoundId,
+            ...action.payload
+          }
+        }
+      }
+    },
+    updateCreatorModeLiveCashWallet: (state, action) => {
+      let updatedSelectedWallet = state?.creatorModeState?.selectedWallet
+      if (updatedSelectedWallet?.currencyId === '1') {
+        updatedSelectedWallet = {
+          ...updatedSelectedWallet,
+          amount: updatedSelectedWallet.amount + action.payload
+        }
+      }
+      return {
+        ...state,
+        creatorModeState: {
+          ...state.creatorModeState,
+          selectedWallet: updatedSelectedWallet,
+          liveCashWallet: {
+            ...state?.creatorModeState?.liveCashWallet,
+            amount: state?.creatorModeState?.liveCashWallet.amount + action.payload
+          }
+        }
+      }
+    },
+    updateCreatorModeBlueChipWallet: (state, action) => {
+      let updatedSelectedWallet = state?.creatorModeState?.selectedWallet
+      if (updatedSelectedWallet?.currencyId === '2') {
+        updatedSelectedWallet = {
+          ...updatedSelectedWallet,
+          amount: updatedSelectedWallet.amount + action.payload
+        }
+      }
+      return {
+        ...state,
+        creatorModeState: {
+          ...state.creatorModeState,
+          selectedWallet: updatedSelectedWallet,
+          blueChipWallet: {
+            ...state?.creatorModeState?.blueChipWallet,
+            amount: state?.creatorModeState?.blueChipWallet.amount + action.payload
+          }
+        }
+      }
+    },
+    setCreatorModeSelectedWallet: (state, action) => {
+      return {
+        ...state,
+        creatorModeState: {
+          ...state.creatorModeState,
+          selectedWallet: action.payload
+        }
       }
     }
   },
@@ -259,7 +375,22 @@ const {
 
 export {
   appendMyBetsRoulette,
-  resetNetProfitLoss, resetRouletteRoundDetails, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setDefaultSetting, setLikedStream, setRecentWinnings, setRouletteRoundEnd
+  resetNetProfitLoss,
+  resetRouletteRoundDetails,
+  setAtomicRouletteRoundResults,
+  setBetLockFalse,
+  setBetLockTrue,
+  setCurrentRouletteRound,
+  setDefaultSetting,
+  setLikedStream,
+  setRecentWinnings,
+  setRouletteRoundEnd,
+  setCreatorMode,
+  setCreatorModeCurrentRoundId,
+  setCreatorModeHostPlacedBetsByRoundId,
+  updateCreatorModeBlueChipWallet,
+  updateCreatorModeLiveCashWallet,
+  setCreatorModeSelectedWallet
 }
 
 export default reducer

@@ -33,10 +33,10 @@ const AtomicRouletteTable = ({
   handleUndoLastChip,
   timeLeft,
   handleRecentRoundBets,
-  currentWalletBalance
+  currentWalletBalance,
+  isCreatorMode,
+  creatorModeSelectedCurrency
 }) => {
-  console.log('✌️rouletteResult --->', rouletteResult)
-
   const [resultAnnounced, setResultAnnounced] = useState(false)
 
   const handleSetBetDetails = e => {
@@ -72,7 +72,7 @@ const AtomicRouletteTable = ({
 
   const shouldShowTimer = useRef(true)
 
-  const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
+  const currentSelectedCurrency = isCreatorMode ? creatorModeSelectedCurrency : Number(getCurrentSelectedCurrency())
   const chipIcon = currentSelectedCurrency === 2
     ? '/assets/images/chips.svg'
     : '/assets/images/greenChips.svg'
