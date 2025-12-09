@@ -1,0 +1,37 @@
+.currency-selector-wrapper {
+
+  ul {
+
+    li {
+      padding: 4px 10px;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0;
+      gap: 8px;
+      cursor: pointer;
+      border: 1px solid rgba(0, 224, 234, 0.2509803922);
+      border-radius: 8px;
+
+      &.activeIndex-1 {
+        background-color: rgba(0, 183, 196, 0.25);
+        border-color: #00E0EA40;
+      }
+
+      &.activeIndex {
+        background-color: #34C77940;
+        border-color: #00E0EA40;
+      }
+    }
+
+    .blue-chip {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .live-cash {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+}

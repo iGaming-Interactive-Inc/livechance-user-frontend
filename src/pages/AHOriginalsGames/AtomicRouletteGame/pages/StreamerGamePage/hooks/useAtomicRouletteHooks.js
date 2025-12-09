@@ -13,7 +13,12 @@ import useAsyncState from '../../../../../../Hooks/useAsyncState'
 import { useToast } from '../../../../../../components/CustomAddToast'
 import { initialStateBetDetailsMap, removeWinningNumberFromBetDetailsMap } from '../../../game-helper'
 import soundManagerHook, { stopStartBetSound } from '../../../game-helper/soundManagerHook'
-import { setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound } from '../../../redux/slices/atomicRouletteGame.slice'
+import {
+  setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue,
+  setCreatorModeCurrentRoundId, setCreatorModeHostPlacedBetsByRoundId,
+  setCreatorModeSelectedWallet, setCurrentRouletteRound, updateCreatorModeBlueChipWallet,
+  updateCreatorModeLiveCashWallet
+} from '../../../redux/slices/atomicRouletteGame.slice'
 import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { getLiveStreamingId } from '../../../utils/common-functions'
@@ -42,7 +47,20 @@ const useAtomicRouletteHooks = () => {
 
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
-  const { betLock, recentRoundResults, atomicRouletteTopWins } = useSelector((state) => state.atomicRouletteGame)
+  const atomicRouletteState = useSelector((state) => state.atomicRouletteGame)
+
+  const {
+    betLock,
+    recentRoundResults,
+    atomicRouletteTopWins,
+    creatorModeState,
+    creatorModeState: {
+      isCreatorModeEnabled,
+      selectedWallet: creatorModeSelectedWallet,
+      liveCashWallet,
+      blueChipWallet
+    } = {}
+  } = atomicRouletteState
 
   const displayResult = recentRoundResults.slice(-3).reverse()
   const showOlderWins = recentRoundResults.length > 3 ? recentRoundResults.slice(-9, -3).reverse() : []
@@ -151,6 +169,11 @@ const useAtomicRouletteHooks = () => {
     setIsGameRunning(true)
     if (isPixiAssetsLoaded) {
       const realBetAmount = betAmount
+      // If the creator mode is enabled, then the bet amount will be calculated based on the creator mode currency.
+      let amount = currentWallet?.amount
+      if (isCreatorModeEnabled) {
+        amount = creatorModeSelectedWallet?.amount
+      }
 
       if (realBetAmount === 0) {
         addToast({ message: 'Please provide Bet amount', appearance: 'error' })
@@ -159,7 +182,7 @@ const useAtomicRouletteHooks = () => {
         addToast({ message: 'Please provide valid Bet amount', appearance: 'error' })
         setBetAmountError('Please provide valid Bet amount')
       }
-      if (realBetAmount > currentWallet?.amount) {
+      if (realBetAmount > amount) {
         addToast({ message: 'Insufficient balance', appearance: 'error' })
         setBetAmountError('Insufficient balance')
       } else {
@@ -173,9 +196,8 @@ const useAtomicRouletteHooks = () => {
           const payload = {
             betDetails: newBetDetail || betDetails,
             clientSeed,
-            currencyId: selectedWallet?.currency?.id,
+            currencyId: isCreatorModeEnabled ? creatorModeSelectedWallet?.currencyId : selectedWallet?.currency?.id,
             meetingId: meetingId
-
           }
           const isAutoBet = false
           try {
@@ -291,8 +313,9 @@ const useAtomicRouletteHooks = () => {
     })
   }
 
-  // Functions for socket events ahndling
+  // Functions for socket events handling
   const handleRoundStarted = ({ data }) => {
+    dispatch(setCreatorModeCurrentRoundId(data?.result?.roundId))
     setAtomicRouletteRoundStartedData(data)
   }
 
@@ -314,6 +337,31 @@ const useAtomicRouletteHooks = () => {
   }
 
   const handleHostsPlacedBets = ({ data }) => {
+    if (isCreatorModeEnabled) {
+      let betsByRoundId = {}
+      const bets = data?.bets || []
+      bets.forEach(bet => {
+        betsByRoundId = {
+          ...betsByRoundId,
+          [bet.roundId]: bet
+        }
+      })
+      if (Object.keys(betsByRoundId)?.length > 0) {
+        dispatch(setCreatorModeHostPlacedBetsByRoundId(betsByRoundId))
+      }
+
+      // For winning amount calculation
+      if (data?.hostBets?.length > 0) {
+        const currentBet = data?.hostBets[0]
+        if (currentBet?.result === 'won') {
+          if (currentBet?.currencyId === '2') {
+            dispatch(updateCreatorModeBlueChipWallet(Number(currentBet.winningAmount)))
+          } else if (currentBet?.currencyId === '1') {
+            dispatch(updateCreatorModeLiveCashWallet(Number(currentBet.winningAmount)))
+          }
+        }
+      }
+    }
     setAtomicRouletteHostsPlacedBetsData(data)
   }
 
@@ -330,11 +378,14 @@ const useAtomicRouletteHooks = () => {
   }, [currentClientSeed])
 
   useEffect(() => {
-    if (systemGameData && selectedWallet) {
-      const currentWalletData = selectedWallet
-      setCurrentWallet(currentWalletData)
+    if (systemGameData) {
+      if (isCreatorModeEnabled) {
+        setCurrentWallet(creatorModeSelectedWallet)
+      } else if (selectedWallet) {
+        setCurrentWallet(selectedWallet)
+      }
     }
-  }, [selectedWallet, systemGameData])
+  }, [selectedWallet, systemGameData, isCreatorModeEnabled, creatorModeSelectedWallet?.currencyId])
 
   useEffect(() => {
     if (systemGameData) {
@@ -566,6 +617,14 @@ const useAtomicRouletteHooks = () => {
   //   handleClearBets()
   // }, [currentDefaultBet, currentDefaultBetAmount])
 
+  const handleSetCreatorModeWallet = (currencyId) => {
+    if (currencyId === '2') {
+      dispatch(setCreatorModeSelectedWallet(creatorModeState?.blueChipWallet))
+    } else if (currencyId === '1') {
+      dispatch(setCreatorModeSelectedWallet(creatorModeState?.liveCashWallet))
+    }
+  }
+
   return {
     user,
     betAmount,
@@ -609,7 +668,12 @@ const useAtomicRouletteHooks = () => {
     handleRecentRoundBets,
     loadPixiDivRef,
     showOlderWins,
-    currentWallet
+    currentWallet,
+    isCreatorModeEnabled,
+    handleSetCreatorModeWallet,
+    creatorModeSelectedWallet,
+    liveCashWallet,
+    blueChipWallet
   }
 }
 

@@ -23,7 +23,9 @@ const HostBet = ({
   setAutoBet,
   selectedChip,
   numberOfBets,
-  setNumberOfBets
+  setNumberOfBets,
+  isCreatorMode,
+  creatorModeSelectedCurrency
 }) => {
   const [betTabs, setBetTabs] = useState('manual')
 
@@ -47,7 +49,7 @@ const HostBet = ({
     }
   }, [numberOfBets])
 
-  const currentSelectedCurrency = Number(getCurrentSelectedCurrency())
+  const currentSelectedCurrency = isCreatorMode ? creatorModeSelectedCurrency : Number(getCurrentSelectedCurrency())
   const chipIcon = currentSelectedCurrency === 2
     ? '/assets/images/chips.svg'
     : '/assets/images/greenChips.svg'

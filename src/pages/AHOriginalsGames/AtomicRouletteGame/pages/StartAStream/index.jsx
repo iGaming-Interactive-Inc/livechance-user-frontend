@@ -19,6 +19,7 @@ import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../
 import PlayerGuide from '../../common-components/PlayerGuide'
 // import KycVerification from '../../../../KycVerification'
 // import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
+import StreamTypeSelectionCard from './StreamTypeSelectionCard'
 
 const StartAStream = () => {
   const {
@@ -76,13 +77,15 @@ const StartAStream = () => {
     setOpenRuleRegulationsPopUp,
     openRuleRegulationsPopUp,
     openPlayersGuide,
-    setOpenPlayersGuide
+    setOpenPlayersGuide,
     // openHostKycPopup,
     // handleKycPopupClose,
     // openPendingKycPopup,
     // openRejectedKycPopup,
     // openApprovedKycPopup,
     // handleCloseApprovedKYCPopup
+    handleSetCreatorMode,
+    isCreatorModeEnabled
   } = useStartAStreamController()
 
   return (
@@ -296,7 +299,26 @@ const StartAStream = () => {
               </div> */}
 
               <div>
-                <h3 className='mb-2 mt-4'>
+                <div className='d-flex flex-column gap-3'>
+                  <StreamTypeSelectionCard
+                    onSelectCard={() => {
+                      handleSetCreatorMode(true)
+                    }}
+                    title='Creator Mode'
+                    desc='Stream Live for fun without using your real coin balances.'
+                    isActive={isCreatorModeEnabled}
+                  />
+                  <StreamTypeSelectionCard
+                    onSelectCard={() => {
+                      handleSetCreatorMode(false)
+                    }}
+                    title='Play with Balance'
+                    desc='Stream Live using your real BlueChips and LiveCash balances'
+                    isActive={!isCreatorModeEnabled}
+                  />
+                </div>
+
+                <h3 className='mb-2 mt-1'>
                   Lobby Setup
                 </h3>
 

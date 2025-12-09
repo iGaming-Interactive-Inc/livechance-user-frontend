@@ -11,6 +11,7 @@ import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } f
 import { setDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../utils/sessionStorage'
 import { setApprovedKycPopup, setHostKycPopup, setPendingKycPopup, setRejectedKycPopup } from '../../../../../redux-store/redux-slices/sumsub.slice'
 import { KYC_STATUS, ROUTE_PATHS } from '../../../../../utils/constants'
+import { setCreatorMode } from '../../redux/slices/atomicRouletteGame.slice'
 
 const useStartAStreamController = () => {
   // const timer = new EasyTimer()
@@ -21,7 +22,7 @@ const useStartAStreamController = () => {
   const { openHostKycPopup, openPendingKycPopup, openRejectedKycPopup, openApprovedKycPopup } = useSelector((state) => state.sumsub)
 
   const { user } = useSelector((state) => state.user)
-  const { hostAllRoundDetails, defaultGameDetails: defaultBetDetailsOfStreamer } = useSelector((state) => state.atomicRouletteGame)
+  const { hostAllRoundDetails, defaultGameDetails: defaultBetDetailsOfStreamer, creatorModeState: { isCreatorModeEnabled } = {} } = useSelector((state) => state.atomicRouletteGame)
 
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
@@ -81,6 +82,10 @@ const useStartAStreamController = () => {
     facingMode: 'user'
   }
 
+  const handleSetCreatorMode = (isCreatorMode) => {
+    dispatch(setCreatorMode(isCreatorMode))
+  }
+
   const [openRuleRegulationsPopUp, setOpenRuleRegulationsPopUp] = useState(false)
 
   const tableData = hostAllRoundDetails?.data?.slice(0, 10)
@@ -100,7 +105,8 @@ const useStartAStreamController = () => {
     description: lobbyDescription,
     ...(lobbyPassword && { password: lobbyPassword }),
     ...(defaultEntryFees && { entryFees: defaultEntryFees?.value }),
-    ratingId: ratingTab
+    ratingId: ratingTab,
+    isCreatorMode: isCreatorModeEnabled
   }
 
   // This will validate the image file
@@ -277,7 +283,8 @@ const useStartAStreamController = () => {
           cameraDevicesVal: videoDeviceList[0]?.deviceName,
           version: version,
           cameraOn: cameraOn,
-          micOn: micOn
+          micOn: micOn,
+          isCreatorMode: isCreatorModeEnabled
         }
       }
 
@@ -420,7 +427,9 @@ const useStartAStreamController = () => {
     openPendingKycPopup,
     openRejectedKycPopup,
     openApprovedKycPopup,
-    handleCloseApprovedKYCPopup
+    handleCloseApprovedKYCPopup,
+    handleSetCreatorMode,
+    isCreatorModeEnabled
   }
 }
 
