@@ -12,7 +12,7 @@ import AllGamesCard from '../GamesCard'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import Loader from '../Loader'
-import { LOADER, ROUTE_PATHS } from '../../utils/constants'
+import { LOADER, ROUTE_PATHS, gameDefaultDetails } from '../../utils/constants'
 import { PopupFilter } from '../PopupFilter'
 import { getAllFavoriteGames, getRecentlyPlayedGames } from '../../redux-store/redux/thunk/game'
 
@@ -44,15 +44,29 @@ const SearchPopup = ({ providerId }) => {
   }
 
   useEffect(() => {
-    dispatch(
-      getAllCasinoPageGames({
-        limit,
-        offset: 0,
-        name: !isEmpty(gameName) ? gameName : null,
-        providerId
-      })
-    )
-  }, [gameName, providerId])
+    // For Blackjack/Roulette/Baccarat tabs, pass fixed name to API;
+    // For Slots/Game Shows, pass gameCategory as 'slots' / 'live_dealers'
+    const fixedCategoryName = ['blackjack', 'roulette', 'baccarat'].includes(selectFilter)
+      ? selectFilter
+      : null
+    const fixedGameCategory = selectFilter === 'slots'
+      ? 'slots'
+      : (selectFilter === 'gameShows' ? 'live_games' : null)
+
+    const params = {
+      limit,
+      offset: 0,
+      providerId
+    }
+
+    if (fixedGameCategory) {
+      params.gameCategory = fixedGameCategory
+    } else {
+      params.name = fixedCategoryName || (!isEmpty(gameName) ? gameName : null)
+    }
+
+    dispatch(getAllCasinoPageGames(params))
+  }, [gameName, providerId, selectFilter])
 
   // Fetch Favorites and Recents in parallel once when popup opens
   useEffect(() => {
@@ -61,14 +75,26 @@ const SearchPopup = ({ providerId }) => {
   }, [dispatch])
 
   const fetchMore = () => {
-    dispatch(
-      getAllCasinoPageGames({
-        limit,
-        offset: items?.rows?.length,
-        name: !isEmpty(gameName) ? gameName : null,
-        providerId
-      })
-    )
+    const fixedCategoryName = ['blackjack', 'roulette', 'baccarat'].includes(selectFilter)
+      ? selectFilter
+      : null
+    const fixedGameCategory = selectFilter === 'slots'
+      ? 'slots'
+      : (selectFilter === 'gameShows' ? 'live_dealers' : null)
+
+    const params = {
+      limit,
+      offset: items?.rows?.length,
+      providerId
+    }
+
+    if (fixedGameCategory) {
+      params.gameCategory = fixedGameCategory
+    } else {
+      params.name = fixedCategoryName || (!isEmpty(gameName) ? gameName : null)
+    }
+
+    dispatch(getAllCasinoPageGames(params))
   }
 
   const goToPlayGamePage = useCallback(
@@ -115,6 +141,21 @@ const SearchPopup = ({ providerId }) => {
     const casino = favoriteGames?.casinoGames?.rows || []
     return [...custom, ...casino]
   }, [favoriteGames])
+
+  // For Blackjack/Roulette tabs, append the originals custom game at the first position
+  const itemsToRender = useMemo(() => {
+    if (!items) return items
+    if (selectFilter === 'blackjack' || selectFilter === 'roulette') {
+      const isBlackjack = selectFilter === 'blackjack'
+      const details = isBlackjack ? gameDefaultDetails[2] : gameDefaultDetails[3]
+      const meta = customGamesPage[selectFilter]
+      const customItem = (details && meta)
+        ? { id: `custom-${selectFilter}`, image: details?.nameUrl, path: meta.path, hasDemo: true }
+        : null
+      return customItem ? { ...items, rows: [customItem, ...(items?.rows || [])] } : items
+    }
+    return items
+  }, [items, selectFilter, customGamesPage])
 
   const recentGamesToShow = useMemo(() => {
     if (!recentlyPlayedGames?.rows?.length) return []
@@ -173,19 +214,24 @@ const SearchPopup = ({ providerId }) => {
                 <section className='global-casino-section pb-0'>
                   {(selectFilter !== 'favorites' && selectFilter !== 'recents') && (
                     <>
-                      {items?.rows?.length === 0
+                      {itemsToRender?.rows?.length === 0
                         ? (
                           <ContentNotFound message='No Result Found!!!' />
                           )
                         : (
                           <div className='card-group'>
-                            {items?.rows?.map((game) => {
+                            {itemsToRender?.rows?.map((row) => {
+                              const isCustom = !!row?.path
+                              const key = row?.id
+                              const onRedirect = isCustom
+                                ? (it) => { if (it?.path) { modalCloseHandler(); history.push(it.path) } }
+                                : goToPlayGamePage
                               return (
                                 <AllGamesCard
-                                  key={game?.id}
-                                  game={game}
-                                  item={game}
-                                  onGamePlayRedirect={goToPlayGamePage}
+                                  key={key}
+                                  game={isCustom ? undefined : row}
+                                  item={row}
+                                  onGamePlayRedirect={onRedirect}
                                   cardClasses='casino-card'
                                   isLoggedIn={isLoggedIn}
                                 />
