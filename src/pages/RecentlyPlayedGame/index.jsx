@@ -4,10 +4,9 @@ import { useHistory } from 'react-router-dom'
 // import { capitalize } from 'lodash'
 import { getRecentlyPlayedGames } from '../../redux-store/redux/thunk/game'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { ROUTE_PATHS } from '../../utils/constants'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
-import { capitalize } from 'lodash'
+import AllGamesCard from '../../components/GamesCard'
 
 const limit = 20
 const customGamesPage = {
@@ -86,54 +85,28 @@ const RecentlyPlayedGamesSection = () => {
             {recentlyPlayedGames?.count
               ? recentGames?.map(game => {
                   if (game?.type === GAME_TYPES.CUSTOM) {
+                    const key = `${GAME_TYPES.CUSTOM}${game?.gameId}`
+                    const img = customGamesPage[game?.gameName]?.imgUrl
+                    const path = customGamesPage[game?.gameName]?.path
+                    const item = { id: key, image: img, path, hasDemo: true }
                     return (
-                      <div
-                        className='casino-game'
-                        type='button'
-                        key={`${GAME_TYPES.CUSTOM}${game?.gameId}`}
-                        onClick={() => onCustomGameClick(game)}
-                      >
-                        <div className='theme-card-wrap'>
-                          <div className='theme-card'>
-                            <div className='casino-img-wrap'>
-                              <div className='position-relative overflow-hidden'>
-                                <ImageLazyLoad
-                                  src={customGamesPage[game?.gameName]?.imgUrl}
-                                  placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                                  className='px-1'
-                                />
-                                <div className='card-overlay'>
-                                  <h4>{capitalize('play now')}</h4>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        {/* <div className='live-player'>
-                          <div className='text-white'>
-                            {capitalize(game?.gameName)} Game
-                          </div>
-                        </div> */}
-                      </div>
+                      <AllGamesCard
+                        key={key}
+                        item={item}
+                        onGamePlayRedirect={(it) => { if (it?.path) onCustomGameClick(game) }}
+                        cardClasses='casino-card'
+                        isLoggedIn={isLoggedIn}
+                      />
                     )
                   }
                   return (
-                    <div
-                      className='casino-game'
-                      type='button'
+                    <AllGamesCard
                       key={`${GAME_TYPES.CASINO}${game?.gameId}`}
-                      onClick={() => goToPlayGamePage(game)}
-                    >
-                      <ImageLazyLoad
-                        src={game?.image}
-                        placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
-                      />
-                      {/* <div className='live-player'>
-                        <div className='text-white'>
-                          {game?.gameName}
-                        </div>
-                      </div> */}
-                    </div>
+                      item={game}
+                      onGamePlayRedirect={goToPlayGamePage}
+                      cardClasses='casino-card'
+                      isLoggedIn={isLoggedIn}
+                    />
                   )
                 })
               : null}

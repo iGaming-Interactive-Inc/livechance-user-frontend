@@ -62,7 +62,7 @@ const CasinoGamesCategoryWise = () => {
                     <ContentNotFound message='No Result Found!!!' />
                     )
                   : (
-                    <div className='card-group d-grid'>
+                    <div className='card-group'>
                       {filteredGames?.map((game) => {
                         return (
                           <AllGamesCard

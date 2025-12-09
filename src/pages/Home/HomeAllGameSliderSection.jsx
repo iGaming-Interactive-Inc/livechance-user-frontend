@@ -1,14 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useHistory } from 'react-router-dom'
 import Slider from 'react-slick'
-import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casinoGame'
-
-import { capitalize } from 'lodash'
 import { LeftIcon, RightIcon, SlotIcon, SlotsIcon } from '../../icons'
 import { giveNamesInProperFormat } from '../../utils/common-functions'
 import { GAME_SLIDER_RESPONSIVE_BREAKPOINTS } from '../../utils/constants'
+import AllGamesCard from '../../components/GamesCard'
+import { getAuthToken } from '../../utils/common-services/cookie.services'
 
 export const gameSlider = {
   dots: false,
@@ -23,8 +22,15 @@ export const gameSlider = {
 
 const HomeAllGameSliderSection = ({ pathname }) => {
   const dispatch = useDispatch()
+  const history = useHistory()
+  const isLoggedIn = getAuthToken()
   const [games, setGames] = useState([])
   const { casinoPageGamesList, casinoCategories } = useSelector(state => state.casinoGame)
+  const goToPlayGamePage = useCallback((game) => {
+    const { id, gameCode } = game || {}
+    if (!id || !gameCode) return
+    history.push(`/casino/play-game/${id}/${gameCode}`)
+  }, [history])
   useEffect(() => {
     dispatch(getAllCasinoPageGames({ offset: 0 }))
   }, [])
@@ -63,27 +69,13 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                 </div>
                 <div className='casino-container'>
                   {filteredGames?.map(game => (
-                    <div key={game?.id} className='theme-card-wrap'>
-                      <div className='theme-card'>
-                        <div className='casino-img-wrap'>
-                          <NavLink
-                            key={game?.id}
-                            to={`/casino/play-game/${game?.id}/${game?.gameCode}`}
-                            className='img-box'
-                          >
-                            <ImageLazyLoad
-                              src={game?.image}
-                              placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                              className='img-fluid'
-                              alt='Img'
-                            />
-                            <div className='card-overlay'>
-                              <h4>{capitalize('play now')}</h4>
-                            </div>
-                          </NavLink>
-                        </div>
-                      </div>
-                    </div>
+                    <AllGamesCard
+                      key={game?.id}
+                      item={game}
+                      onGamePlayRedirect={goToPlayGamePage}
+                      cardClasses='casino-card'
+                      isLoggedIn={isLoggedIn}
+                    />
                   ))}
                 </div>
               </div>
@@ -117,33 +109,15 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                       <Slider {...gameSlider}>
                         {filteredGames?.length > 0
                           ? (
-                              filteredGames.map((gameDetail) => {
-                                const { image, id, gameCode } = gameDetail || {}
-
-                                return (
-                                  <div key={id} className='theme-card-wrap'>
-                                    <div className='theme-card'>
-                                      <div className='casino-img-wrap'>
-                                        <NavLink
-                                          key={id}
-                                          to={`/casino/play-game/${id}/${gameCode}`}
-                                          className='img-box'
-                                        >
-                                          <ImageLazyLoad
-                                            src={image}
-                                            placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                                            className='img-fluid'
-                                            alt='Img'
-                                          />
-                                          <div className='card-overlay'>
-                                            <h4>{capitalize('play now')}</h4>
-                                          </div>
-                                        </NavLink>
-                                      </div>
-                                    </div>
-                                  </div>
-                                )
-                              })
+                              filteredGames.map((gameDetail) => (
+                                <AllGamesCard
+                                  key={gameDetail?.id}
+                                  item={gameDetail}
+                                  onGamePlayRedirect={goToPlayGamePage}
+                                  cardClasses='casino-card'
+                                  isLoggedIn={isLoggedIn}
+                                />
+                              ))
                             )
                           : (
                             <p>No games available for this category</p>
@@ -152,36 +126,15 @@ const HomeAllGameSliderSection = ({ pathname }) => {
                       </Slider>)
                     : (
                       <div className='casino-container'>
-                        {filteredGames?.map(game => {
-                          return (
-                            <div className='casino-game' type='button' key={game.id}>
-                              <div key={game.id} className='theme-card-wrap'>
-                                <div className='theme-card'>
-                                  <div className='casino-img-wrap'>
-                                    <NavLink
-                                      key={game.id}
-                                      to={`/casino/play-game/${game.id}/${game.gameCode}`}
-                                      className='img-box'
-                                    >
-                                      <ImageLazyLoad
-                                        src={game?.image}
-                                        placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                                      />
-                                      <div className='card-overlay'>
-                                        <h4>{capitalize('play now')}</h4>
-                                      </div>
-                                    </NavLink>
-                                  </div>
-                                </div>
-                              </div>
-                              <div className='live-player'>
-                                {/* <span /> */}
-                                {/* <div className='mx-1 text-white fw-bold'> 10 </div> */}
-                                {/* <div className='text-white'>{game.gameName}</div> */}
-                              </div>
-                            </div>
-                          )
-                        })}
+                        {filteredGames?.map(game => (
+                          <AllGamesCard
+                            key={game?.id}
+                            item={game}
+                            onGamePlayRedirect={goToPlayGamePage}
+                            cardClasses='casino-card'
+                            isLoggedIn={isLoggedIn}
+                          />
+                        ))}
                       </div>)
                 }
               </div>

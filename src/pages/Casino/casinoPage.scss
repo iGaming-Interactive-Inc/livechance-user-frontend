@@ -33,38 +33,30 @@
   padding-bottom: 1.5rem;
 
   .card-group {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 12px;
-    // column-gap: 12px;
-    overflow: auto;
-    // min-height: 1000px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+
+    .casino-card {
+      img {
+        height: 160px;
+        object-fit: contain;
+        width: auto;
+        aspect-ratio: 3/4;
+        padding: 0 5px;
+      }
+    }
 
     &::-webkit-scrollbar-thumb {
       background: var(--secondaryButtonColor);
     }
-
-    @media screen and (max-width: 1536px) {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    @media screen and (max-width: 1024px) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    @media screen and (max-width: 767px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    // @media screen and (max-width: 575px) {
-    //   grid-template-columns: repeat(2, minmax(0, 1fr));
-    // }
   }
 
   .theme-card-wrap {
     .theme-card {
       padding: 0;
-      background: var(--gray-90);
       transition: transform 0.15s ease-out 0s;
+      height: fit-content;
 
       .casino-img-wrap {
         width: 100%;
@@ -73,12 +65,15 @@
         border-radius: 0.5rem;
         cursor: pointer;
         overflow: hidden;
+        height: fit-content;
 
-        img {
-          width: 100%;
-          height: 100%;
-          cursor: pointer;
-        }
+        //img {
+        //  height: 160px;
+        //  object-fit: cover;
+        //  width: auto;
+        //  aspect-ratio: 3/4;
+        //  cursor: pointer;
+        //}
 
         .card-overlay {
           position: absolute;
@@ -121,7 +116,7 @@
       }
 
       &:hover {
-        transform: translateY(-8px);
+        //transform: translateY(-8px);
 
         & .card-overlay {
           display: flex;

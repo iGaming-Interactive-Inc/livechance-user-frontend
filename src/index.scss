@@ -776,11 +776,38 @@ body.home-wrap-styles {
 
             .global-casino-section {
               .card-group {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
                 gap: 12px;
-              }
+                overflow: auto;
 
-              .theme-card-wrap {
-                height: 100%;
+                @media screen and (max-width: 639.80px) {
+                  grid-template-columns: repeat(4, minmax(0, 1fr));
+                }
+
+                @media screen and (max-width: 499.80px) {
+                  grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+
+                @media screen and (max-width: 379.80px) {
+                  grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .theme-card-wrap {
+                  height: 100%;
+                  margin: 0;
+
+                  .theme-card {
+                    .casino-img-wrap {
+                      img {
+                        aspect-ratio: 3 / 4;
+                        height: auto;
+                        width: 100%;
+                        padding: 0;
+                      }
+                    }
+                  }
+                }
               }
             }
 

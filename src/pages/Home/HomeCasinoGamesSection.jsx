@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import ImageLazyLoad from '../../components/ImageLazyLoad'
+import AllGamesCard from '../../components/GamesCard'
 import { useHistory } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
@@ -33,17 +33,13 @@ const HomeCasinoGamesSection = ({ casinoGameList, selectedFilter, casinoListLoad
       <div className='container'>
         <div className='casino-container'>
           {casinoGameList?.rows?.map(game => (
-            <div className='casino-game' type='button' key={game.id} onClick={() => goToPlayGamePage(game)} data-bs-toggle={isLoggedIn || (!isLoggedIn && game?.hasDemo) ? '' : 'modal'} data-bs-target={isLoggedIn || (!isLoggedIn && game?.hasDemo) ? '' : '#loginModal'}>
-              <ImageLazyLoad
-                src={game?.image}
-                placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-              />
-              <div className='live-player'>
-                {/* <span /> */}
-                {/* <div className='mx-1 text-white fw-bold'> 10 </div> */}
-                {/* <div className='text-white'>{game.gameName}</div> */}
-              </div>
-            </div>
+            <AllGamesCard
+              key={game.id}
+              item={game}
+              onGamePlayRedirect={goToPlayGamePage}
+              cardClasses='casino-card'
+              isLoggedIn={isLoggedIn}
+            />
           ))}
         </div>
         <button

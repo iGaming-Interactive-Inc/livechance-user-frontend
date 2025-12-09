@@ -1,13 +1,12 @@
 import React, { useCallback, useEffect } from 'react'
-import { NavLink, useHistory } from 'react-router-dom'
+import { useHistory } from 'react-router-dom'
 import '../../roulette.scss'
 import { useDispatch, useSelector } from 'react-redux'
-import ImageLazyLoad from '../../../../../../components/ImageLazyLoad'
 import { gameDefaultDetails, ROUTE_PATHS } from '../../../../../../utils/constants'
 import { setSelectedCasinoGame } from '../../../../../../redux-store/redux-slices/Games/casinoGame'
 import { getAllCasinoGameFromProvider } from '../../../../../../redux-store/redux/thunk/Games/casinoGame'
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
-import { capitalize } from 'lodash'
+import AllGamesCard from '../../../../../../components/GamesCard'
 
 const RouletteGameCategory = () => {
   const dispatch = useDispatch()
@@ -33,44 +32,21 @@ const RouletteGameCategory = () => {
         <div className='container'>
           <h3 style={{ color: '#ffffff' }}>Roulette</h3>
           <div className='casino-container'>
-            <div className='theme-card-wrap'>
-              <div className='theme-card'>
-                <div className='casino-img-wrap'>
-                  <NavLink to={ROUTE_PATHS.ROULETTE} className='img-box'>
-                    <ImageLazyLoad
-                      src={gameDefaultDetails[3]?.nameUrl}
-                      placeholderImg='/assets/images/banner/RouletteGame.png'
-                      className='img-fluid'
-                      alt='Img'
-                    />
-                    <div className='card-overlay'>
-                      <h4>{capitalize('play now')}</h4>
-                    </div>
-                  </NavLink>
-                </div>
-              </div>
-            </div>
-            {casinoGameList?.['Live Roulette']?.rows?.map((game, i) => {
-              return (
-                <div key={game.id} className='theme-card-wrap'>
-                  <div className='theme-card'>
-                    <div className='casino-img-wrap'>
-                      <div type='button' onClick={() => goToPlayGamePage(game)} data-bs-toggle={isLoggedIn || (!isLoggedIn && game?.hasDemo) ? '' : 'modal'} data-bs-target={isLoggedIn || (!isLoggedIn && game?.hasDemo) ? '' : '#loginModal'} className='img-box'>
-                        <ImageLazyLoad
-                          src={game?.image}
-                          placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                          className='img-fluid'
-                          alt='Img'
-                        />
-                        <div className='card-overlay'>
-                          <h4>{capitalize('play now')}</h4>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
+            <AllGamesCard
+              item={{ id: 'custom-roulette', image: gameDefaultDetails[3]?.nameUrl, path: ROUTE_PATHS.ROULETTE, hasDemo: true }}
+              onGamePlayRedirect={(it) => { if (it?.path) history.push(it.path) }}
+              cardClasses='casino-card'
+              isLoggedIn={isLoggedIn}
+            />
+            {casinoGameList?.['Live Roulette']?.rows?.map((game) => (
+              <AllGamesCard
+                key={game.id}
+                item={game}
+                onGamePlayRedirect={goToPlayGamePage}
+                cardClasses='casino-card'
+                isLoggedIn={isLoggedIn}
+              />
+            ))}
           </div>
         </div>
       </section>

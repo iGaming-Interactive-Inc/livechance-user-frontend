@@ -4,10 +4,10 @@ import { useHistory } from 'react-router-dom'
 // import { capitalize } from 'lodash'
 import { getAllFavoriteGames } from '../../redux-store/redux/thunk/game'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import ImageLazyLoad from '../../components/ImageLazyLoad'
 import Loader from '../../components/Loader'
 import { LOADER, ROUTE_PATHS } from '../../utils/constants'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
+import AllGamesCard from '../../components/GamesCard'
 
 const limit = 20
 const customGamesPage = {
@@ -85,36 +85,29 @@ const favoritesGamesSection = () => {
             {favGamesToShow?.length
               ? favGamesToShow?.map(game => {
                   if (game?.Game) {
+                    const norm = normalizeGameName(game?.Game?.name)
+                    const img = customGamesPage[norm]?.bgImg || customGamesPage[norm]?.imgUrl
+                    const path = customGamesPage[norm]?.path
+                    const item = { id: `fav-custom-${norm}`, image: img, path, hasDemo: true }
                     return (
-                      <div className='casino-game' type='button' key={game?.Game.id} onClick={() => onCustomGameClick(game?.Game)} data-bs-toggle={isLoggedIn ? '' : 'modal'} data-bs-target={isLoggedIn ? '' : '#loginModal'}>
-                        <div className='position-relative'>
-                          {/* <ImageLazyLoad
-                            style={{ objectFit: 'contain' }}
-                             src={customGamesPage[normalizeGameName(game?.Game?.name)]?.imgUrl}
-                            placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
-                            className='position-absolute bottom-0 mb-2 px-1'
-                          /> */}
-                          <ImageLazyLoad
-                            src={customGamesPage[normalizeGameName(game?.Game?.name)]?.bgImg}
-                            placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
-                          />
-                        </div>
-                        {/* <div className='live-player'>
-                          <div className='text-white'>{capitalize(game?.Game.name)} Game</div>
-                        </div> */}
-                      </div>
+                      <AllGamesCard
+                        key={item.id}
+                        item={item}
+                        onGamePlayRedirect={(it) => { if (it?.path) onCustomGameClick({ name: game?.Game?.name }) }}
+                        cardClasses='casino-card'
+                        isLoggedIn={isLoggedIn}
+                      />
                     )
                   }
+                  const casinoGame = game?.CasinoGame
                   return (
-                    <div className='casino-game' type='button' key={game?.CasinoGame?.id} onClick={() => goToPlayGamePage(game?.CasinoGame)} data-bs-toggle={isLoggedIn ? '' : 'modal'} data-bs-target={isLoggedIn ? '' : '#loginModal'}>
-                      <ImageLazyLoad
-                        src={game?.CasinoGame?.image}
-                        placeholderImg='/assets/images/casino/AH_CASINO_FALLBACK.jpeg'
-                      />
-                      {/* <div className='live-player'>
-                        <div className='text-white'>{game?.CasinoGame?.gameName}</div>
-                      </div> */}
-                    </div>
+                    <AllGamesCard
+                      key={casinoGame?.id}
+                      item={casinoGame}
+                      onGamePlayRedirect={goToPlayGamePage}
+                      cardClasses='casino-card'
+                      isLoggedIn={isLoggedIn}
+                    />
                   )
                 })
               : null}
