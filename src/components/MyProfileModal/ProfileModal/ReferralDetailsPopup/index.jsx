@@ -81,7 +81,7 @@ const ReferralDetailsPopup = ({ show, onClose, referrals = [], totals = {} }) =>
       <h3 className='referral-details-popup__title'>Referral details</h3>
       <div className='referral-details-popup__totals'>
         <div className='referral-details-popup__total'>
-          <span className='referral-details-popup__total-label'>Total returned:</span>
+          <span className='referral-details-popup__total-label'>Total referred:</span>
           <span className='referral-details-popup__total-value'>{computedTotals.totalReturned}</span>
         </div>
         <div className='referral-details-popup__total'>
