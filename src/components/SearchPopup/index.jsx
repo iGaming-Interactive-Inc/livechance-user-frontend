@@ -51,7 +51,7 @@ const SearchPopup = ({ providerId }) => {
       : null
     const fixedGameCategory = selectFilter === 'slots'
       ? 'slots'
-      : (selectFilter === 'gameShows' ? 'live_games' : null)
+      : (selectFilter === 'gameShows' ? 'live_dealers' : null)
 
     const params = {
       limit,
@@ -214,31 +214,39 @@ const SearchPopup = ({ providerId }) => {
                 <section className='global-casino-section pb-0'>
                   {(selectFilter !== 'favorites' && selectFilter !== 'recents') && (
                     <>
-                      {itemsToRender?.rows?.length === 0
+                      {casinoGamePageLoading
                         ? (
-                          <ContentNotFound message='No Result Found!!!' />
-                          )
-                        : (
-                          <div className='card-group'>
-                            {itemsToRender?.rows?.map((row) => {
-                              const isCustom = !!row?.path
-                              const key = row?.id
-                              const onRedirect = isCustom
-                                ? (it) => { if (it?.path) { modalCloseHandler(); history.push(it.path) } }
-                                : goToPlayGamePage
-                              return (
-                                <AllGamesCard
-                                  key={key}
-                                  game={isCustom ? undefined : row}
-                                  item={row}
-                                  onGamePlayRedirect={onRedirect}
-                                  cardClasses='casino-card'
-                                  isLoggedIn={isLoggedIn}
-                                />
-                              )
-                            })}
+                          <div className='d-flex justify-content-center align-items-center'>
+                            <div className='spinner-border text-light' role='status'>
+                              <span className='sr-only'>Loading...</span>
+                            </div>
                           </div>
-                          )}
+                          )
+                        : itemsToRender?.rows?.length === 0
+                          ? (
+                            <ContentNotFound message='No Result Found!!!' />
+                            )
+                          : (
+                            <div className='card-group'>
+                              {itemsToRender?.rows?.map((row) => {
+                                const isCustom = !!row?.path
+                                const key = row?.id
+                                const onRedirect = isCustom
+                                  ? (it) => { if (it?.path) { modalCloseHandler(); history.push(it.path) } }
+                                  : goToPlayGamePage
+                                return (
+                                  <AllGamesCard
+                                    key={key}
+                                    game={isCustom ? undefined : row}
+                                    item={row}
+                                    onGamePlayRedirect={onRedirect}
+                                    cardClasses='casino-card'
+                                    isLoggedIn={isLoggedIn}
+                                  />
+                                )
+                              })}
+                            </div>
+                            )}
                       {casinoPageGamesList?.count !== 0 && (
                         <button
                           className='btn secondary-btn-color load-more-btn d-flex mx-auto mt-3 '
