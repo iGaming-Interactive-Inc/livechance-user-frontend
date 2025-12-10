@@ -39,7 +39,7 @@ const {
         casinoListLoading: true
       }))
       .addCase(getAllCasinoGameFromProvider.fulfilled, (state, { payload }) => {
-        const { data: params, res } = payload || {}
+        const { params, res } = payload || {}
 
         // Safety check: ensure params and res exist
         if (!params || !res) {

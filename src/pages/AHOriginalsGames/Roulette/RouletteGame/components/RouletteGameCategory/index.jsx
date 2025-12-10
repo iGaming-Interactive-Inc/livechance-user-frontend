@@ -15,7 +15,7 @@ const RouletteGameCategory = () => {
   const { casinoGameList } = useSelector(state => state.casinoGame)
 
   useEffect(() => {
-    dispatch(getAllCasinoGameFromProvider({ gameCategory: 'roulette', offset: 0, limit: 20 }))
+    dispatch(getAllCasinoGameFromProvider({ name: 'roulette', offset: 0 }))
   }, [])
 
   const goToPlayGamePage = useCallback(async (gameData) => {
@@ -38,7 +38,7 @@ const RouletteGameCategory = () => {
               cardClasses='casino-card'
               isLoggedIn={isLoggedIn}
             />
-            {casinoGameList?.['Live Roulette']?.rows?.map((game) => (
+            {casinoGameList?.rows?.map((game) => (
               <AllGamesCard
                 key={game.id}
                 item={game}

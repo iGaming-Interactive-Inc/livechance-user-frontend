@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useHistory, useLocation } from 'react-router-dom'
+import { useHistory, useParams } from 'react-router-dom'
 import ContentNotFound from '../../../components/ContentNotFound'
 import AllGamesCard from '../../../components/GamesCard'
 import { setSelectedCasinoGame } from '../../../redux-store/redux-slices/Games/casinoGame'
@@ -10,18 +10,13 @@ import { giveNamesInProperFormat } from '../../../utils/common-functions'
 
 const CasinoGamesCategoryWise = () => {
   const dispatch = useDispatch()
-  const location = useLocation()
   const history = useHistory()
   const isLoggedIn = getAuthToken()
-
-  const parts = location.pathname.split('/').filter(Boolean)
-  const lastPart = parts[parts.length - 1]
+  const params = useParams()
 
   const [games, setGames] = useState([])
 
   const { casinoPageGamesList } = useSelector(state => state.casinoGame)
-
-  const filteredGames = games?.filter((game) => game.gameCategory.gameCategory === lastPart)
 
   const goToPlayGamePage = useCallback(
     async (gameData) => {
@@ -36,17 +31,31 @@ const CasinoGamesCategoryWise = () => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [lastPart])
+  }, [params.gameCategory])
 
   useEffect(() => {
-    dispatch(getAllCasinoPageGames({ offset: 0 }))
-  }, [])
-
-  useEffect(() => {
-    if (games?.length === 0) {
-      // const enabledGame = [...casinoPageGamesList]?.sort((a, b) => +b.id - +a.id)
-      setGames(casinoPageGamesList?.rows)
+    const payload = {
+      offset: 0
     }
+    const gameCategory = params.gameCategory
+
+    if (gameCategory === 'slots') {
+      payload.gameCategory = gameCategory
+    } else if (gameCategory === 'game-show') {
+      payload.gameCategory = 'live_games'
+    } else if (gameCategory === 'baccarat') {
+      payload.name = 'baccarat'
+    } else if (gameCategory === 'blackjack-category') {
+      payload.name = 'blackjack'
+    } else if (gameCategory === 'roulette') {
+      payload.name = 'roulette'
+    }
+
+    dispatch(getAllCasinoPageGames(payload))
+  }, [params.gameCategory])
+
+  useEffect(() => {
+    setGames(casinoPageGamesList?.rows)
   }, [casinoPageGamesList])
 
   return (
@@ -54,16 +63,16 @@ const CasinoGamesCategoryWise = () => {
       <section className='main-section'>
         <section className='home-filter-section'>
           <div className='container'>
-            <h2 className='text-white mb-4'>{giveNamesInProperFormat(lastPart)}</h2>
-            {filteredGames?.length &&
+            <h2 className='text-white mb-4'>{giveNamesInProperFormat(params?.gameCategory)}</h2>
+            {games?.length &&
               <section className='global-casino-section mb-2 pb-2'>
-                {filteredGames?.length === 0
+                {games?.length === 0
                   ? (
                     <ContentNotFound message='No Result Found!!!' />
                     )
                   : (
                     <div className='card-group'>
-                      {filteredGames?.map((game) => {
+                      {games?.map((game) => {
                         return (
                           <AllGamesCard
                             key={game?.id}

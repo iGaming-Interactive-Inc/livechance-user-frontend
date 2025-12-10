@@ -42,6 +42,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
     }
   }, [casinoPageGamesList])
 
+  console.log('pathname --- ', pathname)
   return (
     <section className='game-slider-section all-game-slider-section'>
       <div className=''>
