@@ -733,6 +733,7 @@ const useCrashGameHooks = () => {
     t,
     enableTheatreMode,
     disableInput,
+    betMode,
     setBetMode,
     betAmount,
     handleBetAmountChange,

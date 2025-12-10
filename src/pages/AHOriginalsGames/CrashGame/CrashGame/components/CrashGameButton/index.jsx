@@ -6,7 +6,6 @@ import { useDispatch } from 'react-redux'
 import { setShowLoginPopup } from '../../../../../../redux-store/redux-slices/gameSetting'
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 import { MIN_PAYOUT } from '../../../../../../utils/constants'
-import LobbyWin from '../../../../../../components/LobbyWins/LobbyWin'
 
 const CrashGameButton = props => {
   const {
@@ -289,8 +288,6 @@ const CrashGameButton = props => {
               </button>
             </>
             ))}
-
-      {!isVisibleAutoBet && <LobbyWin gameId={1} />}
     </div>
   )
 }

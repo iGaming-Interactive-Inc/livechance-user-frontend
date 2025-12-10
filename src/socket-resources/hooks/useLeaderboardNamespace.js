@@ -16,7 +16,7 @@ const useLeaderboardSocketNameSpace = ({ gameId }) => {
     }).socket(`${SYSTEM}`)
 
     return () => {
-      leaderboardSocketInstance.disconnect()
+      leaderboardSocketInstance?.disconnect()
       leaderboardSocketInstance = null
     }
   }, [])
