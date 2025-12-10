@@ -23,6 +23,7 @@ const RedeemModal = ({ show, onClose, redeemAmount, currencyCode = 'USD', title 
 
   return (
     <CommonPopup
+      closeOnOutsideClick
       modalCloseHandler={onClose}
       id='breeze_cash_popup'
       modalContentClass='purchase-modal-body'

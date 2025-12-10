@@ -2,6 +2,21 @@ import Tooltip from 'rc-tooltip'
 import React, { useEffect } from 'react'
 import { CloseIcon } from '../../icons'
 
+/**
+ * Common popup component for modal dialogs
+ * @param {Object} props - Component props
+ * @param {React.ReactNode} props.children - Child components to render in modal body
+ * @param {Function} props.modalCloseHandler - Function to handle modal close
+ * @param {string} [props.classes] - Additional CSS classes for modal
+ * @param {string} [props.id] - ID attribute for modal
+ * @param {string} [props.modalBodyClasses] - Additional CSS classes for modal body
+ * @param {string} [props.modalDialogClass] - Additional CSS classes for modal dialog
+ * @param {string} [props.modalContentClass] - Additional CSS classes for modal content
+ * @param {boolean} [props.hideCloseButton=false] - Whether to hide the close button
+ * @param {boolean} [props.closeOnOutsideClick=false] - Whether clicking outside closes modal
+ * @param {string} [props.headerImage=false] - URL of header image to display
+ * @returns {JSX.Element} Modal component
+ */
 const CommonPopup = (props) => {
   const {
     children,
@@ -13,7 +28,7 @@ const CommonPopup = (props) => {
     modalContentClass,
     hideCloseButton,
     closeOnOutsideClick = false,
-    headerImage = false,
+    headerImage = false
   } = props
   useEffect(() => {
     const body = document.body
@@ -37,11 +52,11 @@ const CommonPopup = (props) => {
         >
           {
             headerImage && (
-              <div className="modal-header custom-modal-header">
+              <div className='modal-header custom-modal-header'>
                 <img
                   src={headerImage}
-                  alt="modal-header-image"
-                  className="modal-header-image"
+                  alt='modal-header-image'
+                  className='modal-header-image'
                 />
               </div>
             )
