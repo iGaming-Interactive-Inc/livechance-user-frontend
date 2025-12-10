@@ -331,6 +331,10 @@ export const DEFAULT_LANGUAGE_OPTIONS = [
   { id: uuidv4(), value: 'pt', label: 'Portuguese' }
 ]
 
+// Feature flags
+// Toggle notifications visibility in the sidebar without removing existing code
+export const SHOW_NOTIFICATIONS = false
+
 export const CURRENCY_CODE = Object.freeze({
   USD: 'USD',
   SC: 'SC',
