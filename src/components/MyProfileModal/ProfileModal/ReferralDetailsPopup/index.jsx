@@ -97,9 +97,9 @@ const ReferralDetailsPopup = ({ show, onClose, referrals = [], totals = {} }) =>
               <div className='referral-details-popup__name'>{item.name}</div>
               <div className='referral-details-popup__return'>
                 <span className='referral-details-popup__return-text'>
-                  {Number(item.totalPurchase ?? 0) / 100}/{Number(item.target ?? 1000)}
+                  {Number(item.totalPurchase ?? 0)}/{Number(item.target ?? 1000)}
                 </span>
-                <ProgressBar value={Number(item.totalPurchase ?? 0) / 100} max={Number(item.target ?? 1000)} />
+                <ProgressBar value={Number(item.totalPurchase ?? 0)} max={Number(item.target ?? 1000)} />
               </div>
               <div className='referral-details-popup__metrics'>
                 <div className='referral-details-popup__metric'>

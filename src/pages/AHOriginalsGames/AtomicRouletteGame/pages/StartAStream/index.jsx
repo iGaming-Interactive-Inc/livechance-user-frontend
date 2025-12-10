@@ -564,8 +564,7 @@ const StartAStream = () => {
             }}
             hostView
           />
-        </CommonPopup>
-      }
+        </CommonPopup>}
 
       {/* {
           openHostKycPopup &&
@@ -593,7 +592,7 @@ const StartAStream = () => {
               <p style={{ fontSize: '0.9rem' }}>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.title}</p>
               <h2 className='fw-bolder'>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.subTitle}</h2>
               <p className='text-light mt-1'>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.message}</p>
-              <button 
+              <button
                 className='btn btn-primary w-100'
                 onClick={() => handleKycPopupClose(KYC_STATUS.PENDING)}
               >
@@ -616,7 +615,7 @@ const StartAStream = () => {
               <p style={{ fontSize: '0.9rem' }}>{KYC_STATUS_MESSAGES.REJECTED.title}</p>
               <h2 className='fw-bolder'>{KYC_STATUS_MESSAGES.REJECTED.subTitle}</h2>
               <p className='text-light mt-1'>{KYC_STATUS_MESSAGES.REJECTED.message}</p>
-              <button 
+              <button
                 className='btn btn-primary w-100'
                 onClick={() => handleKycPopupClose(KYC_STATUS.REJECTED)}
               >
