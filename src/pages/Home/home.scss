@@ -18,6 +18,30 @@
         cursor: pointer;
         aspect-ratio: 3/4;
         object-fit: cover;
+
+        @media screen and (max-width: 430px) {
+          height: 170px;
+        }
+
+        @media screen and (max-width: 410px) {
+          height: 165px;
+        }
+
+        @media screen and (max-width: 395px) {
+          height: 155px;
+        }
+
+        @media screen and (max-width: 375px) {
+          height: 145px;
+        }
+
+        @media screen and (max-width: 360px) {
+          height: 135px;
+        }
+
+        @media screen and (max-width: 330px) {
+          height: 125px;
+        }
       }
 
       .card-overlay {
