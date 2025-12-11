@@ -117,6 +117,7 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
 
   return (
     <CommonPopup
+      closeOnOutsideClick
       modalCloseHandler={onClose}
       id='my-profile-modal'
       modalBodyClasses='my-profile-body'
