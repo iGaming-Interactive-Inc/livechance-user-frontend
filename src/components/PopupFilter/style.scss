@@ -19,7 +19,6 @@
 
         @media screen and (max-width:767px) {
             padding: 0 rem;
-            flex-wrap: nowrap;
             overflow-x: auto;
             scrollbar-width: none;
             justify-content: flex-start;
@@ -71,6 +70,10 @@
                     }
                 }
             }
+
+          @media screen and (max-width: 449.80px) {
+            flex-basis: 48%;
+          }
         }
     }
 }

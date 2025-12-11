@@ -18,30 +18,6 @@
         cursor: pointer;
         aspect-ratio: 3/4;
         object-fit: cover;
-
-        @media screen and (max-width: 430px) {
-          height: 170px;
-        }
-
-        @media screen and (max-width: 410px) {
-          height: 165px;
-        }
-
-        @media screen and (max-width: 395px) {
-          height: 155px;
-        }
-
-        @media screen and (max-width: 375px) {
-          height: 145px;
-        }
-
-        @media screen and (max-width: 360px) {
-          height: 135px;
-        }
-
-        @media screen and (max-width: 330px) {
-          height: 125px;
-        }
       }
 
       .card-overlay {
@@ -966,6 +942,40 @@
   }
 
 
+}
+
+.original-games-category {
+  .casino-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    width: fit-content;
+
+    @media screen and (max-width: 1279.80px) {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    @media screen and (max-width: 991.80px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media screen and (max-width: 767.80px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media screen and (max-width: 349.20px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .casino-img-wrap {
+      img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        padding: 0;
+        object-fit: cover;
+      }
+    }
+  }
 }
 
 .casino-container {

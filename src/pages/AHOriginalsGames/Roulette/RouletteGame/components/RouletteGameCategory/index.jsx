@@ -27,7 +27,7 @@ const RouletteGameCategory = () => {
   }, [isLoggedIn])
 
   return (
-    <main className='main-section'>
+    <main className='main-section original-games-category'>
       <section>
         <div className='container'>
           <h3 style={{ color: '#ffffff' }}>Roulette</h3>
