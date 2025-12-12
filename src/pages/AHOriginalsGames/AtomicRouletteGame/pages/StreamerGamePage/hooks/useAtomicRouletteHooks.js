@@ -197,7 +197,8 @@ const useAtomicRouletteHooks = () => {
             betDetails: newBetDetail || betDetails,
             clientSeed,
             currencyId: isCreatorModeEnabled ? creatorModeSelectedWallet?.currencyId : selectedWallet?.currency?.id,
-            meetingId: meetingId
+            meetingId: meetingId,
+            isCreatorMode: isCreatorModeEnabled
           }
           const isAutoBet = false
           try {
