@@ -12,24 +12,24 @@ const limit = 20
 const customGamesPage = {
   crash: {
     path: ROUTE_PATHS.CRASH_GAME,
-    imgUrl: '/assets/images/stock-images/CrashGame.png'
+    imgUrl: '/assets/images/banner/CrashGame.png'
   },
   blackjack: {
     path: ROUTE_PATHS.BLACKJACK_GAME,
-    imgUrl: '/assets/images/stock-images/BlackjackGame.png'
+    imgUrl: '/assets/images/banner/BlackjackGame.png'
 
   },
   roulette: {
     path: ROUTE_PATHS.ROULETTE,
-    imgUrl: '/assets/images/stock-images/RouletteGame.png'
+    imgUrl: '/assets/images/banner/RouletteGame.png'
   },
   dice: {
     path: ROUTE_PATHS.DICE_GAME,
-    imgUrl: '/assets/images/stock-images/DiceGame.png'
+    imgUrl: '/assets/images/banner/DiceGame.png'
   },
   atomicRoulette: {
     path: ROUTE_PATHS.ATOMIC_ROULETTE,
-    imgUrl: '/assets/images/stock-images/atomic-roulette.png'
+    imgUrl: '/assets/images/banner/atomic-roulette.png'
   }
 }
 
