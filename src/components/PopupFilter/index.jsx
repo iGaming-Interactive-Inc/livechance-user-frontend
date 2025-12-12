@@ -48,7 +48,7 @@ const searchBarOptions = [
   {
     id: uuidv4(),
     value: 'gameShows',
-    name: 'Game Shows',
+    name: 'Live Dealers',
     icon: <GameShowsIcon />
   }
   // {

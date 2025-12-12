@@ -135,7 +135,7 @@
     "lobby": "Lobby",
     "liveCasino": "Live Casino",
     "slots": "Featured Slots",
-    "shows": "Game Shows",
+    "shows": "Live Dealers",
     "original": "LiveChance Originals",
     "allGames": "All Games"
   },
@@ -174,7 +174,7 @@
       "exclusives": "AH Exclusives",
       "slots": "Slots",
       "live": "Live Casino",
-      "shows": "Game Shows",
+      "shows": "Live Dealers",
       "newReleases": "New Releases",
       "buyIn": "Feature Buy-in",
       "rtp": "Enhanced RTP",
