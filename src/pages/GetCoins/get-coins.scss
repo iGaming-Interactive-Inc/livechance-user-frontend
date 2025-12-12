@@ -59,5 +59,31 @@
       font-weight: 700;
       white-space: nowrap;
     }
+
+    @media screen and (max-width: 767px) {
+      flex-direction: column;       /* Stack everything vertically */
+      align-items: flex-start;      /* Left align content */
+      text-align: left;
+
+      .card-icon {
+        margin-bottom: 8px;
+      }
+
+      .card-content {
+        width: 100%;
+        h3 {
+          margin-bottom: 6px;       /* Title spacing */
+        }
+        p {
+          margin-bottom: 12px;      /* Description spacing before button */
+        }
+      }
+
+      .card-cta {
+        width: 100%;                /* Full width button on mobile */
+        text-align: center;
+        padding: 10px 0;
+      }
+    }
   }
 }
