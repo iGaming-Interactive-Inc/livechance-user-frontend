@@ -191,7 +191,7 @@ const PlayersGamePage = (props) => {
               </div>
 
               {/* Winnings Section */}
-              <div className='rightSection d-none d-lg-block'>
+              <div className='player-right-section d-none d-lg-block'>
                 <div className='d-flex justify-content-between align-items-center'>
                   <h3 className='mb-3'>
                     <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />

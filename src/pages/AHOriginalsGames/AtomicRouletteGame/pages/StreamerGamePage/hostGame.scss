@@ -210,7 +210,7 @@ video {
     font-weight: 600;
     font-size: 1.25rem;
     line-height: 1.5rem;
-    letter-spacing: 0%;
+    letter-spacing: 0;
     vertical-align: middle;
     color: #C0CEFF;
   }
@@ -219,7 +219,7 @@ video {
     font-weight: 600;
     font-size: 1.25rem;
     line-height: 1.5rem;
-    letter-spacing: 0%;
+    letter-spacing: 0;
     vertical-align: middle;
     color: #E8EDFF;
     margin-left: 0.5rem;
@@ -256,13 +256,9 @@ video {
 }
 
 
-
-
-
-
 .win-number {
   border: 0.57px solid var(--teal, #00E0EA);
-  box-shadow: 0px 0px 4.59px 0px #00E0EA inset;
+  box-shadow: 0 0 4.59px 0 #00E0EA inset;
 }
 
 .live-time,
@@ -271,7 +267,7 @@ video {
     font-weight: 500;
     font-size: 0.75rem;
     line-height: 1.5rem;
-    letter-spacing: 0%;
+    letter-spacing: 0;
     vertical-align: middle;
     color: rgba(255, 255, 255, 0.7);
   }
@@ -280,7 +276,7 @@ video {
     font-weight: 600;
     font-size: 1.25rem;
     line-height: 1.5rem;
-    letter-spacing: 0%;
+    letter-spacing: 0;
     vertical-align: middle;
     color: rgba(232, 237, 255, 1);
   }
@@ -302,7 +298,7 @@ video {
     font-weight: 600;
     font-size: 0.75rem;
     line-height: 1.3125rem;
-    letter-spacing: 0%;
+    letter-spacing: 0;
     vertical-align: middle;
     color: #E8EDFF;
   }
@@ -311,7 +307,7 @@ video {
     font-weight: 500;
     font-size: 0.875rem;
     line-height: 1.05rem;
-    letter-spacing: 0%;
+    letter-spacing: 0;
     vertical-align: middle;
     color: #C0CEFF;
     min-width: 9.375rem;
@@ -328,7 +324,7 @@ video {
       font-weight: 500;
       font-size: 1rem;
       line-height: 1.05rem;
-      letter-spacing: 0%;
+      letter-spacing: 0;
       vertical-align: middle;
       color: #E8EDFF;
       min-width: 13.75rem;
@@ -349,7 +345,7 @@ video {
     font-weight: 500;
     font-size: 0.875rem;
     line-height: 1.3125rem;
-    letter-spacing: 0%;
+    letter-spacing: 0;
     vertical-align: middle;
     color: #E8EDFF;
     min-height: 3rem;
@@ -387,7 +383,7 @@ video {
         font-weight: 400;
         font-size: 0.75rem;
         line-height: 1.25rem;
-        letter-spacing: 0%;
+        letter-spacing: 0;
         vertical-align: middle;
         display: flex;
         gap: 0.5rem;
@@ -528,7 +524,7 @@ video {
             font-weight: 700;
             font-size: 0.875rem;
             // line-height: 1.5569rem;
-            letter-spacing: 0%;
+            letter-spacing: 0;
             text-align: center;
             vertical-align: middle;
             color: rgba(232, 237, 255, 1);
@@ -592,7 +588,7 @@ video {
 
           }
 
-          @media screen and (max-width:767px) {
+          @media screen and (max-width: 767px) {
             .in-mobile {
               display: none
             }
@@ -839,7 +835,7 @@ video {
           font-weight: 600;
           font-size: 12px;
           line-height: 21px;
-          letter-spacing: 0%;
+          letter-spacing: 0;
           vertical-align: middle;
           color: #E8EDFF;
         }
@@ -850,7 +846,7 @@ video {
               font-weight: 500;
               font-size: 14px;
               line-height: 21px;
-              letter-spacing: 0%;
+              letter-spacing: 0;
               vertical-align: middle;
               color: #E8EDFF;
 
@@ -858,7 +854,7 @@ video {
                 font-weight: 600;
                 font-size: 16px;
                 line-height: 21px;
-                letter-spacing: 0%;
+                letter-spacing: 0;
                 text-align: center;
                 vertical-align: middle;
               }
@@ -922,6 +918,110 @@ video {
                 border-bottom-left-radius: 0;
                 border-left: 0;
               }
+            }
+          }
+        }
+      }
+    }
+
+    .player-right-section {
+      width: 418px;
+      background-color: #020922;
+      border-radius: 8px;
+      padding: 1rem;
+
+      @media screen and (max-width: 991.98px) {
+        margin-bottom: 10px;
+      }
+
+      h3 {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 21px;
+        letter-spacing: 0;
+        vertical-align: middle;
+        color: #E8EDFF;
+      }
+
+      ul {
+        li {
+          span {
+            font-weight: 500;
+            letter-spacing: 0;
+            vertical-align: middle;
+            color: #E8EDFF;
+
+            &:nth-child(2) {
+              font-weight: 600;
+              font-size: 16px;
+              line-height: 21px;
+              letter-spacing: 0;
+              text-align: center;
+              vertical-align: middle;
+            }
+
+            .blue-chip-icon {
+              color: #00E0EA !important;
+            }
+
+            .green-chip-icon {
+              color: #26F0B6 !important;
+            }
+          }
+        }
+      }
+
+      .currency-tab {
+        ul {
+          overflow: hidden;
+          cursor: pointer;
+
+          li {
+            border: 1px solid rgba(0, 224, 234, 0.25);
+            border-radius: 8px;
+            padding: 0rem 1.125rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            &.active {
+              background-color: rgba(0, 224, 234, 0.25);
+
+              span.icon-bg {
+                position: relative;
+
+                &:after {
+                  content: "";
+                  position: absolute;
+                  height: 16px;
+                  width: 16px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  background-color: #00B7C4;
+                  filter: blur(5px);
+                  border-radius: 100%;
+                  left: 0px;
+                  right: 0;
+                  transform: translateY(-50%);
+                  top: 50%;
+
+                }
+              }
+            }
+
+
+            &:not(:last-child) {
+              border-top-right-radius: 0;
+              border-bottom-right-radius: 0;
+            }
+
+
+            &:not(:first-child) {
+              border-top-left-radius: 0;
+              border-bottom-left-radius: 0;
+              border-left: 0;
+
             }
           }
         }
