@@ -19,7 +19,7 @@ import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../
 import PlayerGuide from '../../common-components/PlayerGuide'
 // import KycVerification from '../../../../KycVerification'
 // import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
-import StreamTypeSelectionCard from './StreamTypeSelectionCard'
+// import StreamTypeSelectionCard from './StreamTypeSelectionCard'
 
 const StartAStream = () => {
   const {
@@ -77,15 +77,15 @@ const StartAStream = () => {
     setOpenRuleRegulationsPopUp,
     openRuleRegulationsPopUp,
     openPlayersGuide,
-    setOpenPlayersGuide,
+    setOpenPlayersGuide
     // openHostKycPopup,
     // handleKycPopupClose,
     // openPendingKycPopup,
     // openRejectedKycPopup,
     // openApprovedKycPopup,
     // handleCloseApprovedKYCPopup
-    handleSetCreatorMode,
-    isCreatorModeEnabled
+    // handleSetCreatorMode,
+    // isCreatorModeEnabled
   } = useStartAStreamController()
 
   return (
@@ -299,7 +299,7 @@ const StartAStream = () => {
               </div> */}
 
               <div>
-                <div className='d-flex flex-column gap-3'>
+                {/* <div className='d-flex flex-column gap-3'>
                   <StreamTypeSelectionCard
                     onSelectCard={() => {
                       handleSetCreatorMode(true)
@@ -316,7 +316,7 @@ const StartAStream = () => {
                     desc='Stream Live using your real BlueChips and LiveCash balances'
                     isActive={!isCreatorModeEnabled}
                   />
-                </div>
+                </div> */}
 
                 <h3 className='mb-2 mt-1'>
                   Lobby Setup
