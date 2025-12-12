@@ -36,13 +36,9 @@ const HomeAllGameSliderSection = ({ pathname }) => {
   }, [])
 
   useEffect(() => {
-    if (games?.length === 0) {
-      // const enabledGame = [...casinoPageGamesList]?.sort((a, b) => +b.id - +a.id)
-      setGames(casinoPageGamesList?.rows)
-    }
+    setGames(casinoPageGamesList?.rows)
   }, [casinoPageGamesList])
 
-  console.log('pathname --- ', pathname)
   return (
     <section className='game-slider-section all-game-slider-section'>
       <div className=''>
