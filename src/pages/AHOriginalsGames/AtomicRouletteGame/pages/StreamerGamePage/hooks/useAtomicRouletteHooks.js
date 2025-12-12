@@ -463,8 +463,9 @@ const useAtomicRouletteHooks = () => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
       dispatch(setBetLockFalse())
     }
+
     // Get Top bets and top wins after every round start
-    if (atomicRouletteRoundWaitingTimerData?.seconds === 20) {
+    if (atomicRouletteRoundWaitingTimerData?.seconds === 18) {
       getTopWins()
       dispatch(getUserTopBets({
         limit: 10,

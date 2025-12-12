@@ -74,13 +74,16 @@ export const hostPlacedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette
         if (!creatorModeState?.isCreatorModeEnabled) {
           updateUserBalanceOnWallet(thunkApi, payload)
         } else {
-          const hostPlacedBetsByRoundId = creatorModeState?.hostPlacedBetsByRoundId
-          const currentRoundId = creatorModeState?.currentRoundId
-          const currentRoundPlacedBets = hostPlacedBetsByRoundId[currentRoundId]
-          if (currentRoundPlacedBets?.currencyId === '2') {
-            thunkApi?.dispatch(updateCreatorModeBlueChipWallet(-Number(currentRoundPlacedBets.betAmount)))
-          } else if (currentRoundPlacedBets?.currencyId === '1') {
-            thunkApi?.dispatch(updateCreatorModeLiveCashWallet(-Number(currentRoundPlacedBets.betAmount)))
+          const { betDetails } = res
+          const totalBetAmount = betDetails?.reduce(
+            (acc, cur) => acc + +cur.amount,
+            0
+          )
+          const creatorModeWallet = creatorModeState.selectedWallet
+          if (creatorModeWallet?.currencyId === '2') {
+            thunkApi?.dispatch(updateCreatorModeBlueChipWallet(-Number(totalBetAmount)))
+          } else if (creatorModeWallet?.currencyId === '1') {
+            thunkApi?.dispatch(updateCreatorModeLiveCashWallet(-Number(totalBetAmount)))
           }
         }
 
