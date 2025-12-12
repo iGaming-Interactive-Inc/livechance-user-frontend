@@ -4,6 +4,7 @@ import { convertToNumber, showChipsInFormat } from '../../game-helper'
 import { MANUAL_AUTO_BET } from '../../utils/constants'
 import './HostBet.scss'
 import { getCurrentSelectedCurrency } from '../../../../../utils/common-services/cookie.services'
+import { DownIcon, UpIcon } from '../../../../../icons'
 
 const ChipAmount = [
   1, 10, 100, 1000, 10000, 100000]
@@ -100,7 +101,7 @@ const HostBet = ({
               Bet Amount
             </span>
             <span>
-              {betAmount} USD
+              {betAmount}
             </span>
           </label>
           <div className='betAmount-section position-relative'>
@@ -141,13 +142,13 @@ const HostBet = ({
                   <ul className='p-0 m-0'>
                     <li>
                       <button onClick={() => setNumberOfBets(prev => Math.max(0, prev - 1))} disabled={betLock}>
-                        <img src='/assets/images/down-icon.svg' alt='' />
+                        <DownIcon />
                       </button>
                     </li>
 
                     <li>
                       <button onClick={() => setNumberOfBets(prev => prev + 1)} disabled={betLock}>
-                        <img src='/assets/images/up-icon.svg' alt='' />
+                        <UpIcon />
                       </button>
                     </li>
                   </ul>

@@ -7,10 +7,10 @@ import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicR
 const CREATOR_MODE_STORAGE_KEY = 'atomicRouletteCreatorModeState'
 
 const DEFAULT_CREATOR_MODE_STATE = {
-  isCreatorModeEnabled: false,
-  selectedWallet: { currencyId: '2', amount: 10000 },
-  liveCashWallet: { currencyId: '1', amount: 500 },
-  blueChipWallet: { currencyId: '2', amount: 10000 },
+  isCreatorModeEnabled: true,
+  selectedWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
+  liveCashWallet: { currencyId: '1', amount: 500, currencyCode: 'SC' },
+  blueChipWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
   liveCashTransactions: [],
   blueChipTransactions: [],
   hostPlacedBetsByRoundId: {},

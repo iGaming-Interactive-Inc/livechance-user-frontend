@@ -394,11 +394,10 @@ const useAtomicRouletteHooks = () => {
         const gamesSettings = systemGameData?.find(
           (ele) => ele.gameId === currentGameId
         )
-        const maxBetData = +gamesSettings?.maxBet?.[creatorModeSelectedWallet?.currencyId]
-        const maxProfitData = +gamesSettings?.maxProfit?.[creatorModeSelectedWallet?.currencyId]
-        const minBetData = +gamesSettings?.minBet?.[creatorModeSelectedWallet?.currencyId]
+        const maxBetData = +gamesSettings?.maxBet?.[creatorModeSelectedWallet?.currencyCode]
+        const maxProfitData = +gamesSettings?.maxProfit?.[creatorModeSelectedWallet?.currencyCode]
+        const minBetData = +gamesSettings?.minBet?.[creatorModeSelectedWallet?.currencyCode]
 
-        console.log('### maxBetData', gamesSettings)
         setRouletteGameSetting({ maxBetData, maxProfitData, minBetData })
       } else {
         const gamesSettings = systemGameData?.find(
