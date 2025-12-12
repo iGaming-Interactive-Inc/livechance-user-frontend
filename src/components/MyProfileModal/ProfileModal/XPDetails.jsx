@@ -6,8 +6,8 @@ const XPDetails = ({ user }) => {
       <div className='xp-left-section'>
         <div className='section-title'>Earn XP and Level Up</div>
         <div>
-          <div className='xp-info'>1 xp per 100.00 Bluechips played</div>
-          <div className='xp-info'>10 xp per 1 LiveCash played</div>
+          <div className='xp-info'>1 XP per 100.00 BlueChips played</div>
+          <div className='xp-info'>10 XP per 1 LiveCash played</div>
         </div>
       </div>
       <div className='xp-right-section'>
