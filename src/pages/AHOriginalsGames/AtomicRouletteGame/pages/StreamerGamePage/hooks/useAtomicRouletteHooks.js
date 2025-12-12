@@ -23,6 +23,7 @@ import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { getNumberOfFreeSpins, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
+import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
 // import { getDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
 const useAtomicRouletteHooks = () => {
@@ -535,7 +536,7 @@ const useAtomicRouletteHooks = () => {
   useEffect(() => {
     if (atomicRouletteHostsPlacedBetsData?.hostBets && atomicRouletteHostsPlacedBetsData?.hostBets.length > 0) {
       const hostResult = atomicRouletteHostsPlacedBetsData?.hostBets.find(item => item.userId === user?.id)
-
+      dispatch(setUpdateSystemMyBet({ latestBets: [{ ...hostResult, game: { name: 'atomicRoulette' } }] }))
       if (hostResult?.winningNumber) {
         const winningNumber = hostResult?.winningNumber
         const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`

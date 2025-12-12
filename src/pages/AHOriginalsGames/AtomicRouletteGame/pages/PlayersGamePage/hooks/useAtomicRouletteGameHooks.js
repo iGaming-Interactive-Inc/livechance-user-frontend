@@ -36,6 +36,7 @@ import { useToast } from '../../../../../../components/CustomAddToast'
 import useAsyncState from '../../../../../../Hooks/useAsyncState'
 import { useUtcTime } from '../../../game-helper/useUtcTime'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
+import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
 
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
@@ -847,21 +848,21 @@ const useAtomicRouletteGameHooks = () => {
 
   useEffect(() => {
     if (atomicRoulettePlacedBetsData?.bets && atomicRoulettePlacedBetsData?.bets.length > 0) {
-      const result = atomicRoulettePlacedBetsData?.bets.find(item => item.userId === user?.id)
-      if (result?.result === 'won') {
+      const roundResult = atomicRoulettePlacedBetsData?.bets.find(item => item.userId === user?.id)
+      if (roundResult?.result === 'won') {
         setRoundResult({
-          winningAmount: result?.winningAmount,
-          winningNumber: result?.winningNumber,
-          betAmount: result?.betAmount,
-          currencyId: result?.currencyId
+          winningAmount: roundResult?.winningAmount,
+          winningNumber: roundResult?.winningNumber,
+          betAmount: roundResult?.betAmount,
+          currencyId: roundResult?.currencyId
         })
       }
-      if (result?.winningAmount) {
+      if (roundResult?.winningAmount) {
         setTimeout(() => {
           setPlayerWins({
-            win: result?.winningAmount > 0,
-            winningAmount: result?.winningAmount,
-            winningNumber: result?.winningNumber
+            win: roundResult?.winningAmount > 0,
+            winningAmount: roundResult?.winningAmount,
+            winningNumber: roundResult?.winningNumber
           })
         }, 2000)
 
@@ -872,8 +873,8 @@ const useAtomicRouletteGameHooks = () => {
             winningNumber: 0
           })
         }, 4000)
-        if (result?.winningNumber) {
-          const winningNumber = result?.winningNumber
+        if (roundResult?.winningNumber) {
+          const winningNumber = roundResult?.winningNumber
           const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`
           setTimeout(() => { handleShowWinningNumber(key) }, 1000)
           setTimeout(() => {
@@ -897,6 +898,9 @@ const useAtomicRouletteGameHooks = () => {
           }, 2000)
         }
         // End display Winning Number
+      }
+      if (roundResult?.winningNumber) {
+        dispatch(setUpdateSystemMyBet({ latestBets: [{ ...roundResult, game: { name: 'atomicRoulette' } }] }))
       }
     }
   }, [atomicRoulettePlacedBetsData])
