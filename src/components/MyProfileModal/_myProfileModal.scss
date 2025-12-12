@@ -4,13 +4,23 @@
   .my-profile-dialog {
     width: 566px;
     max-width: calc(100% - 10px) !important;
-    top: 0;
     border-radius: 12px;
     background: var(--LC-Menu-Bg, #0A153C);
     box-shadow: 15px 4px 113.4px 0 rgba(55, 202, 255, 0.15);
+    min-height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
 
-    @media (max-width: 768px) {
+    // Adjust modal positioning for shorter viewport heights to prevent content cutoff
+    @media (max-height: 1000px) {
       top: 10px;
+      left: 0;
+      right: 0;
+      transform: none;
+      margin: 0 auto;
     }
 
     .my-profile-content {
