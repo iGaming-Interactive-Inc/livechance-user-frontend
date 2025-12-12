@@ -68,13 +68,12 @@ export const hostPlacedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette
     try {
       const res = await hostPlaceBetAtomicRouletteGameService(payload)
       if (res?.winningNumber !== undefined) {
-        updateUserBalanceOnWallet(thunkApi, payload)
-        if (isAutoBet) addToast({ message: 'Auto Bet Started', appearance: 'success' })
-
         const state = thunkApi?.getState()?.atomicRouletteGame
         const creatorModeState = state?.creatorModeState || {}
 
-        if (creatorModeState?.isCreatorModeEnabled) {
+        if (!creatorModeState?.isCreatorModeEnabled) {
+          updateUserBalanceOnWallet(thunkApi, payload)
+        } else {
           const hostPlacedBetsByRoundId = creatorModeState?.hostPlacedBetsByRoundId
           const currentRoundId = creatorModeState?.currentRoundId
           const currentRoundPlacedBets = hostPlacedBetsByRoundId[currentRoundId]
@@ -84,6 +83,9 @@ export const hostPlacedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette
             thunkApi?.dispatch(updateCreatorModeLiveCashWallet(-Number(currentRoundPlacedBets.betAmount)))
           }
         }
+
+        if (isAutoBet) addToast({ message: 'Auto Bet Started', appearance: 'success' })
+
         setTimeout(() => {
           addToast({ message: 'Bet Place Successfully', appearance: 'success' })
         }, 4000)
