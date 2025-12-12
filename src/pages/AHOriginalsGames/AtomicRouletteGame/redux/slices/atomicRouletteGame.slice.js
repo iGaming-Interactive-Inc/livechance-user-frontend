@@ -7,7 +7,7 @@ import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicR
 const CREATOR_MODE_STORAGE_KEY = 'atomicRouletteCreatorModeState'
 
 const DEFAULT_CREATOR_MODE_STATE = {
-  isCreatorModeEnabled: true,
+  isCreatorModeEnabled: false,
   selectedWallet: { currencyId: '2', amount: 10000 },
   liveCashWallet: { currencyId: '1', amount: 500 },
   blueChipWallet: { currencyId: '2', amount: 10000 },
