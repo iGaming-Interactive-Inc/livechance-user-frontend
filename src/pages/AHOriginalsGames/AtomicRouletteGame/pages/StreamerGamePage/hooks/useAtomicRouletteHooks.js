@@ -390,15 +390,27 @@ const useAtomicRouletteHooks = () => {
 
   useEffect(() => {
     if (systemGameData) {
-      const gamesSettings = systemGameData?.find(
-        (ele) => ele.gameId === currentGameId
-      )
-      const maxBetData = +gamesSettings?.maxBet?.[selectedWallet?.currency?.code]
-      const maxProfitData = +gamesSettings?.maxProfit?.[selectedWallet?.currency?.code]
-      const minBetData = +gamesSettings?.minBet?.[selectedWallet?.currency?.code]
-      setRouletteGameSetting({ maxBetData, maxProfitData, minBetData })
+      if (isCreatorModeEnabled) {
+        const gamesSettings = systemGameData?.find(
+          (ele) => ele.gameId === currentGameId
+        )
+        const maxBetData = +gamesSettings?.maxBet?.[creatorModeSelectedWallet?.currencyId]
+        const maxProfitData = +gamesSettings?.maxProfit?.[creatorModeSelectedWallet?.currencyId]
+        const minBetData = +gamesSettings?.minBet?.[creatorModeSelectedWallet?.currencyId]
+
+        console.log('### maxBetData', gamesSettings)
+        setRouletteGameSetting({ maxBetData, maxProfitData, minBetData })
+      } else {
+        const gamesSettings = systemGameData?.find(
+          (ele) => ele.gameId === currentGameId
+        )
+        const maxBetData = +gamesSettings?.maxBet?.[selectedWallet?.currency?.code]
+        const maxProfitData = +gamesSettings?.maxProfit?.[selectedWallet?.currency?.code]
+        const minBetData = +gamesSettings?.minBet?.[selectedWallet?.currency?.code]
+        setRouletteGameSetting({ maxBetData, maxProfitData, minBetData })
+      }
     }
-  }, [systemGameData, selectedWallet?.currency?.code])
+  }, [systemGameData, selectedWallet?.currency?.code, creatorModeSelectedWallet?.currencyId])
 
   useEffect(() => {
     if (isPixiAssetsLoaded && gameWiseSounds?.roulette) setVolume(gameWiseSounds.roulette)

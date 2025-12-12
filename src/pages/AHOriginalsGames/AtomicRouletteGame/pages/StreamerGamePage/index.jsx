@@ -51,7 +51,6 @@ const StreamerGamePage = () => {
     disableTriple,
     setSelectedChip,
     betDetails,
-    selectedWallet,
     handleBetAmountChange,
     betLock,
     displayResult,
@@ -397,7 +396,6 @@ const StreamerGamePage = () => {
                       handleTripleBetAmount={handleTripleBetAmount}
                       disableDouble={disableDouble}
                       disableTriple={disableTriple}
-                      selectedWallet={selectedWallet}
                       handleBetAmountChange={handleBetAmountChange}
                       autoBet={autoBet}
                       setAutoBet={setAutoBet}
@@ -573,7 +571,6 @@ const StreamerGamePage = () => {
                     handleTripleBetAmount={handleTripleBetAmount}
                     disableDouble={disableDouble}
                     disableTriple={disableTriple}
-                    selectedWallet={selectedWallet}
                     handleBetAmountChange={handleBetAmountChange}
                     autoBet={autoBet}
                     setAutoBet={setAutoBet}
