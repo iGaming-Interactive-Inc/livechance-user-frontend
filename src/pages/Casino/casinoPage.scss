@@ -34,8 +34,7 @@
 
   .card-group {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    margin: auto;
+    grid-template-columns: repeat(7, 1fr);
     width: fit-content;
 
     @media screen and (max-width: 1279.80px) {

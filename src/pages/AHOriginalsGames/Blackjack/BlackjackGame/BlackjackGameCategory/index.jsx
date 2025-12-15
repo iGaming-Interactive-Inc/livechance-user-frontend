@@ -27,7 +27,7 @@ const BlackjackGameCategory = () => {
   }, [isLoggedIn])
 
   return (
-    <main className='main-section original-games-category'>
+    <main className='main-section original-games-category mt-4'>
       <section>
         <div className='custom-wrapper'>
           <h3 style={{ color: '#ffffff' }}>Blackjack</h3>
