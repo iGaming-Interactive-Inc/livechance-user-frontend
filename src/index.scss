@@ -8,10 +8,17 @@
   inset: 0;
 }
 
+/* Ensure overscroll/background beyond page edges matches the app theme */
+html {
+  background-color: var(--mainColor);
+}
+
 body {
   background: radial-gradient(94.9% 242.93% at 100% 7.11%, #00354E 0%, #001B3B 59.68%, #001033 100%);
   background-repeat: repeat;
   background-attachment: fixed;
+  /* Fallback/base color for areas not covered by the gradient (e.g., iOS overscroll) */
+  background-color: var(--mainColor);
   font-family: "Montserrat", sans-serif;
   overflow: inherit !important;
 
