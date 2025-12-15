@@ -28,7 +28,7 @@ const HighlightedBetsSection = () => {
 
   useEffect(() => {
     if (auth && selectedTab === 'myBets') {
-      dispatch(getMyCustomGameTransactions({ limit: numberOfRecords, offset: 0 }))
+      dispatch(getMyCustomGameTransactions({ limit: 100, offset: 0 }))
     }
   }, [auth?.id, selectedTab, numberOfRecords])
 
