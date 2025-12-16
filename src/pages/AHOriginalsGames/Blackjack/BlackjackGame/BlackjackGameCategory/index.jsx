@@ -30,7 +30,7 @@ const BlackjackGameCategory = () => {
     <main className='main-section original-games-category mt-4'>
       <section>
         <div className='custom-wrapper'>
-          <h3 style={{ color: '#ffffff' }}>Blackjack</h3>
+          <h2 className='text-white mb-4'>Blackjack</h2>
           <div className='casino-container'>
             <AllGamesCard
               item={{ id: 'custom-blackjack', image: gameDefaultDetails[2]?.nameUrl, path: ROUTE_PATHS.BLACKJACK_GAME, hasDemo: true }}

@@ -30,7 +30,7 @@ const RouletteGameCategory = () => {
     <main className='main-section original-games-category mt-4'>
       <section>
         <div className='container'>
-          <h3 style={{ color: '#ffffff' }}>Roulette</h3>
+          <h2 className='text-white mb-4'>Roulette</h2>
           <div className='casino-container'>
             <AllGamesCard
               item={{ id: 'custom-roulette', image: gameDefaultDetails[3]?.nameUrl, path: ROUTE_PATHS.ROULETTE, hasDemo: true }}

@@ -973,6 +973,7 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     width: fit-content;
+    gap: 0;
 
     @media screen and (max-width: 1279.80px) {
       grid-template-columns: repeat(5, 1fr);
@@ -991,12 +992,11 @@
     }
 
     .casino-img-wrap {
-      img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 3 / 4;
-        padding: 0;
-        object-fit: cover;
+      height: fit-content;
+
+      .card-overlay {
+        height: 230px;
+        overflow: hidden;
       }
     }
   }

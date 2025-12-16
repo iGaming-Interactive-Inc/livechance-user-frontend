@@ -18,6 +18,17 @@ const CasinoGamesCategoryWise = () => {
 
   const { casinoPageGamesList } = useSelector(state => state.casinoGame)
 
+  const getCategoryName = () => {
+    switch (params.gameCategory) {
+      case 'slots':
+        return 'Slots'
+      case 'game-show':
+        return 'Live Dealers'
+      default:
+        return giveNamesInProperFormat(params.gameCategory)
+    }
+  }
+
   const goToPlayGamePage = useCallback(
     async (gameData) => {
       const { gameCode, hasDemo, id } = gameData
@@ -63,7 +74,7 @@ const CasinoGamesCategoryWise = () => {
       <section className='main-section'>
         <section className='home-filter-section'>
           <div className='container'>
-            <h2 className='text-white mb-4'>{giveNamesInProperFormat(params?.gameCategory)}</h2>
+            <h2 className='text-white mb-4'>{getCategoryName(params.gameCategory)}</h2>
             {games?.length &&
               <section className='global-casino-section mb-2 pb-2'>
                 {games?.length === 0
