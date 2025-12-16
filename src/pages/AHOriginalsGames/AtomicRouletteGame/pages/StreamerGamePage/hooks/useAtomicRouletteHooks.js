@@ -1,7 +1,7 @@
 import { minus, plus } from 'number-precision'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useDispatch, useSelector } from 'react-redux'
+import { shallowEqual, useDispatch, useSelector } from 'react-redux'
 
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 import { copyToClipboard, generateString } from '../../../../../../utils/helper'
@@ -47,20 +47,32 @@ const useAtomicRouletteHooks = () => {
 
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
-  const atomicRouletteState = useSelector((state) => state.atomicRouletteGame)
 
   const {
     betLock,
     recentRoundResults,
     atomicRouletteTopWins,
-    creatorModeState,
-    creatorModeState: {
-      isCreatorModeEnabled,
-      selectedWallet: creatorModeSelectedWallet,
-      liveCashWallet,
-      blueChipWallet
-    } = {}
-  } = atomicRouletteState
+    isCreatorModeEnabled,
+    creatorModeSelectedWallet,
+    liveCashWallet,
+    blueChipWallet
+  } = useSelector(
+    (state) => {
+      const { atomicRouletteGame } = state
+      const { creatorModeState = {} } = atomicRouletteGame
+
+      return {
+        betLock: atomicRouletteGame.betLock,
+        recentRoundResults: atomicRouletteGame.recentRoundResults,
+        atomicRouletteTopWins: atomicRouletteGame.atomicRouletteTopWins,
+        isCreatorModeEnabled: creatorModeState.isCreatorModeEnabled,
+        creatorModeSelectedWallet: creatorModeState.selectedWallet,
+        liveCashWallet: creatorModeState.liveCashWallet,
+        blueChipWallet: creatorModeState.blueChipWallet
+      }
+    },
+    shallowEqual
+  )
 
   const displayResult = recentRoundResults.slice(-3).reverse()
   const showOlderWins = recentRoundResults.length > 3 ? recentRoundResults.slice(-9, -3).reverse() : []
@@ -338,6 +350,7 @@ const useAtomicRouletteHooks = () => {
   }
 
   const handleHostsPlacedBets = ({ data }) => {
+    setAtomicRouletteHostsPlacedBetsData(data)
     if (isCreatorModeEnabled) {
       let betsByRoundId = {}
       const bets = data?.bets || []
@@ -363,7 +376,6 @@ const useAtomicRouletteHooks = () => {
         }
       }
     }
-    setAtomicRouletteHostsPlacedBetsData(data)
   }
 
   const handleHostEndedStream = ({ data }) => {
@@ -632,9 +644,9 @@ const useAtomicRouletteHooks = () => {
 
   const handleSetCreatorModeWallet = (currencyId) => {
     if (currencyId === '2') {
-      dispatch(setCreatorModeSelectedWallet(creatorModeState?.blueChipWallet))
+      dispatch(setCreatorModeSelectedWallet(blueChipWallet))
     } else if (currencyId === '1') {
-      dispatch(setCreatorModeSelectedWallet(creatorModeState?.liveCashWallet))
+      dispatch(setCreatorModeSelectedWallet(liveCashWallet))
     }
   }
 
