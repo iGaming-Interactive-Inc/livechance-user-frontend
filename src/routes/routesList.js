@@ -227,7 +227,8 @@ const routesList = [
     path: ROUTE_PATHS.CASINO_GAMES,
     component: HomeCasinoGamePlay,
     showHeader: true,
-    showFooter: true
+    showFooter: true,
+    isPrivate: true
   },
   {
     path: ROUTE_PATHS.CASINO,

@@ -24,12 +24,37 @@ const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
   const { addToast } = useToast()
 
   const onLoginSuccess = () => {
+    // Determine where to redirect the user after a successful login
+    const from = location?.state?.from
+
+    let targetPath = null
+
+    // Preserve existing demo flow: if logged in from demo page, go to real game
     if (location.pathname === ROUTE_PATHS.DICE_GAME_DEMO) {
-      history.replace(ROUTE_PATHS.DICE_GAME)
+      targetPath = ROUTE_PATHS.DICE_GAME
+    } else if (from) {
+      // Redirect back to the originally intended private route
+      if (typeof from === 'string') {
+        targetPath = from
+      } else {
+        const pathname = from?.pathname || '/'
+        const search = from?.search || ''
+        const hash = from?.hash || ''
+        targetPath = `${pathname}${search}${hash}`
+      }
     }
+
     dispatch(setShowLoginPopup(false))
     closeBootStrapModal('#loginModal')
     addToast({ message: t('signin.successfullyLoggedIn'), appearance: 'success' })
+
+    if (targetPath) {
+      // Replace the current /login entry with the intended target
+      history.replace(targetPath)
+    } else if (location.pathname === ROUTE_PATHS.LOGIN) {
+      // Fallback: if we are on /login without a target, go to home
+      history.push(ROUTE_PATHS.HOME)
+    }
   }
   const OnLoginError = (error) => {
     dispatch(setLoader(false))
