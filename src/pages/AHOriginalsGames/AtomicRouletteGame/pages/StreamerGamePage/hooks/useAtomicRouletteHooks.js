@@ -560,7 +560,9 @@ const useAtomicRouletteHooks = () => {
   useEffect(() => {
     if (atomicRouletteHostsPlacedBetsData?.hostBets && atomicRouletteHostsPlacedBetsData?.hostBets.length > 0) {
       const hostResult = atomicRouletteHostsPlacedBetsData?.hostBets.find(item => item.userId === user?.id)
-      dispatch(setUpdateSystemMyBet({ latestBets: [{ ...hostResult, game: { name: 'atomicRoulette' } }] }))
+      if (!isCreatorModeEnabled) {
+        dispatch(setUpdateSystemMyBet({ latestBets: [{ ...hostResult, game: { name: 'atomicRoulette' } }] }))
+      }
       if (hostResult?.winningNumber) {
         const winningNumber = hostResult?.winningNumber
         const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`

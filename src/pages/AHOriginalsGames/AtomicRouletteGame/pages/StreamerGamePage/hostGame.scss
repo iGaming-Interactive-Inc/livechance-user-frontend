@@ -8,6 +8,27 @@ video {
   padding: 0 2rem;
   margin: 0 auto;
 
+  .creator-mode-left-section {
+    .creator-mode-title-wrapper {
+      display: flex;
+      width: 100%;
+      padding: 8px 8px 8px 20px;
+      align-items: center;
+      border-radius: 8px;
+      background: #020922;
+
+      .creator-mode-title {
+        flex: 1 0 0;
+        color: #FFF;
+        font-family: Montserrat;
+        font-size: 13px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 21px;
+      }
+    }
+  }
+
   @media screen and (max-width: 576px) {
     width: 100%;
     max-width: 100%;
@@ -924,7 +945,7 @@ video {
       }
     }
 
-    .player-right-section {
+    .player-right-section, .right-section-mobile {
       width: 418px;
       background-color: #020922;
       border-radius: 8px;
@@ -932,6 +953,7 @@ video {
 
       @media screen and (max-width: 991.98px) {
         margin-bottom: 10px;
+        width: 100%;
       }
 
       h3 {

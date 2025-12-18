@@ -3,17 +3,21 @@ import { ChipsIcon, InfoIcon } from '../../../../../icons'
 import { formatWalletAmount } from '../../../../../utils/common-functions'
 import './playerguide.scss'
 // import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { resetCreatorMode } from '../../redux/slices/atomicRouletteGame.slice'
 // import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
   const { sumsubKycStatus } = useSelector(state => state.user)
-  // const dispatch = useDispatch()
+  const dispatch = useDispatch()
 
   console.log('sumsubKycStatus in PlayerGuide:', sumsubKycStatus)
 
   const handleLetsPlay = () => {
     if (!hostView) handleEnterGame()
+
+    dispatch(resetCreatorMode())
+
     // const requiredKycLevel = KYC_LEVELS.ADVANCED
     // const kycStatus = sumsubKycStatus?.advancedKyc
     // if (kycStatus === KYC_STATUS.ON_HOLD || kycStatus === KYC_STATUS.PENDING) {

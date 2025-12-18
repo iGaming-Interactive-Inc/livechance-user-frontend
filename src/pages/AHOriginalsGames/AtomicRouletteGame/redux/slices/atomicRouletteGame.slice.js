@@ -76,7 +76,8 @@ const {
     setCreatorModeHostPlacedBetsByRoundId,
     updateCreatorModeBlueChipWallet,
     updateCreatorModeLiveCashWallet,
-    setCreatorModeSelectedWallet
+    setCreatorModeSelectedWallet,
+    resetCreatorMode
   },
   reducer
 } = createSlice({
@@ -254,6 +255,21 @@ const {
           selectedWallet: action.payload
         }
       }
+    },
+    resetCreatorMode: (state, action) => {
+      return {
+        ...state,
+        creatorModeState: {
+          isCreatorModeEnabled: true,
+          selectedWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
+          liveCashWallet: { currencyId: '1', amount: 500, currencyCode: 'SC' },
+          blueChipWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
+          liveCashTransactions: [],
+          blueChipTransactions: [],
+          hostPlacedBetsByRoundId: {},
+          currentRoundId: null
+        }
+      }
     }
   },
   extraReducers: (builder) => {
@@ -390,7 +406,8 @@ export {
   setCreatorModeHostPlacedBetsByRoundId,
   updateCreatorModeBlueChipWallet,
   updateCreatorModeLiveCashWallet,
-  setCreatorModeSelectedWallet
+  setCreatorModeSelectedWallet,
+  resetCreatorMode
 }
 
 export default reducer
