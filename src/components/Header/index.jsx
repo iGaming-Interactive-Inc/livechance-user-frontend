@@ -51,7 +51,7 @@ import { useToast } from '../CustomAddToast'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
 import { isMobile } from 'react-device-detect'
-import FirstBonusPopup from '../BonusPopup/FirstBonusPopup'
+import WelcomeBonusPopup from '../BonusPopup/WelcomeBonusPopup'
 import FirstPurchaseBonusPopup from '../BonusPopup/FirstPurchaseBonusPopup'
 import { loadSweepPackages } from '../../redux-store/redux/thunk/purchase/purchase'
 
@@ -72,7 +72,7 @@ const Header = (props) => {
   const [profilePopup, setProfilePopup] = useState(false)
   const [statisticPopup, setStatisticPopup] = useState(false)
   const [bonusPopup, setBonusPopup] = useState(false)
-  const [showFistBonusPopup, setShowFistBonusPopup] = useState(false)
+  const [showWelcomeBonusPopup, setShowWelcomeBonusPopup] = useState(false)
   const [showFirstPurchaseBonusPopup, setShowFirstPurchaseBonusPopup] = useState(false)
 
   const { addToast } = useToast()
@@ -182,7 +182,7 @@ const Header = (props) => {
   }, [walletPopup])
 
   useEffect(() => {
-    if (user?.isPurchasePackageDone === false && fetchingUserInfo === false && pathname === ROUTE_PATHS.HOME && token && !showFistBonusPopup) {
+    if (user?.isPurchasePackageDone === false && fetchingUserInfo === false && pathname === ROUTE_PATHS.HOME && token && !showWelcomeBonusPopup) {
       const isFirstBonusPurchased = getFirstBonusPurchasedFlag()
 
       if (isFirstBonusPurchased !== 'true') {
@@ -196,7 +196,7 @@ const Header = (props) => {
     } else if (user?.isPurchasePackageDone && showFirstPurchaseBonusPopup) {
       setShowFirstPurchaseBonusPopup(false)
     }
-  }, [pathname, token, showFistBonusPopup, user?.isPurchasePackageDone])
+  }, [pathname, token, showWelcomeBonusPopup, user?.isPurchasePackageDone])
 
   useEffect(() => {
     if (user) {
@@ -217,7 +217,7 @@ const Header = (props) => {
       const shouldShowWelcomeBonus = Boolean(user.signInCount && user.signInCount === 1 && isFirstBonusDisplayed !== 'true')
 
       if (shouldShowWelcomeBonus) {
-        setShowFistBonusPopup(true)
+        setShowWelcomeBonusPopup(true)
         sessionStorage.setItem('isFirstBonusDisplayed', 'true')
       }
     }
@@ -485,11 +485,11 @@ const Header = (props) => {
         />
       )}
       {
-        showFistBonusPopup && (
-          <FirstBonusPopup
+        showWelcomeBonusPopup && (
+          <WelcomeBonusPopup
             welcomeBonus={welcomeBonus}
             onCancel={() => {
-              setShowFistBonusPopup(false)
+              setShowWelcomeBonusPopup(false)
             }}
           />
         )
