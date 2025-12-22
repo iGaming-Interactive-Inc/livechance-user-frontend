@@ -1,292 +1,309 @@
 
 .first-purchase-bonus-popup-wrapper {
-  .modal-content {
-    width: 461px;
-    .esc-btn {
-      display: none;
-    }
-  }
 
-  .first-purchase-bonus-popup {
-    padding: unset;
-
-    .bonus-container {
-      padding: 20px 16px;
-      background: #0a153c;
-      box-shadow: 15px 4px 113.4px rgba(55, 202, 255, 0.15);
-      border-radius: 12px;
-      outline: 1px solid rgba(217, 238, 253, 0.15);
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .first-purchase-bonus-card {
-      width: 429px;
-      background: #002142;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 21px;
-      padding: 16px 32px;
-    }
-
-    .bonus-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-    }
-
-    .bonus-title {
-      font-size: 24px;
-      font-weight: 700;
-      color: white;
-      font-family: Montserrat, sans-serif;
-      line-height: 1.2;
-    }
-
-    .price-section {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 4px 0;
-    }
-
-    .old-price {
-      font-size: 18px;
-      font-weight: 600;
-      color: #7a8aa8;
-      text-decoration: line-through;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .arrow-icon {
-      color: #00e0ea;
-      font-size: 20px;
-    }
-
-    .new-price {
-      font-size: 20px;
-      font-weight: 700;
-      color: #00e0ea;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .bonus-values {
-      display: flex;
-      gap: 32px;
-      justify-content: center;
-      padding: 0 40px;
-    }
-
-    .bonus-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .bonus-value {
-      font-size: 16px;
-      font-weight: 700;
-      color: #c0ceff;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .bonus-icon {
-      width: 32px;
-      height: 32px;
-      position: relative;
-
-      .chip-32x, .cash-32x {
-        height: 32px;
-        width: 32px;
-        scale: 2;
-      }
-    }
-
-    /* Background with animated money and chips */
-    .bonus-background {
-      width: 427px;
-      height: 266px;
-      background: linear-gradient(180deg, #020922 0%, #041434 100%);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .floating-money {
-      position: absolute;
-      animation: float 4s ease-in-out infinite;
-
-      &.money-1 {
-        top: 10%;
-        left: 5%;
-        animation-delay: 0s;
+  .modal-dialog {
+    max-width: unset;
+    margin: 1.75rem auto;
+    .modal-content {
+      width: 673px;
+      height: 439px;
+      margin: 0 auto;
+      .esc-btn {
+        display: none;
       }
 
-      &.money-2 {
-        top: 15%;
-        right: 8%;
-        animation-delay: 1s;
+
+      .first-purchase-bonus-popup {
+        padding: unset;
+
+        .bonus-container {
+          display: flex;
+          width: 673px;
+          height: 439px;
+          padding: 40px;
+          align-items: flex-start;
+          gap: 12px;
+
+
+          .first-purchase-card-left-section {
+            display: flex;
+            width: 319px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+            flex: 1 0 0;
+            justify-content: space-between;
+            height: 100%;
+
+            .bonus-card-left-top-section {
+              width: 100%;
+              .top-section-content {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+
+
+                .bonus-header {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-start;
+                  gap: 16px;
+                  align-self: stretch;
+
+                  .bonus-title {
+                    color: #00E0EA;
+                    font-size: 40px;
+                    font-style: normal;
+                    font-weight: 900;
+                    line-height: 120%;
+                    letter-spacing: 4px;
+                    text-transform: uppercase;
+                  }
+
+                  .bonus-subtitle {
+                    //color: #D9EEFD;
+                    //font-size: 20px;
+                    //font-style: normal;
+                    //font-weight: 500;
+                    //line-height: 28px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 12px;
+
+                    .old-price {
+                      color: #C0CEFF;
+                      text-align: center;
+                      font-family: Montserrat;
+                      font-size: 24px;
+                      font-style: normal;
+                      font-weight: 500;
+                      line-height: 21px; /* 87.5% */
+                      text-decoration-line: line-through;
+                    }
+
+                    .discounted-price {
+                      color: #FFF;
+                      text-align: center;
+                      font-family: Montserrat;
+                      font-size: 24px;
+                      font-style: normal;
+                      font-weight: 800;
+                      line-height: 21px; /* 87.5% */
+                    }
+                  }
+                }
+
+                .bonus-values {
+                  display: flex;
+                  width: 100%;
+
+                  .bonus-item {
+                    flex: 1;
+                    display: flex;
+                    width: 160px;
+                    padding: 10px;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 4px;
+
+                    border: 1px solid #336B6D;
+                    background: rgba(0, 224, 234, 0.05);
+
+                    .bonus-value {
+                      font-size: 16px;
+                      font-weight: 700;
+                      color: #c0ceff;
+                      font-family: Montserrat, sans-serif;
+                    }
+
+                    .bonus-icon {
+                      width: 24px;
+                      height: 24px;
+                      position: relative;
+
+                      .clue-chip-32x, .live-cash-32x{
+                        height: 24px;
+                        width: 24px;
+                        scale: 1.5;
+
+                        object-fit: contain; /* or 'cover' */
+                        //max-width: 100%; /* ensures it doesn't stretch beyond container */
+                        //height: auto;
+                      }
+                    }
+
+                    &.blue-chip {
+                      border-radius: 8px 0 0 8px;;
+                    }
+
+                    &.live-cash {
+                      border-radius: 0 8px 8px 0;
+                    }
+                  }
+                }
+              }
+            }
+
+          }
+
+          .first-bonus-card-right-section {
+            position: relative;
+            .bonus-background {
+              position: relative;
+              .first-purchase-graphic{
+                position: relative;
+                top: -106px;
+              }
+            }
+          }
+        }
+
+        .bonus-button {
+          width: 323px;
+          height: 40px;
+          background: #00e0ea;
+          box-shadow: 0 6px 4px rgba(0, 0, 0, 0.25);
+          border-radius: 8px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 16px;
+          font-weight: 700;
+          color: black;
+          font-family: Montserrat, sans-serif;
+          cursor: pointer;
+        }
       }
 
-      &.money-3 {
-        bottom: 15%;
-        left: 10%;
-        animation-delay: 2s;
-      }
-
-      &.money-4 {
-        bottom: 20%;
-        right: 5%;
-        animation-delay: 0.5s;
-      }
-
-      img {
-        width: auto;
-        height: auto;
-        filter: drop-shadow(0 4px 12px rgba(0, 224, 234, 0.3));
-      }
-    }
-
-    .floating-chip {
-      position: absolute;
-      animation: float 3.5s ease-in-out infinite;
-
-      &.chip-1 {
-        top: 25%;
-        left: 15%;
-        animation-delay: 1.5s;
-      }
-
-      &.chip-2 {
-        top: 30%;
-        right: 20%;
-        animation-delay: 0.8s;
-      }
-
-      &.chip-3 {
-        bottom: 30%;
-        left: 20%;
-        animation-delay: 2.5s;
-      }
-
-      &.chip-4 {
-        bottom: 25%;
-        right: 15%;
-        animation-delay: 1.2s;
-      }
-
-      img {
-        width: auto;
-        height: auto;
-        filter: drop-shadow(0 4px 12px rgba(0, 224, 234, 0.3));
-      }
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0) rotate(0deg);
-      }
-      25% {
-        transform: translateY(-15px) rotate(5deg);
-      }
-      50% {
-        transform: translateY(-8px) rotate(-3deg);
-      }
-      75% {
-        transform: translateY(-12px) rotate(4deg);
-      }
-    }
-
-    .bonus-button {
-      width: 323px;
-      height: 40px;
-      background: #00e0ea;
-      box-shadow: 0 6px 4px rgba(0, 0, 0, 0.25);
-      border-radius: 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 16px;
-      font-weight: 700;
-      color: black;
-      font-family: Montserrat, sans-serif;
-      cursor: pointer;
-      border: none;
-      transition: all 0.3s ease;
-
-      &:hover {
-        background: #00c4ce;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 6px rgba(0, 0, 0, 0.3);
-      }
     }
   }
 
   @media (max-width: 767px) {
-    .modal-content {
-      width: 100%;
-      background-color: unset;
-      border: unset;
-    }
+
     .modal-dialog {
       margin: unset;
       height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-    }
 
-    .first-purchase-bonus-popup {
-      margin: 0 8px;
+      .modal-content {
+        width: 100%;
+        background-color: unset;
+        border: unset;
+        height: 299px;
 
-      .bonus-container {
-        padding: 12px;
-
-        .bonus-background {
+        .first-purchase-bonus-popup {
+          max-width: 450px;
+          position: relative;
           width: 100%;
-          height: auto;
-          aspect-ratio: 427 / 266;
-          border-radius: 8px;
+          margin: 0 auto;
+
+          .first-purchase-graphic-mobile {
+            position: absolute;
+            right: 0;
+            top: -62px;
+
+            @media (max-width: 396px) {
+              top: -52px;
+
+              .first-purchase-graphic {
+                width: 180px;
+              }
+            }
+
+            @media (max-width: 396px) {
+              top: -31px;
+
+              .first-purchase-graphic {
+                width: 160px;
+              }
+            }
+          }
+
+          .bonus-container {
+            margin: 0 8px;
+            width: calc(100% - 16px);
+            border-radius: 12px;
+            border: 1px solid rgba(217, 238, 253, 0.15);
+            background: #0A153C;
+            box-shadow: 15px 4px 113.4px 0 rgba(55, 202, 255, 0.15);
+            display: flex;
+            height: 299px;
+            padding: 28px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+
+            .first-purchase-card-left-section {
+              width: 100%;
+
+              .bonus-card-left-top-section {
+                display: flex;
+                width: 200px;
+
+                .top-section-content {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-start;
+                  gap: 14px;
+
+                  .bonus-header {
+                    gap: 14px;
+
+                    .bonus-title {
+                      color: #00E0EA;
+                      font-size: 28px;
+                      font-style: normal;
+                      font-weight: 900;
+                      line-height: 120%; /* 33.6px */
+                      letter-spacing: 2.8px;
+                      text-transform: uppercase;
+                    }
+
+                    .bonus-subtitle {
+                      display: flex;
+                      justify-content: center;
+                      align-items: center;
+                      gap: 12px;
+
+                      .old-price {
+                        color:  #C0CEFF;
+                        text-align: center;
+                        font-family: Montserrat;
+                        font-size: 18px;
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 21px;
+                        text-decoration-line: line-through;
+                      }
+
+                      .discounted-price {
+                        color: #FFF;
+                        text-align: center;
+                        font-family: Montserrat;
+                        font-size: 18px;
+                        font-style: normal;
+                        font-weight: 800;
+                        line-height: 21px;
+                      }
+                    }
+                  }
+                }
+              }
+              .bonus-button {
+                width: 100%;
+              }
+            }
+          }
+
+          .first-bonus-card {
+            width: 100%;
+            padding: 12px 0;
+          }
         }
-      }
-
-      .first-purchase-bonus-card {
-        width: 100%;
-        padding: 12px 16px;
-        gap: 16px;
-      }
-
-      .bonus-title {
-        font-size: 20px;
-      }
-
-      .price-section {
-        gap: 12px;
-      }
-
-      .old-price {
-        font-size: 16px;
-      }
-
-      .new-price {
-        font-size: 18px;
-      }
-
-      .bonus-values {
-        gap: 24px;
-        padding: 0 20px;
-      }
-
-      .bonus-button {
-        width: 100%;
-        max-width: 323px;
       }
     }
   }

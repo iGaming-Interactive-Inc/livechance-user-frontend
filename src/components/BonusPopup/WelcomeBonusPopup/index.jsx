@@ -18,7 +18,7 @@ const WelcomeBonusPopup = ({ welcomeBonus = {}, onCancel = () => {} }) => {
     >
       <div className='first-bonus-graphic-mobile d-block d-md-none'>
         <div className='bonus-background'>
-          <img src='/assets/images/background/firstPurchaseGraphicMobile.png' className='first-purchase-graphic' alt='bonus backgruond' />
+          <img src='/assets/images/background/welcomeBonusGraphicMobile.png' className='first-purchase-graphic' alt='bonus backgruond' />
         </div>
       </div>
       <div className='bonus-container'>
@@ -58,7 +58,7 @@ const WelcomeBonusPopup = ({ welcomeBonus = {}, onCancel = () => {} }) => {
         </div>
         <div className='first-bonus-card-right-section d-none d-md-block'>
           <div className='bonus-background'>
-            <img src='/assets/images/background/firstPurchaseGraphic1.png' className='first-purchase-graphic' alt='bonus backgruond' />
+            <img src='/assets/images/background/welcomeBonusGraphic.png' className='first-purchase-graphic' alt='bonus backgruond' />
           </div>
         </div>
       </div>

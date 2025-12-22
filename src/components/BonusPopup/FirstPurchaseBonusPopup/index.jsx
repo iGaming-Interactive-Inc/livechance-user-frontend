@@ -62,78 +62,39 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onPurchaseSuccess = () =
       closeOnOutsideClick
       classes='first-purchase-bonus-popup-wrapper'
     >
+      <div className='first-purchase-graphic-mobile d-block d-md-none'>
+        <div className='bonus-background'>
+          <img src='/assets/images/background/firstPurchaseGraphicMobile.png' className='first-purchase-graphic' alt='bonus backgruond' />
+        </div>
+      </div>
       <div className='bonus-container'>
-        <div className='first-purchase-bonus-card'>
-          <div className='bonus-header'>
-            <div className='bonus-title'>First Purchase Offer</div>
-
-            <div className='price-section'>
-              <span className='old-price'>${oldPrice.toFixed(2)}</span>
-              <span className='arrow-icon'>→</span>
-              <span className='new-price'>${newPrice.toFixed(2)}</span>
-            </div>
-
-            <div className='bonus-values'>
-              <div className='bonus-item'>
-                <div className='bonus-value'>
-                  {formatAbbreviatedNumber(chips)}
-                </div>
-                <div className='bonus-icon'>
-                  <img
-                    src='/assets/images/common/bluechip-glow-icon.png'
-                    className='chip-32x'
-                    alt='blue-chip'
-                  />
+        <div className='first-purchase-card-left-section'>
+          <div className='bonus-card-left-top-section'>
+            <div className='top-section-content'>
+              <div className='bonus-header'>
+                <div className='bonus-title'>First Purchase Offer</div>
+                <div className='bonus-subtitle'>
+                  <span className='old-price'>${oldPrice.toFixed(2)}</span>
+                  <svg xmlns='http://www.w3.org/2000/svg' width='20' height='9' viewBox='0 0 20 9' fill='none'>
+                    <path d='M20 4.33008L12.5 -4.80214e-05L12.5 8.66021L20 4.33008ZM0 4.33008L-6.55671e-08 5.08008L13.25 5.08008L13.25 4.33008L13.25 3.58008L6.55671e-08 3.58008L0 4.33008Z' fill='white' />
+                  </svg>
+                  <span className='discounted-price'>${newPrice.toFixed(2)}</span>
                 </div>
               </div>
-              <div className='bonus-item'>
-                <div className='bonus-value'>
-                  {isMobile ? formatWalletAmount(cash?.toFixed(2)) : cash?.toFixed(2)}
+              <div className='bonus-values'>
+                <div className='bonus-item blue-chip'>
+                  <div className='bonus-value'>{formatAbbreviatedNumber(chips)}</div>
+                  <div className='bonus-icon'>
+                    <img src='/assets/images/common/bluechip-glow-icon.png' className='clue-chip-32x' alt='blue-chip' />
+                  </div>
                 </div>
-                <div className='bonus-icon'>
-                  <img
-                    src='/assets/images/common/livecash.png'
-                    className='cash-32x'
-                    alt='live-cash'
-                  />
+                <div className='bonus-item live-cash'>
+                  <div className='bonus-value'>{(isMobile ? formatWalletAmount(cash?.toFixed(2)) : cash?.toFixed(2))}</div>
+                  <div className='bonus-icon'>
+                    <img src='/assets/images/common/livecash.png' className='live-cash-32x' alt='live-cash' />
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div className='bonus-background'>
-            {/* Floating money bills */}
-            <div className='floating-money money-1'>
-              <img
-                src='/assets/images/common/money-bill.png'
-                alt='money'
-                style={{ width: '80px', transform: 'rotate(-15deg)' }}
-              />
-            </div>
-            <div className='floating-money money-2'>
-              <img
-                src='/assets/images/common/money-bill.png'
-                alt='money'
-                style={{ width: '70px', transform: 'rotate(20deg)' }}
-              />
-            </div>
-            <div className='floating-money money-3'>
-              <img
-                src='/assets/images/common/money-bill.png'
-                alt='money'
-                style={{ width: '90px', transform: 'rotate(-10deg)' }}
-              />
-            </div>
-            <div className='floating-money money-4'>
-              <img
-                src='/assets/images/common/money-bill.png'
-                alt='money'
-                style={{ width: '75px', transform: 'rotate(25deg)' }}
-              />
-            </div>
-
-            <div className='bonus-background'>
-              <img src='/assets/images/background/firstBonusCardBg.png' className='bonus-card-bg' alt='bonus backgruond' />
             </div>
           </div>
 
@@ -143,6 +104,11 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onPurchaseSuccess = () =
             className='bonus-button'
             onClick={handlePurchasePage}
           />
+        </div>
+        <div className='first-bonus-card-right-section d-none d-md-block'>
+          <div className='bonus-background'>
+            <img src='/assets/images/background/firstPurchaseGraphic.png' className='first-purchase-graphic' alt='bonus backgruond' />
+          </div>
         </div>
       </div>
 
