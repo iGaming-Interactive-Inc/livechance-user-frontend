@@ -151,17 +151,17 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 0.625rem;
 
-    @media screen and (max-width: 991.98px) {
+    @media screen and (max-width: 1199.98px) {
       grid-template-columns: repeat(3, 1fr);
     }
 
-    @media screen and (max-width: 767.98px) {
+    @media screen and (max-width: 959.98px) {
       grid-template-columns: repeat(2, 1fr);
     }
 
 
     .card-section {
-      background: #0D1A46;
+      background: transparent;
       border-radius: 0.75rem;
       position: relative;
       overflow: hidden;
@@ -194,7 +194,7 @@
       .card-header {
         padding: 1.25rem 3.125rem 0 3.125rem;
 
-        @media screen and (max-width: 767.98px) {
+        @media screen and (max-width: 799.98px) {
           padding: 1.25rem 0.5rem 0 0.5rem;
         }
       }

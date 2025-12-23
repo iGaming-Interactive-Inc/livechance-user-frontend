@@ -12,7 +12,7 @@ import useStartAStreamController from './useStartAStreamController'
 
 import CommonPopup from '../../../../../components/CommonPopup'
 import { CommonButton } from '../../../../../components/CustomButton'
-import { CommonInput } from '../../../../../components/CustomInput'
+// import { CommonInput } from '../../../../../components/CustomInput'
 import CustomSelect from '../../../../../components/CustomSelect'
 import RadioTabs from '../../../../../components/RadioTabs'
 import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../../../../icons'
@@ -307,17 +307,24 @@ const StartAStream = () => {
                   <div className='radio-tabs-input'>
                     {/* {activeTab === 'public' && */}
                     <section>
-                      <div>
-                        <CommonInput
+                      <div className='position-relative'>
+                        <textarea
                           placeholder='Enter Lobby Name'
-                          className='w-100'
-                          type='text'
+                          className='text-area w-100'
+                          style={{ height: '75px' }}
+                          rows={3}
                           value={lobbyName}
                           onChange={(e) => {
-                            setLobbyName(e.target.value)
+                            if (e.target.value.length <= 20) {
+                              setLobbyName(e.target.value)
+                            }
                             setLobbyNameError('')
                           }}
+                          maxLength={20}
                         />
+                        <p className='char-count'>
+                          {`CHAR COUNT: ${lobbyName.length}/20`}
+                        </p>
                         {lobbyNameError && <span className='error-message text-danger fs-large'>{lobbyNameError}</span>}
                       </div>
 

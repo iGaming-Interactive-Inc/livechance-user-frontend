@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import './lobby.scss'
+import StreamCard from './components/StreamCard/StreamCard'
 
 import { CommonButton } from '../../../../../components/CustomButton'
 import { CommonInput } from '../../../../../components/CustomInput'
@@ -20,20 +21,40 @@ const LobbyListingForStreams = () => {
 
   const [sortBy, setSortBy] = useState('atoz')
   const [ratingFilter, setRatingFilter] = useState('all')
+  const [search, setSearch] = useState('')
+  const searchDebounceRef = useRef(null)
 
   const handleSortChange = (value) => {
     setSortBy(value)
     dispatch(getAtomicRouletteLobbyListing({
       filterBy: value?.value || 'atoz',
-      ratingFilter: ratingFilter?.value || 'all'
+      ratingFilter: ratingFilter?.value || 'all',
+      search
     }))
   }
   const handleRatingFilterChange = (value) => {
     setRatingFilter(value)
     dispatch(getAtomicRouletteLobbyListing({
       filterBy: sortBy?.value || 'atoz',
-      ratingFilter: value?.value || 'all'
+      ratingFilter: value?.value || 'all',
+      search
     }))
+  }
+  const handleSearchChange = (e) => {
+    const value = e?.target?.value || ''
+    setSearch(value)
+
+    // Debounce search by 500ms
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current)
+    }
+    searchDebounceRef.current = setTimeout(() => {
+      dispatch(getAtomicRouletteLobbyListing({
+        filterBy: sortBy?.value || 'atoz',
+        ratingFilter: ratingFilter?.value || 'all',
+        search: value
+      }))
+    }, 500)
   }
   // Fetch the initial lobby listing when the component mounts
 
@@ -49,6 +70,13 @@ const LobbyListingForStreams = () => {
     dispatch(fetchZegoCloudToken())
   }
   , [])
+
+  // Cleanup any pending debounce on unmount
+  useEffect(() => () => {
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current)
+    }
+  }, [])
 
   return (
     <section className='lobby-section'>
@@ -79,6 +107,8 @@ const LobbyListingForStreams = () => {
               placeholder='Search lobbies'
               // required
               className='m-0'
+              value={search}
+              onChange={handleSearchChange}
             />
             {/* <input type='text' /> */}
           </div>
@@ -96,22 +126,22 @@ const LobbyListingForStreams = () => {
               />
             </div>
 
-            <div className='rating-filter'>
-              <label className='d-flex justify-content-between align-items-center mb-2'>
-                <span>
-                  {t('Rating Filter')}
-                </span>
-                <span>
-                  <img src='/assets/images/info-icon.svg' alt='info-icon' />
-                </span>
-              </label>
-              <CustomSelect
-                options={STREAM_RATINGS}
-                placeholder='Show all'
-                value={ratingFilter}
-                onChange={handleRatingFilterChange}
-              />
-            </div>
+            {/*<div className='rating-filter'>*/}
+            {/*  <label className='d-flex justify-content-between align-items-center mb-2'>*/}
+            {/*    <span>*/}
+            {/*      {t('Rating Filter')}*/}
+            {/*    </span>*/}
+            {/*    <span>*/}
+            {/*      <img src='/assets/images/info-icon.svg' alt='info-icon' />*/}
+            {/*    </span>*/}
+            {/*  </label>*/}
+            {/*  <CustomSelect*/}
+            {/*    options={STREAM_RATINGS}*/}
+            {/*    placeholder='Show all'*/}
+            {/*    value={ratingFilter}*/}
+            {/*    onChange={handleRatingFilterChange}*/}
+            {/*  />*/}
+            {/*</div>*/}
           </div>
         </div>
 
@@ -125,42 +155,13 @@ const LobbyListingForStreams = () => {
                 </h2>
               </div>
               <div className=' d-grid card-parent'>
-                {atomicRouletteRunningRounds?.data?.liveChanceSpecial && atomicRouletteRunningRounds?.data?.liveChanceSpecial.map((item, index) => {
-                  return (
-                    <div key={index} className='card-section' onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}>
-                      <div className='card-header d-flex justify-content-between align-items-center'>
-                        <span className='like-count d-flex align-items-center'>
-                          <img src='/assets/images/atomiclike.svg' alt='number of likes' />
-                          {item?.likeCount ? item?.likeCount : 0}
-                        </span>
-                        <span className='rating'>
-                          {t('Rating')}: <span>{item.rating?.ratings}</span>
-                        </span>
-                      </div>
-
-                      <div className=''>
-                        <div className='img-parent position-relative text-center'>
-                          <img
-                            src={item.image || '/assets/images/glow-roulette.svg'}
-                            alt={item?.user?.userName}
-                            className={`card-img ${item.image ? 'img-present' : 'dummy-image'}`}
-                          />
-                          <h6 className=' position-absolute card-subtitle'>{item?.user?.userName}</h6>
-                        </div>
-                        <div className='card-body text-center'>
-                          <h5 className='card-title mb-0'>
-                            <span className='dot' />
-                            {item?.name}
-                          </h5>
-                          <p className='card-sub-text mb-0'>
-                            (23) {t('players in lobby')}
-                          </p>
-                          <p className='card-text'>{item?.description}</p>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
+                {atomicRouletteRunningRounds?.data?.liveChanceSpecial && atomicRouletteRunningRounds?.data?.liveChanceSpecial.map((item, index) => (
+                  <StreamCard
+                    key={index}
+                    item={item}
+                    onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}
+                  />
+                ))}
               </div>
             </>
           )}
@@ -171,43 +172,14 @@ const LobbyListingForStreams = () => {
           </h2>
         </div>
 
-        <div className=' d-grid card-parent'>
-          {atomicRouletteRunningRounds?.data?.lobbyListing && atomicRouletteRunningRounds?.data?.lobbyListing.map((item, index) => {
-            return (
-              <div key={index} className='card-section' onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}>
-                <div className='card-header d-flex justify-content-between align-items-center'>
-                  <span className='like-count d-flex align-items-center'>
-                    <img src='/assets/images/like.svg' alt='number of likes' />
-                    {item?.likeCount ? item?.likeCount : 0}
-                  </span>
-                  <span className='rating'>
-                    Rating: <span>{item.rating?.ratings}</span>
-                  </span>
-                </div>
-
-                <div className=''>
-                  <div className='img-parent position-relative text-center'>
-                    <img
-                      src={item.image || '/assets/images/glow-roulette.svg'}
-                      alt={item?.user?.userName}
-                      className={`card-img ${item.image ? 'img-present' : 'dummy-image'}`}
-                    />
-                    <h6 className=' position-absolute card-subtitle'>{item?.user?.userName}</h6>
-                  </div>
-                  <div className='card-body text-center'>
-                    <h5 className='card-title mb-0'>
-                      <span className='dot' />
-                      {item?.name}
-                    </h5>
-                    <p className='card-sub-text mb-0'>
-                      (23) players in lobby
-                    </p>
-                    <p className='card-text'>{item?.description}</p>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+        <div className='d-grid card-parent'>
+          {atomicRouletteRunningRounds?.data?.lobbyListing && atomicRouletteRunningRounds?.data?.lobbyListing.map((item, index) => (
+            <StreamCard
+              key={index}
+              item={item}
+              onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}
+            />
+          ))}
         </div>
         {/* Load more button when there are more streams */}
         {atomicRouletteRunningRounds?.data?.lobbyListing && atomicRouletteRunningRounds?.data?.lobbyListing?.length > 10 && (
