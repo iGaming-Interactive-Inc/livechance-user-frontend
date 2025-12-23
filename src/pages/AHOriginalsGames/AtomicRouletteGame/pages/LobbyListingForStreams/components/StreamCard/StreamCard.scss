@@ -73,7 +73,7 @@
     padding: 0 0.5rem;
     border-radius: 0.5rem;
     font-weight: 600;
-    font-size: 0.6875rem; // 11px
+    font-size: 14px; // 11px
     line-height: 1;
     color: #C0CEFF;
     background: rgba(2, 9, 34, 0.85);
@@ -97,8 +97,8 @@
     }
 
     img {
-      width: 0.875rem;
-      height: 0.875rem;
+      width: 1rem;
+      height: 1rem;
       object-fit: contain;
     }
   }
@@ -109,19 +109,21 @@
   }
 
   &__badge--live {
-    background: #00E0EA;
-    color: #06123A;
-    font-weight: 800;
+    background: #0A153C;
+    color: #00D6E1;
+    font-weight: 700;
     text-transform: uppercase;
   }
 
   &__badge--cost {
-    background: rgba(0, 224, 234, 0.12);
-    color: #00E0EA;
-    font-weight: 700;
+    //background: rgba(0, 224, 234, 0.12);
+    color: #C0CEFF;
+    font-weight: 600;
+    font-size: 12px;
   }
 
   &__badge--viewers {
+    display: none;
     background: rgba(2, 9, 34, 0.85);
     color: #C0CEFF;
   }
@@ -142,11 +144,14 @@
   &__host-text {
     color: #00E0EA;
     font-weight: 600;
-    font-size: 0.8125rem; // 13px
+    font-size: 12px; // 13px
     max-width: 70%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    @media screen and (max-width: 767.98px) {
+      font-size: 11px;
+    }
   }
 
   &__likes {
@@ -165,7 +170,7 @@
   }
 
   &__title {
-    margin: 0 0 0.25rem 0;
+    margin: 0 0 0.50rem 0;
     color: #C0CEFF;
     font-weight: 600;
     font-size: 1rem; // slightly larger to match Figma prominence
@@ -174,6 +179,9 @@
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    @media screen and (max-width: 767.98px) {
+      font-size: 14px;
+    }
   }
 
   // image bottom gradient for readability
@@ -190,8 +198,8 @@
 
   &__desc {
     color: #92A3D6;
-    font-size: 0.6875rem;
-    line-height: 0.95rem;
+    font-size: 0.75rem;
+    line-height: 14px;
     margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;

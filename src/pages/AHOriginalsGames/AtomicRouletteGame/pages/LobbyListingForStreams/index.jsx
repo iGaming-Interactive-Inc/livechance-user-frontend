@@ -167,7 +167,7 @@ const LobbyListingForStreams = () => {
           )}
         <div>
           <h2 className='live-chance-heading'>
-            <img src='/assets/images/lobby-icon-2.svg' alt='Lobby list' />
+            <img src='/assets/images/lobby-list.svg' alt='Lobby list' />
             {t('Lobby list')}
           </h2>
         </div>

@@ -3,7 +3,7 @@ import React from 'react'
 import './StreamCard.scss'
 
 const fallbackImg = '/assets/images/glow-roulette.svg'
-const likeIcon = '/assets/images/like.svg'
+const likeIcon = '/assets/images/lobby-list-like.svg'
 
 const formatAbbrev = (num) => {
   const n = Number(num || 0)
