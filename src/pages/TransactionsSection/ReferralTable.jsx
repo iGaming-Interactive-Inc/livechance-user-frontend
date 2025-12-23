@@ -4,8 +4,9 @@ import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
 import { getTransactionStatusClass } from '../../utils/common-functions'
 
-const ACTIONEE_TYPE_MAP = {
-  USER: 'REFERRAL'
+const REFERRAL_COMMISSION_MAP = {
+  referral_commission: 'REFERRAL COMMISSION',
+  streamer_referral_commission: 'STREAMER REFERRAL COMMISSION'
 }
 
 const ReferralTable = ({ referralTransactions, transactionLoading }) => {
@@ -61,7 +62,7 @@ const ReferralTable = ({ referralTransactions, transactionLoading }) => {
                             </td>
                             <td>
                               <div className='text-box'>
-                                <span className='text'>{ACTIONEE_TYPE_MAP[item?.actioneeType]}</span>
+                                <span className='text'>{REFERRAL_COMMISSION_MAP[item?.transactionType]}</span>
                               </div>
                             </td>
                             <td>
