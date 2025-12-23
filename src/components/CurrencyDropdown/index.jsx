@@ -14,10 +14,13 @@ import { CURRENCY_CODE } from '../../utils/constants'
 import { useToast } from '../CustomAddToast'
 import './CurrencyDropdown.scss'
 import { isMobile } from 'react-device-detect'
+import { useLocation } from 'react-router-dom'
 
 const CurrencyDropdown = (props) => {
   const { addToast } = useToast()
   const dispatch = useDispatch()
+
+  const location = useLocation()
 
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
@@ -65,6 +68,8 @@ const CurrencyDropdown = (props) => {
     }
   }, [selectedWallet, user?.wallets, user?.wallets?.length, user])
 
+  const isInGame = location.pathname.includes('/casino/play-game/')
+
   return (
     <>
       <section className='me-2 me-sm-4'>
@@ -74,7 +79,7 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 1 ? 'activeIndex-1' : ''}`}
               onClick={() => handleWalletChange(2)}
             >
-              {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : 0.00}
+              {isInGame && activeIndex === 1 ? '(In Game)' : user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC).toFixed(2)) : 0.00}
               <div className='icon-bg'>
                 <ChipsIcon />
               </div>
@@ -83,7 +88,7 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(1)}
             >
-              {user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : 0.00}
+              {isInGame && activeIndex === 0 ? '(In Game)' : user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : 0.00}
               <div className='icon-bg2'>
                 <NoteIcon />
               </div>
