@@ -8,23 +8,6 @@ import './homebanner.scss'
 import Icon from '../Icon'
 import { getAtomicRouletteLobbyListing } from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 
-const staticItems = [
-  {
-    id: 'static-1',
-    name: 'FranchinoCozZz',
-    description: 'Atomic Roulette'
-  },
-  {
-    id: 'static-2',
-    name: 'itsMikeDDD',
-    description: 'Atomic Roulette'
-  },
-  {
-    id: 'static-3',
-    name: 'Riggi & Piros',
-    description: 'Atomic Roulette'
-  }
-]
 
 const HomeBanner = () => {
   const time = useUtcTime()
@@ -53,36 +36,10 @@ const HomeBanner = () => {
   useEffect(() =>
     dispatch(getAtomicRouletteLobbyListing({ filterBy: 'atoz' })), [])
 
-  // Lobby Listing with fallbacks
+  // Lobby Listing
   const lobby = atomicRouletteRunningRounds?.data?.lobbyListing || []
   const special = atomicRouletteRunningRounds?.data?.liveChanceSpecial || []
-
-  // Combine fallbacks in priority order
-  const combinedFallback = [...special, ...staticItems]
-
-  // First 3 slots
-  let firstThree = []
-
-  if (lobby.length >= 3) {
-    firstThree = lobby.slice(0, 3)
-  } else {
-    const needed = 3 - lobby.length
-    firstThree = [
-      ...lobby,
-      ...combinedFallback.slice(0, needed)
-    ]
-  }
-
-  // Remaining items after YOU card
-  let remaining = []
-
-  if (lobby.length > 3) {
-  // real lobby extra
-    remaining = lobby.slice(3)
-  } else {
-  // use fallback: special first, then static
-    remaining = combinedFallback.slice(3 - lobby.length)
-  }
+  const allStreams = [...lobby, ...special]
 
   return (
     <section>
@@ -106,126 +63,69 @@ const HomeBanner = () => {
           </div>
         </div>
 
-        <div className='box box-two'>
+        <div id="home-page-streamers" className='box box-two'>
           <img src='/assets/images/crash-game/coin.png' alt='coin' className='coin' />
           <img src='/assets/images/crash-game/currency-1.png' alt='' className='currency-1' />
           <img src='/assets/images/crash-game/currency-1.png' alt='' className='currency-2' />
           <img src='/assets/images/crash-game/currency-1.png' alt='' className='currency-3' />
           <div className='all-btn'>
-            <p>Live now</p>
+            <div className='d-flex align-items-center gap-2'>
+              <p>Live now</p>
+              <button
+                className='view-all-btn'
+                onClick={() => handleProtectedRoutes(ROUTE_PATHS.LOBBY_STREAMS_LIST)}
+              >View all
+              </button>
+            </div>
             <button
-              onClick={() => handleProtectedRoutes(ROUTE_PATHS.LOBBY_STREAMS_LIST)}
-            >View all
-            </button>
-          </div>
-          {/* <div className='slider'>
-            <div className='item'>
-              <div className='img-box'>
-                <img src='/assets/images/crash-game/user.png' alt='' />
-              </div>
-              <p>FranchinoCozZz</p>
-              <p>Atomic Roulette</p>
-            </div>
-            <div className='item'>
-              <div className='img-box'>
-                <img src='/assets/images/crash-game/user.png' alt='' />
-              </div>
-              <p>itsMikeDDD</p>
-              <p>Atomic Roulette</p>
-            </div>
-            <div className='item d-none d-sm-flex'>
-              <div className='img-box'>
-                <img src='/assets/images/crash-game/user.png' alt='' />
-              </div>
-              <p>Riggi & Piros</p>
-              <p>Atomic Roulette</p>
-            </div>
-            <div
-              className='item cursor-pointer'
+              className='play-live-btn'
               onClick={() => handleProtectedRoutes(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)}
             >
-              <div className='img-box red'>[ YOU ]</div>
-              <p>Play live & earn</p>
-            </div>
-            <div className='item'>
-              <div className='img-box'>
-                <img src='/assets/images/crash-game/user.png' alt='' />
-              </div>
-              <p>Riggi & Piros</p>
-              <p>Atomic Roulette</p>
-            </div>
-            <div className='item'>
-              <div className='img-box'>
-                <img src='/assets/images/crash-game/user.png' alt='' />
-              </div>
-              <p>Riggi & Piros</p>
-              <p>Atomic Roulette</p>
-            </div>
-            <div className='item'>
-              <div className='img-box'>
-                <img src='/assets/images/crash-game/user.png' alt='' />
-              </div>
-              <p>Riggi & Piros</p>
-              <p>Atomic Roulette</p>
-            </div>
-            <div className='item'>
-              <div className='img-box'>
-                <img src='/assets/images/crash-game/user.png' alt='' />
-              </div>
-              <p>Riggi & Piros</p>
-              <p>Atomic Roulette</p>
-            </div>
-          </div> */}
-          <div className='slider'>
-
-            {/* FIRST 3 SLOTS */}
-            {firstThree.map((data, idx) => (
-              <div
-                key={`f-${data.id}-${idx}`}
-                className='item'
-                onClick={() =>
-                  !String(data.id).startsWith('static') &&
-        history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
-              >
-                <div className='img-box'>
-                  <img src='/assets/images/streamerIcon.png' alt='' />
-                </div>
-                <p>{data.name || 'Unknown Stream'}</p>
-                <p>{data.description || 'Atomic Roulette'}</p>
-              </div>
-            ))}
-
-            {/* YOU CARD */}
-            <div
-              className='item cursor-pointer'
-              onClick={() =>
-                handleProtectedRoutes(
-        `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`
-                )}
-            >
-              <div className='img-box red'>[ YOU ]</div>
-              <p>Play live & earn</p>
-            </div>
-
-            {/* REMAINING STREAMS */}
-            {remaining.map((data, idx) => (
-              <div
-                key={`r-${data.id}-${idx}`}
-                className='item'
-                onClick={() =>
-                  !String(data.id).startsWith('static') &&
-        history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
-              >
-                <div className='img-box'>
-                  <img src='/assets/images/streamerIcon.png' alt='' />
-                </div>
-                <p>{data.name || 'Unknown Stream'}</p>
-                <p>{data.description || 'Atomic Roulette'}</p>
-              </div>
-            ))}
-
+              Play Live & Earn
+            </button>
           </div>
+          <div className='slider'>
+            {allStreams.map((data, idx) => {
+              const poster = data.image || data.streamImageUrl || '/assets/images/glow-roulette.svg'
+              const userName = data.user?.userName || data.name || '—'
+              const streamName = data.name || 'Atomic Roulette'
+              const ratingText = data.rating?.ratings || '∞'
+              const likeCount = data.likeCount || 0
+              const viewers = 23
 
+              return (
+                <div
+                  key={`${data.id}-${idx}`}
+                  className='streamer-card'
+                  onClick={() =>
+                    history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)}
+                >
+                  <div className='card-bg' style={{ backgroundImage: `url(${poster})` }}>
+                    <div className='overlay-top'>
+                      <span className='badge-live'>LIVE</span>
+                    </div>
+                    <div className='overlay-bottom'>
+                      <span className='badge-viewers'>
+                        <img src='/assets/images/user-icon.svg' alt='' />
+                        {viewers}
+                      </span>
+                    </div>
+                    <div className='card-content'>
+                      <p className='host-name'>{userName}</p>
+                      <p className='stream-title'>{streamName}</p>
+                      <div className='stats'>
+                        <span className='rating'>Rating: <span className='rating-val'>{ratingText}</span></span>
+                        <span className='likes'>
+                          <img src='/assets/images/lobby-list-like.svg' alt='' />
+                          {likeCount}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
 
         <div className='box box-three'>

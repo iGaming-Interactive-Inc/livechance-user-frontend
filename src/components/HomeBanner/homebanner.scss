@@ -33,7 +33,7 @@
 
 
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
     .banner-wrapper {
         display: grid;
         grid-template-columns: 50% 50%;
@@ -206,23 +206,48 @@
 
     .all-btn {
         display: flex;
-        gap: 26px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
         font-size: 14px;
         line-height: 24px;
-        margin-bottom: 20px;
+        margin-bottom: 12px;
 
         p {
             color: #D9EEFD;
             font-weight: 700;
             margin-bottom: 0;
+            font-size: 14px;
         }
 
-        button {
+        .view-all-btn {
             font-weight: 500;
             color: #00E0EA;
             border: 0;
             padding: 0;
             background-color: transparent;
+            font-size: 14px;
+            @media (max-width: 767.98px) {
+              font-weight: 700;
+            }
+        }
+
+        .play-live-btn {
+            background: #F40303;
+            color: #fff;
+            border-radius: 8px;
+            padding: 4px 14px;
+            font-weight: 600;
+            border: none;
+            font-size: 14px;
+            height: fit-content;
+            white-space: nowrap;
+            z-index: 1;
+
+            @media (max-width: 575px) {
+                padding: 0 14px;
+                font-size: 12px;
+            }
         }
     }
 
@@ -230,50 +255,198 @@
         display: flex;
         overflow-x: auto;
         flex-wrap: nowrap;
-        gap: 24px;
+        gap: 10px;
         scrollbar-width: none;
         position: relative;
+        padding-bottom: 8px;
 
-        .item {
-            display: flex;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        .streamer-card {
+            background: rgba(2, 9, 34, 0.80);
+            backdrop-filter: blur(2px);
             flex-shrink: 0;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            text-align: center;
+            width: 162px;
+            height: 110px;
+            cursor: pointer;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
 
-            .img-box {
-                border-radius: 10px;
-                width: 100px;
-                height: 100px;
-                color: #FFFFFF;
-                font-weight: 700;
-                font-size: 12px;
-                line-height: 20px;
-                display: grid;
-                place-items: center;
+            @media (max-width: 575px) {
+                width: 160px;
+                height: 120px;
+            }
 
-                &.red {
-                    border: 3px solid #FF0000;
-                    background-color: #AA0B13;
-                    border-radius: 10px;
-                    margin-bottom: 10px;
+            .card-bg {
+                width: 100%;
+                height: 100%;
+                background-size: cover;
+                background-position: center;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding: 10px;
+                transition: all 0.3s ease;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+                    z-index: 1;
+                    transition: all 0.3s ease;
                 }
             }
 
-            p {
-                font-size: 12px;
-                font-weight: 600;
-                line-height: 1;
+            .overlay-top {
+                position: absolute;
+                top: 8px;
+                left: 8px;
+                z-index: 2;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+
+                .badge-live {
+                    background: #0A153C;
+                    color: #00E0EA;
+                    font-size: 10.5px;
+                    font-weight: 700;
+                    padding: 1.5px 6px  ;
+                    border-radius: 4px;
+                }
             }
 
-            p:first-of-type {
-                color: #00E0EA;
-                margin-bottom: 0;
+            .overlay-bottom {
+                position: absolute;
+                bottom: 8px;
+                left: 8px;
+                z-index: 2;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+
+                @media (max-width: 767px) {
+                  bottom: auto;
+                  top: 8px;
+                  right: 8px;
+                  left: auto;
+                }
+
+                .badge-viewers {
+                    background: #0A153C;
+                    color: #C0CEFF;
+                    font-size: 10px;
+                    padding: 2px 6px;
+                    border-radius: 4px;
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    font-weight: 600;
+                    img {
+                        width: 13px;
+                        height: 10px;
+                    }
+                }
             }
 
-            p:last-of-type {
-                color: #D9EEFD;
+            .card-content {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+                z-index: 2;
+                text-align: left;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+
+                .host-name {
+                    color: #00E0EA;
+                    font-size: 11px;
+                    font-weight: 600;
+                    margin-bottom: 0;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    line-height: 12px;
+                }
+
+                .stream-title {
+                    color: #C0CEFF;
+                    font-size: 14px;
+                    font-weight: 600;
+                    margin-bottom: 4px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    line-height: 16px;
+                }
+
+                .stats {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    margin-top: auto;
+                    font-size: 10px;
+
+                    .rating {
+                        color: #C0CEFF;
+                        font-size: 12px;
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                        line-height: 20px;
+
+                        .rating-val {
+                            background: #0A153C;
+                            padding: 4px;
+                            border-radius: 5px;
+                            color: #C0CEFF;
+                            font-size: 12px;
+                            line-height: 1;
+                        }
+                    }
+
+                    .likes {
+                        color: #C0CEFF;
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                        font-size: 12px;
+
+                        img {
+                            width: 20px;
+                            height: 20px;
+                           @media(max-width:767px) {
+                             width: 16px;
+                             height: 16px;
+                           }
+                        }
+                    }
+                }
+            }
+
+            &:hover {
+                .card-bg::before {
+                    background: rgba(2, 9, 34, 0.6);
+                    backdrop-filter: blur(8px);
+                }
+                .overlay-top, .overlay-bottom {
+                    opacity: 0;
+                    visibility: hidden;
+                }
+                .card-content {
+                    opacity: 1;
+                    visibility: visible;
+                }
             }
         }
     }
@@ -346,7 +519,9 @@
             font-size: 20px;
 
             @media screen and (max-width: 575px) {
-                font-size: 1rem;
+                font-size: 20px;
+                font-weight: 600;
+                line-height: 48px;
             }
         }
 
@@ -355,12 +530,12 @@
         }
 
         p:last-of-type {
-            font-size: 10px;
+            font-size: 12px;
             padding-bottom: 14px;
             max-width: 200px;
 
             @media screen and (max-width: 575px) {
-                max-width: 160px;
+                max-width: 173px;
             }
         }
 
@@ -375,10 +550,10 @@
 
     .box-two {
         border-radius: 0;
-        padding: 6px 0 16px 20px;
+        padding: 25px 0 16px 20px;
 
         .all-btn {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .slider {
