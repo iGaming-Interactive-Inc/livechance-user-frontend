@@ -44,6 +44,13 @@
         }
       }
 
+      &.original-game-image-wrapper {
+        border-radius: unset;
+        .original-game-image {
+          border-radius: unset !important;
+        }
+      }
+
       .card-overlay {
         position: absolute;
         background: #020922d4;

@@ -51,14 +51,14 @@ const HomeSliderSection = ({ allFilter = false }) => {
                 return (
                   <div key={game?.id} className='theme-card-wrap'>
                     <div className='theme-card'>
-                      <div className='casino-img-wrap'>
+                      <div className='casino-img-wrap original-game-image-wrapper'>
                         {!gameDetail?.comingSoon
                           ? (
                             <NavLink key={gameDetail.name} to={gameDetail.route} className='img-box'>
                               <ImageLazyLoad
                                 src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.nameUrl}
                                 placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                                className='img-fluid'
+                                className='img-fluid original-game-image'
                                 alt='Img'
                               />
                               <div className='card-overlay'>
@@ -71,7 +71,7 @@ const HomeSliderSection = ({ allFilter = false }) => {
                               <ImageLazyLoad
                                 src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.nameUrl}
                                 placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                                className='img-fluid'
+                                className='img-fluid original-game-image'
                                 alt='Img'
                               />
                               <div className='card-overlay coming-soon'>

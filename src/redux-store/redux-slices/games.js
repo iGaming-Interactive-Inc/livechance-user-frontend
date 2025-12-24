@@ -64,7 +64,11 @@ const {
     }),
     setUpdateSystemMyBet: (state, action) => {
       const { latestBets } = action.payload
-      const myTransactions = state.myCustomGameTransactions?.bets?.length >= 10 ? { bets: [...latestBets, ...state.myCustomGameTransactions.bets].slice(0, -1) } : { bets: [...latestBets, ...state.myCustomGameTransactions.bets] }
+      let prevMyCustomBetTransactionBets = []
+      if (state?.myCustomGameTransactions?.bets) {
+        prevMyCustomBetTransactionBets = state.myCustomGameTransactions?.bets
+      }
+      const myTransactions = prevMyCustomBetTransactionBets?.length >= 10 ? { bets: [...latestBets, ...prevMyCustomBetTransactionBets].slice(0, -1) } : { bets: [...latestBets, ...prevMyCustomBetTransactionBets] }
       return ({
         ...state,
         myCustomGameTransactions: myTransactions
