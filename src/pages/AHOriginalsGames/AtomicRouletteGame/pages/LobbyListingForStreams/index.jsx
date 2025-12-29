@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
+import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 import './lobby.scss'
 import StreamCard from './components/StreamCard/StreamCard'
 
@@ -70,6 +71,17 @@ const LobbyListingForStreams = () => {
     dispatch(fetchZegoCloudToken())
   }
   , [])
+
+  // Initialize Zego Engine
+  useEffect(() => {
+    const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
+    const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
+    if (appID && server && !window.zg) {
+      window.zg = new ZegoExpressEngine(appID, server)
+      // Setting Log Config to disable logs from zego cloud
+      window.zg.setLogConfig({ logLevel: 'disable' })
+    }
+  }, [])
 
   // Cleanup any pending debounce on unmount
   useEffect(() => () => {

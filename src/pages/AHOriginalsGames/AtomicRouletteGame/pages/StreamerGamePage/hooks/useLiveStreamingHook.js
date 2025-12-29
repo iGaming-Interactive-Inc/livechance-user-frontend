@@ -151,28 +151,33 @@ const useLiveStreamingHook = () => {
   }
 
   const handleStopStreaming = async () => {
-    if (isStreamingStoppedRef.current) return
-    isStreamingStoppedRef.current = true
+    try {
+      if (isStreamingStoppedRef.current) return
+      isStreamingStoppedRef.current = true
 
-    dispatch(hostStopPublishStream({ meetingId: roomID }))
+      dispatch(hostStopPublishStream({ meetingId: roomID }))
 
-    const stopPublishingStream = zg.stopPublishingStream(roomID)
-    await zg.logoutRoom(roomID)
-    await zg.destroyEngine()
+      const stopPublishingStream = zg.stopPublishingStream(roomID)
+      await zg.logoutRoom(roomID)
+      await zg.destroyEngine()
 
-    dispatch(resetRouletteRoundDetails())
-    dispatch(removeAllChatsData())
-    history.push({
-      pathname: `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`,
-      state: { previousPath: currentPath }
-    })
-    if (streamData?.saveSetupForNextTime) {
-      removeDefaultBetDetailsForStreamer()
+      dispatch(resetRouletteRoundDetails())
+      dispatch(removeAllChatsData())
+      history.push({
+        pathname: `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`,
+        state: { previousPath: currentPath }
+      })
+      if (streamData?.saveSetupForNextTime) {
+        removeDefaultBetDetailsForStreamer()
+      }
+      setIsThisFirstStream(true)
+      setNumberOfFreeSpins(0)
+
+      return stopPublishingStream
+    } catch (e) {
+      console.error('Error occurred while stopping the stream: ', e.message || e, '')
+      history.push('/')
     }
-    setIsThisFirstStream(true)
-    setNumberOfFreeSpins(0)
-
-    return stopPublishingStream
   }
 
   const handleEndStreamingWhenRerouting = async () => {

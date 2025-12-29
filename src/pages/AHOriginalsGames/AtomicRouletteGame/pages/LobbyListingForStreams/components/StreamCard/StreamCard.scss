@@ -33,6 +33,24 @@
     }
   }
 
+  &__video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 192px; // match __img height
+    z-index: 1;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #000;
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
   &__overlay {
     position: absolute;
     left: 0.5rem;
