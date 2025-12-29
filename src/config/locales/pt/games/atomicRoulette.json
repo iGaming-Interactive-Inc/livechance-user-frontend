@@ -1,0 +1,32 @@
+{
+  "Atomic Roulette": "Atomic Roulette",
+  "Live now": "Ao vivo agora",
+  "Search lobbies": "Pesquisar salas",
+  "Most popular": "Mais populares",
+  "Show all": "Mostrar tudo",
+  "LiveChance specials": "Especiais LiveChance",
+  "Lobby list": "Lista de salas",
+  "goLivePopup": {
+    "title": "Antes de entrar ao vivo",
+    "subtitle": "Lembrete rápido das regras de transmissão",
+    "streamingRules": "regras de transmissão",
+    "notAllowed": {
+      "title": "Não permitido",
+      "rule1": "Garantir vitórias ou lucros",
+      "rule2": "Pressionar, incitar ou incentivar os espectadores a participar ou aumentar os valores das apostas",
+      "rule3": "Dizer aos espectadores como ou quando jogar",
+      "rule4": "Reunir fundos ou jogar em nome de terceiros",
+      "rule5": "Compartilhar links externos à plataforma, pagamentos ou promoções",
+      "rule6": "Deturpar as mecânicas ou resultados do jogo"
+    },
+    "allowed": {
+      "title": "Permitido",
+      "rule1": "Jogue usando seu próprio saldo ou fundos aprovados do Modo Criador",
+      "rule2": "Reaja e interaja naturalmente com o chat",
+      "rule3": "Explique as mecânicas de jogo"
+    },
+    "footer": "As violações podem resultar na suspensão da transmissão ou no encerramento da conta.",
+    "cancel": "Cancelar",
+    "goLive": "Entrar ao vivo"
+  }
+}

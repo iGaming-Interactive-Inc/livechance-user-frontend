@@ -20,6 +20,7 @@ import PlayerGuide from '../../common-components/PlayerGuide'
 // import KycVerification from '../../../../KycVerification'
 // import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
 import StreamTypeSelectionCard from './StreamTypeSelectionCard'
+import GoLiveConfirmationPopup from './GoLiveConfirmationPopup/GoLiveConfirmationPopup'
 
 const StartAStream = () => {
   const {
@@ -76,6 +77,8 @@ const StartAStream = () => {
     tableData,
     setOpenRuleRegulationsPopUp,
     openRuleRegulationsPopUp,
+    openGoLivePopup,
+    setOpenGoLivePopup,
     openPlayersGuide,
     setOpenPlayersGuide,
     // openHostKycPopup,
@@ -161,7 +164,7 @@ const StartAStream = () => {
                     className='w-100'
                     goLive
                     onClick={() => {
-                      handlePublishStream()
+                      setOpenGoLivePopup(true)
                     }}
                   />
 
@@ -671,6 +674,13 @@ const StartAStream = () => {
             </CommonPopup>
           )
         } */}
+
+      <GoLiveConfirmationPopup
+        isOpen={openGoLivePopup}
+        onClose={() => setOpenGoLivePopup(false)}
+        onGoLive={handlePublishStream}
+        onOpenRules={() => setOpenRuleRegulationsPopUp(true)}
+      />
     </>
   )
 }

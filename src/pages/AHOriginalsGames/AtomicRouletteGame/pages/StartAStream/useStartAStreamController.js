@@ -87,6 +87,7 @@ const useStartAStreamController = () => {
   }
 
   const [openRuleRegulationsPopUp, setOpenRuleRegulationsPopUp] = useState(false)
+  const [openGoLivePopup, setOpenGoLivePopup] = useState(false)
 
   const tableData = hostAllRoundDetails?.data?.slice(0, 10)
   const time = useUtcTime()
@@ -420,6 +421,8 @@ const useStartAStreamController = () => {
     tableData,
     setOpenRuleRegulationsPopUp,
     openRuleRegulationsPopUp,
+    openGoLivePopup,
+    setOpenGoLivePopup,
     openPlayersGuide,
     setOpenPlayersGuide,
     openHostKycPopup,

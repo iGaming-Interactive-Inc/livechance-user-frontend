@@ -11,6 +11,8 @@ import blackjackGameEn from './games/blackjackGames.json'
 import gameCommonEn from './games/gameCommon.json'
 import rouletteGameEn from './games/rouletteGames.json'
 import backendMsgEn from './backendMsg.json'
+import atomicRouletteEn from './games/atomicRoulette.json'
+
 const translationsIT = {
   home: homeEn,
   // profile: ProfileEn,
@@ -24,7 +26,8 @@ const translationsIT = {
   gameCommon: gameCommonEn,
   blackJackGame: blackjackGameEn,
   rouletteGame: rouletteGameEn,
-  backendMsg: backendMsgEn
+  backendMsg: backendMsgEn,
+  atomicRoulette: atomicRouletteEn
 }
 
 export default translationsIT
