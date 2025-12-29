@@ -45,7 +45,11 @@
       }
 
       &.original-game-image-wrapper {
-        border-radius: unset;
+        border-radius: 0.3rem;
+
+        a {
+          border-radius: 0.3rem;
+        }
         .original-game-image {
           border-radius: unset !important;
         }
