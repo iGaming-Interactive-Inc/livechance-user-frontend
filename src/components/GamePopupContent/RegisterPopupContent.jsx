@@ -11,7 +11,7 @@ import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
 import { getReferralCode } from '../../utils/common-services/cookie.services'
 
-const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToTnC }) => {
+const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToTnC, handleSwitchToLogin }) => {
   const { t } = useTranslation('home')
   const [showPassword, setShowPassword] = useState(false)
 
@@ -293,9 +293,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
             <button
               type='button'
               className='btn text-btn'
-              data-bs-target='#loginModal'
-              data-bs-toggle='modal'
-              data-bs-dismiss='modal'
+              onClick={handleSwitchToLogin}
             >
               {t('signUp.loginBtn')}
             </button>

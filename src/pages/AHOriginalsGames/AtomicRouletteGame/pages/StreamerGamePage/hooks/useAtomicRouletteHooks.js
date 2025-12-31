@@ -106,7 +106,9 @@ const useAtomicRouletteHooks = () => {
   const [atomicRouletteHostsPlacedBetsData, setAtomicRouletteHostsPlacedBetsData] = useState(null)
   const [atomicRouletteHostStreamEndedData, setAtomicRouletteHostStreamEndedData] = useState(false)
 
-  const linkForUsers = `livechance.com/join-stream/${user?.id}/${meetingId}`
+  // const linkForUsers = `livechance.com/join-stream/${user?.id}/${meetingId}`
+
+  const linkForUsers = `${window.location.origin}/invite/${user?.referralCode || user?.userName}`
 
   const handleCopyCode = () => {
     const isCopySuccessful = copyToClipboard(linkForUsers)

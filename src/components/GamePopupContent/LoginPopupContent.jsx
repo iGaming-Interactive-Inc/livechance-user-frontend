@@ -14,7 +14,7 @@ import { useToast } from '../CustomAddToast'
 import { setLoader } from '../../redux-store/redux-slices/Users/user'
 import { useDispatch, useSelector } from 'react-redux'
 
-const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC }) => {
+const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleSwitchToRegister }) => {
   const dispatch = useDispatch()
   const { addToast } = useToast()
   const { t } = useTranslation('home')
@@ -215,9 +215,7 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC }) => {
             <button
               type='button'
               className='btn text-btn'
-              data-bs-target='#registerModal'
-              data-bs-toggle='modal'
-              data-bs-dismiss='modal'
+              onClick={handleSwitchToRegister}
             >
               {t('signin.createAccount')}
             </button>

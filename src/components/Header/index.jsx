@@ -55,6 +55,8 @@ import WelcomeBonusPopup from '../BonusPopup/WelcomeBonusPopup'
 import FirstPurchaseBonusPopup from '../BonusPopup/FirstPurchaseBonusPopup'
 import { loadSweepPackages } from '../../redux-store/redux/thunk/purchase/purchase'
 
+import { getAtomicRouletteLobbyListing } from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
+
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
 
@@ -95,7 +97,48 @@ const Header = (props) => {
   const dispatch = useDispatch()
   const { user, selectedWallet, fetchingUserInfo } = useSelector((state) => state.user)
   const { systemGameData, allCurrencies, showsignUpPopup, showLoginPopup } = useSelector((state) => state.gameSetting)
+  const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
   const { showSearchPopup } = useSelector(state => state?.settings)
+
+  const getActiveStream = (hostName, lobbyListing) => {
+    return lobbyListing.find(
+      (stream) => stream.hostName === hostName && stream.isLiveStreamActive
+    )
+  }
+
+  const handleJoinStreamRedirect = useCallback(() => {
+    const isPendingRedirect = sessionStorage.getItem('pendingInviteRedirect')
+    if (isPendingRedirect === 'true') {
+      const pendingHostName = sessionStorage.getItem('pendingInviteHostName')
+      const lobbyListing = atomicRouletteRunningRounds?.data?.lobbyListing || []
+
+      const activeStream = getActiveStream(pendingHostName, lobbyListing)
+
+      if (activeStream) {
+        const joinStreamPath = ROUTE_PATHS.PLAYER_DEFAULT_LOBBY_PAGE
+          .replace(':streamerId', activeStream.userId)
+          .replace(':streamId', activeStream.meetingId)
+
+        sessionStorage.removeItem('pendingInviteRedirect')
+        sessionStorage.removeItem('pendingInviteHostName')
+        history.push(joinStreamPath, activeStream)
+      } else {
+        sessionStorage.removeItem('pendingInviteRedirect')
+        sessionStorage.removeItem('pendingInviteHostName')
+      }
+    } else if (user?.signInCount && user?.signInCount === 1) {
+      const lobbyListing = atomicRouletteRunningRounds?.data?.lobbyListing || []
+      const activeStream = getActiveStream(user?.referrerCode, lobbyListing)
+      const isFirstLoginJoinStream = sessionStorage.getItem('isFirstLoginJoinStream')
+      if (activeStream && isFirstLoginJoinStream !== 'true') {
+        const joinStreamPath = ROUTE_PATHS.PLAYER_DEFAULT_LOBBY_PAGE
+          .replace(':streamerId', activeStream.userId)
+          .replace(':streamId', activeStream.meetingId)
+        history.push(joinStreamPath, activeStream)
+        sessionStorage.setItem('isFirstLoginJoinStream', 'true')
+      }
+    }
+  }, [history, atomicRouletteRunningRounds, user])
 
   const listenBlackjackGameAllBets = useCurrentGameAllBetsSocket('/blackJack-game')
   const listenRouletteGameAllBet = useCurrentGameAllBetsSocket('/roulette-game')
@@ -118,17 +161,20 @@ const Header = (props) => {
     if (latestBets?.length) dispatch(setAppendNewAllBets({ latestBets }))
   }
 
-  useEffect(async () => {
+  useEffect(() => {
     if (token) {
       try {
         dispatch(fetchUserInformation())
         dispatch(getAllFavoriteGames({ data: { offset: 0, limit: 20 } }))
         dispatch(loadSweepPackages({ page: 1, limit: 10 }))
+        if (sessionStorage.getItem('pendingInviteRedirect') === 'true') {
+          dispatch(getAtomicRouletteLobbyListing({}))
+        }
       } catch (e) {
         addToast({ message: e.message, appearance: 'error' })
       }
     }
-  }, [token])
+  }, [token, dispatch, addToast])
 
   useEffect(() => {
     if (affiliateCode) {
@@ -139,10 +185,20 @@ const Header = (props) => {
   }, [window.location.pathname, affiliateCode])
 
   const handlesignUpPopClose = () => {
+    dispatch(setShowsignUpPopup(false))
     if (affiliateCode && !token) {
-      dispatch(setShowsignUpPopup(false))
       history.push('/')
     }
+  }
+
+  const handleSwitchToLogin = () => {
+    dispatch(setShowsignUpPopup(false))
+    dispatch(setShowLoginPopup(true))
+  }
+
+  const handleSwitchToRegister = () => {
+    dispatch(setShowLoginPopup(false))
+    dispatch(setShowsignUpPopup(true))
   }
 
   const handleLogInPopClose = () => {
@@ -192,11 +248,21 @@ const Header = (props) => {
         } else if (user.signInCount && user.signInCount > 1) {
           setShowFirstPurchaseBonusPopup(true)
         }
+      } else {
+        // If purchase already done (flag set), redirect if pending
+        handleJoinStreamRedirect()
       }
-    } else if (user?.isPurchasePackageDone && showFirstPurchaseBonusPopup) {
+    } else if (user?.isPurchasePackageDone && pathname === ROUTE_PATHS.HOME) {
+      if (showFirstPurchaseBonusPopup) {
+        setShowFirstPurchaseBonusPopup(false)
+      }
+      // If purchase already done, redirect if pending
+      handleJoinStreamRedirect()
+    }
+    if (pathname !== ROUTE_PATHS.home && showFirstPurchaseBonusPopup) {
       setShowFirstPurchaseBonusPopup(false)
     }
-  }, [pathname, token, showWelcomeBonusPopup, user?.isPurchasePackageDone])
+  }, [pathname, token, showWelcomeBonusPopup, user?.isPurchasePackageDone, fetchingUserInfo])
 
   useEffect(() => {
     if (user) {
@@ -417,16 +483,14 @@ const Header = (props) => {
                     <button
                       type='button'
                       className='border-0 bg-transparent border'
-                      data-bs-toggle='modal'
-                      data-bs-target='#loginModal'
+                      onClick={() => dispatch(setShowLoginPopup(true))}
                     >
                       {t('login')}
                     </button>
                     <button
                       type='button'
                       className='signUp-btn border-0'
-                      data-bs-toggle='modal'
-                      data-bs-target='#registerModal'
+                      onClick={() => dispatch(setShowsignUpPopup(true))}
                     >
                       {t('register')}
                     </button>
@@ -446,8 +510,17 @@ const Header = (props) => {
       </header>
       {/* NEW HEADER DESIGN END */}
 
-      <Login showLoginPopUp={showLoginPopup} handleLogInPopClose={handleLogInPopClose} />
-      <Register setShowPopup={setShowPopup} showsignUpPopup={showsignUpPopup} handlesignUpPopClose={handlesignUpPopClose} />
+      <Login
+        showLoginPopUp={showLoginPopup}
+        handleLogInPopClose={handleLogInPopClose}
+        handleSwitchToRegister={handleSwitchToRegister}
+      />
+      <Register
+        setShowPopup={setShowPopup}
+        showsignUpPopup={showsignUpPopup}
+        handlesignUpPopClose={handlesignUpPopClose}
+        handleSwitchToLogin={handleSwitchToLogin}
+      />
       <ForgetPassword />
       <GamePopup
         className={walletPopup && 'popupHide'}
@@ -500,11 +573,17 @@ const Header = (props) => {
             onCancel={() => {
             // Close only when clicking outside
               setShowFirstPurchaseBonusPopup(false)
+              handleJoinStreamRedirect()
             }}
             onPurchaseSuccess={() => {
               setShowFirstPurchaseBonusPopup(false)
               setFirstBonusPurchasedFlag()
               dispatch(fetchUserInformation())
+              handleJoinStreamRedirect()
+            }}
+            onPurchaseFailure={() => {
+              setShowFirstPurchaseBonusPopup(false)
+              handleJoinStreamRedirect()
             }}
           />
         )

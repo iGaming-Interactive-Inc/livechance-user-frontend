@@ -12,7 +12,7 @@ import { userSignUp } from '../../redux-store/redux/thunk/Auth/Auth'
 import { closeBootStrapModal } from '../../utils/helper'
 import './register.scss'
 
-const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
+const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleSwitchToLogin }) => {
   // const { t } = useTranslation('home')
   const dispatch = useDispatch()
   const history = useHistory()
@@ -62,11 +62,15 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose }) => {
         title='Create an account'
         className={`auth-modal-form ${showsignUpPopup ? 'show d-block' : ''}`}
         handleClose={handlesignUpPopClose}
+        handleCloseModal={handlesignUpPopClose}
+        modalContentClass='register-modal'
       >
         <RegisterPopupContent
           handleRegisterSubmit={handleRegisterSubmit}
           loading={loading}
           handleRedirectToTnC={handleRedirectToTnC}
+          handlesignUpPopClose={handlesignUpPopClose}
+          handleSwitchToLogin={handleSwitchToLogin}
         />
       </GamePopup>
     </>

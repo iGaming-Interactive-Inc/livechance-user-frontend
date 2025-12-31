@@ -7,16 +7,17 @@ import { useToast } from '../../components/CustomAddToast'
 import GamePopup from '../../components/GamePopup'
 import LoginPopupContent from '../../components/GamePopupContent/LoginPopupContent'
 import { setShowLoginPopup, setShowsignUpPopup } from '../../redux-store/redux-slices/gameSetting'
-import { setLoader, showLoginOtpHandle } from '../../redux-store/redux-slices/Users/user'
+import { setLoader, setRedirectToAfterLogin, showLoginOtpHandle } from '../../redux-store/redux-slices/Users/user'
 import { userLogin } from '../../redux-store/redux/thunk/Auth/Auth'
 import { ROUTE_PATHS } from '../../utils/constants'
 import { closeBootStrapModal } from '../../utils/helper'
 import './login.scss'
 
-const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
+const Login = ({ showLoginPopUp, handleLogInPopClose, handleSwitchToRegister }) => {
   const { t } = useTranslation('home')
 
   const { siteInfo } = useSelector(state => state.gameSetting)
+  const { redirectToAfterLogin } = useSelector(state => state.user)
 
   const location = useLocation()
   const history = useHistory()
@@ -29,8 +30,11 @@ const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
 
     let targetPath = null
 
-    // Preserve existing demo flow: if logged in from demo page, go to real game
-    if (location.pathname === ROUTE_PATHS.DICE_GAME_DEMO) {
+    if (redirectToAfterLogin) {
+      targetPath = redirectToAfterLogin
+      dispatch(setRedirectToAfterLogin(''))
+    } else if (location.pathname === ROUTE_PATHS.DICE_GAME_DEMO) {
+      // Preserve existing demo flow: if logged in from demo page, go to real game
       targetPath = ROUTE_PATHS.DICE_GAME
     } else if (from) {
       // Redirect back to the originally intended private route
@@ -103,6 +107,7 @@ const Login = ({ showLoginPopUp, handleLogInPopClose }) => {
           id='loginModal'
           handleLoginSubmit={handleLoginSubmit}
           handleRedirectToTnC={handleRedirectToTnC}
+          handleSwitchToRegister={handleSwitchToRegister}
         />
       </GamePopup>
     </>
