@@ -72,7 +72,7 @@ const StreamCard = ({ item = {}, onClick = () => {}, className = '' }) => {
 
         const remoteView = window.zg.createRemoteStreamView(remoteStream)
         if (videoRef.current) {
-          remoteView.play(videoRef.current, { enableAutoplayDialog: false })
+          remoteView.play(videoRef.current, { enableAutoplayDialog: false, muted: true })
           // Mute preview by default
           window.zg.mutePlayStreamAudio(meetingId, true)
         }
