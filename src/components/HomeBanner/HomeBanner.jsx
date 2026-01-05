@@ -86,7 +86,7 @@ const HomeBanner = () => {
           </div>
           <div className='slider'>
             {allStreams.map((data, idx) => {
-              const poster = data.image || data.streamImageUrl || '/assets/images/glow-roulette.svg'
+              const poster = data.streamImageUrl || data.image || '/assets/images/glow-roulette.svg'
               const userName = data.user?.userName || data.name || '—'
               const streamName = data.name || 'Atomic Roulette'
               const ratingText = data.rating?.ratings || '∞'

@@ -36,7 +36,7 @@ const StreamCard = ({ item = {}, onClick = () => {}, className = '' }) => {
   const isPlayingRef = useRef(false)
   const [isHovered, setIsHovered] = useState(false)
 
-  const poster = image || streamImageUrl || fallbackImg
+  const poster = streamImageUrl || image || fallbackImg
   const userName = hostUser?.userName || '—'
   const ratingText = rating?.ratings || 'NR'
   const viewersPlaceholder = 23
