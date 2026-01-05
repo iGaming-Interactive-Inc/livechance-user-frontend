@@ -2,6 +2,9 @@
   "name": "user-frontend",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=16.13.1"
+  },
   "dependencies": {
     "@breeze.cash/ui": "1.0.2",
     "@fortawesome/fontawesome-svg-core": "1.2.35",

@@ -3,7 +3,7 @@ FROM node:16.13.1-alpine AS builder
 
 # install dependecies
 RUN apk update
-RUN apk add --no-cache git build-base gcc abuild make bash python3 py3-pip 
+RUN apk add --no-cache git build-base gcc abuild make bash python3 py3-pip
 
 RUN mkdir -p /home/node/app && chown node:node /home/node/app
 
@@ -26,11 +26,11 @@ EXPOSE $PORT 9240 9241
 
 # install dependencies first, in a different location for easier app bind mounting for local development
 
-COPY ./package*.json ./
+COPY --chown=node:node ./package*.json ./
 RUN npm install
 
 # copy in our source code last, as it changes the most
-COPY . .
+COPY --chown=node:node . .
 
 ## --------- for production build ---------
 FROM builder AS prod-builder

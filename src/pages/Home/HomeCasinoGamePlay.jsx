@@ -10,6 +10,7 @@ import { addFavoriteGame, removeFavoriteGame } from '../../redux-store/redux/thu
 import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import { LOADER, ROUTE_PATHS } from '../../utils/constants'
+import axios from 'axios'
 
 const HomeCasinoGamePlay = () => {
   const [iframeLoading, setIframeLoading] = useState(true)
@@ -26,8 +27,13 @@ const HomeCasinoGamePlay = () => {
   const isGameFav = selectedCasinoGame?.isFavorite ?? false
   const { hasDemo } = selectedCasinoGame || {}
 
-  // Generate game URL using environment variables
-  const generateGameUrl = (isDemo) => {
+  console.log(selectedCasinoGame)
+
+  // Check if game is from Tequity Originals by provider name
+  const isTequityGame = selectedCasinoGame?.provider?.name?.toLowerCase() === 'tequity'
+
+  // Generate game URL for Vegas games
+  const generateVegasGameUrl = (isDemo) => {
     // Get configuration from environment variables
     const siteId = process.env.REACT_APP_VEGAS_SITE_ID
     const gameLaunchBaseUrl = process.env.REACT_APP_VEGAS_GAME_LAUNCH_BASE_URL
@@ -78,12 +84,65 @@ const HomeCasinoGamePlay = () => {
     }
   }
 
+  // Generate game URL for Tequity Originals games via backend API
+  const generateTequityGameUrl = async (isDemo) => {
+    try {
+      console.log('🎮 Launching Tequity game:', gameCode)
+
+      const currency = selectedWallet?.currency?.code?.toLowerCase() || 'usd'
+      const userAgent = navigator.userAgent.toLowerCase()
+      const device = /mobile|android|iphone|ipad|phone/i.test(userAgent) ? 'mobile' : 'desktop'
+
+      // Call backend launch endpoint
+      const response = await axios.post(
+        `${process.env.REACT_APP_BACKEND_URL_HTTP}/tequity-originals/launch`,
+        {
+          gameCode: gameCode,
+          currency: currency,
+          funMode: isDemo,
+          lang: 'en',
+          device: device,
+          jurisdiction: null
+        },
+        {
+          headers: {
+            Authorization: token ? `Bearer ${token}` : undefined,
+            'Content-Type': 'application/json'
+          }
+        }
+      )
+
+      if (response.data.successful && response.data.result?.launchUrl) {
+        console.log('✅ Tequity launch URL received:', response.data.result.launchUrl)
+        setGameUrl(response.data.result.launchUrl)
+        setIframeLoading(false)
+      } else {
+        console.error('❌ Tequity launch failed:', response.data)
+        setIframeLoading(false)
+      }
+    } catch (error) {
+      console.error('❌ Error launching Tequity game:', error)
+      setIframeLoading(false)
+    }
+  }
+
+  // Main game URL generation dispatcher
+  const generateGameUrl = (isDemo) => {
+    if (isTequityGame) {
+      console.log('🎯 Detected Tequity Originals game')
+      generateTequityGameUrl(isDemo)
+    } else {
+      console.log('🎯 Detected Vegas Software game')
+      generateVegasGameUrl(isDemo)
+    }
+  }
+
   useEffect(() => {
     if (!token && hasDemo) setIsDemoMode(true)
     if ((token && selectedWallet?.currency?.code) || (!token && hasDemo)) {
       generateGameUrl(!token && hasDemo)
     }
-  }, [token, hasDemo, gameCode, selectedWallet?.currency?.code])
+  }, [token, hasDemo, gameCode, selectedWallet?.currency?.code, isTequityGame])
 
   useEffect(() => {
     (async () => {
