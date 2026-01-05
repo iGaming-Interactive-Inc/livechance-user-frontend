@@ -137,21 +137,19 @@ const StreamerGamePage = () => {
       <div className='roulette-wrapper'>
         <div className='parent'>
           <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
-            <div className='creator-mode-left-section d-lg-none'>
-              {
-                isCreatorModeEnabled && (
-                  <div className='d-flex justify-content-between align-items-center creator-mode-title-wrapper'>
-                    <div className='creator-mode-title'>CreatorMode</div>
-                    <CurrencySelector
-                      activeCurrency={creatorModeSelectedWallet?.currencyId}
-                      handleCurrencyChange={handleSetCreatorModeWallet}
-                      scAmount={liveCashWallet?.amount}
-                      gcAmount={blueChipWallet?.amount}
-                    />
-                  </div>
-                )
-              }
-            </div>
+            {isCreatorModeEnabled && (
+              <div className='creator-mode-left-section d-lg-none'>
+                <div className='d-flex justify-content-between align-items-center creator-mode-title-wrapper'>
+                  <div className='creator-mode-title'>CreatorMode</div>
+                  <CurrencySelector
+                    activeCurrency={creatorModeSelectedWallet?.currencyId}
+                    handleCurrencyChange={handleSetCreatorModeWallet}
+                    scAmount={liveCashWallet?.amount}
+                    gcAmount={blueChipWallet?.amount}
+                  />
+                </div>
+              </div>
+            )}
             <div className='leftSection position-relative'>
               <div className={`leftSection-bg-streamer-side position-relative ${hostWins?.win ? 'border-glow' : ''}`}>
                 <div

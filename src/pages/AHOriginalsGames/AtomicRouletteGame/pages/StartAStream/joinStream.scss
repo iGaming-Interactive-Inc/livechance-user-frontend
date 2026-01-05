@@ -16,7 +16,7 @@ textarea::placeholder {
   @media screen and (max-width: 576px) {
     width: 100%;
     max-width: 100%;
-    padding: 0 1rem;
+    padding: 0;
   }
 }
 
@@ -34,6 +34,10 @@ textarea::placeholder {
   color: #fff;
   padding-top: 3.1875rem;
   padding-bottom: 1rem;
+
+  @media screen and (max-width: 767.98px) {
+    padding-top: 1rem;
+  }
 
   .parent-section {
     gap: 1.5625rem;

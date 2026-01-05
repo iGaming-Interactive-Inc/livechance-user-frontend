@@ -92,7 +92,7 @@ const StartAStream = () => {
     <>
       <section className='lobby-setup-section'>
         <div className='roulette-wrapper'>
-          <div className='d-flex align-content-center justify-content-between'>
+          <div className='d-flex align-content-center justify-content-between px-3'>
             <div>
               <p className='mb-0 roulette-text'>
                 Atomic Roulette
@@ -154,35 +154,36 @@ const StartAStream = () => {
                     </div>
                   </div>
                 </div>
-                <CommonButton
-                  variant='live'
-                  label='Go Live'
-                  className='w-100'
-                  goLive
-                  onClick={() => {
-                    handlePublishStream()
-                  }}
-                />
+                <div className="px-3 w-100">
+                  <CommonButton
+                    variant='live'
+                    label='Go Live'
+                    className='w-100'
+                    goLive
+                    onClick={() => {
+                      handlePublishStream()
+                    }}
+                  />
 
-                <div className='check-box' style={{ marginTop: '20px' }}>
-                  <label className='label-container mb-0' htmlFor='agreementId'>
-                    I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Hosting Rules and Regulations</NavLink>
+                  <div className='check-box' style={{ marginTop: '20px' }}>
+                    <label className='label-container mb-0' htmlFor='agreementId'>
+                      I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Hosting Rules and Regulations</NavLink>
 
-                    <input type='checkbox' name='agreementOne' id='agreementId' onChange={(e) => { setAgreementError(''); setAgreement(e.target.checked) }} />
-                    <span className='check-mark' />
-                  </label>
-                  {agreementError && <span className='error-message text-danger fs-large'>{agreementError}</span>}
-                </div>
+                      <input type='checkbox' name='agreementOne' id='agreementId' onChange={(e) => { setAgreementError(''); setAgreement(e.target.checked) }} />
+                      <span className='check-mark' />
+                    </label>
+                    {agreementError && <span className='error-message text-danger fs-large'>{agreementError}</span>}
+                  </div>
 
-                <div className='d-none d-lg-block'>
-                  <div className='leader-board-section'>
-                    <p>
-                      Live sessions stats {isOn ? <UpIcon onClick={toggle} /> : <DownIcon onClick={toggle} />}
-                    </p>
-                    {isOn &&
-                      <div className='table-responsive leaderboard-table'>
-                        <table width='100%'>
-                          <thead>
+                  <div className='d-none d-lg-block'>
+                    <div className='leader-board-section'>
+                      <p>
+                        Live sessions stats {isOn ? <UpIcon onClick={toggle} /> : <DownIcon onClick={toggle} />}
+                      </p>
+                      {isOn &&
+                        <div className='table-responsive leaderboard-table'>
+                          <table width='100%'>
+                            <thead>
                             <tr>
                               <th>
                                 Date / time
@@ -203,8 +204,8 @@ const StartAStream = () => {
                                 Players total Play<br />(cash)
                               </th>
                             </tr>
-                          </thead>
-                          <tbody>
+                            </thead>
+                            <tbody>
                             {tableData?.map((row, index) => (
                               <tr key={index}>
                                 <td>
@@ -240,12 +241,12 @@ const StartAStream = () => {
                                 </td>
                               </tr>
                             ))}
-                          </tbody>
-                        </table>
-                      </div>}
+                            </tbody>
+                          </table>
+                        </div>}
+                    </div>
                   </div>
                 </div>
-
               </section>
             </div>
 
