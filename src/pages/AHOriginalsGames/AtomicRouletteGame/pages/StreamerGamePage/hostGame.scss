@@ -32,7 +32,7 @@ video {
   @media screen and (max-width: 576px) {
     width: 100%;
     max-width: 100%;
-    padding: 0 1rem;
+    padding: 0;
   }
 }
 
@@ -710,6 +710,10 @@ video {
           white-space: pre-wrap;
           word-break: break-word;
           text-shadow: 0 0 #efefef;
+          background: rgb(0, 0, 0, 0.2);
+          padding: 2px 8px;
+          border-radius: 7px;
+          width: fit-content;
 
           .chat-user {
             color: #00d2dd87;
