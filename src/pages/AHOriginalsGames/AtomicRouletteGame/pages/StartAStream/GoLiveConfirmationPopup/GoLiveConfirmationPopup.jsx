@@ -28,7 +28,13 @@ const GoLiveConfirmationPopup = ({ isOpen, onClose, onGoLive, onOpenRules }) => 
               <span key={index}>
                 {text}
                 {index < array.length - 1 && (
-                  <span className='rules-link' onClick={onOpenRules}>
+                  <span
+                    className='rules-link'
+                    onClick={() => {
+                      onOpenRules()
+                      onClose()
+                    }}
+                  >
                     {t('goLivePopup.streamingRules')}
                   </span>
                 )}
