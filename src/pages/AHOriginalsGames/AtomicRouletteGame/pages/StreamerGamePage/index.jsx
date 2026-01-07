@@ -343,7 +343,7 @@ const StreamerGamePage = () => {
 
         </div>
 
-        <div className='parent px-3'>
+        <div className='parent'>
           <div className='roulette-table-bet d-flex gap-3 position-relative '>
             <div className='table-roulette d-flex gap-3 flex-column'>
               <div className='d-flex gap-3 w-100 position-relative'>
@@ -392,7 +392,7 @@ const StreamerGamePage = () => {
 
               </div>
 
-              <div className='d-lg-none'>
+              <div className='d-lg-none px-3'>
                 <div className='d-flex gap-3 table-bet-section'>
                   <div className='bet-section'>
                     <HostBet
@@ -420,7 +420,7 @@ const StreamerGamePage = () => {
                   </div>
                 </div>
               </div>
-              <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between'>
+              <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
                 {/* <div>
                   <p className='content'>
                     Game Setting
@@ -567,7 +567,7 @@ const StreamerGamePage = () => {
               </ul>
             </div>
 
-            <div className='d-none d-lg-block roulette-bet-section'>
+            <div className='d-none d-lg-block roulette-bet-section px-3'>
               <div className='d-flex gap-3 table-bet-section'>
                 <div className='bet-section'>
                   <HostBet

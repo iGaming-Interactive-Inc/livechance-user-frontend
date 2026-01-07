@@ -16,7 +16,9 @@ video {
       align-items: center;
       border-radius: 8px;
       background: #020922;
-
+      @media screen and (max-width: 576px) {
+        border-radius: 0;
+      }
       .creator-mode-title {
         flex: 1 0 0;
         color: #FFF;
@@ -452,6 +454,9 @@ video {
   @media screen and (max-width: 767.98px) {
     padding-top: 1rem;
   }
+  @media screen and (max-width: 576px) {
+    padding-top: 0;
+  }
 
   .host-user-profile {
     img {
@@ -506,6 +511,11 @@ video {
   }
 
   .parent {
+    .position-relative{
+      @media screen and (max-width: 576px) {
+        gap: 0 !important;
+      }
+    }
     .leftSection {
       width: calc(100% - 26.125rem);
       display: flex;
@@ -531,6 +541,17 @@ video {
           @media screen and (max-width: 768px) {
             padding: 0.5rem;
             font-size: 14px;
+          }
+          @media screen and (max-width: 576px) {
+            border-radius: 6.4px;
+            border: 0.533px solid #00E0EA !important;
+            padding: 8px;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 14.4px;
+            width: 92px !important;
+            color: #E8EDFF;
           }
         }
 
@@ -642,6 +663,9 @@ video {
           height: 15.875rem;
           font-size: 0.625rem;
         }
+        @media screen and (max-width: 576px) {
+          border-radius: 0;
+        }
       }
 
       .leftSection-bg {
@@ -687,6 +711,7 @@ video {
         font-variant-numeric: tabular-nums;
 
         @media screen and (max-width: 575px) {
+          //font-size: 0.6875rem;
           font-size: 1rem;
         }
       }
@@ -695,6 +720,10 @@ video {
         display: flex;
         flex-direction: column;
         max-height: calc(100% - 70px);
+
+        @media screen and (max-width: 576px) {
+          display: none;
+        }
 
         .chat-container {
           height: 100%;
@@ -958,6 +987,11 @@ video {
       @media screen and (max-width: 991.98px) {
         margin-bottom: 10px;
         width: 100%;
+      }
+      @media screen and (max-width: 576px) {
+        width: auto;
+        margin-left: 16px;
+        margin-right: 16px;
       }
 
       h3 {
