@@ -34,7 +34,7 @@ const useLiveStreamingWindowHook = () => {
     window.zg.on('playerStateUpdate', (result) => {
       if (result.state === 'PLAYING') {
         setPlayInfoStreamID(result.streamID)
-      } else if (result.state === 'PLAYING') {
+      } else if (result.state !== 'PLAYING') {
         setPlayInfoStreamID('')
       }
     })
@@ -117,7 +117,9 @@ const useLiveStreamingWindowHook = () => {
 
   const createZegoExpressEngineOption = () => {
     const zg = new ZegoExpressEngine(appID, server)
-    setVersion(zg.getVersion() || 0)
+    const ver = zg.getVersion() || 0
+    setVersion(ver)
+    console.log('#### zego', { zg, ver })
     window.zg = zg
     setZg(zg)
     initEvent()
@@ -141,6 +143,7 @@ const useLiveStreamingWindowHook = () => {
   }
 
   useEffect(() => {
+    console.log('### mounting live stream window')
     createZegoExpressEngineOption()
   }, [])
 

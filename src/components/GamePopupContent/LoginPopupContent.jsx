@@ -111,7 +111,7 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleS
   return (
     // <form onSubmit={handleSubmit(handleLoginSubmit)}>
     <form onSubmit={handleSubmit(handleLocationCheckBeforeLogin)}>
-      <div className='row justify-content-center'>
+      <div className='row justify-content-center' onClick={(e) => e.stopPropagation()}>
         <div className='disabled'>
           <div className='col-sm-12'>
             <div className='mb-12'>

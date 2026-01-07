@@ -100,8 +100,12 @@ const Login = ({ showLoginPopUp, handleLogInPopClose, handleSwitchToRegister }) 
         title={t('signin.title')}
         className={`auth-modal-form ${showLoginPopUp ? 'show d-block' : ''}`}
         modalContentClass='login-modal'
-        handleClose={handleLogInPopClose}
-        handleCloseModal={modalCloseHandler}
+        handleClose={(e) => {
+          handleLogInPopClose(e)
+        }}
+        handleCloseModal={(e) => {
+          // modalCloseHandler(e)
+        }}
       >
         <LoginPopupContent
           id='loginModal'
