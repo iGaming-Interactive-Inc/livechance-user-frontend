@@ -154,6 +154,7 @@ const useLiveStreamingWindowHook = () => {
   }, [version])
 
   useEffect(() => {
+    console.log('### use live stream', { zg, isLogin, remoteVideoRef })
     if (isLogin && remoteVideoRef?.current) {
       handleStartPlayingStream()
     }
