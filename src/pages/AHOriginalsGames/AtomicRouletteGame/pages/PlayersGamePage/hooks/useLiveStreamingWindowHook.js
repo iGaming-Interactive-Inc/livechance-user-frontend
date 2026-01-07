@@ -1,10 +1,11 @@
 import { useRef, useState, useEffect } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
 import { getZegoCloudToken } from '../../../../../../utils/common-services/cookie.services'
 import { getLiveStreamingId } from '../../../utils/common-functions'
+import { fetchZegoCloudToken } from '../../../redux/thunk/atomicRouletteGame'
 
 const useLiveStreamingWindowHook = () => {
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
@@ -16,6 +17,7 @@ const useLiveStreamingWindowHook = () => {
   const token = getZegoCloudToken()
   const streamID = getLiveStreamingId()
   const mirrorVal = 'false'
+  const dispatch = useDispatch()
 
   const remoteVideoRef = useRef(null)
 
@@ -28,6 +30,12 @@ const useLiveStreamingWindowHook = () => {
   const [, setConnectStatus] = useState('DISCONNECTED')
   const [, setPlayInfoStreamID] = useState('')
   const [muteStream, setMuteStream] = useState(false)
+
+  useEffect(() => {
+    if (!token) {
+      dispatch(fetchZegoCloudToken())
+    }
+  }, [])
 
   // Initializing all the necessary variables
   const initEvent = () => {
@@ -62,8 +70,6 @@ const useLiveStreamingWindowHook = () => {
   }
 
   const loginRoom = async () => {
-    // await window.zg.loginRoom(meetingId, token, { userID: user?.id, userName: user?.userName }, { userUpdate: true })
-    console.log('###### login room', streamID, token, userName, userID)
     return window.zg.loginRoom(streamID, token, { userID: userID, userName: userName }, { userUpdate: true })
   }
 
@@ -121,7 +127,6 @@ const useLiveStreamingWindowHook = () => {
     const zg = new ZegoExpressEngine(appID, server)
     const ver = zg.getVersion() || 0
     setVersion(ver)
-    console.log('#### zego', { zg, ver })
     window.zg = zg
     setZg(zg)
     initEvent()
@@ -145,7 +150,6 @@ const useLiveStreamingWindowHook = () => {
   }
 
   useEffect(() => {
-    console.log('### mounting live stream window')
     createZegoExpressEngineOption()
   }, [])
 
@@ -153,10 +157,9 @@ const useLiveStreamingWindowHook = () => {
     if (streamID && userID && userName && token && version !== 0) {
       handleJoinStream()
     }
-  }, [version])
+  }, [version, token])
 
   useEffect(() => {
-    console.log('### use live stream', { zg, isLogin, remoteVideoRef })
     if (isLogin && remoteVideoRef?.current) {
       handleStartPlayingStream()
     }
