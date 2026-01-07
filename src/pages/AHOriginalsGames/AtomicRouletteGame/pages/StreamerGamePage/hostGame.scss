@@ -711,8 +711,7 @@ video {
         font-variant-numeric: tabular-nums;
 
         @media screen and (max-width: 575px) {
-          //font-size: 0.6875rem;
-          font-size: 1rem;
+          font-size: 0.6875rem;
         }
       }
 
@@ -833,6 +832,9 @@ video {
         flex-direction: column;
 
         .flex-basis-100 {
+          img {
+            display: none;
+          }
           flex-basis: 100%;
         }
       }
