@@ -62,6 +62,8 @@ const useLiveStreamingWindowHook = () => {
   }
 
   const loginRoom = async () => {
+    // await window.zg.loginRoom(meetingId, token, { userID: user?.id, userName: user?.userName }, { userUpdate: true })
+    console.log('###### login room', streamID, token, userName, userID)
     return window.zg.loginRoom(streamID, token, { userID: userID, userName: userName }, { userUpdate: true })
   }
 
