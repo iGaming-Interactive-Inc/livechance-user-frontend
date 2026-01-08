@@ -346,145 +346,133 @@ export const CURRENT_SELECTED_CURRENCY = 'current-selected-currency'
 export const gameDefaultDetails = [
   {
     id: '1',
-    nameUrl: '/assets/images/banner/CrashGame.png',
-    gameSquareIcon: '/assets/images/banner/CrashGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.CRASH_GAME,
     name: 'crash',
     comingSoon: false,
     isVisible: true
   },
   {
     id: '2',
-    nameUrl: '/assets/images/banner/DiceGame.png',
-    gameSquareIcon: '/assets/images/banner/DiceGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.DICE_GAME,
     name: 'dice',
     comingSoon: false,
     isVisible: true
   },
   {
     id: '3',
-    nameUrl: '/assets/images/banner/BlackjackGame.png',
-    gameSquareIcon: '/assets/images/banner/BlackjackGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.BLACKJACK_GAME,
     name: 'blackjack',
     comingSoon: false,
     isVisible: true
   },
   {
     id: '4',
-    nameUrl: '/assets/images/banner/RouletteGame.png',
-    gameSquareIcon: '/assets/images/banner/RouletteGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.ROULETTE,
     name: 'roulette',
     comingSoon: false,
     isVisible: true
   },
   {
     id: '5',
-    nameUrl: '/assets/images/banner/AtomicRouletteGame.png',
-    gameSquareIcon: '/assets/images/banner/AtomicRouletteBanner.jpg',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.LOBBY_STREAMS_LIST,
     name: 'atomic_roulette',
     comingSoon: false,
-    isVisible: false
+    isVisible: true
   },
   {
     id: '6',
-    nameUrl: '/assets/images/banner/KenoGame.png',
-    gameSquareIcon: '/assets/images/banner/KenoGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
     name: 'keno',
-    comingSoon: true
+    comingSoon: false,
+    isVisible: true
   },
   {
     id: '7',
-    nameUrl: '/assets/images/banner/LimboGame.png',
-    gameSquareIcon: '/assets/images/banner/LimboGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
     name: 'limbo',
-    comingSoon: true
+    comingSoon: false,
+    isVisible: true
   },
   {
     id: '8',
-    nameUrl: '/assets/images/banner/MinesGame.png',
-    gameSquareIcon: '/assets/images/banner/MinesGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
     name: 'mines',
-    comingSoon: true
+    comingSoon: false,
+    isVisible: true
   },
   {
     id: '9',
-    nameUrl: '/assets/images/banner/PokerGame.png',
-    gameSquareIcon: '/assets/images/banner/PokerGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
-    name: 'poker',
-    comingSoon: true
+    name: 'videopoker',
+    comingSoon: false,
+    isVisible: true
   },
   {
     id: '10',
-    nameUrl: '/assets/images/banner/DiamondsGame.png',
-    gameSquareIcon: '/assets/images/banner/DiamondsGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
-    name: 'diamond',
-    comingSoon: true
+    name: 'diamonds',
+    comingSoon: false,
+    isVisible: true
   },
   {
     id: '11',
-    nameUrl: '/assets/images/banner/BaccaratGame.png',
-    gameSquareIcon: '/assets/images/banner/BaccaratGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
     name: 'baccarat',
-    comingSoon: true
+    comingSoon: false,
+    isVisible: true
   },
-  {
-    id: '12',
-    nameUrl: '/assets/images/banner/CoinFlipGame.png',
-    gameSquareIcon: '/assets/images/banner/CoinFlipGame.png',
-    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
-    name: 'coin-flip',
-    comingSoon: true
-  },
+  // {
+  //   id: '12',
+  //   nameUrl: '/assets/images/banner/CoinFlipGame.png',
+  //   gameSquareIcon: '/assets/images/banner/CoinFlipGame.png',
+  //   altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+  //   // route: ROUTE_PATHS.COMING_SOON,
+  //   name: 'coin-flip',
+  //   comingSoon: false,
+  //   isVisible: false
+  // },
   {
     id: '13',
-    nameUrl: '/assets/images/banner/HiLoGame.png',
-    gameSquareIcon: '/assets/images/banner/HiLoGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
-    name: 'hi-lo',
-    comingSoon: true
+    name: 'hilo',
+    comingSoon: false,
+    isVisible: true
   },
   {
     id: '14',
-    nameUrl: '/assets/images/banner/PlinkoGame.png',
-    gameSquareIcon: '/assets/images/banner/PlinkoGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
     name: 'plinko',
-    comingSoon: true
+    comingSoon: false,
+    isVisible: true
   },
   {
     id: '15',
-    nameUrl: '/assets/images/banner/WheelGame.png',
-    gameSquareIcon: '/assets/images/banner/WheelGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    route: ROUTE_PATHS.COMING_SOON,
     name: 'wheel',
-    comingSoon: true
+    comingSoon: false,
+    isVisible: true
+  },
+  {
+    id: '16',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+    name: 'crosstheroad',
+    comingSoon: false,
+    isVisible: true
+  },
+  {
+    id: '17',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+    name: 'slider',
+    comingSoon: false,
+    isVisible: true
+  },
+  {
+    id: '18',
+    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
+    name: 'dragonstower',
+    comingSoon: false,
+    isVisible: true
   }
-
 ]
 
 export const LEVELS = [

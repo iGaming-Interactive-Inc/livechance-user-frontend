@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { setFavouriteGame } from '../../redux-slices/games'
 import { getGamesListService, getCasinoProvidersService, getCasinoAllCategoriesService, getUsersCasinoTransactionsService, removeFavoriteGameService, addFavoriteGameService, getAllFavoriteGamesService, getCustomGameTransactionsService, getCasinoTransactionsService, getSportsBookTransactionsService, getCustomGameHighRollerTransactionsService, getMyCustomGameTransactionsService, addCustomFavouriteGameService, removeCustomFavouriteGameService, getRecentlyPlayedGamesService, getLeaderboardByGameService } from '../../../network/services/sportsBook.service'
+import { launchTequityGameService } from '../../../network/services/originalGame.service'
 import { getCustomGameDetailsService } from '../../../network/services/gamesetting'
 import { setSelectedCasinoGame } from '../../redux-slices/Games/casinoGame'
 
@@ -264,6 +265,18 @@ export const getLeaderboardByGame = createAsyncThunk(
       return res
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const launchTequityGame = createAsyncThunk(
+  'game/tequity-launch',
+  async (data, thunkApi) => {
+    try {
+      const res = await launchTequityGameService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0]?.description || 'Failed to launch Tequity game')
     }
   }
 )

@@ -6,11 +6,10 @@ import { MaximizeIcon, MinimizeIcon, StarFillIcon, StarIcon } from '../../icons'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
 import { getSelectedCasinoGame } from '../../redux-store/redux/thunk/Games/casinoGame'
 import './home.scss'
-import { addFavoriteGame, removeFavoriteGame } from '../../redux-store/redux/thunk/game'
+import { addFavoriteGame, removeFavoriteGame, launchTequityGame } from '../../redux-store/redux/thunk/game'
 import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import { LOADER, ROUTE_PATHS } from '../../utils/constants'
-import axios from 'axios'
 
 const HomeCasinoGamePlay = () => {
   const [iframeLoading, setIframeLoading] = useState(true)
@@ -27,10 +26,8 @@ const HomeCasinoGamePlay = () => {
   const isGameFav = selectedCasinoGame?.isFavorite ?? false
   const { hasDemo } = selectedCasinoGame || {}
 
-  console.log(selectedCasinoGame)
-
   // Check if game is from Tequity Originals by provider name
-  const isTequityGame = selectedCasinoGame?.provider?.name?.toLowerCase() === 'tequity'
+  const isOriginalGame = selectedCasinoGame?.provider?.name?.toLowerCase() === 'tequity'
 
   // Generate game URL for Vegas games
   const generateVegasGameUrl = (isDemo) => {
@@ -94,30 +91,24 @@ const HomeCasinoGamePlay = () => {
       const device = /mobile|android|iphone|ipad|phone/i.test(userAgent) ? 'mobile' : 'desktop'
 
       // Call backend launch endpoint
-      const response = await axios.post(
-        `${process.env.REACT_APP_BACKEND_URL_HTTP}/tequity-originals/launch`,
-        {
-          gameCode: gameCode,
-          currency: currency,
-          funMode: isDemo,
-          lang: 'en',
-          device: device,
-          jurisdiction: null
-        },
-        {
-          headers: {
-            Authorization: token ? `Bearer ${token}` : undefined,
-            'Content-Type': 'application/json'
-          }
-        }
-      )
+      const response = await dispatch(launchTequityGame({
+        gameCode,
+        currency,
+        funMode: isDemo,
+        lang: 'en',
+        device,
+        jurisdiction: null
+      }))
 
-      if (response.data.successful && response.data.result?.launchUrl) {
-        console.log('✅ Tequity launch URL received:', response.data.result.launchUrl)
-        setGameUrl(response.data.result.launchUrl)
+      const { payload } = response
+
+      if (payload && (payload?.launchUrl || payload?.result?.launchUrl)) {
+        const url = payload?.launchUrl || payload?.result?.launchUrl
+        console.log('✅ Tequity launch URL received:', url)
+        setGameUrl(url)
         setIframeLoading(false)
       } else {
-        console.error('❌ Tequity launch failed:', response.data)
+        console.error('❌ Tequity launch failed:', payload)
         setIframeLoading(false)
       }
     } catch (error) {
@@ -128,7 +119,7 @@ const HomeCasinoGamePlay = () => {
 
   // Main game URL generation dispatcher
   const generateGameUrl = (isDemo) => {
-    if (isTequityGame) {
+    if (isOriginalGame) {
       console.log('🎯 Detected Tequity Originals game')
       generateTequityGameUrl(isDemo)
     } else {
@@ -140,14 +131,19 @@ const HomeCasinoGamePlay = () => {
   useEffect(() => {
     if (!token && hasDemo) setIsDemoMode(true)
     if ((token && selectedWallet?.currency?.code) || (!token && hasDemo)) {
-      generateGameUrl(!token && hasDemo)
+      if (Number(selectedCasinoGame?.id) === Number(gameId)) {
+        generateGameUrl(!token && hasDemo)
+      }
     }
-  }, [token, hasDemo, gameCode, selectedWallet?.currency?.code, isTequityGame])
+  }, [token, hasDemo, gameCode, selectedWallet?.currency?.code])
 
   useEffect(() => {
     (async () => {
-      if (!selectedCasinoGame) {
+      // Check if the currently selected casino game in Redux doesn't match the game ID from URL params
+      if (Number(selectedCasinoGame?.id) !== Number(gameId)) {
+        // Fetch the correct game data from API using the gameCode and pagination params
         const { payload: { res } } = await dispatch(getSelectedCasinoGame({ gameCode, offset: 0, limit: 1 }))
+        // Update Redux store with the fetched game data (first row from results)
         dispatch(setSelectedCasinoGame(res?.rows?.[0]))
       }
     })()

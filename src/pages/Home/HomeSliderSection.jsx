@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { NavLink } from 'react-router-dom'
 import Slider from 'react-slick'
@@ -22,12 +22,32 @@ const gameSlider = {
 const HomeSliderSection = ({ allFilter = false }) => {
   const dispatch = useDispatch()
   const { allGameImages } = useSelector(state => state.gameSetting)
+  const { casinoPageGamesList } =
+    useSelector((state) => state.casinoGame)
 
   useEffect(() => {
     (async () => {
       if (!allGameImages?.length) await dispatch(getGameImages())
     })()
   }, [])
+
+  // TODO: This is a heavy computation happening here.
+  //  This data should be stored in the redux store instead because this will not change frequently.
+  const gameDefaultDetailsMappedWithRealData = useMemo(() => {
+    if (!casinoPageGamesList?.rows?.length) {
+      return []
+    }
+
+    const tequityGames = casinoPageGamesList?.rows?.filter((casinoPageGame) => casinoPageGame?.provider?.name === 'tequity')
+
+    return gameDefaultDetails.map((gameDefaultObj) => {
+      const tequityGame = tequityGames?.filter((tequityGame) => tequityGame?.gameCode === gameDefaultObj.name)?.[0]
+      return {
+        ...gameDefaultObj,
+        route: `/casino/play-game/${tequityGame?.id}/${tequityGame?.gameCode}`
+      }
+    })
+  }, [casinoPageGamesList])
 
   return (
     <section className='game-slider-section all-game-slider-section mb-0'>
@@ -45,9 +65,9 @@ const HomeSliderSection = ({ allFilter = false }) => {
               </div>)
           }
           <Slider {...gameSlider}>
-            {allGameImages?.length > 0 && [...gameDefaultDetails, ...gameDefaultDetails]?.map((gameDetail, i) => {
+            {allGameImages?.length > 0 && [...gameDefaultDetailsMappedWithRealData]?.map((gameDetail, i) => {
               const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]
-              if (game && game?.id !== '5') {
+              if (game?.name !== 'atomic_roulette') {
                 return (
                   <div key={game?.id} className='theme-card-wrap'>
                     <div className='theme-card'>
@@ -56,7 +76,7 @@ const HomeSliderSection = ({ allFilter = false }) => {
                           ? (
                             <NavLink key={gameDetail.name} to={gameDetail.route} className='img-box'>
                               <ImageLazyLoad
-                                src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.nameUrl}
+                                src={game?.imageUrl}
                                 placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                                 className='img-fluid original-game-image'
                                 alt='Img'
@@ -83,7 +103,8 @@ const HomeSliderSection = ({ allFilter = false }) => {
                     </div>
                   </div>
                 )
-              } else return null
+              }
+              return null
             })}
           </Slider>
         </div>
