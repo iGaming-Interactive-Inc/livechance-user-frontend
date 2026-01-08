@@ -720,10 +720,6 @@ video {
         flex-direction: column;
         max-height: calc(100% - 70px);
 
-        @media screen and (max-width: 576px) {
-          display: none;
-        }
-
         .chat-container {
           height: 100%;
           overflow: auto;
@@ -756,6 +752,9 @@ video {
             width: 100%;
           }
 
+          @media screen and (max-width: 576px) {
+            display: none;
+          }
 
           input {
             background: rgba(13, 26, 70, 0.25);

@@ -281,7 +281,7 @@ const PlayersGamePage = (props) => {
 
           </div>
 
-          <div className='parent px-3'>
+          <div className='parent'>.0
             <div className='roulette-table-bet d-flex gap-3 position-relative '>
               <div className='table-roulette d-flex gap-3 flex-column'>
                 <div className='d-flex gap-3 w-100 position-relative'>
@@ -326,7 +326,7 @@ const PlayersGamePage = (props) => {
                     />
                   </div>
                 </div>
-                <div className='d-lg-none mt-3'>
+                <div className='d-lg-none mt-3 px-3'>
                   <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
                     {/* Chips management system */}
                     <div className='bet-section'>
@@ -353,7 +353,7 @@ const PlayersGamePage = (props) => {
                     </div>
                   </div>
                 </div>
-                <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between'>
+                <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
                   {/* <div>
                     <p className='content'>
                       Game Setting
@@ -455,7 +455,7 @@ const PlayersGamePage = (props) => {
                 </div>
               </div>
 
-              <div className='rightSection d-lg-none'>
+              <div className='rightSection d-lg-none px-3'>
                 <div className='d-flex justify-content-between align-items-center'>
 
                   <h3 className='mb-3'>
