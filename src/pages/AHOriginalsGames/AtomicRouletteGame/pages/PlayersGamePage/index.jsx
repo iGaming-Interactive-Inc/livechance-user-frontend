@@ -281,7 +281,7 @@ const PlayersGamePage = (props) => {
 
           </div>
 
-          <div className='parent'>.0
+          <div className='parent'>
             <div className='roulette-table-bet d-flex gap-3 position-relative '>
               <div className='table-roulette d-flex gap-3 flex-column'>
                 <div className='d-flex gap-3 w-100 position-relative'>
