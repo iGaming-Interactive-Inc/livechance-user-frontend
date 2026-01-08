@@ -135,14 +135,14 @@ const HomeCasinoGamePlay = () => {
         generateGameUrl(!token && hasDemo)
       }
     }
-  }, [token, hasDemo, gameCode, selectedWallet?.currency?.code])
+  }, [token, hasDemo, gameCode, selectedWallet?.currency?.code, selectedCasinoGame, gameId])
 
   useEffect(() => {
     (async () => {
       // Check if the currently selected casino game in Redux doesn't match the game ID from URL params
       if (Number(selectedCasinoGame?.id) !== Number(gameId)) {
         // Fetch the correct game data from API using the gameCode and pagination params
-        const { payload: { res } } = await dispatch(getSelectedCasinoGame({ gameCode, offset: 0, limit: 1 }))
+        const { payload: { res } } = await dispatch(getSelectedCasinoGame({ gameId }))
         // Update Redux store with the fetched game data (first row from results)
         dispatch(setSelectedCasinoGame(res?.rows?.[0]))
       }
