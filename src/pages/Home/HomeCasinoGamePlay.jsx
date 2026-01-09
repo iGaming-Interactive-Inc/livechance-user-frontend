@@ -9,7 +9,7 @@ import './home.scss'
 import { addFavoriteGame, removeFavoriteGame, launchTequityGame } from '../../redux-store/redux/thunk/game'
 import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
-import { LOADER, ROUTE_PATHS } from '../../utils/constants'
+import { LOADER, ORIGINAL_GAME_PROVIDER, ROUTE_PATHS } from '../../utils/constants'
 
 const HomeCasinoGamePlay = () => {
   const [iframeLoading, setIframeLoading] = useState(true)
@@ -27,7 +27,7 @@ const HomeCasinoGamePlay = () => {
   const { hasDemo } = selectedCasinoGame || {}
 
   // Check if game is from Tequity Originals by provider name
-  const isOriginalGame = selectedCasinoGame?.provider?.name?.toLowerCase() === 'tequity'
+  const isOriginalGame = selectedCasinoGame?.provider?.name?.toLowerCase() === ORIGINAL_GAME_PROVIDER
 
   // Generate game URL for Vegas games
   const generateVegasGameUrl = (isDemo) => {

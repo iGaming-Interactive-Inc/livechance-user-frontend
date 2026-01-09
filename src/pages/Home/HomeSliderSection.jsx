@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom'
 import Slider from 'react-slick'
 import ImageLazyLoad from '../../components/ImageLazyLoad'
 import { getGameImages } from '../../redux-store/redux/thunk/gameSetting'
-import { GAME_SLIDER_RESPONSIVE_BREAKPOINTS, gameDefaultDetails } from '../../utils/constants'
+import { GAME_SLIDER_RESPONSIVE_BREAKPOINTS, gameDefaultDetails, ORIGINAL_GAME_PROVIDER } from '../../utils/constants'
 
 import { capitalize } from 'lodash'
 import { FireIcon, LeftIcon, RightIcon } from '../../icons'
@@ -38,7 +38,7 @@ const HomeSliderSection = ({ allFilter = false }) => {
       return []
     }
 
-    const tequityGames = casinoPageGamesList?.rows?.filter((casinoPageGame) => casinoPageGame?.provider?.name === 'tequity')
+    const tequityGames = casinoPageGamesList?.rows?.filter((casinoPageGame) => casinoPageGame?.provider?.name === ORIGINAL_GAME_PROVIDER)
 
     return gameDefaultDetails.map((gameDefaultObj) => {
       const tequityGame = tequityGames?.filter((tequityGame) => tequityGame?.gameCode === gameDefaultObj.name)?.[0]
@@ -89,7 +89,7 @@ const HomeSliderSection = ({ allFilter = false }) => {
                           : (
                             <div className='img-box'>
                               <ImageLazyLoad
-                                src={(game?.enabled && game?.imageUrl) ? game?.imageUrl : gameDetail.nameUrl}
+                                src={game?.imageUrl}
                                 placeholderImg='/assets/images/stock-images/livechance-fallback.png'
                                 className='img-fluid original-game-image'
                                 alt='Img'

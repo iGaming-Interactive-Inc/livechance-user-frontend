@@ -678,3 +678,5 @@ export const KYC_LEVELS = {
   BASIC: 'basic-kyc-level',
   ADVANCED: 'advanced-kyc-level'
 }
+
+export const ORIGINAL_GAME_PROVIDER = 'tequity'
