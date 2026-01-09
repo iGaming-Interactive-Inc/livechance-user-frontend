@@ -112,7 +112,7 @@ const PlayersGamePage = (props) => {
     <>
       <section className='bg-color'>
         <div className='roulette-wrapper'>
-          <div className='parent'>
+          <div className='parent player-section'>
             <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
               <div className='leftSection position-relative'>
                 <div className={`leftSection-bg position-relative ${hostWins?.win ? 'border-glow' : ''}`}>

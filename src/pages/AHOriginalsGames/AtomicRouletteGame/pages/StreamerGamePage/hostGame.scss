@@ -509,7 +509,11 @@ video {
       transform: scale(0);
     }
   }
-
+  .streamer-section .chat-input {
+    @media screen and (max-width: 576px) {
+      display: none;
+    }
+  }
   .parent {
     .position-relative{
       @media screen and (max-width: 576px) {
@@ -743,17 +747,12 @@ video {
             color: #00d2dd87;
           }
         }
-
         .chat-input {
           width: 13.75rem;
           position: relative;
 
           @media screen and (max-width: 767.98px) {
             width: 100%;
-          }
-
-          @media screen and (max-width: 576px) {
-            display: none;
           }
 
           input {
@@ -822,6 +821,11 @@ video {
         }
       }
 
+      .host-footer {
+        @media screen and (max-width: 576px) {
+          margin-top: 0 !important;
+        }
+      }
       .top-section {
         top: 1rem;
         left: 1rem;

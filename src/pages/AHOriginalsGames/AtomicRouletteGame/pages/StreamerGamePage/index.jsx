@@ -135,7 +135,7 @@ const StreamerGamePage = () => {
   return (
     <section className='bg-color'>
       <div className='roulette-wrapper'>
-        <div className='parent'>
+        <div className='parent streamer-section'>
           <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
             {isCreatorModeEnabled && (
               <div className='creator-mode-left-section d-lg-none'>
