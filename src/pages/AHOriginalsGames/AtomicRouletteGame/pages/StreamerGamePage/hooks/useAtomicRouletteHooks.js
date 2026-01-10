@@ -20,6 +20,7 @@ import {
   updateCreatorModeLiveCashWallet
 } from '../../../redux/slices/atomicRouletteGame.slice'
 import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
+import { setNewSeed } from '../../../../../../redux-store/redux-slices/gameSetting'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { getNumberOfFreeSpins, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
@@ -285,7 +286,11 @@ const useAtomicRouletteHooks = () => {
     dispatch(getRoundTopWins({ meetingId: meetingId }))
   }
 
-  const generateRandomClientSeed = () => setCurrentClientSeed(generateString(16))
+  const generateRandomClientSeed = () => {
+    const newSeed = generateString(16)
+    setCurrentClientSeed(newSeed)
+    dispatch(setNewSeed(newSeed))
+  }
 
   // const handleChangeDefaultGameSettings = () => {
   //   if (Number(defaultGameSettings?.defaultBetAmount?.value) < Number(currentWallet?.amount)) {

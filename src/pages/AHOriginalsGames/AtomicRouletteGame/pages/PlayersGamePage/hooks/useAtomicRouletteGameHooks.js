@@ -27,6 +27,7 @@ import {
 
 import { resetNetProfitLoss, resetRouletteRoundDetails, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
 import { checkIfUserLikedStream, getRoundTopWins, getUserTopBets, likeDislikeStream, placedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
+import { setNewSeed } from '../../../../../../redux-store/redux-slices/gameSetting'
 
 import { app } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/appPixi'
 import { startLoadingAssets } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/assetsLoad'
@@ -192,7 +193,11 @@ const useAtomicRouletteGameHooks = () => {
   const { setVolume } = soundManagerHook()
 
   const loadPixiDiv = document.getElementById('pixi-atomic-roulette-game')
-  const generateRandomClientSeed = () => setCurrentClientSeed(generateString(16))
+  const generateRandomClientSeed = () => {
+    const newSeed = generateString(16)
+    setCurrentClientSeed(newSeed)
+    dispatch(setNewSeed(newSeed))
+  }
 
   const currentGameId = '5'
   if (currentWallet) {
