@@ -40,13 +40,18 @@ const HomeSliderSection = ({ allFilter = false }) => {
 
     const tequityGames = casinoPageGamesList?.rows?.filter((casinoPageGame) => casinoPageGame?.provider?.name === ORIGINAL_GAME_PROVIDER)
 
-    return gameDefaultDetails.map((gameDefaultObj) => {
+    return gameDefaultDetails.reduce((prev, gameDefaultObj) => {
       const tequityGame = tequityGames?.filter((tequityGame) => tequityGame?.gameCode === gameDefaultObj.name)?.[0]
-      return {
-        ...gameDefaultObj,
-        route: `/casino/play-game/${tequityGame?.id}/${tequityGame?.gameCode}`
+
+      if (tequityGame) {
+        return [...prev, {
+          ...gameDefaultObj,
+          route: `/casino/play-game/${tequityGame?.id}/${tequityGame?.gameCode}`
+        }]
       }
-    })
+
+      return prev
+    }, [])
   }, [casinoPageGamesList])
 
   return (
@@ -64,49 +69,59 @@ const HomeSliderSection = ({ allFilter = false }) => {
                 </h1>
               </div>)
           }
-          <Slider {...gameSlider}>
-            {allGameImages?.length > 0 && [...gameDefaultDetailsMappedWithRealData]?.map((gameDetail, i) => {
-              const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]
-              if (game?.name !== 'atomic_roulette') {
-                return (
-                  <div key={game?.id} className='theme-card-wrap'>
-                    <div className='theme-card'>
-                      <div className='casino-img-wrap original-game-image-wrapper'>
-                        {!gameDetail?.comingSoon
-                          ? (
-                            <NavLink key={gameDetail.name} to={gameDetail.route} className='img-box'>
-                              <ImageLazyLoad
-                                src={game?.imageUrl}
-                                placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                                className='img-fluid original-game-image'
-                                alt='Img'
-                              />
-                              <div className='card-overlay'>
-                                <h4>{capitalize('play now')}</h4>
-                              </div>
-                            </NavLink>
-                            )
-                          : (
-                            <div className='img-box'>
-                              <ImageLazyLoad
-                                src={game?.imageUrl}
-                                placeholderImg='/assets/images/stock-images/livechance-fallback.png'
-                                className='img-fluid original-game-image'
-                                alt='Img'
-                              />
-                              <div className='card-overlay coming-soon'>
-                                <h4>{capitalize('coming soon')}</h4>
-                              </div>
+          {
+            gameDefaultDetailsMappedWithRealData?.length
+              ? (
+                <Slider {...gameSlider}>
+                  {allGameImages?.length > 0 && [...gameDefaultDetailsMappedWithRealData]?.map((gameDetail, i) => {
+                    const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]
+                    if (game?.name !== 'atomic_roulette' && gameDetail?.route) {
+                      return (
+                        <div key={game?.id} className='theme-card-wrap'>
+                          <div className='theme-card'>
+                            <div className='casino-img-wrap original-game-image-wrapper'>
+                              {!gameDetail?.comingSoon
+                                ? (
+                                  <NavLink key={gameDetail.name} to={gameDetail.route} className='img-box'>
+                                    <ImageLazyLoad
+                                      src={game?.imageUrl}
+                                      placeholderImg='/assets/images/stock-images/livechance-fallback.png'
+                                      className='img-fluid original-game-image'
+                                      alt='Img'
+                                    />
+                                    <div className='card-overlay'>
+                                      <h4>{capitalize('play now')}</h4>
+                                    </div>
+                                  </NavLink>
+                                  )
+                                : (
+                                  <div className='img-box'>
+                                    <ImageLazyLoad
+                                      src={game?.imageUrl}
+                                      placeholderImg='/assets/images/stock-images/livechance-fallback.png'
+                                      className='img-fluid original-game-image'
+                                      alt='Img'
+                                    />
+                                    <div className='card-overlay coming-soon'>
+                                      <h4>{capitalize('coming soon')}</h4>
+                                    </div>
+                                  </div>
+                                  )}
                             </div>
-                            )}
-                      </div>
-                    </div>
-                  </div>
+                          </div>
+                        </div>
+                      )
+                    }
+                    return null
+                  })}
+                </Slider>
                 )
-              }
-              return null
-            })}
-          </Slider>
+              : (
+                <div className='text-center text-white mt-3'>
+                  <h4>No Original Games Available</h4>
+                </div>
+                )
+          }
         </div>
       </div>
     </section>
