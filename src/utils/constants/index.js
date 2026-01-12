@@ -346,6 +346,8 @@ export const CURRENT_SELECTED_CURRENCY = 'current-selected-currency'
 export const gameDefaultDetails = [
   {
     id: '1',
+    nameUrl: '/assets/images/banner/CrashGame.png',
+    gameSquareIcon: '/assets/images/banner/CrashGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'crash',
     comingSoon: false,
@@ -353,6 +355,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '2',
+    nameUrl: '/assets/images/banner/DiceGame.png',
+    gameSquareIcon: '/assets/images/banner/DiceGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'dice',
     comingSoon: false,
@@ -360,6 +364,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '3',
+    nameUrl: '/assets/images/banner/BlackjackGame.png',
+    gameSquareIcon: '/assets/images/banner/BlackjackGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'blackjack',
     comingSoon: false,
@@ -367,6 +373,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '4',
+    nameUrl: '/assets/images/banner/RouletteGame.png',
+    gameSquareIcon: '/assets/images/banner/RouletteGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'roulette',
     comingSoon: false,
@@ -381,6 +389,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '6',
+    nameUrl: '/assets/images/banner/KenoGame.png',
+    gameSquareIcon: '/assets/images/banner/KenoGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'keno',
     comingSoon: false,
@@ -388,6 +398,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '7',
+    nameUrl: '/assets/images/banner/LimboGame.png',
+    gameSquareIcon: '/assets/images/banner/LimboGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'limbo',
     comingSoon: false,
@@ -395,6 +407,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '8',
+    nameUrl: '/assets/images/banner/MinesGame.png',
+    gameSquareIcon: '/assets/images/banner/MinesGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'mines',
     comingSoon: false,
@@ -402,6 +416,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '9',
+    nameUrl: '/assets/images/banner/PokerGame.png',
+    gameSquareIcon: '/assets/images/banner/PokerGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'videopoker',
     comingSoon: false,
@@ -409,6 +425,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '10',
+    nameUrl: '/assets/images/banner/DiamondsGame.png',
+    gameSquareIcon: '/assets/images/banner/DiamondsGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'diamonds',
     comingSoon: false,
@@ -416,6 +434,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '11',
+    nameUrl: '/assets/images/banner/BaccaratGame.png',
+    gameSquareIcon: '/assets/images/banner/BaccaratGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'baccarat',
     comingSoon: false,
@@ -433,6 +453,8 @@ export const gameDefaultDetails = [
   // },
   {
     id: '13',
+    nameUrl: '/assets/images/banner/HiLoGame.png',
+    gameSquareIcon: '/assets/images/banner/HiLoGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'hilo',
     comingSoon: false,
@@ -440,6 +462,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '14',
+    nameUrl: '/assets/images/banner/PlinkoGame.png',
+    gameSquareIcon: '/assets/images/banner/PlinkoGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'plinko',
     comingSoon: false,
@@ -447,6 +471,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '15',
+    nameUrl: '/assets/images/banner/WheelGame.png',
+    gameSquareIcon: '/assets/images/banner/WheelGame.png',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'wheel',
     comingSoon: false,
