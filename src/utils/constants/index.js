@@ -382,6 +382,8 @@ export const gameDefaultDetails = [
   },
   {
     id: '5',
+    nameUrl: '/assets/images/banner/AtomicRouletteGame.png',
+    gameSquareIcon: '/assets/images/banner/AtomicRouletteBanner.jpg',
     altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
     name: 'atomic_roulette',
     comingSoon: false,
