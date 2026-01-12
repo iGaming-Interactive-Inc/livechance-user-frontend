@@ -10,7 +10,7 @@ import { getAllCurrency } from '../../redux-store/redux/thunk/gameSetting'
 import { fetchUserInformation, togglePrimaryWallet } from '../../redux-store/redux/thunk/Users/User'
 import { formatWalletAmount, getAmountByCurrencyCode, getWalletById } from '../../utils/common-functions'
 import { setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
-import { CURRENCY_CODE, ORIGINAL_GAME_PROVIDER } from '../../utils/constants'
+import { CURRENCY_CODE } from '../../utils/constants'
 import { useToast } from '../CustomAddToast'
 import './CurrencyDropdown.scss'
 import { isMobile } from 'react-device-detect'
@@ -22,7 +22,6 @@ const CurrencyDropdown = (props) => {
 
   const location = useLocation()
 
-  const { selectedCasinoGame } = useSelector(state => state.casinoGame)
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const allCurencyObj = {}
@@ -69,7 +68,7 @@ const CurrencyDropdown = (props) => {
     }
   }, [selectedWallet, user?.wallets, user?.wallets?.length, user])
 
-  const isInGame = location.pathname.includes('/casino/play-game/') && selectedCasinoGame?.provider?.name !== ORIGINAL_GAME_PROVIDER
+  const isInGame = location.pathname.includes('/casino/play-game/')
 
   return (
     <>
