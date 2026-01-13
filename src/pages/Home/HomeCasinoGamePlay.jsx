@@ -205,24 +205,26 @@ const HomeCasinoGamePlay = () => {
               />
             </div>
           </div>
-          <div className='footer-controllers-box justify-content-between d-flex position-relative'>
-            <div className='col-auto align-self-center border-end border-dark border-2 d-flex align-items-center pe-3'>
-              <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'>
-                {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
-              </button>
-              <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title='fav' onClick={favoriteGameHandler}>
-                {isGameFav ? <StarFillIcon /> : <StarIcon />}
-              </button>
-              <div className='form-check form-switch'>
-                <input className='form-check-input' type='checkbox' role='switch' id='flexSwitchCheckDefault' disabled={!hasDemo} value={isDemoMode} onChange={handleDemoModeChange} />
-                <label className='form-check-label' htmlFor='flexSwitchCheckDefault'>{!isDemoMode ? 'Demo Mode' : 'Game Mode'}</label>
+          {!isOriginalGame && (
+            <div className='footer-controllers-box justify-content-between d-flex position-relative'>
+              <div className='col-auto align-self-center border-end border-dark border-2 d-flex align-items-center pe-3'>
+                <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'>
+                  {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
+                </button>
+                <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title='fav' onClick={favoriteGameHandler}>
+                  {isGameFav ? <StarFillIcon /> : <StarIcon />}
+                </button>
+                <div className='form-check form-switch'>
+                  <input className='form-check-input' type='checkbox' role='switch' id='flexSwitchCheckDefault' disabled={!hasDemo} value={isDemoMode} onChange={handleDemoModeChange} />
+                  <label className='form-check-label' htmlFor='flexSwitchCheckDefault'>{!isDemoMode ? 'Demo Mode' : 'Game Mode'}</label>
+                </div>
+              </div>
+
+              <div className='logo-box'>
+                <img src='/assets/images/logo/logo-icon.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
               </div>
             </div>
-
-            <div className='logo-box'>
-              <img src='/assets/images/logo/logo-icon.svg' className='img-fluid d-block mx-auto' alt='Brand Logo' />
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
