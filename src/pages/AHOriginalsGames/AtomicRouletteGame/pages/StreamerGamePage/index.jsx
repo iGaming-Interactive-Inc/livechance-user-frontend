@@ -346,7 +346,7 @@ const StreamerGamePage = () => {
         <div className='parent'>
           <div className='roulette-table-bet d-flex gap-3 position-relative '>
             <div className='table-roulette d-flex gap-3 flex-column'>
-              <div className='d-flex gap-3 w-100 position-relative'>
+              <div className='d-flex gap-3 w-100 position-relative roulette-bet-table-wrapper'>
                 {betLock && (
                   <div
                     className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}

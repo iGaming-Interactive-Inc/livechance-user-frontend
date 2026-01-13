@@ -1120,6 +1120,12 @@ video {
           width: 100%;
         }
       }
+
+      .roulette-bet-table-wrapper {
+        @media screen and (max-width: 576px) {
+          padding: 0 16px;
+        }
+      }
     }
   }
 }

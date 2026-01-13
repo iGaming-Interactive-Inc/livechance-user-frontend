@@ -101,14 +101,17 @@
         position: absolute;
         margin: 0 auto;
         width: 100%;
+        pointer-events: none;
 
         @media screen and (max-width:767px) {
           position: relative;
+          pointer-events: auto;
         }
 
         img {
           width: 2rem;
           opacity: 0.5;
+          pointer-events: auto;
         }
       }
     }
@@ -615,6 +618,7 @@ select {
     background-color: transparent;
 
     &:hover {
+      cursor: pointer;
       background-color: var(--secondaryButtonColor);
       color: var(--blackColor);
       fill: var(--blackColor);
