@@ -46,7 +46,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
           casinoCategories?.filter(item => item.gameCategory === pathname)?.map((item) => {
             // Filter games for the current category
             const filteredGames = games?.filter(
-              (game) => game.gameCategory.gameCategory === pathname
+              (game) => game?.gameCategory?.gameCategory === pathname
             )
             // Return the slider for each category
             return (
@@ -82,7 +82,7 @@ const HomeAllGameSliderSection = ({ pathname }) => {
           casinoCategories?.slice(0, 6)?.map((item) => {
             // Filter games for the current category
             const filteredGames = games?.filter(
-              (game) => game.gameCategory.gameCategory === item.gameCategory
+              (game) => game?.gameCategory?.gameCategory === item.gameCategory
             )
 
             // Return the slider for each category
