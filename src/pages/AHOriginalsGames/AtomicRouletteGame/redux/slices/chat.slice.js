@@ -17,7 +17,11 @@ const {
   reducers: {
 
     setAllChatsData: (state, action) => {
-      state.allChats = [...state.allChats, action.payload]
+      if (state.allChats) {
+        state.allChats = [...state.allChats, action.payload]
+      } else {
+        state.allChats = [action.payload]
+      }
       // return {
       //   ...state,
       //   allChats: {
