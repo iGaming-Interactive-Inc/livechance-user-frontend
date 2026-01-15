@@ -1,5 +1,5 @@
 .host-streaming {
-  // background: radial-gradient(382.21% 197.36% at 143.99% -45.67%, #00354E 0%, #001B3B 59.68%, #001033 100%);
+  // background: radial-gradient(382.21% 197.36% at 143.99% -45.67%, #010813 0%, #010813 59.68%, #000000 100%);
   background-image: url("../../../../../../public/assets/images/join-stream-bg.png");
   position: relative;
   background-position: center center;
@@ -42,7 +42,7 @@
         line-height: 1.5rem;
         letter-spacing: 0%;
         vertical-align: middle;
-        color: #E8EDFF;
+        color: #D9EEFD;
         margin: 1rem 0;
       }
     }
@@ -112,7 +112,7 @@
     .lobby-detail {
       margin-top: 2.6875rem;
       h3 {
-        color: #E8EDFF;
+        color: #D9EEFD;
         font-weight: 500;
         font-size: 1.5rem;
         line-height: 2rem;
@@ -136,8 +136,8 @@
       }
 
       .select-btn {
-        border: 1px solid #E8EDFF0D;
-        background-color: #020922;
+        border: 1px solid #D9EEFD0D;
+        background-color: #010813;
         min-width: 10.625rem;
         height: 3rem;
         border-radius: 0.75rem;
@@ -147,8 +147,8 @@
 
       .lobby-pwd-wrapper {
         input {
-          border: 1px solid #E8EDFF0D;
-          background-color: #020922;
+          border: 1px solid #D9EEFD0D;
+          background-color: #010813;
           min-width: 10.625rem;
           height: 3rem;
           border-radius: 0.75rem;
@@ -209,7 +209,7 @@
     padding-top: 1rem;
 
     .label-container {
-      color: #E8EDFF !important;
+      color: #D9EEFD !important;
       font-weight: 500;
       font-size: 0.875rem;
       line-height: 1.25rem;
@@ -224,7 +224,7 @@
 
   .default-bet-dropdown {
     .select-options {
-      border: 1px solid #E8EDFF0D;
+      border: 1px solid #D9EEFD0D;
       box-shadow: 2px 3px 18.1px 0px #F1D9FC26;
       background-color: #0D1A46;
     }
@@ -232,7 +232,7 @@
 
   .lobby-pwd {
     small {
-      color: #FF0000;
+      color: #F50303;
       font-weight: 600;
       font-size: 0.75rem;
       line-height: 1.3125rem;
@@ -247,7 +247,7 @@
       line-height: 16.8px;
       letter-spacing: 0%;
       vertical-align: middle;
-      color: #E8EDFF;
+      color: #D9EEFD;
       text-align: right;
       margin-top: -0.8125rem;
     }
@@ -260,7 +260,7 @@
   }
 
   .rc-tooltip-inner {
-    background-color: #020922 !important;
+    background-color: #010813 !important;
     border-radius: 8px !important;
     padding: 0.75rem !important;
     font-weight: 400;
@@ -268,7 +268,7 @@
     line-height: 16px;
     letter-spacing: 0%;
     vertical-align: middle;
-    color: #E8EDFF !important;
+    color: #D9EEFD !important;
     max-width: 257px;
     border: 0 !important;
   }
@@ -315,8 +315,8 @@
   }
 
   .rules-modal-content {
-    background-color: #020922;
-    border-color: #020922;
+    background-color: #010813;
+    border-color: #010813;
     padding: 2rem 0.6875rem 2rem 2rem;
     border-radius: 1rem;
     box-shadow: 15px 4px 113.4px 0px rgba(55, 202, 255, 0.15);
@@ -365,7 +365,7 @@
       line-height: 25px;
       letter-spacing: 0%;
       vertical-align: middle;
-      color: #E8EDFF;
+      color: #D9EEFD;
       margin-bottom: 1.25rem;
       margin-top: 1rem;
     }
@@ -377,7 +377,7 @@
         line-height: 32px;
         letter-spacing: 0px;
         vertical-align: middle;
-        color: #E8EDFF;
+        color: #D9EEFD;
       }
 
       .subtitle {
@@ -386,7 +386,7 @@
         line-height: 24px;
         letter-spacing: 0px;
         vertical-align: middle;
-        color: #E8EDFF;
+        color: #D9EEFD;
       }
     }
   }

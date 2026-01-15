@@ -13,7 +13,7 @@
     //height: 7.5rem; // mobile default
     //margin: 0.75rem auto 0.5rem;
     //width: 12.5rem;
-    background: #020922;
+    background: #010813;
 
     @media screen and (min-width: 768px) {
       //height: 8.5rem;
@@ -29,7 +29,7 @@
 
     &.is-fallback {
       object-fit: contain;
-      background: #020922;
+      background: #010813;
     }
   }
 
@@ -123,7 +123,7 @@
 
   &__badge--rating {
     font-weight: 800;
-    background: #020922;
+    background: #010813;
   }
 
   &__badge--live {
@@ -181,7 +181,7 @@
   }
 
   &__body {
-    background: #020922;
+    background: #010813;
     border-radius: 0 0 0.75rem 0.75rem;
     padding: 0.625rem 0.75rem 0.75rem;
     flex: 1;

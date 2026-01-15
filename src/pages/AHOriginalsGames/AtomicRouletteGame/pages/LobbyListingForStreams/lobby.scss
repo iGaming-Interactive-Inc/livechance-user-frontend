@@ -1,5 +1,5 @@
 .lobby-section {
-  background: radial-gradient(140.22% 355.56% at 143.99% -45.67%, #00354E 0%, #001B3B 59.68%, #001033 100%);
+  background: radial-gradient(140.22% 355.56% at 143.99% -45.67%, #010813 0%, #010813 59.68%, #000000 100%);
   min-height: calc(100vh - 62px);
 
   .roulette-wrapper {
@@ -42,7 +42,7 @@
   }
 
   h2.live-now {
-    color: #E8EDFF;
+    color: #D9EEFD;
     font-weight: 600;
     font-size: 2rem;
     line-height: 1.5rem;
@@ -227,7 +227,7 @@
         color: #C0CEFF;
 
         span {
-          background-color: #020922;
+          background-color: #010813;
           border-radius: 0.3125rem;
           font-weight: 800;
           font-size: 0.875rem;
@@ -245,7 +245,7 @@
         width: 11.8125rem;
         height: 7.375rem;
         margin: 1rem auto;
-        background-color: #020922;
+        background-color: #010813;
         border-radius: 0.75rem;
 
         .card-subtitle {
@@ -289,7 +289,7 @@
       }
 
       .card-body {
-        background: #020922;
+        background: #010813;
         border-radius: 0 0 0.75rem 0.75rem;
         min-height: 5.625rem;
 
@@ -302,7 +302,7 @@
           color: #C0CEFF;
 
           .dot {
-            background-color: #FF0000;
+            background-color: #F50303;
             height: 0.25rem;
             width: 0.25rem;
             border-radius: 50%;

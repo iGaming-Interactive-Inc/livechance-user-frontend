@@ -58,8 +58,8 @@
 }
 
 .blue-bg {
-  background: var(--Card-BG-2, #020922);
-  border: 1px solid #E8EDFF0D;
+  background: var(--Card-BG-2, #010813);
+  border: 1px solid #D9EEFD0D;
   box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
   padding: 0.5rem 1rem;
   min-height: 58px;
@@ -70,7 +70,7 @@
 
   input {
     background: #0D1A4680;
-    border: 1px solid #E8EDFF0D;
+    border: 1px solid #D9EEFD0D;
     box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
     min-width: 60px;
     font-weight: 500;
@@ -128,7 +128,7 @@
 
           &.active {
             background: #0D1A46;
-            color: #E8EDFF;
+            color: #D9EEFD;
           }
         }
       }
@@ -141,15 +141,15 @@
     line-height: 21px;
     letter-spacing: 0%;
     vertical-align: middle;
-    color: #E8EDFF;
+    color: #D9EEFD;
   }
 }
 
 .undo-clear-icon {
-  background-color: #020922;
+  background-color: #010813;
   border-radius: 4px;
   padding: 11px 1rem;
-  color: #E8EDFF;
+  color: #D9EEFD;
   font-weight: 500;
   font-size: 0.8063rem;
   line-height: 16.73px;
@@ -174,12 +174,12 @@
       height: 0;
       border-top: 10px solid transparent;
       border-bottom: 10px solid transparent;
-      border-right: 10px solid #020922;
+      border-right: 10px solid #010813;
 
       @media screen and (max-width: 767.98px) {
         border-top: 7px solid transparent;
         border-bottom: 7px solid transparent;
-        border-right: 7px solid #020922;
+        border-right: 7px solid #010813;
         left: -7px;
       }
     }
@@ -224,8 +224,8 @@
       }
 
       .radio-buttons {
-        background: #020922;
-        border: 1px solid #E8EDFF0D;
+        background: #010813;
+        border: 1px solid #D9EEFD0D;
         box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
         border-radius: 16px;
         padding: 0.4rem;
@@ -260,7 +260,7 @@
           &.active {
             background: rgba(0, 224, 234, 0.1);
             border: 1px solid var(--teal, rgba(0, 224, 234, 1));
-            color: #E8EDFF;
+            color: #D9EEFD;
           }
         }
       }
@@ -308,7 +308,7 @@
         line-height: 21px;
         letter-spacing: 0%;
         vertical-align: middle;
-        color: #E8EDFF;
+        color: #D9EEFD;
 
         @media screen and (max-width: 767.98px) {
           display: none;
@@ -415,7 +415,7 @@
         line-height: 21px;
         letter-spacing: 0%;
         vertical-align: middle;
-        color: #E8EDFF !important;
+        color: #D9EEFD !important;
         margin-bottom: 0.5rem;
 
         @media screen and (max-width: 767.98px) {
@@ -431,7 +431,7 @@
         line-height: 21px;
         letter-spacing: 0%;
         vertical-align: middle;
-        color: #E8EDFF !important;
+        color: #D9EEFD !important;
         margin-bottom: 0.5rem;
 
         @media screen and (max-width: 767.98px) {
@@ -440,13 +440,13 @@
       }
 
       input {
-        background-color: #020922;
-        border: 1px solid #E8EDFF0D;
+        background-color: #010813;
+        border: 1px solid #D9EEFD0D;
         box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
         height: 58px;
         border-radius: 8px;
         padding: 1rem;
-        color: #E8EDFF;
+        color: #D9EEFD;
         width: 100%;
         font-weight: 500;
         font-size: 14px;

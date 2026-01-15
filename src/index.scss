@@ -14,11 +14,11 @@ html {
 }
 
 body {
-  background: radial-gradient(94.9% 242.93% at 100% 7.11%, #00354E 0%, #001B3B 59.68%, #001033 100%);
+  background: #010813;
   background-repeat: repeat;
   background-attachment: fixed;
   /* Fallback/base color for areas not covered by the gradient (e.g., iOS overscroll) */
-  background-color: var(--mainColor);
+  //background-color: var(--mainColor);
   font-family: "Montserrat", sans-serif;
   overflow: inherit !important;
 
@@ -32,7 +32,7 @@ body {
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: #00354E;
+    background-color: #010813;
   }
 
   &::-webkit-scrollbar-track {
@@ -378,7 +378,7 @@ body.home-wrap-styles {
 }
 
 .pwd-info {
-  background-color: #020922;
+  background-color: #010813;
   border: 1px solid #FFFFFF0D;
   padding: 1rem;
   border-radius: 5px;
@@ -443,7 +443,7 @@ body.home-wrap-styles {
     }
 
     ul {
-      background: radial-gradient(94.9% 242.93% at 100% 7.11%, #00354E 0%, #001B3B 59.68%, #001033 100%);
+      background: radial-gradient(94.9% 242.93% at 100% 7.11%, #010813 0%, #010813 59.68%, #000000 100%);
       padding: 0 1rem;
       border-radius: 0.5rem;
 
@@ -454,7 +454,7 @@ body.home-wrap-styles {
 
         span {
           background-color: #00E0EA;
-          color: #020922;
+          color: #010813;
           min-height: 20px;
           min-width: 20px;
           border-radius: 100%;
@@ -587,7 +587,7 @@ body.home-wrap-styles {
       }
 
       .group-overlay {
-        background: radial-gradient(140.22% 355.56% at 143.99% -45.67%, #00354ed7 0%, #001b3bd7 59.68%, #001033d7 100%);
+        background: radial-gradient(140.22% 355.56% at 143.99% -45.67%, #010813d7 0%, #010813d7 59.68%, #000000d7 100%);
         // background-color: red;
         z-index: 9;
         transform: translateY(100%);
@@ -679,7 +679,7 @@ body.home-wrap-styles {
     line-height: 24px;
     letter-spacing: 0%;
     vertical-align: middle;
-    color: var(--Gray-White, #E8EDFF);
+    color: var(--Gray-White, #D9EEFD);
   }
 
   .button-close {
@@ -904,10 +904,10 @@ body.home-wrap-styles {
     line-height: 1.25rem;
     letter-spacing: 0%;
     vertical-align: middle;
-    color: #E8EDFF;
+    color: #D9EEFD;
 
     a {
-      color: #E8EDFF;
+      color: #D9EEFD;
       font-weight: 700;
     }
   }

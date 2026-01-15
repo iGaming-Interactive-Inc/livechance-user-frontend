@@ -8,7 +8,7 @@ const IconCopyToClipBoard = () => (
   >
     <path
       d='M6 22H20C21.1046 22 22 21.1046 22 20V6C22 4.89542 21.1046 4 20 4H6C4.89542 4 4 4.89544 4 6L4 20C4 21.1046 4.89542 22 6 22Z'
-      fill='#020922'
+      fill='#010813'
     />
     <path
       fill-rule='evenodd'

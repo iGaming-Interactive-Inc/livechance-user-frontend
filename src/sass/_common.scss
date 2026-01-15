@@ -714,7 +714,7 @@ select {
         &:focus,
         &:active,
         &.active {
-          background-color: #020922;
+          background-color: #010813;
           // box-shadow: 2px 3px 18.1px 0px #F1D9FC26;
           border-top: 1px solid rgba(192, 206, 255, 0.05);
         }
@@ -795,7 +795,7 @@ select {
       tr {
         th {
           border: 0;
-          color: #E8EDFF;
+          color: #D9EEFD;
           font-size: 0.875rem;
           text-align: center;
           padding: 1rem;
@@ -808,7 +808,7 @@ select {
       tr {
         td {
           border: 0;
-          color: #E8EDFF;
+          color: #D9EEFD;
           font-size: 0.875rem;
           text-align: center;
           padding: 1rem;
@@ -890,7 +890,7 @@ select {
 
   .btn.btn-primary {
       background-color: #00E0EA;
-      color: #020922;
+      color: #010813;
       border-color: #00E0EA;
   }
 

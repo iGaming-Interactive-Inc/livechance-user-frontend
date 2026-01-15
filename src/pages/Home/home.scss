@@ -57,7 +57,7 @@
 
       .card-overlay {
         position: absolute;
-        background: #020922d4;
+        background: #010813d4;
         height: 100%;
         width: 100%;
         opacity: 0;
@@ -244,7 +244,7 @@
         font-weight: 500;
         font-size: 14px;
         line-height: 24px;
-        color: #E8EDFF;
+        color: #D9EEFD;
 
       }
     }
@@ -574,7 +574,7 @@
 
   input {
     height: 40px;
-    background-color: #020923;
+    background-color: #030E1F;
     border: 1px solid #00E0EA80;
     width: 100%;
     padding-left: 45px;
@@ -623,7 +623,7 @@
       align-items: center;
       height: 100%;
       padding: 1.5rem 1.25rem 1rem;
-      background: #020922;
+      background: #010813;
       text-align: center;
       min-height: 132px;
       border-radius: 0.625rem;
@@ -908,7 +908,7 @@
 
   .bet-table-card {
     padding: 1.75rem 2.25rem;
-    background-color: #020922;
+    background-color: #010813;
     border-radius: .3125rem;
 
     @media screen and (max-width: 767.98px) {
@@ -942,8 +942,8 @@
 
             &.active {
               background-color: #00E0EA26;
-              border: 1px solid #E8EDFF26;
-              color: #E8EDFF;
+              border: 1px solid #D9EEFD26;
+              color: #D9EEFD;
               border-radius: 12px;
             }
           }
@@ -1213,7 +1213,7 @@
     }
 
     .live-btn {
-      border: 1px solid #FF0000BF;
+      border: 1px solid #F50303BF;
       line-height: 36px;
       font-weight: 700;
       font-style: Bold;
@@ -1276,7 +1276,7 @@
         padding: 0;
         text-align: center;
         border: 0;
-        color: #E8EDFF !important;
+        color: #D9EEFD !important;
         background-color: #021E36 !important;
       }
 
@@ -1327,7 +1327,7 @@
           leading-trim: NONE;
           line-height: 100%;
           letter-spacing: 0%;
-          color: #E8EDFF !important;
+          color: #D9EEFD !important;
           border-color: rgba(208, 220, 238, 0.5) !important;
           border: 0;
 
