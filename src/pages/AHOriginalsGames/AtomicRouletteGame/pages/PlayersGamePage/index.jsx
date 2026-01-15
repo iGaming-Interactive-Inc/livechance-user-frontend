@@ -167,7 +167,7 @@ const PlayersGamePage = (props) => {
                           )
                           )}
                           {showOlderWins?.map((item, index) => (
-                            <li key={index} className='h-auto history-winning-number'>
+                            <li key={index} className='h-auto history-winning-number in-mobile'>
                               {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
                               <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
                             </li>
@@ -283,7 +283,7 @@ const PlayersGamePage = (props) => {
 
           <div className='parent'>
             <div className='roulette-table-bet d-flex gap-3 position-relative '>
-              <div className='table-roulette d-flex gap-3 flex-column'>
+              <div className='table-roulette d-flex gap-2 flex-column'>
                 <div className='d-flex gap-3 w-100 position-relative'>
                   {/* <div className={`atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
                     <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0'>
@@ -326,10 +326,12 @@ const PlayersGamePage = (props) => {
                     />
                   </div>
                 </div>
-                <div className='d-lg-none mt-3 px-3'>
+                <div className='d-lg-none mt-0 px-3'>
                   <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
                     {/* Chips management system */}
-                    <div className='bet-section'>
+                    <div className='bet-section position-relative'>
+                      {betLock &&
+                        <div className='overlay-state position-absolute d-flex flex-column justify-content-center align-items-center' />}
                       <HostBet
                         isGameRunning={isGameRunning}
                         betLock={betLock}

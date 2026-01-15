@@ -394,7 +394,9 @@ const StreamerGamePage = () => {
 
               <div className='d-lg-none px-3'>
                 <div className='d-flex gap-3 table-bet-section'>
-                  <div className='bet-section'>
+                  <div className='bet-section position-relative'>
+                    {betLock &&
+                      <div className='overlay-state position-absolute d-flex flex-column justify-content-center align-items-center' />}
                     <HostBet
                       isGameRunning={isGameRunning}
                       betLock={betLock}

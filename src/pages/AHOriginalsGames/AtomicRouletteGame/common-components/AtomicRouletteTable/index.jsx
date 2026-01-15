@@ -93,7 +93,7 @@ const AtomicRouletteTable = ({
   }, [rouletteResult])
 
   return (
-    <section className='my-lg-3 mb-0 mt-3  position-relative'>
+    <section className='my-lg-3 mb-0 mt-3 position-relative'>
       {betLock &&
         <div className='overlay-state position-absolute d-flex flex-column justify-content-center align-items-center'>
           {shouldShowTimer.current &&

@@ -59,11 +59,7 @@
 
 
     &.straight-bet {
-      @media screen and (min-width: 768px) {
-        & {
-          aspect-ratio: 1/1;
-        }
-      }
+      aspect-ratio: 1/1;
     }
 
     &.zero-bet {

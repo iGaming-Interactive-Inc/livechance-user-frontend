@@ -76,7 +76,7 @@ const HostBet = ({
             <p className='chip-value-text'>
               Chip Value
             </p>
-            <ul className='d-flex align-items-center justify-content-start gap-2 list-unstyled mb-0'>
+            <ul className='chip-section-list d-flex align-items-center justify-content-start gap-2 list-unstyled mb-0'>
               {ChipAmount.slice(0, 5).map((chip, index) => (
                 <li
                   key={index}
@@ -122,7 +122,7 @@ const HostBet = ({
         {betTabs === 'auto' &&
 
           <div className='auto-bet-options'>
-            <div className='bet-input mt-3 flex-basis'>
+            <div className='bet-input mt-2 flex-basis'>
               <label className='d-flex justify-content-between align-items-center text-white'>
                 <span>
                   Number of bets
@@ -138,6 +138,7 @@ const HostBet = ({
                     disabled={betLock}
                   />
                 </div>
+                <span className='inline-number-of-bets'>Number of bets</span>
                 <div className='up-down-btn'>
                   <ul className='p-0 m-0'>
                     <li>

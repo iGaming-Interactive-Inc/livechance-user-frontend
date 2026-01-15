@@ -134,6 +134,15 @@
       }
     }
   }
+
+  .inline-number-of-bets {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 21px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #E8EDFF;
+  }
 }
 
 .undo-clear-icon {
@@ -205,6 +214,9 @@
       display: flex;
       flex-wrap: wrap;
     }
+    //@media screen and (max-width: 991.98px) {
+    //  flex-direction: column-reverse;
+    //}
 
     .manual-atomic-button {
       @media screen and (max-width: 1199.98px) {
@@ -223,14 +235,14 @@
         min-height: 48px;
 
         @media screen and (max-width: 767.98px) {
-          margin-bottom: 1rem;
+          margin-bottom: 0.75rem;
+          min-height: 40px;
         }
 
         button {
           background: transparent;
           font-weight: 500;
           font-size: 12px;
-          line-height: 27px;
           letter-spacing: 0%;
           text-align: center;
           vertical-align: middle;
@@ -240,6 +252,10 @@
           width: 100%;
           justify-content: center;
           line-height: 34px;
+
+          @media screen and (max-width: 767.98px) {
+            line-height: 24px;
+          }
 
           &.active {
             background: rgba(0, 224, 234, 0.1);
@@ -279,10 +295,11 @@
     }
 
     .chip-section {
+      padding-left: 5px;
       margin-bottom: 2.5rem;
 
       @media screen and (max-width: 767.98px) {
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
       }
 
       .chip-value-text {
@@ -293,6 +310,9 @@
         vertical-align: middle;
         color: #E8EDFF;
 
+        @media screen and (max-width: 767.98px) {
+          display: none;
+        }
       }
 
       ul {
@@ -397,6 +417,10 @@
         vertical-align: middle;
         color: #E8EDFF !important;
         margin-bottom: 0.5rem;
+
+        @media screen and (max-width: 767.98px) {
+          display: none !important;
+        }
       }
     }
 
@@ -409,6 +433,10 @@
         vertical-align: middle;
         color: #E8EDFF !important;
         margin-bottom: 0.5rem;
+
+        @media screen and (max-width: 767.98px) {
+          display: none !important;
+        }
       }
 
       input {

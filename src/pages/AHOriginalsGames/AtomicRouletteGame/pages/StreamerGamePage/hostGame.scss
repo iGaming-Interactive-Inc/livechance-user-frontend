@@ -222,7 +222,7 @@ video {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 1;
+  z-index: 10;
   // .mobile-screen {
   //   @media screen and (max-width: 767.98px) {
   //     display: none !important;
@@ -483,10 +483,11 @@ video {
 
     @media screen and (max-width: 767.98px) {
       position: absolute;
-      max-width: 11.875rem;
-      min-width: 11.875rem;
+      max-width: 90vw;
+      min-width: 90vw;
       inset: 0;
       z-index: 11;
+      aspect-ratio: 1/1;
     }
   }
 
@@ -527,6 +528,7 @@ video {
 
       @media screen and (max-width: 991.98px) {
         width: 100%;
+        aspect-ratio: 16/9;
       }
 
       .stream-chat {
@@ -663,8 +665,11 @@ video {
         border-radius: 0.5rem;
         height: 32rem;
 
+        @media screen and (max-width: 991.98px) {
+          height: 100%;
+        }
         @media screen and (max-width: 767.98px) {
-          height: 15.875rem;
+          height: 100%;
           font-size: 0.625rem;
         }
         @media screen and (max-width: 576px) {
@@ -686,7 +691,7 @@ video {
         height: 32rem;
 
         @media screen and (max-width: 767.98px) {
-          height: 23.875rem;
+          height: auto;
           font-size: 0.625rem;
         }
       }
@@ -1118,12 +1123,6 @@ video {
 
         .bet-section {
           width: 100%;
-        }
-      }
-
-      .roulette-bet-table-wrapper {
-        @media screen and (max-width: 576px) {
-          padding: 0 16px;
         }
       }
     }
