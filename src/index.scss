@@ -573,7 +573,7 @@ body.home-wrap-styles {
         border: 0;
         line-height: 45px;
         padding: 0 15px;
-        background-color: rgba(0, 33, 66, 1);
+        background-color: #030e1f;
         border-radius: 0 12px 0 12px;
 
         svg {
@@ -644,7 +644,7 @@ body.home-wrap-styles {
   }
 
   .close-modal {
-    background-color: #0D1A46;
+    background-color: #030e1f;
     // padding: 5px;
     border-radius: 2px;
     border: 0;
@@ -690,7 +690,7 @@ body.home-wrap-styles {
     max-width: 700px;
 
     .search-modal {
-      background-color: rgba(10, 21, 60, 1);
+      background-color: #010813;
 
       .esc-btn {
         color: rgba(192, 206, 255, 1);
@@ -701,7 +701,7 @@ body.home-wrap-styles {
         }
 
         img {
-          background-color: rgba(0, 33, 66, 1);
+          background-color: #030e1f;
           padding: 6px;
           height: 32px;
           width: 32px;
@@ -725,7 +725,7 @@ body.home-wrap-styles {
         input {
           border: 2px solid rgba(0, 224, 234, 0.5);
           border-radius: 50px !important;
-          background-color: rgba(2, 9, 34, 1);
+          background-color: #030e1f;
           padding-left: 40px;
 
           &::-webkit-input-placeholder {

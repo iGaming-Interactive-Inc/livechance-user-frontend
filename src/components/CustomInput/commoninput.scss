@@ -12,11 +12,10 @@
   // }
 
   input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px rgba(13, 26, 70, 1) inset !important;
+    -webkit-box-shadow: 0 0 0 1000px #030e1f inset !important;
     -webkit-text-fill-color: #D9EEFD !important;
     transition: background-color 5000s ease-in-out 0s;
-    background: linear-gradient(0deg, var(--CARD-BG-1, #0D1A46), var(--CARD-BG-1, #0D1A46)),
-      linear-gradient(0deg, rgba(0, 224, 234, 0.05), rgba(0, 224, 234, 0.05));
+    background: #030e1f;
     border: 1px solid #C0CEFFBF;
     // -webkit-box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A !important;
     // font-size: 0.875rem;
@@ -30,7 +29,7 @@
 
 
   input {
-    background-color: rgba(10, 21, 60, 1);
+    background-color: #030e1f;
     border: 1px solid rgba(0, 224, 234, 0.5);
     height: 3rem;
     border-radius: 0.5rem;
@@ -57,8 +56,7 @@
     }
 
     &:focus {
-      background: linear-gradient(0deg, var(--CARD-BG-1, #0D1A46), var(--CARD-BG-1, #0D1A46)),
-        linear-gradient(0deg, rgba(0, 224, 234, 0.05), rgba(0, 224, 234, 0.05));
+      background: #030e1f;
       border: 1px solid #C0CEFFBF;
       box-shadow: 0px 2px 4px -2px #0000001A, 0px 4px 6px -1px #0000001A;
       outline: none;
