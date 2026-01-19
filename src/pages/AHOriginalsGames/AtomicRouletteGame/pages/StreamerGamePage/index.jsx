@@ -18,6 +18,8 @@ import { checkRouletteNumberColor } from '../../utils/common-functions'
 import ChatSection from './components/ChatSection'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import CurrencySelector from '../../../../../components/CurrencySelector'
+import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
+import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 
 const StreamerGamePage = () => {
   const {
@@ -99,7 +101,23 @@ const StreamerGamePage = () => {
 
   const userName = user?.userName
   const [activeTab, setActiveTab] = useState('Wins')
+  const [showProvableFair, setShowProvableFair] = useState(false)
+  const [selectedRoundSeeds, setSelectedRoundSeeds] = useState()
+  const [provableFairResult, setProvableFairResult] = useState()
   const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
+
+  const handleVerifyFairness = async () => {
+    try {
+      const response = await checkFairnessService({
+        serverSeedHash: selectedRoundSeeds?.serverSeedHash
+      })
+      if (response?.actualResult) {
+        setProvableFairResult(response?.actualResult)
+      }
+    } catch (error) {
+      console.error('Error verifying fairness:', error)
+    }
+  }
 
   // Get filtered data depending on tab
   const getFilteredData = () => {
@@ -209,7 +227,12 @@ const StreamerGamePage = () => {
                     />
                     <ul className='p-0 m-0 history-detail list-unstyled flex-1'>
                       {displayResult?.map((item, index) => (
-                        <li key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)}>
+                        <li
+                          key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)} onClick={() => {
+                            setShowProvableFair(true)
+                            setSelectedRoundSeeds(item?.result)
+                          }}
+                        >
                           {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
                         </li>
                       )
@@ -618,6 +641,27 @@ const StreamerGamePage = () => {
                 handleStopStreaming()
               }}
               showStreamEndPopup={atomicRouletteHostStreamEndedData}
+            />
+          </CommonPopup>}
+
+        {showProvableFair &&
+          <CommonPopup
+            modalCloseHandler={() => {
+              setShowProvableFair(false)
+              setProvableFairResult()
+            }}
+            id='atomic-roulette-provable-fair-modal'
+            modalBodyClasses='p-0'
+            modalDialogClass='stream-end-dialog justify-content-center'
+            modalContentClass='atomic-roulette-provable-fair-modal-content'
+            hideCloseButton
+            closeOnOutsideClick
+          >
+            <ProvableFairSection
+              serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
+              roundSeed={selectedRoundSeeds?.roundHash || ''}
+              result={provableFairResult}
+              onClickVerify={handleVerifyFairness}
             />
           </CommonPopup>}
       </div>

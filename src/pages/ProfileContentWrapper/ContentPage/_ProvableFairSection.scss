@@ -1,0 +1,102 @@
+.atomic-roulette-provable-fair-modal-content {
+  padding: 16px;
+
+  .esc-btn {
+    display: none;
+  }
+
+  .provable-fair-section-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .provable-fair-selector {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      padding: 8px;
+      border-radius: 0.313rem;
+
+      background-color: var(--filter-card-bg);
+
+      .selector-button {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+
+        font-size: 0.875rem;
+        line-height: 1.2rem;
+        font-weight: 600;
+        padding: 0.5rem;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        border-radius: 0.313rem;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &.active {
+          background-color: var(--secondaryButtonColor);
+          color: var(--blackColor);
+        }
+      }
+    }
+    .referral-link-container {
+      background: #0a153c;
+      border-radius: 12px;
+      border: 1px solid #00e0ea;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #c0ceff;
+      font-weight: 500;
+      font-size: 16px;
+      margin-top: 12px;
+      gap: 10px;
+
+      .referral-link-text {
+        flex-grow: 1;
+        overflow: hidden;
+      }
+
+      svg {
+        cursor: pointer;
+      }
+    }
+
+    .seeds-sections-wrapper, .verify-seeds-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .result-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--filter-card-bg);
+      width: 100%;
+      height: 100px;
+    }
+
+    .verify-button-container {
+      display: flex;
+      justify-content: flex-end;
+
+      .verify-btn {
+        background-color: var(--secondaryButtonColor);
+        color: var(--blackColor);
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+
+        &:hover {
+          opacity: 0.9;
+        }
+      }
+    }
+  }
+}

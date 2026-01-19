@@ -1,105 +1,90 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
+import './_ProvableFairSection.scss'
+import IconCopyToClipBoard from '../../../components/MyProfileModal/ProfileModal/IconCopyToClipBoard'
+import { useToast } from '../../../components/CustomAddToast'
+import { copyToClipboard } from '../../../utils/helper'
 
-const ProvableFairSection = () => {
-  const { t } = useTranslation('profile')
+const ProvableFairSection = ({ serverSeed = '', roundSeed = '', onClickVerify = () => {}, result }) => {
+  const sections = ['Seeds', 'Verify']
+  const { addToast } = useToast()
+  const [selectedSection, setSelectedSection] = React.useState('Seeds')
+
+  const handleOnSeedCopy = (hash) => {
+    const isSuccess = copyToClipboard(hash)
+
+    if (!isSuccess) return addToast({ message: 'Error occurred whiled copying seed', appearance: 'error' })
+
+    addToast({ message: 'Seed copied successfully', appearance: 'success' })
+  }
 
   return (
-    <div className='profile-details-card'>
-
-      <img src='/assets/images/stock-images/my-profile-bg-details-top.png' className='img-fluid mx-auto d-block bg-top' alt='My Profile Details BG' />
-      <img src='/assets/images/stock-images/my-profile-bg-details-center.png' className='img-fluid mx-auto d-block bg-center' alt='My Profile Details BG' />
-      <img src='/assets/images/stock-images/my-profile-bg-details-bottom.png' className='img-fluid mx-auto d-block bg-bottom' alt='My Profile Details BG' />
-
-      <div className='content-box'>
-        <div className='upper-details-box'>
-          <div className='basic-details-box'>
-            <h1 className='section-title'>{t('profileSideNavigator.ProvablyFair')}</h1>
-            <p className='pera-text text-center mb-4'>{t('ProvablyFair.subTitle')}</p>
-            <div className='fair-game-box'>
-              <div className='img-box'>
-                <img src='/assets/images/svg/next-client.svg' className='img-fluid' alt='Next Client Img' />
-              </div>
-              <div className='text-box'>
-                <h6 className='title-text'>Next client(your) seed:</h6>
-                <p className='text'>Round result is determined form combination of server seed and first 3 bets of the round.</p>
-              </div>
+    <div className='provable-fair-section-container'>
+      <div className='title'>Fairness</div>
+      <div className='provable-fair-selector'>
+        {
+          sections.map((section, index) => (
+            <div
+              className={`${section}-section-button selector-button ${section === selectedSection ? 'active' : ''}`}
+              onClick={() => setSelectedSection(section)}
+              key={`provable-fair-selector-${index}`}
+            >
+              <div className='section-selector'>{section}</div>
             </div>
-            <div className='list-box mx-0'>
-              <div className='list-item'>
-                <div className='row g-3 w-100'>
-                  <div className='col-lg-6'>
-                    <div className='form-check'>
-                      <input className='form-check-input' type='radio' name='nextClientRadio' id='randomRadio' checked />
-                      <label className='form-check-label' htmlFor='randomRadio'>Random on every new game</label>
-                    </div>
-                  </div>
-                  <div className='col-lg-6'>
-                    <div className='input-group btnAfter'>
-                      <input type='text' className='form-control form-control-sm form-icon form-copy' placeholder='Refer Link' aria-describedby='button-addon1' value='https://BitPlay.net/register?r=PRO96421216' />
-                      <button type='button' className='addonBtn' id='button-addon1'>
-                        <img src='/assets/images/svg/icon-copy.svg' className='img-fluid' alt='Copy Icon' />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className='list-box mx-0'>
-              <div className='list-item'>
-                <div className='row g-3 w-100'>
-                  <div className='col-lg-6'>
-                    <div className='form-check'>
-                      <input className='form-check-input' type='radio' name='nextClientRadio' id='manuallyRadio' />
-                      <label className='form-check-label' htmlFor='manuallyRadio'>Enter manually</label>
-                    </div>
-                  </div>
-                  <div className='col-lg-6 d-flex'>
-                    <div className='input-group btnAfter me-2'>
-                      <input type='text' className='form-control form-control-sm form-icon form-copy' placeholder='Refer Link' aria-describedby='button-addon1' value='https://BitPlay.net/register?r=PRO96421216' />
-                      <button type='button' className='addonBtn' id='button-addon1'>
-                        <img src='/assets/images/svg/icon-copy.svg' className='img-fluid' alt='Copy Icon' />
-                      </button>
-                    </div>
-                    <button className='btn mainBtn btn-sm'>Change</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <hr className='custom-hr' />
-        <div className='lower-details-box'>
-          <div className='basic-details-box'>
-            <div className='row g-3'>
-              <div className='col-lg-4 col-md-6 mb-3'>
-                <div className='fair-game-box m-0'>
-                  <div className='img-box'>
-                    <img src='/assets/images/svg/next-server.svg' className='img-fluid' alt='Next Server Img' />
-                  </div>
-                  <div className='text-box'>
-                    <h6 className='title-text'>Next server seed:</h6>
-                  </div>
-                </div>
-              </div>
-              <div className='col-lg-4 col-md-6 mb-3'>
-                <div className='input-group btnAfter'>
-                  <input type='text' className='form-control form-control-sm form-icon form-copy' placeholder='Refer Link' aria-describedby='button-addon1' value='https://BitPlay.net/register?r=PRO96421216' />
-                  <button type='button' className='addonBtn' id='button-addon1'>
-                    <img src='/assets/images/svg/icon-copy.svg' className='img-fluid' alt='Copy Icon' />
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div className='list-box mt-3'>
-              <div className='list-item'>
-                <p className='pera-text'>You can check fairness of each bet from bets history</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+          ))
+        }
       </div>
+      {
+        selectedSection === 'Seeds' && (
+          <div className='seeds-sections-wrapper'>
+            <div className='seed-section'>
+              <div className='section-title'>
+                Client Seed
+              </div>
+              <div className='referral-link-container' onClick={() => handleOnSeedCopy(roundSeed)}>
+                <div className='referral-link-text'>
+                  <span className='ref-code'>{roundSeed}</span>
+                </div>
+                <IconCopyToClipBoard />
+              </div>
+            </div>
+            <div className='seed-section'>
+              <div className='section-title'>
+                Server Seed
+              </div>
+              <div className='referral-link-container' onClick={() => handleOnSeedCopy(serverSeed)}>
+                <div className='referral-link-text'>
+                  <span className='ref-code'>{serverSeed}</span>
+                </div>
+                <IconCopyToClipBoard />
+              </div>
+            </div>
+          </div>
+        )
+      }
+      {
+        selectedSection === 'Verify' && (
+          <div className='verify-seeds-sections'>
+            <div className='result-box'>
+              {result || 'Result'}
+            </div>
+            <div className='verify-seed-input'>
+              <div className='input-group'>
+                <input
+                  type='text'
+                  className='form-control'
+                  name='userNameOrEmail'
+                  maxLength={50}
+                  autoComplete='off'
+                  placeholder='Enter seed to verify'
+                />
+              </div>
+            </div>
+            <div className='verify-button-container'>
+              <button className='btn verify-btn' onClick={onClickVerify}>Verify</button>
+            </div>
+          </div>
+        )
+      }
     </div>
   )
 }

@@ -119,3 +119,9 @@ export const hostPublishStreamService = (data) => {
     loader: LOADER_HANDLER_TYPES.submit
   })
 }
+
+export const checkFairnessService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.post, 'atomic-roulette/check-fairness', data, {
+    server: microServices.USER_URL
+  })
+}

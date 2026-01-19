@@ -15,11 +15,13 @@ import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
-import FairnessModal from './components/FairnessModal'
 import HostTipModal from './components/HostTipModal'
+import CommonPopup from '../../../../../components/CommonPopup'
+import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
+import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 
 const PlayersGamePage = (props) => {
   const {
@@ -65,8 +67,8 @@ const PlayersGamePage = (props) => {
     atomicRouletteHostEndedStreamData,
     setAtomicRouletteHostEndedStreamData,
     handleGoToGamesLobbyPage,
-    showFairnessModal,
-    setShowFairnessModal,
+    // showFairnessModal,
+    // setShowFairnessModal,
     redirectToLobbyPageTimer,
     // atomicRouletteTopWins,
     playerWins,
@@ -91,6 +93,22 @@ const PlayersGamePage = (props) => {
   } = useAtomicRouletteGameHooks()
 
   const volumeRef = useRef(null)
+  const [showProvableFair, setShowProvableFair] = useState(false)
+  const [selectedRoundSeeds, setSelectedRoundSeeds] = useState()
+  const [provableFairResult, setProvableFairResult] = useState()
+
+  const handleVerifyFairness = async () => {
+    try {
+      const response = await checkFairnessService({
+        serverSeedHash: selectedRoundSeeds?.serverSeedHash
+      })
+      if (response?.actualResult) {
+        setProvableFairResult(response?.actualResult)
+      }
+    } catch (error) {
+      console.error('Error verifying fairness:', error)
+    }
+  }
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -161,7 +179,14 @@ const PlayersGamePage = (props) => {
                       <div className='endstream d-flex flex-column align-items-end'>
                         <ul className='p-0 m-0 history-detail list-unstyled'>
                           {displayResult?.map((item, index) => (
-                            <li key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)}>
+                            <li
+                              key={index}
+                              className={checkRouletteNumberColor(item?.result?.winningNumber)}
+                              onClick={() => {
+                                setShowProvableFair(true)
+                                setSelectedRoundSeeds(item?.result)
+                              }}
+                            >
                               {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
                             </li>
                           )
@@ -445,12 +470,12 @@ const PlayersGamePage = (props) => {
                           </button>
                         </li>
 
-                        <li className='d-flex gap-3' key='fairness'>
-                          <button className='fairness' onClick={() => setShowFairnessModal(true)}>
-                            <img src='/assets/images/fairness.svg' alt='fairness' />
-                            Fairness
-                          </button>
-                        </li>
+                        {/*<li className='d-flex gap-3' key='fairness'>*/}
+                        {/*  <button className='fairness' onClick={() => setShowFairnessModal(true)}>*/}
+                        {/*    <img src='/assets/images/fairness.svg' alt='fairness' />*/}
+                        {/*    Fairness*/}
+                        {/*  </button>*/}
+                        {/*</li>*/}
                       </ul>
                     </div>
                   </div>
@@ -651,27 +676,48 @@ const PlayersGamePage = (props) => {
             )}
 
             {/* Fairness Modal */}
-            {showFairnessModal && (
-              <FairnessModal
-                showFairnessModal={showFairnessModal}
-                setShowFairnessModal={setShowFairnessModal}
-                activeTab={activeTab}
-                setActiveTab={setActiveTab}
-                isGameRunning={isGameRunning}
-                betAmount={betAmount}
-                setAmountLock={setAmountLock}
-                rouletteGameSetting={rouletteGameSetting}
-                betDetailsMap={betDetailsMap}
-                setBetDetailsMap={setBetDetailsMap}
-                selectedChip={selectedChip}
-                amountLock={amountLock}
-                setBetDetailsUndoSequence={setBetDetailsUndoSequence}
-                user={user}
-                handleClearBets={handleClearBets}
-                handleUndoLastChip={handleUndoLastChip}
-                betLock={betLock}
-              />
-            )}
+            {/*{showFairnessModal && (*/}
+            {/*  <FairnessModal*/}
+            {/*    showFairnessModal={showFairnessModal}*/}
+            {/*    setShowFairnessModal={setShowFairnessModal}*/}
+            {/*    activeTab={activeTab}*/}
+            {/*    setActiveTab={setActiveTab}*/}
+            {/*    isGameRunning={isGameRunning}*/}
+            {/*    betAmount={betAmount}*/}
+            {/*    setAmountLock={setAmountLock}*/}
+            {/*    rouletteGameSetting={rouletteGameSetting}*/}
+            {/*    betDetailsMap={betDetailsMap}*/}
+            {/*    setBetDetailsMap={setBetDetailsMap}*/}
+            {/*    selectedChip={selectedChip}*/}
+            {/*    amountLock={amountLock}*/}
+            {/*    setBetDetailsUndoSequence={setBetDetailsUndoSequence}*/}
+            {/*    user={user}*/}
+            {/*    handleClearBets={handleClearBets}*/}
+            {/*    handleUndoLastChip={handleUndoLastChip}*/}
+            {/*    betLock={betLock}*/}
+            {/*  />*/}
+            {/*)}*/}
+
+            {showProvableFair &&
+              <CommonPopup
+                modalCloseHandler={() => {
+                  setShowProvableFair(false)
+                  setProvableFairResult()
+                }}
+                id='atomic-roulette-provable-fair-modal'
+                modalBodyClasses='p-0'
+                modalDialogClass='stream-end-dialog justify-content-center'
+                modalContentClass='atomic-roulette-provable-fair-modal-content'
+                hideCloseButton
+                closeOnOutsideClick
+              >
+                <ProvableFairSection
+                  serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
+                  roundSeed={selectedRoundSeeds?.roundHash || ''}
+                  result={provableFairResult}
+                  onClickVerify={handleVerifyFairness}
+                />
+              </CommonPopup>}
           </div>
         </div>
       </section>
