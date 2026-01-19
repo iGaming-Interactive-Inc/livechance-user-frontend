@@ -1125,6 +1125,32 @@ video {
           width: 100%;
         }
       }
+
+      .lobby-link-wrapper {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+
+        @media screen and (max-width: 767px) {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .fairness-btn {
+          background-color: #020922;
+          border-radius: 0.3125rem;
+          font-weight: 400;
+          font-size: 0.75rem;
+          line-height: 1.25rem;
+          letter-spacing: 0;
+          vertical-align: middle;
+          display: flex;
+          gap: 0.5rem;
+          padding: 0.625rem 0.8125rem;
+          border: 0;
+          color: rgba(192, 206, 255, 0.7);
+        }
+      }
     }
   }
 }

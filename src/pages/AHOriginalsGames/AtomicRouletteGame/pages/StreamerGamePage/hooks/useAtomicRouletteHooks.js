@@ -99,6 +99,10 @@ const useAtomicRouletteHooks = () => {
   const [numberOfBets, setNumberOfBets] = useState(0)
   const [recentRoundBets, setRecentRoundBets] = useState({ betDetails: [], betDetailsMap: {} })
   const [roundResult, setRoundResult] = useState(null)
+  const [showFairnessHistoryModal, setShowFairnessHistoryModal] = useState(false)
+  const [showFairnessModal, setShowFairnessModal] = useState(false)
+  const [selectedRoundSeeds, setSelectedRoundSeeds] = useState()
+  const [provableFairResult, setProvableFairResult] = useState()
 
   const [atomicRouletteRoundStartedData, setAtomicRouletteRoundStartedData] = useState(null)
   const [atomicRouletteRoundWaitingTimerData, setAtomicRouletteRoundWaitingTimerData] = useState()
@@ -707,7 +711,17 @@ const useAtomicRouletteHooks = () => {
     handleSetCreatorModeWallet,
     creatorModeSelectedWallet,
     liveCashWallet,
-    blueChipWallet
+    blueChipWallet,
+    lastRoundData: recentRoundResults?.length > 0 ? recentRoundResults[recentRoundResults?.length - 1]?.result : {},
+    provableFairResult,
+    setProvableFairResult,
+    selectedRoundSeeds,
+    setSelectedRoundSeeds,
+    showFairnessModal,
+    setShowFairnessModal,
+    showFairnessHistoryModal,
+    setShowFairnessHistoryModal,
+    addToast
   }
 }
 

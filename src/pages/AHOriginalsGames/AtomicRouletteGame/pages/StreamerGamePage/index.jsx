@@ -79,7 +79,17 @@ const StreamerGamePage = () => {
     handleSetCreatorModeWallet,
     creatorModeSelectedWallet,
     liveCashWallet,
-    blueChipWallet
+    blueChipWallet,
+    lastRoundData,
+    provableFairResult,
+    setProvableFairResult,
+    selectedRoundSeeds,
+    setSelectedRoundSeeds,
+    showFairnessModal,
+    setShowFairnessModal,
+    showFairnessHistoryModal,
+    setShowFairnessHistoryModal,
+    addToast
   } = useAtomicRouletteHooks()
 
   const history = useHistory()
@@ -116,6 +126,7 @@ const StreamerGamePage = () => {
       }
     } catch (error) {
       console.error('Error verifying fairness:', error)
+      addToast({ message: 'Error occurred while verifying fairness.', appearance: 'error' })
     }
   }
 
@@ -229,7 +240,7 @@ const StreamerGamePage = () => {
                       {displayResult?.map((item, index) => (
                         <li
                           key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)} onClick={() => {
-                            setShowProvableFair(true)
+                            setShowFairnessModal(true)
                             setSelectedRoundSeeds(item?.result)
                           }}
                         >
@@ -488,7 +499,7 @@ const StreamerGamePage = () => {
                   </div>
                 </div> */}
 
-                <div>
+                <div className='lobby-link-wrapper'>
                   <div>
                     <p className='content'>
                       Lobby link
@@ -503,6 +514,12 @@ const StreamerGamePage = () => {
                         />
                       </span>
                     </div>
+                  </div>
+                  <div className='fairness-button-wrapper'>
+                    <button className='fairness fairness-btn' onClick={() => setShowFairnessHistoryModal(true)}>
+                      <img src='/assets/images/fairness.svg' alt='fairness' />
+                      Fairness
+                    </button>
                   </div>
                 </div>
               </div>
@@ -644,26 +661,33 @@ const StreamerGamePage = () => {
             />
           </CommonPopup>}
 
-        {showProvableFair &&
-          <CommonPopup
-            modalCloseHandler={() => {
-              setShowProvableFair(false)
+        {showFairnessHistoryModal && (
+          <ProvableFairSection
+            onClose={() => {
+              setShowFairnessHistoryModal(false)
+            }}
+            serverSeed={lastRoundData?.serverSeedHash || ''}
+            roundSeed={lastRoundData?.roundHash || ''}
+            roundSignature={lastRoundData?.roundSignature || ''}
+            nextSeed={lastRoundData?.nextServerSeedHash || ''}
+            lastBetNumber={lastRoundData?.winningNumber || ''}
+            result={provableFairResult}
+            onClickVerify={handleVerifyFairness}
+            isHistorySection
+          />
+        )}
+
+        {showFairnessModal && (
+          <ProvableFairSection
+            onClose={() => {
+              setShowFairnessModal(false)
               setProvableFairResult()
             }}
-            id='atomic-roulette-provable-fair-modal'
-            modalBodyClasses='p-0'
-            modalDialogClass='stream-end-dialog justify-content-center'
-            modalContentClass='atomic-roulette-provable-fair-modal-content'
-            hideCloseButton
-            closeOnOutsideClick
-          >
-            <ProvableFairSection
-              serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
-              roundSeed={selectedRoundSeeds?.roundHash || ''}
-              result={provableFairResult}
-              onClickVerify={handleVerifyFairness}
-            />
-          </CommonPopup>}
+            serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
+            roundSeed={selectedRoundSeeds?.roundHash || ''}
+            result={provableFairResult}
+            onClickVerify={handleVerifyFairness}
+          />)}
       </div>
     </section>
 

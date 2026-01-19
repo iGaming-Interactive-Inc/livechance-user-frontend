@@ -19,9 +19,9 @@ import { useEffect, useRef, useState } from 'react'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import HostTipModal from './components/HostTipModal'
-import CommonPopup from '../../../../../components/CommonPopup'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
+import { useToast } from '../../../../../components/CustomAddToast'
 
 const PlayersGamePage = (props) => {
   const {
@@ -89,13 +89,18 @@ const PlayersGamePage = (props) => {
     // shouldShowWheel,
     kickedOut,
     handleKickedToGamesLobbyPage,
-    setMuted
+    setMuted,
+    provableFairResult,
+    setProvableFairResult,
+    selectedRoundSeeds,
+    setSelectedRoundSeeds,
+    showProvableFair,
+    setShowProvableFair,
+    lastRoundData
   } = useAtomicRouletteGameHooks()
 
   const volumeRef = useRef(null)
-  const [showProvableFair, setShowProvableFair] = useState(false)
-  const [selectedRoundSeeds, setSelectedRoundSeeds] = useState()
-  const [provableFairResult, setProvableFairResult] = useState()
+  const { addToast } = useToast()
 
   const handleVerifyFairness = async () => {
     try {
@@ -107,6 +112,7 @@ const PlayersGamePage = (props) => {
       }
     } catch (error) {
       console.error('Error verifying fairness:', error)
+      addToast({ message: 'Error occurred while verifying fairness.', appearance: 'error' })
     }
   }
 
@@ -676,48 +682,33 @@ const PlayersGamePage = (props) => {
             )}
 
             {/* Fairness Modal */}
-            {/*{showFairnessModal && (*/}
-            {/*  <FairnessModal*/}
-            {/*    showFairnessModal={showFairnessModal}*/}
-            {/*    setShowFairnessModal={setShowFairnessModal}*/}
-            {/*    activeTab={activeTab}*/}
-            {/*    setActiveTab={setActiveTab}*/}
-            {/*    isGameRunning={isGameRunning}*/}
-            {/*    betAmount={betAmount}*/}
-            {/*    setAmountLock={setAmountLock}*/}
-            {/*    rouletteGameSetting={rouletteGameSetting}*/}
-            {/*    betDetailsMap={betDetailsMap}*/}
-            {/*    setBetDetailsMap={setBetDetailsMap}*/}
-            {/*    selectedChip={selectedChip}*/}
-            {/*    amountLock={amountLock}*/}
-            {/*    setBetDetailsUndoSequence={setBetDetailsUndoSequence}*/}
-            {/*    user={user}*/}
-            {/*    handleClearBets={handleClearBets}*/}
-            {/*    handleUndoLastChip={handleUndoLastChip}*/}
-            {/*    betLock={betLock}*/}
-            {/*  />*/}
-            {/*)}*/}
+            {showFairnessModal && (
+              <ProvableFairSection
+                onClose={() => {
+                  setShowFairnessModal(false)
+                }}
+                serverSeed={lastRoundData?.serverSeedHash || ''}
+                roundSeed={lastRoundData?.roundHash || ''}
+                roundSignature={lastRoundData?.roundSignature || ''}
+                nextSeed={lastRoundData?.nextServerSeedHash || ''}
+                lastBetNumber={lastRoundData?.winningNumber || ''}
+                result={provableFairResult}
+                onClickVerify={handleVerifyFairness}
+                isHistorySection
+              />
+            )}
 
             {showProvableFair &&
-              <CommonPopup
-                modalCloseHandler={() => {
+              <ProvableFairSection
+                onClose={() => {
                   setShowProvableFair(false)
                   setProvableFairResult()
                 }}
-                id='atomic-roulette-provable-fair-modal'
-                modalBodyClasses='p-0'
-                modalDialogClass='stream-end-dialog justify-content-center'
-                modalContentClass='atomic-roulette-provable-fair-modal-content'
-                hideCloseButton
-                closeOnOutsideClick
-              >
-                <ProvableFairSection
-                  serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
-                  roundSeed={selectedRoundSeeds?.roundHash || ''}
-                  result={provableFairResult}
-                  onClickVerify={handleVerifyFairness}
-                />
-              </CommonPopup>}
+                serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
+                roundSeed={selectedRoundSeeds?.roundHash || ''}
+                result={provableFairResult}
+                onClickVerify={handleVerifyFairness}
+              />}
           </div>
         </div>
       </section>

@@ -3,12 +3,11 @@ import { CommonInput } from '../../../../../../../components/CustomInput'
 import RadioTabs from '../../../../../../../components/RadioTabs'
 import AtomicRouletteTable from '../../../../common-components/AtomicRouletteTable'
 import { FAIRNESS_TABS } from '../../../../utils/constants'
+import { useState } from 'react'
 
 const FairnessModal = ({
   showFairnessModal,
   setShowFairnessModal,
-  activeTab,
-  setActiveTab,
   isGameRunning,
   betAmount,
   setAmountLock,
@@ -23,6 +22,7 @@ const FairnessModal = ({
   handleUndoLastChip,
   betLock
 }) => {
+  const [activeTab, setActiveTab] = useState('seeds')
   return (
     <CommonModal
       show={showFairnessModal}

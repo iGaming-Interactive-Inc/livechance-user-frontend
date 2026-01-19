@@ -133,6 +133,9 @@ const useAtomicRouletteGameHooks = () => {
   const [atomicRouletteCurrentHostPlacedBetsData, setAtomicRouletteCurrentHostPlacedBetsData] = useState(null)
   const [atomicRouletteHostEndedStreamData, setAtomicRouletteHostEndedStreamData] = useState(false)
   const [activeTab, setActiveTab] = useState('Wins')
+  const [showProvableFair, setShowProvableFair] = useState(false)
+  const [selectedRoundSeeds, setSelectedRoundSeeds] = useState()
+  const [provableFairResult, setProvableFairResult] = useState()
 
   const time = useUtcTime()
 
@@ -1064,7 +1067,15 @@ const useAtomicRouletteGameHooks = () => {
     // shouldShowWheel,
     kickedOut,
     handleKickedToGamesLobbyPage,
-    setMuted
+    setMuted,
+    recentRoundResults,
+    lastRoundData: recentRoundResults?.length > 0 ? recentRoundResults[recentRoundResults?.length - 1]?.result : {},
+    provableFairResult,
+    setProvableFairResult,
+    selectedRoundSeeds,
+    setSelectedRoundSeeds,
+    showProvableFair,
+    setShowProvableFair
   }
 }
 

@@ -10,6 +10,16 @@
     flex-direction: column;
     gap: 16px;
 
+    .title {
+      display: flex;
+      justify-content: space-between;
+
+      .close-button {
+        background: #0a153c;
+         border: 0;
+      }
+    }
+
     .provable-fair-selector {
       display: flex;
       justify-content: space-between;
@@ -54,6 +64,7 @@
       font-size: 16px;
       margin-top: 12px;
       gap: 10px;
+      min-height: 38px;
 
       .referral-link-text {
         flex-grow: 1;
