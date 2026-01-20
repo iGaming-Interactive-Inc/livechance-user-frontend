@@ -1,0 +1,24 @@
+.highlighted-bets-section-wrapper {
+
+  .table-responsive {
+    background-color: #010813;
+
+    thead {
+      background-color: #010813;
+    }
+
+    tr:nth-child(odd) td {
+      background-color: #030e1f !important;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #010813 !important;
+    }
+
+    .no-data-found {
+      td {
+        background-color: #010813;
+      }
+    }
+  }
+}

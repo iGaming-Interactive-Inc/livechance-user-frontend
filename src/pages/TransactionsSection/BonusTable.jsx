@@ -96,7 +96,7 @@ const BonusTable = ({ bonusTransactions, showInfoHandler, transactionLoading }) 
                       })
                     )
                   : (
-                    <tr className='text-center'>
+                    <tr className='text-center no-data-found'>
                       <td colSpan='6'>
                         {transactionLoading
                           ? (

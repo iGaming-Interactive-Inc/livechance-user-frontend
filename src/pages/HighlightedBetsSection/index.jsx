@@ -6,6 +6,7 @@ import BetsTable from '../../components/BetsTable'
 import { getCustomGameHighRollerTransactions, getCustomGameTransactions, getMyCustomGameTransactions } from '../../redux-store/redux/thunk/game'
 // import Pagination from '../Pagination/Pagination'
 import { HighlightedBetsTabs, NumberOfRecordList } from './constant'
+import './highlightedBetsSection.scss'
 
 const HighlightedBetsSection = () => {
   const dispatch = useDispatch()
@@ -59,7 +60,7 @@ const HighlightedBetsSection = () => {
   // const totalPages = 50
 
   return (
-    <section className='bets-table-section'>
+    <section className='bets-table-section highlighted-bets-section-wrapper'>
       <div className=''>
         <div className='bet-table-card'>
           <div className='d-flex justify-content-between flex-wrap'>

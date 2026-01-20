@@ -291,7 +291,7 @@ const TransactionsSection = () => {
             </div>
             <div className='tabs-content-wrap'>
               <div className='tabs-content-box transaction-table'>
-                <div className='tab-content' id='pills-tabContent'>
+                <div className='tab-content transaction-table-wrapper' id='pills-tabContent'>
                   <div
                     className='tab-pane fade show active'
                     id='pills-deposits'
@@ -346,7 +346,7 @@ const TransactionsSection = () => {
                       )}
 
                     </div>
-                    <div className='d-flex justify-content-center'>
+                    <div className='d-flex justify-content-center transaction-pagination'>
                       {showPagination && (
                         <Pagination
                           currentOffset={currentOffset}

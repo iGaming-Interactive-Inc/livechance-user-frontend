@@ -4,6 +4,37 @@
   color: #ffffff;
 }
 
+
+.transaction-table-wrapper{
+
+  .table-responsive {
+    background-color: #010813;
+
+    thead {
+      background-color: #010813;
+    }
+
+    tr:nth-child(odd) td {
+      background-color: #030e1f !important;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #010813 !important;
+    }
+
+    .no-data-found {
+      td {
+        background-color: #010813;
+      }
+    }
+  }
+
+  .transaction-pagination {
+    background-color: #010813;
+  }
+
+}
+
 .transactions-section-wrapper {
   .tabs-content-wrap {
     .tabs-content-box {
@@ -19,7 +50,7 @@
       }
 
       thead {
-        background-color: rgb(2, 9, 34);
+        background-color: #010813;
       }
     }
   }

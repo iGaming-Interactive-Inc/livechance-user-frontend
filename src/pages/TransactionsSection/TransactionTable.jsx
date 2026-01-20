@@ -136,7 +136,7 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
                             })
                           )
                         : (
-                          <tr className='text-center'>
+                          <tr className='text-center no-data-found'>
                             <td colSpan='6'>
                               {transactionLoading
                                 ? (
