@@ -475,13 +475,12 @@ const PlayersGamePage = (props) => {
                             Report
                           </button>
                         </li>
-
-                        {/* <li className='d-flex gap-3' key='fairness'> */}
-                        {/*  <button className='fairness' onClick={() => setShowFairnessModal(true)}> */}
-                        {/*    <img src='/assets/images/fairness.svg' alt='fairness' /> */}
-                        {/*    Fairness */}
-                        {/*  </button> */}
-                        {/* </li> */}
+                        <li className='d-flex gap-3' key='fairness'>
+                          <button className='fairness' onClick={() => setShowFairnessModal(true)}>
+                            <img src='/assets/images/fairness.svg' alt='fairness' />
+                            Fairness
+                          </button>
+                        </li>
                       </ul>
                     </div>
                   </div>
