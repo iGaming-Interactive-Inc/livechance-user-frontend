@@ -8,18 +8,18 @@ import './hostGame.scss'
 import StreamEndModal from './components/StreamEndModal'
 
 import CommonPopup from '../../../../../components/CommonPopup'
+import CurrencySelector from '../../../../../components/CurrencySelector'
 import { CommonButton } from '../../../../../components/CustomButton'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import { ROUTE_PATHS } from '../../../../../utils/constants'
+import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { useUtcTime } from '../../game-helper/useUtcTime'
-import { checkRouletteNumberColor } from '../../utils/common-functions'
-import ChatSection from './components/ChatSection'
-import { getIsThisFirstStream } from '../../utils/sessionStorage'
-import CurrencySelector from '../../../../../components/CurrencySelector'
-import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
+import { checkRouletteNumberColor } from '../../utils/common-functions'
+import { getIsThisFirstStream } from '../../utils/sessionStorage'
+import ChatSection from './components/ChatSection'
 
 const StreamerGamePage = () => {
   const {
@@ -111,9 +111,6 @@ const StreamerGamePage = () => {
 
   const userName = user?.userName
   const [activeTab, setActiveTab] = useState('Wins')
-  const [showProvableFair, setShowProvableFair] = useState(false)
-  const [selectedRoundSeeds, setSelectedRoundSeeds] = useState()
-  const [provableFairResult, setProvableFairResult] = useState()
   const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
 
   const handleVerifyFairness = async () => {
