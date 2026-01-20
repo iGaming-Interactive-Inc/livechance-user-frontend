@@ -1,15 +1,15 @@
-import React, { useState, memo, useEffect } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
+import { memo, useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { useParams } from 'react-router-dom'
 import Loader from '../../components/Loader'
 import { MaximizeIcon, MinimizeIcon, StarFillIcon, StarIcon } from '../../icons'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { getSelectedCasinoGame } from '../../redux-store/redux/thunk/Games/casinoGame'
-import './home.scss'
-import { addFavoriteGame, removeFavoriteGame, launchTequityGame } from '../../redux-store/redux/thunk/game'
-import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
+import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
+import { addFavoriteGame, launchTequityGame, removeFavoriteGame } from '../../redux-store/redux/thunk/game'
+import { getSelectedCasinoGame } from '../../redux-store/redux/thunk/Games/casinoGame'
+import { getAuthToken } from '../../utils/common-services/cookie.services'
 import { LOADER, ORIGINAL_GAME_PROVIDER, ROUTE_PATHS } from '../../utils/constants'
+import './home.scss'
 
 const HomeCasinoGamePlay = () => {
   const [iframeLoading, setIframeLoading] = useState(true)

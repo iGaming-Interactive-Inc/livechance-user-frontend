@@ -9,11 +9,11 @@ import HotKeysContent from '../../../../components/GamePopupContent/HotKeysConte
 import { DoubleIcon, HitIcon, SplitIcon, StandIcon } from '../../../../icons'
 import { getCurrentSelectedCurrencyIcon } from '../../../../utils/common-functions'
 
-import BlackJackContainer from './BlackjackContainer'
-import GameSettingsFooter from '../../../GameSettingFooter'
-import HighlightedBetsSection from '../../../HighlightedBetsSection'
 import AboutCurrentGame from '../../../../components/AboutCurrentGame'
 import LobbyWin from '../../../../components/LobbyWins/LobbyWin'
+import GameSettingsFooter from '../../../GameSettingFooter'
+import HighlightedBetsSection from '../../../HighlightedBetsSection'
+import BlackJackContainer from './BlackjackContainer'
 
 import useBlackjackGameHooks from './hooks/useBlackjackGameHooks'
 
