@@ -15,13 +15,13 @@ import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import { useToast } from '../../../../../components/CustomAddToast'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
-import { getIsThisFirstStream } from '../../utils/sessionStorage'
-import HostTipModal from './components/HostTipModal'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
-import { useToast } from '../../../../../components/CustomAddToast'
+import { getIsThisFirstStream } from '../../utils/sessionStorage'
+import HostTipModal from './components/HostTipModal'
 
 const PlayersGamePage = (props) => {
   const {
@@ -67,8 +67,8 @@ const PlayersGamePage = (props) => {
     atomicRouletteHostEndedStreamData,
     setAtomicRouletteHostEndedStreamData,
     handleGoToGamesLobbyPage,
-    // showFairnessModal,
-    // setShowFairnessModal,
+    showFairnessModal,
+    setShowFairnessModal,
     redirectToLobbyPageTimer,
     // atomicRouletteTopWins,
     playerWins,
@@ -476,12 +476,12 @@ const PlayersGamePage = (props) => {
                           </button>
                         </li>
 
-                        {/*<li className='d-flex gap-3' key='fairness'>*/}
-                        {/*  <button className='fairness' onClick={() => setShowFairnessModal(true)}>*/}
-                        {/*    <img src='/assets/images/fairness.svg' alt='fairness' />*/}
-                        {/*    Fairness*/}
-                        {/*  </button>*/}
-                        {/*</li>*/}
+                        {/* <li className='d-flex gap-3' key='fairness'> */}
+                        {/*  <button className='fairness' onClick={() => setShowFairnessModal(true)}> */}
+                        {/*    <img src='/assets/images/fairness.svg' alt='fairness' /> */}
+                        {/*    Fairness */}
+                        {/*  </button> */}
+                        {/* </li> */}
                       </ul>
                     </div>
                   </div>
