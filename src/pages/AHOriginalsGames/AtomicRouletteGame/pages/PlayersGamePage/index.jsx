@@ -22,6 +22,7 @@ import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/P
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import HostTipModal from './components/HostTipModal'
+import RoundDetailsTable from '../RoundDetailsTable'
 
 const PlayersGamePage = (props) => {
   const {
@@ -96,7 +97,8 @@ const PlayersGamePage = (props) => {
     setSelectedRoundSeeds,
     showProvableFair,
     setShowProvableFair,
-    lastRoundData
+    lastRoundData,
+    meetingId
   } = useAtomicRouletteGameHooks()
 
   const volumeRef = useRef(null)
@@ -708,6 +710,10 @@ const PlayersGamePage = (props) => {
                 result={provableFairResult}
                 onClickVerify={handleVerifyFairness}
               />}
+          </div>
+          
+          <div className='round-details-section'>
+            <RoundDetailsTable meetingId={meetingId} />
           </div>
         </div>
       </section>

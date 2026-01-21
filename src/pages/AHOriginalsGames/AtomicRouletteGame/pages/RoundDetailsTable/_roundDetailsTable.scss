@@ -1,0 +1,28 @@
+.round-details-section {
+  .round-details-table-wrapper {
+
+    background-color: #010813;
+
+    table {
+      margin-bottom: 0;
+    }
+
+    thead {
+      background-color: #010813;
+    }
+
+    tr:nth-child(odd) td {
+      background-color: #030e1f !important;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #010813 !important;
+    }
+
+    .no-data-found {
+      td {
+        background-color: #010813;
+      }
+    }
+  }
+}

@@ -125,3 +125,10 @@ export const checkFairnessService = (data) => {
     server: microServices.USER_URL
   })
 }
+
+export const getRoundDetailsService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.get, 'atomic-roulette/round-details', {}, {
+    server: microServices.USER_URL,
+    params: data
+  })
+}

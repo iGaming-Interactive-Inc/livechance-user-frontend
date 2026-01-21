@@ -1075,7 +1075,8 @@ const useAtomicRouletteGameHooks = () => {
     selectedRoundSeeds,
     setSelectedRoundSeeds,
     showProvableFair,
-    setShowProvableFair
+    setShowProvableFair,
+    meetingId
   }
 }
 
