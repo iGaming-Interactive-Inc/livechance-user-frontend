@@ -1,5 +1,8 @@
+import { yupResolver } from '@hookform/resolvers/yup'
 import { useCallback } from 'react'
-// import { useTranslation } from 'react-i18next'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import * as yup from 'yup'
 
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
@@ -13,7 +16,7 @@ import { closeBootStrapModal } from '../../utils/helper'
 import './register.scss'
 
 const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleSwitchToLogin }) => {
-  // const { t } = useTranslation('home')
+  const { t } = useTranslation('home')
   const dispatch = useDispatch()
   const history = useHistory()
   const { search } = useLocation()
@@ -22,6 +25,48 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
   const { siteInfo } = useSelector(state => state.gameSetting)
 
   const { addToast } = useToast()
+
+  const schema = yup.object().shape({
+    userName: yup
+      .string()
+      .required(`${t('signUp.errors.userName.required')}`)
+      .min(4, `${t('signUp.errors.userName.minLength')}`)
+      .max(20, `${t('signUp.errors.userName.maxLength')}`)
+      .matches(/^[a-zA-Z0-9]*$/, t('signUp.errors.userName.pattern')),
+    email: yup
+      .string()
+      .required(t('signUp.errors.email.required'))
+      .matches(/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i, t('signUp.errors.email.pattern')),
+    password: yup
+      .string()
+      .required(`${t('signUp.errors.password.required')}`)
+      .min(8, `${t('signUp.errors.password.pattern')}`)
+      .max(16, `${t('signUp.errors.password.pattern')}`)
+      .matches(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+        t('signUp.errors.password.pattern')
+      ),
+    referralCode: yup
+      .string()
+      .min(4, `${t('signUp.errors.userName.minLength')}`)
+      .max(20, `${t('signUp.errors.userName.maxLength')}`),
+    agreementOne: yup
+      .bool()
+      .oneOf([true], 'Please accept.')
+      .required('Please accept.')
+  })
+
+  const formMethods = useForm({
+    resolver: yupResolver(schema),
+    mode: 'all'
+  })
+
+  const { reset } = formMethods
+
+  const handlesignUpPopCloseWithReset = useCallback(() => {
+    reset()
+    handlesignUpPopClose()
+  }, [reset, handlesignUpPopClose])
 
   const handleRegisterSubmit = useCallback(async (userDetails, reset, ctx = {}) => {
     if (affiliateCode) {
@@ -61,16 +106,17 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
         id='registerModal'
         title='Create an account'
         className={`auth-modal-form ${showsignUpPopup ? 'show d-block' : ''}`}
-        handleClose={handlesignUpPopClose}
-        handleCloseModal={handlesignUpPopClose}
+        handleClose={handlesignUpPopCloseWithReset}
+        handleCloseModal={handlesignUpPopCloseWithReset}
         modalContentClass='register-modal'
       >
         <RegisterPopupContent
           handleRegisterSubmit={handleRegisterSubmit}
           loading={loading}
           handleRedirectToTnC={handleRedirectToTnC}
-          handlesignUpPopClose={handlesignUpPopClose}
+          handlesignUpPopClose={handlesignUpPopCloseWithReset}
           handleSwitchToLogin={handleSwitchToLogin}
+          formMethods={formMethods}
         />
       </GamePopup>
     </>

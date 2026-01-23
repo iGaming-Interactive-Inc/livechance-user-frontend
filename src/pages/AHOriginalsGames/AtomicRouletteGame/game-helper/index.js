@@ -235,7 +235,10 @@ export const manipulateBetDetailsMapForHostBets = (initialObj, hostObj) => {
   const updatedObj = { ...initialObj }
 
   hostObj.forEach(({ betType, betNumber }) => {
-    const key = `${betType}_${betNumber}`
+    let key = `${betType}_${betNumber}`
+    if (betType === 'STRAIGHT' && betNumber === 37) {
+      key = `${betType}_00`
+    }
     if (updatedObj[key]) {
       updatedObj[key].hostBet = true
     }

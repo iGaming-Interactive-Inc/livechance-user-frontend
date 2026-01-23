@@ -1,17 +1,14 @@
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { yupResolver } from '@hookform/resolvers/yup'
 import { useCallback, useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import * as yup from 'yup'
 import { DownArrowIcon, UpIcon } from '../../icons'
 import { LOADER } from '../../utils/constants'
 import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
 import { getReferralCode } from '../../utils/common-services/cookie.services'
 
-const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToTnC, handleSwitchToLogin }) => {
+const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToTnC, handleSwitchToLogin, formMethods }) => {
   const { t } = useTranslation('home')
   const [showPassword, setShowPassword] = useState(false)
 
@@ -28,42 +25,6 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     hasSpecialChar: false,
     hasUppercase: false
   })
-  // const passwordChecks = {
-  //   minLength: password.length >= 8,
-  //   hasNumber: /\d/.test(password),
-  //   hasSpecialChar: /[!@#$%^&*(),.?":{}|<>]/.test(password),
-  //   hasUpperCase: /[A-Z]/.test(password)
-  // }
-
-  const schema = yup.object().shape({
-    userName: yup
-      .string()
-      .required(`${t('signUp.errors.userName.required')}`)
-      .min(4, `${t('signUp.errors.userName.minLength')}`)
-      .max(20, `${t('signUp.errors.userName.maxLength')}`)
-      .matches(/^[a-zA-Z0-9]*$/, t('signUp.errors.userName.pattern')),
-    email: yup
-      .string()
-      .required(t('signUp.errors.email.required'))
-      .matches(/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i, t('signUp.errors.email.pattern')),
-    password: yup
-      .string()
-      .required(`${t('signUp.errors.password.required')}`)
-      .min(8, `${t('signUp.errors.password.pattern')}`)
-      .max(16, `${t('signUp.errors.password.pattern')}`)
-      .matches(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-        t('signUp.errors.password.pattern')
-      ),
-    referralCode: yup
-      .string()
-      .min(4, `${t('signUp.errors.userName.minLength')}`)
-      .max(20, `${t('signUp.errors.userName.maxLength')}`),
-    agreementOne: yup
-      .bool()
-      .oneOf([true], 'Please accept.')
-      .required('Please accept.')
-  })
 
   const {
     handleSubmit,
@@ -74,11 +35,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     resetField,
     setValue,
     setError
-  } = useForm({
-    // defaultValues: { countryCode: 'US' },
-    resolver: yupResolver(schema),
-    mode: 'all'
-  })
+  } = formMethods
 
   useEffect(() => {
     if (getReferralCode()) {
