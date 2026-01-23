@@ -117,7 +117,7 @@ const useAtomicRouletteGameHooks = () => {
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
   const [likeDislike, setLikeDislike] = useState(likedStream)
-  const [redirectToLobbyPageTimer, setRedirectToLobbyPageTimer] = useState(null)
+  const [redirectToLobbyPageTimer, setRedirectToLobbyPageTimer] = useState(10)
   const [gameVolume, setGameVolume] = useState(gameWiseSounds?.volume || 0.5)
   const [numberOfBets, setNumberOfBets] = useState(0)
   const [recentRoundBets, setRecentRoundBets] = useState({ betDetails: [], betDetailsMap: {} })
