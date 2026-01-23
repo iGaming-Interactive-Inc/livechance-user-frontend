@@ -103,7 +103,7 @@ const HomeCasinoGamePlay = () => {
       const { payload } = response
 
       if (payload && (payload?.launchUrl || payload?.result?.launchUrl)) {
-        const url = `${payload?.launchUrl}&theme=livechance` || `${payload?.result?.launchUrl}&theme=livechance`
+        const url = `${payload?.launchUrl}` || `${payload?.result?.launchUrl}`
         console.log('✅ Tequity launch URL received:', url)
         setGameUrl(url)
         setIframeLoading(false)
