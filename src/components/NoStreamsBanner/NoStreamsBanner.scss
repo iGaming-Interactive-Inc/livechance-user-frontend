@@ -1,0 +1,96 @@
+.no-streams-banner {
+  background: linear-gradient(90deg, #0d1a46 0%, #22082d 100%);
+  border-radius: 16px;
+  padding: 32px;
+  margin-top: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 224, 234, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .banner-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      text-align: center;
+      gap: 24px;
+    }
+
+    .text-group {
+      .title-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+
+        @media screen and (max-width: 768px) {
+          justify-content: center;
+        }
+
+        .live-icon {
+          width: 24px;
+          height: 24px;
+        }
+
+        h4 {
+          font-size: 24px;
+          font-weight: 700;
+          color: var(--text-color);
+          margin: 0;
+          font-family: 'Montserrat', sans-serif;
+        }
+      }
+
+      p {
+        font-size: 16px;
+        color: var(--textcolor-opcty-70);
+        margin: 0;
+        font-weight: 500;
+      }
+    }
+
+    .go-live-banner-btn {
+      background: var(--secondaryButtonColor);
+      color: var(--mainColor);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 32px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(0, 224, 234, 0.3);
+      white-space: nowrap;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 224, 234, 0.4);
+        filter: brightness(1.1);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      @media screen and (max-width: 768px) {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  }
+}

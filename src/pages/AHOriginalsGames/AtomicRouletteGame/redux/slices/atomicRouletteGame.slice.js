@@ -51,6 +51,7 @@ const initialState = {
   atomicRouletteTopBets: null,
   atomicRouletteTopWins: null,
   atomicRouletteRunningRounds: [],
+  atomicRouletteRunningRoundsLoading: false,
   likedStream: null,
   hostAllRoundDetails: null,
   defaultGameDetails: null,
@@ -356,10 +357,23 @@ const {
           atomicRouletteTopWins: action?.payload
         }
       })
+      .addCase(getAtomicRouletteLobbyListing.pending, (state, action) => {
+        return {
+          ...state,
+          atomicRouletteRunningRoundsLoading: true
+        }
+      })
       .addCase(getAtomicRouletteLobbyListing.fulfilled, (state, action) => {
         return {
           ...state,
+          atomicRouletteRunningRoundsLoading: false,
           atomicRouletteRunningRounds: action?.payload
+        }
+      })
+      .addCase(getAtomicRouletteLobbyListing.rejected, (state, action) => {
+        return {
+          ...state,
+          atomicRouletteRunningRoundsLoading: false
         }
       })
       .addCase(checkIfUserLikedStream.fulfilled, (state, action) => {

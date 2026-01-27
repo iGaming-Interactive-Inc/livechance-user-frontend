@@ -8,6 +8,14 @@ const Loader = ({ component }) => {
           <img alt='' src='/loader_1.gif' className='loader-effect' />
         </div>
       )
+    case LOADER.STREAM_LOBBY:
+      return (
+        <div className='d-flex justify-content-center align-items-center py-5 w-100'>
+          <div className='spinner-border text-light' role='status'>
+            <span className='sr-only'>Loading...</span>
+          </div>
+        </div>
+      )
     case LOADER.CONTENT:
       return (
         <div className='vh-100 vw-100 d-flex justify-content-center align-items-center py-2'>

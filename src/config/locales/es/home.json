@@ -197,5 +197,15 @@
     "comingSoon": "Muy pronto",
     "menu": "Menú"
   },
-  "liveStats": "Estadísticas en vivo"
+  "liveStats": "Estadísticas en vivo",
+  "homeBanner": {
+    "title": "Transmisiones en vivo",
+    "viewAll": "Ver todo",
+    "playLive": "Jugar en vivo",
+    "noStreams": {
+      "title": "No hay transmisiones en vivo en este momento",
+      "description": "¡Sé el primero en transmitir en vivo y presume tus habilidades!",
+      "btn": "Transmitir en vivo ahora"
+    }
+  }
 }

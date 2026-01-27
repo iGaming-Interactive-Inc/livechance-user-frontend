@@ -225,5 +225,15 @@
     "Play with Live Hosts": "Play with Live Hosts",
     "Host your own games": "Host your own games",
     "Rating": "Rating"
+  },
+  "homeBanner": {
+    "title": "Live Streams",
+    "viewAll": "View all",
+    "playLive": "Play Live",
+    "noStreams": {
+      "title": "No Live Streams Right Now",
+      "description": "Be the first to go live and show off your skills!",
+      "btn": "Go Live Now"
+    }
   }
 }

@@ -1,18 +1,22 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { ROUTE_PATHS } from '../../utils/constants'
+import { ROUTE_PATHS, LOADER } from '../../utils/constants'
 import './homebanner.scss'
 import { getAtomicRouletteLobbyListing } from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 import StreamerCard from './StreamerCard'
+import NoStreamsBanner from '../NoStreamsBanner/NoStreamsBanner'
+import Loader from '../Loader'
 
 const HomeBanner = () => {
+  const { t } = useTranslation('home')
   const history = useHistory()
   const dispatch = useDispatch()
 
   const { user } = useSelector((state) => state.user)
-  const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
+  const { atomicRouletteRunningRounds, atomicRouletteRunningRoundsLoading } = useSelector((state) => state.atomicRouletteGame)
 
   const handleProtectedRoutes = (currentPath) => {
     if (getAuthToken()) {
@@ -38,13 +42,13 @@ const HomeBanner = () => {
         <div className='header-left'>
           <div className='title-wrap'>
             <img src='/assets/images/live-icon.svg' alt='Live' className='live-icon' />
-            <h3>Live Streams</h3>
+            <h3>{t('homeBanner.title')}</h3>
           </div>
           <button
             className='view-all-btn'
             onClick={() => handleProtectedRoutes(ROUTE_PATHS.LOBBY_STREAMS_LIST)}
           >
-            View all
+            {t('homeBanner.viewAll')}
           </button>
         </div>
         <button
@@ -52,14 +56,20 @@ const HomeBanner = () => {
           onClick={() => handleProtectedRoutes(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)}
         >
           <img src='/assets/images/live-icon.svg' alt='Live' className='btn-icon' />
-          Play Live
+          {t('homeBanner.playLive')}
         </button>
       </div>
-      <div className='streams-slider'>
-        {allStreams.map((data, idx) => (
-          <StreamerCard key={`${data.id}-${idx}`} data={data} />
-        ))}
-      </div>
+      {atomicRouletteRunningRoundsLoading
+        ? <Loader component={LOADER.STREAM_LOBBY} />
+        : allStreams.length > 0
+          ? (
+            <div className='streams-slider'>
+              {allStreams.map((data, idx) => (
+                <StreamerCard key={`${data.id}-${idx}`} data={data} />
+              ))}
+            </div>
+            )
+          : <NoStreamsBanner handleProtectedRoutes={handleProtectedRoutes} userId={user?.id} />}
     </div>
   )
 }

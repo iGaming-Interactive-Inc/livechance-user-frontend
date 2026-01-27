@@ -197,5 +197,15 @@
     "comingSoon": "Prossimamente",
     "menu": "Menù"
   },
-  "liveStats": "Statistiche in tempo reale"
+  "liveStats": "Statistiche in tempo reale",
+  "homeBanner": {
+    "title": "Streaming dal vivo",
+    "viewAll": "Mostra tutto",
+    "playLive": "Gioca dal vivo",
+    "noStreams": {
+      "title": "Nessuna streaming dal vivo al momento",
+      "description": "Sii il primo ad andare in diretta e mostra le tue abilità!",
+      "btn": "Vai in diretta ora"
+    }
+  }
 }
