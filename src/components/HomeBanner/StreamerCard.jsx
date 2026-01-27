@@ -6,8 +6,8 @@ const StreamerCard = ({ data }) => {
   const history = useHistory()
   const poster = data.streamImageUrl || data.image || '/assets/images/glow-roulette.svg'
   const userName = data.user?.userName || data.name || '—'
-  const streamName = data.name || 'Atomic Roulette'
-  const viewers = 23 // Hardcoded in current HomeBanner, keeping it for now
+  const streamName = data.gameName || 'Atomic Roulette'
+  const viewers = 23 // Hardcoded in the current HomeBanner, keeping it for now
 
   const handleCardClick = () => {
     history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)

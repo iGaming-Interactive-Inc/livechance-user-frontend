@@ -34,8 +34,7 @@
     @media screen and (max-width: 767px) {
       min-width: 2.5ch;
       min-height: 2.5ch;
-      font-size: 13px;
-
+      font-size: 10px;
     }
 
     height: 100%;
@@ -98,7 +97,7 @@
       }
 
       @media screen and (max-width: 574.98px) {
-        font-size: 8px;
+        font-size: 11px;
       }
     }
 
@@ -147,16 +146,16 @@
           width: 1.5rem;
           height: 1.5rem;
           line-height: 1.5rem;
-          font-size: 8px;
+          font-size: 10px;
         }
 
         @media screen and (max-width: 574.98px) {
-          min-width: 1.3rem;
-          max-width: 1.3rem;
-          width: 1.3rem;
-          height: 1.3rem;
-          line-height: 1.3rem;
-          font-size: 8px;
+          min-width: 1.5rem;
+          max-width: 1.5rem;
+          width: 1.5rem;
+          height: 1.5rem;
+          line-height: 1.5rem;
+          font-size: 10px;
         }
 
       }
