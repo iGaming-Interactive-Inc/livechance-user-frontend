@@ -208,9 +208,9 @@ const HomeCasinoGamePlay = () => {
           {!isOriginalGame && (
             <div className='footer-controllers-box justify-content-between d-flex position-relative'>
               <div className='col-auto align-self-center border-end border-dark border-2 d-flex align-items-center pe-3'>
-                <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'>
-                  {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}
-                </button>
+                {/*<button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'>*/}
+                {/*  {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}*/}
+                {/*</button>*/}
                 <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title='fav' onClick={favoriteGameHandler}>
                   {isGameFav ? <StarFillIcon /> : <StarIcon />}
                 </button>
