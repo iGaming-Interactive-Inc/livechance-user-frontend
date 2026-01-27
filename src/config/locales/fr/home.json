@@ -197,5 +197,15 @@
     "comingSoon": "À venir",
     "menu": "Menu"
   },
-  "liveStats": "Statistiques en direct"
+  "liveStats": "Statistiques en direct",
+  "homeBanner": {
+    "title": "Directs",
+    "viewAll": "Tout voir",
+    "playLive": "Jouer en direct",
+    "noStreams": {
+      "subtitle": "INVITEZ DES AMIS",
+      "title": "JOUEZ ENSEMBLE",
+      "description": "Streamez et gagnez à tout moment"
+    }
+  }
 }

@@ -197,5 +197,15 @@
     "comingSoon": "Em breve",
     "menu": "Cardápio"
   },
-  "liveStats": "Estatísticas ao vivo"
+  "liveStats": "Estatísticas ao vivo",
+  "homeBanner": {
+    "title": "Transmissões ao vivo",
+    "viewAll": "Ver tudo",
+    "playLive": "Jogar ao vivo",
+    "noStreams": {
+      "subtitle": "CONVIDE AMIGOS",
+      "title": "JOGUEM JUNTOS",
+      "description": "Transmita e ganhe a qualquer momento"
+    }
+  }
 }

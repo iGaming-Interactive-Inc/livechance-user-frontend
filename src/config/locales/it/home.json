@@ -197,5 +197,15 @@
     "comingSoon": "Prossimamente",
     "menu": "Menù"
   },
-  "liveStats": "Statistiche in tempo reale"
+  "liveStats": "Statistiche in tempo reale",
+  "homeBanner": {
+    "title": "Streaming dal vivo",
+    "viewAll": "Mostra tutto",
+    "playLive": "Gioca dal vivo",
+    "noStreams": {
+      "subtitle": "INVITA AMICI",
+      "title": "GIOCATE INSIEME",
+      "description": "Trasmetti e guadagna in qualsiasi momento"
+    }
+  }
 }

@@ -1,0 +1,101 @@
+@import '../../sass/variables';
+
+.no-streams-banner {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1178/191;
+  background-image: url("../../../public/assets/images/no-streams-banner-desktop.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+  padding: 30px 20px;
+  overflow: hidden;
+
+  .banner-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .banner-subtitle {
+      font-size: 20px;
+      font-weight: 800;
+      color: #00e0ea;
+      letter-spacing: 2px;
+      opacity: 0.9;
+      margin: 0;
+      text-transform: uppercase;
+      line-height: normal;
+    }
+
+    .banner-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 3px;
+      margin: 0;
+      text-transform: uppercase;
+      text-shadow: 3.164px 0px 0px rgba(0, 224, 234, 0.5), 2.812px 0px 0px rgba(0, 224, 234, 0.5);
+      line-height: normal;
+    }
+
+    .banner-description {
+      font-size: 12px;
+      font-weight: 500;
+      color: #e8edff;
+      margin: 0;
+      line-height: 16.874px;
+    }
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .no-streams-banner {
+    padding-top: 20px;
+  }
+}
+
+@media screen and (max-width: 820px) {
+  .no-streams-banner {
+    background-image: url("../../../public/assets/images/no-streams-background-mobile.png");
+    aspect-ratio: 1143/604;
+    padding-left: 32px;
+
+    .banner-content {
+      gap: 4px;
+      .banner-subtitle {
+        font-size: 34px;
+        letter-spacing: 1.8px;
+      }
+      .banner-title {
+        font-size: 42px;
+        letter-spacing: 2.4px;
+      }
+      .banner-description {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .no-streams-banner {
+    height: 220px;
+    padding-left: 16px;
+
+    .banner-content {
+       gap: 4px;
+      .banner-subtitle {
+        font-size: 18px;
+        letter-spacing: 1.8px;
+      }
+      .banner-title {
+        font-size: 24px;
+        letter-spacing: 2.4px;
+      }
+      .banner-description {
+        font-size: 12px;
+      }
+    }
+  }
+}

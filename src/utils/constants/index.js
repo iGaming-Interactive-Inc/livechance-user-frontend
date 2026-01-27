@@ -53,6 +53,7 @@ const LOADER = {
   BUTTON: 'button',
   CONTENT: 'content',
   TABLE_CELL: 'tableCell',
+  STREAM_LOBBY: 'streamLobby',
   CASINO_GAME_PAGE: 'casinoGamePage'
 }
 
