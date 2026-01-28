@@ -1,24 +1,53 @@
 import React from 'react'
 import { useHistory } from 'react-router-dom'
+import { isMobile } from 'react-device-detect'
 import './StreamerCard.scss'
+import useStreamPreview from '../../Hooks/useStreamPreview'
 
 const StreamerCard = ({ data }) => {
   const history = useHistory()
+  const { meetingId } = data || {}
+
+  const {
+    isHovered,
+    videoRef,
+    cardRef,
+    handleMouseEnter,
+    handleMouseLeave
+  } = useStreamPreview(meetingId)
+
   const poster = data.streamImageUrl || data.image || '/assets/images/glow-roulette.svg'
   const userName = data.user?.userName || data.name || '—'
   const streamName = data.gameName || 'Atomic Roulette'
   const viewers = 23 // Hardcoded in the current HomeBanner, keeping it for now
 
-  const handleCardClick = () => {
-    history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)
+  const handleCardClick = (e) => {
+    if (isMobile) {
+      if (!isHovered) {
+        handleMouseEnter()
+      } else {
+        history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)
+      }
+    } else {
+      history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)
+    }
   }
 
   return (
-    <div className='streamer-card' onClick={handleCardClick}>
+    <div
+      ref={cardRef}
+      className='streamer-card'
+      onClick={handleCardClick}
+      onMouseEnter={!isMobile ? handleMouseEnter : undefined}
+      onMouseLeave={!isMobile ? handleMouseLeave : undefined}
+    >
       <div className='card-image-wrap'>
         <div className='poster-container'>
           <img src={poster} alt={streamName} className='streamer-poster' />
         </div>
+        {isHovered && (
+          <div ref={videoRef} className='streamer-video-container' />
+        )}
         <div className='card-overlay-top'>
           <span className='badge-live'>LIVE</span>
           <div className='badge-viewers'>
