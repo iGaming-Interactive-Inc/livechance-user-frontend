@@ -11,7 +11,7 @@ import { CommonInput } from '../../../../../components/CustomInput'
 import CustomSelect from '../../../../../components/CustomSelect'
 import TimeSpin from '../../common-components/CustomTimeSpin'
 import { fetchZegoCloudToken, getAtomicRouletteLobbyListing } from '../../redux/thunk/atomicRouletteGame'
-import { DEFAULT_SORTING_FILTERS, STREAM_RATINGS } from '../../utils/constants'
+import { DEFAULT_SORTING_FILTERS } from '../../utils/constants'
 import { removeMp4Setting } from '../../utils/sessionStorage'
 
 const LobbyListingForStreams = () => {
@@ -33,14 +33,14 @@ const LobbyListingForStreams = () => {
       search
     }))
   }
-  const handleRatingFilterChange = (value) => {
-    setRatingFilter(value)
-    dispatch(getAtomicRouletteLobbyListing({
-      filterBy: sortBy?.value || 'atoz',
-      ratingFilter: value?.value || 'all',
-      search
-    }))
-  }
+  // const handleRatingFilterChange = (value) => {
+  //   setRatingFilter(value)
+  //   dispatch(getAtomicRouletteLobbyListing({
+  //     filterBy: sortBy?.value || 'atoz',
+  //     ratingFilter: value?.value || 'all',
+  //     search
+  //   }))
+  // }
   const handleSearchChange = (e) => {
     const value = e?.target?.value || ''
     setSearch(value)

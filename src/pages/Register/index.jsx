@@ -46,7 +46,7 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
         t('signUp.errors.password.pattern')
       ),
-    referralCode: yup
+    referrerCode: yup
       .string()
       .min(4, `${t('signUp.errors.userName.minLength')}`)
       .max(20, `${t('signUp.errors.userName.maxLength')}`),
@@ -61,12 +61,13 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
     mode: 'all'
   })
 
-  const { reset } = formMethods
+  const { reset, getValues } = formMethods
 
   const handlesignUpPopCloseWithReset = useCallback(() => {
-    reset()
+    const referrerCode = getValues('referrerCode')
+    reset({ referrerCode })
     handlesignUpPopClose()
-  }, [reset, handlesignUpPopClose])
+  }, [reset, getValues, handlesignUpPopClose])
 
   const handleRegisterSubmit = useCallback(async (userDetails, reset, ctx = {}) => {
     if (affiliateCode) {

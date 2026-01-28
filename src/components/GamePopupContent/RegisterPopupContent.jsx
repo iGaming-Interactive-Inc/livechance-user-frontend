@@ -41,7 +41,6 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     if (getReferralCode()) {
       setValue('referrerCode', getReferralCode() || null)
       setOpenPromo(true)
-      // console.log('referral code set from cookie', getReferralCode());
     }
   }, [getReferralCode()])
 

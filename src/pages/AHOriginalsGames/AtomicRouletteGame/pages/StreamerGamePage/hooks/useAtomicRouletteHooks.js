@@ -2,6 +2,7 @@ import { minus, plus } from 'number-precision'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { shallowEqual, useDispatch, useSelector } from 'react-redux'
+import { useHistory, useParams, useLocation } from 'react-router-dom'
 
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 import { copyToClipboard, generateString } from '../../../../../../utils/helper'
@@ -19,16 +20,24 @@ import {
   setCreatorModeSelectedWallet, setCurrentRouletteRound, updateCreatorModeBlueChipWallet,
   updateCreatorModeLiveCashWallet
 } from '../../../redux/slices/atomicRouletteGame.slice'
-import { getRoundTopWins, getUserTopBets, hostPlacedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
+import {
+  getAtomicRouletteLobbyListing,
+  getRoundTopWins,
+  getUserTopBets,
+  hostPlacedBetAtomicRouletteGame
+} from '../../../redux/thunk/atomicRouletteGame'
 import { setNewSeed } from '../../../../../../redux-store/redux-slices/gameSetting'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { getNumberOfFreeSpins, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
+
 // import { getDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
 const useAtomicRouletteHooks = () => {
   const dispatch = useDispatch()
+  const location = useLocation()
+  const history = useHistory()
   const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
   const meetingId = getLiveStreamingId()
@@ -48,6 +57,7 @@ const useAtomicRouletteHooks = () => {
 
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
+  const { hostId: urlUserId, streamId: urlMeetingId } = useParams()
 
   const {
     betLock,
@@ -56,11 +66,12 @@ const useAtomicRouletteHooks = () => {
     isCreatorModeEnabled,
     creatorModeSelectedWallet,
     liveCashWallet,
-    blueChipWallet
+    blueChipWallet,
+    atomicRouletteRunningRounds
   } = useSelector(
     (state) => {
       const { atomicRouletteGame } = state
-      const { creatorModeState = {} } = atomicRouletteGame
+      const { creatorModeState = {}, atomicRouletteRunningRounds } = atomicRouletteGame
 
       return {
         betLock: atomicRouletteGame.betLock,
@@ -69,7 +80,8 @@ const useAtomicRouletteHooks = () => {
         isCreatorModeEnabled: creatorModeState.isCreatorModeEnabled,
         creatorModeSelectedWallet: creatorModeState.selectedWallet,
         liveCashWallet: creatorModeState.liveCashWallet,
-        blueChipWallet: creatorModeState.blueChipWallet
+        blueChipWallet: creatorModeState.blueChipWallet,
+        atomicRouletteRunningRounds
       }
     },
     shallowEqual
@@ -114,6 +126,29 @@ const useAtomicRouletteHooks = () => {
   // const linkForUsers = `livechance.com/join-stream/${user?.id}/${meetingId}`
 
   const linkForUsers = `${window.location.origin}/invite/${user?.referralCode || user?.userName}`
+
+  useEffect(() => {
+    dispatch(getAtomicRouletteLobbyListing({ filterBy: 'atoz' }))
+  }, [])
+
+  // This use effect is responsible for checking if the user is the host of the stream and redirecting him to the
+  // join stream page if he is not the host.
+  useEffect(() => {
+    const { data: { lobbyListing = [] } = {} } = atomicRouletteRunningRounds || {}
+    if (lobbyListing?.length > 0 && urlMeetingId && urlUserId && !location?.state?.isPublishStream) {
+      const currentStreamDetails = lobbyListing.find(
+        (stream) =>
+          String(stream.meetingId) === String(urlMeetingId) &&
+          String(stream.userId) === String(urlUserId)
+      )
+
+      const isStreamOwner = currentStreamDetails?.userId === user?.id
+
+      if (!isStreamOwner) {
+        history.push(`/casino/game/atomic-roulette/join-stream/${urlUserId}/${urlMeetingId}`, currentStreamDetails)
+      }
+    }
+  }, [atomicRouletteRunningRounds, urlMeetingId, urlUserId, history, location])
 
   const handleCopyCode = () => {
     const isCopySuccessful = copyToClipboard(linkForUsers)
@@ -346,6 +381,7 @@ const useAtomicRouletteHooks = () => {
   const handleRoundStopped = ({ data }) => {
     setAtomicRouletteRoundStoppedData(data)
   }
+
   const handleRoundWaitingTime = ({ data }) => {
     setAtomicRouletteRoundWaitingTimerData(data)
   }
@@ -411,6 +447,7 @@ const useAtomicRouletteHooks = () => {
     }
   }, [selectedWallet, systemGameData, isCreatorModeEnabled, creatorModeSelectedWallet?.currencyId])
 
+  // Watcher for selected wallet
   useEffect(() => {
     if (systemGameData) {
       if (isCreatorModeEnabled) {

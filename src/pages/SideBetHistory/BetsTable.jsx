@@ -55,8 +55,8 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                         return (
                           <tr id={bet.createdAt} key={bet.createdAt}>
                             {!isMyBet && (
-                              <td>
-                                <div className='text-box'>
+                              <td className='bet-table-player-name' title={capitalize(bet?.user?.userName || '')}>
+                                <div className='text-box '>
                                   <span className='icon'>
                                     <UserIcon />
                                   </span>
@@ -64,7 +64,7 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                                 </div>
                               </td>
                             )}
-                            <td className='bet-table-game-name'>
+                            <td className='bet-table-game-name' title={bet?.game?.name === 'atomicRoulette' ? 'Atomic Roulette' : `${capitalize(bet?.game?.name || '')} Originals`}>
                               <div className='text-box justify-content-start'>
                                 <span className='icon'>
                                   {GameIconMapping(bet?.game?.name)}

@@ -285,7 +285,8 @@ const useStartAStreamController = () => {
           version: version,
           cameraOn: cameraOn,
           micOn: micOn,
-          isCreatorMode: isCreatorModeEnabled
+          isCreatorMode: isCreatorModeEnabled,
+          isPublishStream: true
         }
       }
 

@@ -83,16 +83,26 @@ export const userSignUp = createAsyncThunk('user/signUp', async ({ userDetails, 
       // no-op: guard for environments without jQuery/Bootstrap
     }
 
-    if (Array.isArray(error) && error[0]?.name === 'InvalidReferralCode') {
+    let errorDescription = ''
+    if (typeof error === 'string') {
+      errorDescription = error
+    } else if (Array.isArray(error)) {
+      errorDescription = error[0]?.description
+    } else {
+      errorDescription = 'Something went wrong'
+    }
+
+    if (error && Array.isArray(error) && error[0]?.name === 'InvalidReferralCode') {
       // Show field-level error under promo code and ensure section is open
       if (typeof setOpenPromo === 'function') setOpenPromo(true)
       if (typeof setError === 'function') {
         setError('referrerCode', { type: 'server', message: error[0]?.description || 'Invalid Referral Code' })
       }
-      return thunkApi.rejectWithValue(error[0].description)
+      return thunkApi.rejectWithValue(errorDescription)
     }
-    addToast({ message: error[0].description, appearance: 'error' })
-    return thunkApi.rejectWithValue(error[0].description)
+
+    addToast({ message: errorDescription, appearance: 'error' })
+    return thunkApi.rejectWithValue(errorDescription)
   }
 })
 
