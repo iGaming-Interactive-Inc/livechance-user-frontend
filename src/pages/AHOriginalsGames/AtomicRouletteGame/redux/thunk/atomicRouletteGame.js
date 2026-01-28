@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { pixiResetRoulette } from '../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
-import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService } from '../../services/atomicRouletteGame.service'
+import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService, updateLiveStreamDetailsService } from '../../services/atomicRouletteGame.service'
 import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
 import { setCurrentSelectedCurrency, setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
 import { delay } from '../../../../../utils/helper'
@@ -302,6 +302,15 @@ export const hostPublishStream = createAsyncThunk('host/publish-stream', async (
 export const hostStopPublishStream = createAsyncThunk('host/stop-publish-stream', async (data, thunkApi) => {
   try {
     const res = await closeLiveStreamOfHostService(data)
+    return res
+  } catch (error) {
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const updateStreamDetails = createAsyncThunk('host/update-live-streaming-details', async (data, thunkApi) => {
+  try {
+    const res = await updateLiveStreamDetailsService(data)
     return res
   } catch (error) {
     return thunkApi.rejectWithValue(error[0].description)

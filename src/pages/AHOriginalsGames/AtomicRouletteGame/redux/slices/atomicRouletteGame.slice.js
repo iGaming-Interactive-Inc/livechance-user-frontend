@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { getWinningBetTypes } from '../../game-helper'
 import { DEFAULT_PAGE_CALLS } from '../../utils/constants'
-import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicRouletteDefaultGameDetailsForPlayer, getAtomicRouletteLastRoundsDetails, getAtomicRouletteLobbyListing, getLiveStreamingListing, getRoundTopWins, getUserTopBets, placedBetAtomicRouletteGame } from '../thunk/atomicRouletteGame'
+import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicRouletteDefaultGameDetailsForPlayer, getAtomicRouletteLastRoundsDetails, getAtomicRouletteLobbyListing, getLiveStreamingListing, getRoundTopWins, getUserTopBets, placedBetAtomicRouletteGame, updateStreamDetails } from '../thunk/atomicRouletteGame'
 
 // Local persistence for creator mode
 const CREATOR_MODE_STORAGE_KEY = 'atomicRouletteCreatorModeState'
@@ -386,6 +386,9 @@ const {
           ...state,
           defaultPlayerGameDetails: action?.payload
         }
+      })
+      .addCase(updateStreamDetails.fulfilled, (state, action) => {
+        return state
       })
   }
 })

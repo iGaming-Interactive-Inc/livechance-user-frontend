@@ -125,3 +125,9 @@ export const checkFairnessService = (data) => {
     server: microServices.USER_URL
   })
 }
+
+export const updateLiveStreamDetailsService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.put, 'user-host/update-live-stream-details', data, {
+    server: microServices.USER_URL
+  })
+}

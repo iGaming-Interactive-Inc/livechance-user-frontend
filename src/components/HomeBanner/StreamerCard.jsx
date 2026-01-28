@@ -18,8 +18,8 @@ const StreamerCard = ({ data }) => {
 
   const poster = data.streamImageUrl || data.image || '/assets/images/glow-roulette.svg'
   const userName = data.user?.userName || data.name || '—'
-  const streamName = data.gameName || 'Atomic Roulette'
-  const viewers = 23 // Hardcoded in the current HomeBanner, keeping it for now
+  const streamName = data.name || 'Atomic Roulette'
+  const numberOfUsersJoined = data?.moreDetails?.numberOfUsersJoined
 
   const handleCardClick = (e) => {
     if (isMobile) {
@@ -52,7 +52,7 @@ const StreamerCard = ({ data }) => {
           <span className='badge-live'>LIVE</span>
           <div className='badge-viewers'>
             <img src='/assets/images/user-icon.svg' alt='viewers' />
-            <span>{viewers}</span>
+            <span>{numberOfUsersJoined}</span>
           </div>
         </div>
       </div>

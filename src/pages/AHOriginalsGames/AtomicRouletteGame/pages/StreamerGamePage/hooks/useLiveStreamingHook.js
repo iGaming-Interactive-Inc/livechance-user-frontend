@@ -8,7 +8,7 @@ import { getZegoCloudToken } from '../../../../../../utils/common-services/cooki
 // import { getIsHideVideo, getIsMuted } from '../../../../../utils/common-services/sessionstorage.service'
 import { useToast } from '../../../../../../components/CustomAddToast'
 import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteGame.slice'
-import { hostStopPublishStream } from '../../../redux/thunk/atomicRouletteGame'
+import { hostStopPublishStream, updateStreamDetails } from '../../../redux/thunk/atomicRouletteGame'
 import { getHostStreamId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 import { removeAllChatsData } from '../../../redux/slices/chat.slice'
@@ -229,13 +229,13 @@ const useLiveStreamingHook = () => {
   }, [])
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      // zg.on('roomOnlineUserCountUpdate', (roomID, count) => {
-      //   setNumberOfUsers(count)
-      // })
-    }, 5000)
-    return () => clearInterval(interval)
-  }, [zg])
+    if (zg && zg?.on) {
+      zg.on('roomOnlineUserCountUpdate', (roomID, count) => {
+        console.log('➡️ Current number of users in the room:', count, roomID)
+        dispatch(updateStreamDetails({ meetingId: roomID, numberOfUsersJoined: count }))
+      })
+    }
+  }, [zg, zg?.on])
 
   useEffect(() => {
     if (zg) {
