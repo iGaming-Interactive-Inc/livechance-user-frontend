@@ -4,7 +4,7 @@ import { getAllChatsService, sendChatService } from '../../services/chat.service
 export const getAllChats = createAsyncThunk('chats/all-Chats', async (params, thunkApi) => {
   try {
     const res = await getAllChatsService(params)
-    return res
+    return { ...res, meetingId: params.meetingId }
   } catch (error) {
     return thunkApi.rejectWithValue(error[0].description)
   }

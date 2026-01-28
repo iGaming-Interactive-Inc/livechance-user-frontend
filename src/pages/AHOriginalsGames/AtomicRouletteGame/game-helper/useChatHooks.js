@@ -15,7 +15,8 @@ const useChatHooks = () => {
   const isLoggedIn = getAuthToken()
 
   const dispatch = useDispatch()
-  const { allChats } = useSelector((state) => state.chat)
+  const { allChats: chatsByMeetingId } = useSelector((state) => state.chat)
+  const allChats = chatsByMeetingId[liveStreamId] || []
 
   const [message, setMessage] = useState('')
   const [isNewMessage, setIsNewMessage] = useState(false)
@@ -26,7 +27,7 @@ const useChatHooks = () => {
 
   const handleLiveChatsData = (e) => {
     setIsNewMessage(false)
-    dispatch(setAllChatsData(e?.data))
+    dispatch(setAllChatsData({ meetingId: liveStreamId, data: e?.data }))
     setIsNewMessage(true)
   }
 

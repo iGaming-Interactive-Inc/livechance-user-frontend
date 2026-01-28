@@ -64,7 +64,7 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                                 </div>
                               </td>
                             )}
-                            <td>
+                            <td className='bet-table-game-name'>
                               <div className='text-box justify-content-start'>
                                 <span className='icon'>
                                   {GameIconMapping(bet?.game?.name)}

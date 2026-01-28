@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import { getAllChats } from '../thunk/chat.thunk'
 
 const initialState = {
-  allChats: null
+  allChats: {}
 }
 
 const {
@@ -17,30 +17,26 @@ const {
   reducers: {
 
     setAllChatsData: (state, action) => {
-      if (state.allChats) {
-        state.allChats = [...state.allChats, action.payload]
+      const { meetingId, data } = action.payload
+      if (state.allChats[meetingId]) {
+        state.allChats[meetingId] = [...state.allChats[meetingId], data]
       } else {
-        state.allChats = [action.payload]
+        state.allChats[meetingId] = [data]
       }
-      // return {
-      //   ...state,
-      //   allChats: {
-      //     ...state.allChats,
-      //     messages: [...state.allChats, action.payload]
-      //   }
-      // }
     },
     removeAllChatsData: (state) => {
-      state.allChats = null
+      state.allChats = {}
     }
 
   },
   extraReducers: (builder) => {
     builder
-      .addCase(getAllChats.fulfilled, (state, action) => ({
-        ...state,
-        allChats: [...action.payload?.rows?.reverse()]
-      }))
+      .addCase(getAllChats.fulfilled, (state, action) => {
+        const { meetingId, rows } = action.payload || {}
+        if (meetingId) {
+          state.allChats[meetingId] = [...(rows || []).reverse()]
+        }
+      })
   }
 })
 
