@@ -361,6 +361,7 @@ const useAtomicRouletteGameHooks = () => {
     if (systemGameData && selectedWallet) {
       const currentWalletData = selectedWallet
       setCurrentWallet(currentWalletData)
+      handleClearBets()
     }
   }, [selectedWallet, systemGameData])
 
@@ -853,6 +854,9 @@ const useAtomicRouletteGameHooks = () => {
     if (atomicRouletteCurrentHostPlacedBetsData?.data.length > 0) {
       const newBetMapWithHostBets = manipulateBetDetailsMapForHostBets(betDetailsMap, atomicRouletteCurrentHostPlacedBetsData?.data)
       setBetDetailsMap(newBetMapWithHostBets)
+    } else if (!atomicRouletteCurrentHostPlacedBetsData) {
+      const removeHostBets = makeBetDetailsMapForHostBetsCompletionEnd(betDetailsMap, atomicRouletteCurrentHostPlacedBetsData?.data)
+      setBetDetailsMap(removeHostBets)
     }
   }, [atomicRouletteCurrentHostPlacedBetsData?.data])
 

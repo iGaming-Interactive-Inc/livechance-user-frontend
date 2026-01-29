@@ -192,6 +192,7 @@ const useAtomicRouletteHooks = () => {
     setBetDetailsMap(initialStateBetDetailsMap)
     setBetDetailsUndoSequence([])
     setBetAmountError('')
+    setBetDetails([])
   }
 
   const handleRecentRoundBets = () => {
@@ -436,8 +437,10 @@ const useAtomicRouletteHooks = () => {
     if (systemGameData) {
       if (isCreatorModeEnabled) {
         setCurrentWallet(creatorModeSelectedWallet)
+        handleClearBets()
       } else if (selectedWallet) {
         setCurrentWallet(selectedWallet)
+        handleClearBets()
       }
     }
   }, [selectedWallet, systemGameData, isCreatorModeEnabled, creatorModeSelectedWallet?.currencyId])

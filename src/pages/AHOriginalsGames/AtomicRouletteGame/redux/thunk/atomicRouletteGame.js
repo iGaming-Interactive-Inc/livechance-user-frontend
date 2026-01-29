@@ -45,7 +45,8 @@ export const placedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette-gam
     try {
       const res = await placeBetAtomicRouletteGameService(payload)
       if (res?.winningNumber !== undefined) {
-        updateUserBalanceOnWallet(thunkApi, payload)
+        // Avoid updating the wallet for the player. It is getting updated by hook
+        // updateUserBalanceOnWallet(thunkApi, payload)
         if (isAutoBet) addToast({ message: 'Auto Bet Started', appearance: 'success' })
         setTimeout(() => {
           addToast({ message: 'Bet Place Successfully', appearance: 'success' })
