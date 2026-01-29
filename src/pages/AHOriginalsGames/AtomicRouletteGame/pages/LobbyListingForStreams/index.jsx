@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
@@ -10,7 +10,7 @@ import { CommonButton } from '../../../../../components/CustomButton'
 import { CommonInput } from '../../../../../components/CustomInput'
 import CustomSelect from '../../../../../components/CustomSelect'
 import TimeSpin from '../../common-components/CustomTimeSpin'
-import { fetchZegoCloudToken, getAtomicRouletteLobbyListing } from '../../redux/thunk/atomicRouletteGame'
+import { fetchZegoCloudToken } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_SORTING_FILTERS } from '../../utils/constants'
 import { removeMp4Setting } from '../../utils/sessionStorage'
 
@@ -21,48 +21,67 @@ const LobbyListingForStreams = () => {
   const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
 
   const [sortBy, setSortBy] = useState('atoz')
-  const [ratingFilter, setRatingFilter] = useState('all')
+  // const [ratingFilter, setRatingFilter] = useState('all')
   const [search, setSearch] = useState('')
-  const searchDebounceRef = useRef(null)
 
   const handleSortChange = (value) => {
     setSortBy(value)
-    dispatch(getAtomicRouletteLobbyListing({
-      filterBy: value?.value || 'atoz',
-      ratingFilter: ratingFilter?.value || 'all',
-      search
-    }))
   }
-  // const handleRatingFilterChange = (value) => {
-  //   setRatingFilter(value)
-  //   dispatch(getAtomicRouletteLobbyListing({
-  //     filterBy: sortBy?.value || 'atoz',
-  //     ratingFilter: value?.value || 'all',
-  //     search
-  //   }))
-  // }
+
   const handleSearchChange = (e) => {
     const value = e?.target?.value || ''
     setSearch(value)
-
-    // Debounce search by 500ms
-    if (searchDebounceRef.current) {
-      clearTimeout(searchDebounceRef.current)
-    }
-    searchDebounceRef.current = setTimeout(() => {
-      dispatch(getAtomicRouletteLobbyListing({
-        filterBy: sortBy?.value || 'atoz',
-        ratingFilter: ratingFilter?.value || 'all',
-        search: value
-      }))
-    }, 500)
   }
+
+  const specials = useMemo(() => atomicRouletteRunningRounds?.data?.liveChanceSpecial || [], [atomicRouletteRunningRounds])
+  const lobby = useMemo(() => atomicRouletteRunningRounds?.data?.lobbyListing || [], [atomicRouletteRunningRounds])
+
+  const applyFilterAndSort = (list) => {
+    let result = [...list]
+
+    // 1. Search Filter
+    if (search) {
+      const lowerSearch = search.toLowerCase()
+      result = result.filter(item =>
+        item.name?.toLowerCase().includes(lowerSearch) ||
+        (item.user?.userName || '').toLowerCase().includes(lowerSearch)
+      )
+    }
+
+    // 2. Sorting
+    const sortValue = sortBy?.value || sortBy
+    switch (sortValue) {
+      case 'atoz':
+        result.sort((a, b) => (a.name || '').localeCompare(b.name || ''))
+        break
+      case 'ztoa':
+        result.sort((a, b) => (b.name || '').localeCompare(a.name || ''))
+        break
+      case 'gtox': {
+        const rank = { G: 1, R: 2, '∞': 3, X: 3 }
+        result.sort((a, b) => (rank[a.rating?.ratings] || 0) - (rank[b.rating?.ratings] || 0))
+        break
+      }
+      case 'xtoz': {
+        const rank = { G: 1, R: 2, '∞': 3, X: 3 }
+        result.sort((a, b) => (rank[b.rating?.ratings] || 0) - (rank[a.rating?.ratings] || 0))
+        break
+      }
+      case 'most-popular':
+        result.sort((a, b) => (b.likeCount || 0) - (a.likeCount || 0))
+        break
+      default:
+        break
+    }
+    return result
+  }
+
+  const filteredSpecials = useMemo(() => applyFilterAndSort(specials), [specials, search, sortBy])
+  const filteredLobby = useMemo(() => applyFilterAndSort(lobby), [lobby, search, sortBy])
+
   // Fetch the initial lobby listing when the component mounts
 
   useEffect(() => {
-    dispatch(getAtomicRouletteLobbyListing({
-      filterBy: 'atoz'
-    }))
     removeMp4Setting()
   }
   , [])
@@ -80,13 +99,6 @@ const LobbyListingForStreams = () => {
       window.zg = new ZegoExpressEngine(appID, server)
       // Setting Log Config to disable logs from zego cloud
       window.zg.setLogConfig({ logLevel: 'disable' })
-    }
-  }, [])
-
-  // Cleanup any pending debounce on unmount
-  useEffect(() => () => {
-    if (searchDebounceRef.current) {
-      clearTimeout(searchDebounceRef.current)
     }
   }, [])
 
@@ -138,26 +150,26 @@ const LobbyListingForStreams = () => {
               />
             </div>
 
-            {/*<div className='rating-filter'>*/}
-            {/*  <label className='d-flex justify-content-between align-items-center mb-2'>*/}
-            {/*    <span>*/}
-            {/*      {t('Rating Filter')}*/}
-            {/*    </span>*/}
-            {/*    <span>*/}
-            {/*      <img src='/assets/images/info-icon.svg' alt='info-icon' />*/}
-            {/*    </span>*/}
-            {/*  </label>*/}
-            {/*  <CustomSelect*/}
-            {/*    options={STREAM_RATINGS}*/}
-            {/*    placeholder='Show all'*/}
-            {/*    value={ratingFilter}*/}
-            {/*    onChange={handleRatingFilterChange}*/}
-            {/*  />*/}
-            {/*</div>*/}
+            {/* <div className='rating-filter'> */}
+            {/*  <label className='d-flex justify-content-between align-items-center mb-2'> */}
+            {/*    <span> */}
+            {/*      {t('Rating Filter')} */}
+            {/*    </span> */}
+            {/*    <span> */}
+            {/*      <img src='/assets/images/info-icon.svg' alt='info-icon' /> */}
+            {/*    </span> */}
+            {/*  </label> */}
+            {/*  <CustomSelect */}
+            {/*    options={STREAM_RATINGS} */}
+            {/*    placeholder='Show all' */}
+            {/*    value={ratingFilter} */}
+            {/*    onChange={handleRatingFilterChange} */}
+            {/*  /> */}
+            {/* </div> */}
           </div>
         </div>
 
-        {atomicRouletteRunningRounds?.data?.liveChanceSpecial && atomicRouletteRunningRounds?.data?.liveChanceSpecial.length > 0 &&
+        {filteredSpecials && filteredSpecials.length > 0 &&
           (
             <>
               <div>
@@ -167,7 +179,7 @@ const LobbyListingForStreams = () => {
                 </h2>
               </div>
               <div className=' d-grid card-parent'>
-                {atomicRouletteRunningRounds?.data?.liveChanceSpecial && atomicRouletteRunningRounds?.data?.liveChanceSpecial.map((item, index) => (
+                {filteredSpecials.map((item, index) => (
                   <StreamCard
                     key={index}
                     item={item}
@@ -185,7 +197,7 @@ const LobbyListingForStreams = () => {
         </div>
 
         <div className='d-grid card-parent'>
-          {atomicRouletteRunningRounds?.data?.lobbyListing && atomicRouletteRunningRounds?.data?.lobbyListing.map((item, index) => (
+          {filteredLobby && filteredLobby.map((item, index) => (
             <StreamCard
               key={index}
               item={item}
@@ -194,7 +206,7 @@ const LobbyListingForStreams = () => {
           ))}
         </div>
         {/* Load more button when there are more streams */}
-        {atomicRouletteRunningRounds?.data?.lobbyListing && atomicRouletteRunningRounds?.data?.lobbyListing?.length > 10 && (
+        {filteredLobby && filteredLobby?.length > 10 && (
           <div className='text-center w-100'>
             <CommonButton
               type='submit'

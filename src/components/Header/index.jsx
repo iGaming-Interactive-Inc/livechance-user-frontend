@@ -55,8 +55,6 @@ import WelcomeBonusPopup from '../BonusPopup/WelcomeBonusPopup'
 import FirstPurchaseBonusPopup from '../BonusPopup/FirstPurchaseBonusPopup'
 import { loadSweepPackages } from '../../redux-store/redux/thunk/purchase/purchase'
 
-import { getAtomicRouletteLobbyListing } from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
-
 const Loader = lazy(() => import('../Loader'))
 const WalletSubscription = lazy(() => import('../../components/WalletSubscription'))
 
@@ -167,9 +165,6 @@ const Header = (props) => {
         dispatch(fetchUserInformation())
         dispatch(getAllFavoriteGames({ data: { offset: 0, limit: 20 } }))
         dispatch(loadSweepPackages({ page: 1, limit: 10 }))
-        if (sessionStorage.getItem('pendingInviteRedirect') === 'true') {
-          dispatch(getAtomicRouletteLobbyListing({}))
-        }
       } catch (e) {
         addToast({ message: e.message, appearance: 'error' })
       }

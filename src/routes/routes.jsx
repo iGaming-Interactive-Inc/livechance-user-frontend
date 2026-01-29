@@ -1,4 +1,4 @@
-import { lazy, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, useLayoutEffect, useRef, useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Route, Switch, useLocation } from 'react-router-dom'
 import Footer from '../components/Footer'
@@ -17,6 +17,7 @@ import LiveStatsContent from '../components/GamePopupContent/LiveStatsContent'
 import { handleLiveStatsVisibilityChange } from '../utils/helper'
 import DraggablePopup from '../components/GamePopup/DraggablePopup'
 import { resetLiveStatsData } from '../redux-store/redux-slices/games'
+import { getAtomicRouletteLobbyListing } from '../pages/AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 const NotFoundComponent = lazy(() => import('../components/404'))
 
 const RouteRenderer = (route, showLandingPage) => {
@@ -53,6 +54,16 @@ const Wrapper = ({ showLandingPage }) => {
   const location = useLocation()
   const dispatch = useDispatch()
   const myRef = useRef(null)
+
+  useEffect(() => {
+    const fetchLobby = () => {
+      dispatch(getAtomicRouletteLobbyListing({}))
+    }
+    fetchLobby()
+    const intervalId = setInterval(fetchLobby, 10000)
+    return () => clearInterval(intervalId)
+  }, [dispatch])
+
   useLayoutEffect(() => {
     myRef.current.scrollTo(0, 0)
   }, [myRef.current, location.pathname])

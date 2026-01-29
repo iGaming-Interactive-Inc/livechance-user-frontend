@@ -1,15 +1,12 @@
-import { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../utils/constants'
 import './homebanner.scss'
-import { getAtomicRouletteLobbyListing } from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 import StreamerCard from './StreamerCard'
 
 const HomeBanner = () => {
   const history = useHistory()
-  const dispatch = useDispatch()
 
   const { user } = useSelector((state) => state.user)
   const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
@@ -22,10 +19,6 @@ const HomeBanner = () => {
     const loginModal = new window.bootstrap.Modal(document.getElementById('loginModal'))
     loginModal.show()
   }
-
-  useEffect(() => {
-    dispatch(getAtomicRouletteLobbyListing({ filterBy: 'atoz' }))
-  }, [dispatch])
 
   // Lobby Listing
   const lobby = atomicRouletteRunningRounds?.data?.lobbyListing || []

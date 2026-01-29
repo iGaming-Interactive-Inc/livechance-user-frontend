@@ -21,7 +21,6 @@ import {
   updateCreatorModeLiveCashWallet
 } from '../../../redux/slices/atomicRouletteGame.slice'
 import {
-  getAtomicRouletteLobbyListing,
   getRoundTopWins,
   getUserTopBets,
   hostPlacedBetAtomicRouletteGame
@@ -126,10 +125,6 @@ const useAtomicRouletteHooks = () => {
   // const linkForUsers = `livechance.com/join-stream/${user?.id}/${meetingId}`
 
   const linkForUsers = `${window.location.origin}/invite/${user?.referralCode || user?.userName}`
-
-  useEffect(() => {
-    dispatch(getAtomicRouletteLobbyListing({ filterBy: 'atoz' }))
-  }, [])
 
   // This use effect is responsible for checking if the user is the host of the stream and redirecting him to the
   // join stream page if he is not the host.

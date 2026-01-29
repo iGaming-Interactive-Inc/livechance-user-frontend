@@ -1,15 +1,12 @@
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import { ChipsIcon } from '../../icons'
-import { getAtomicRouletteLobbyListing } from '../AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 import './bannerListStyle.scss'
 import { useUtcTime } from '../AHOriginalsGames/AtomicRouletteGame/game-helper/useUtcTime'
 
 const BannerList = () => {
   const { t } = useTranslation('home')
-  const dispatch = useDispatch()
   const history = useHistory()
   const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
 
@@ -20,13 +17,6 @@ const BannerList = () => {
 
   const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
   const timeLeft = Math.ceil(msLeft / 1000)
-
-  useEffect(() => {
-    dispatch(getAtomicRouletteLobbyListing({
-      filterBy: 'atoz'
-    }))
-  }
-  , [])
 
   return (
     <section className='right-section-wrapper'>
