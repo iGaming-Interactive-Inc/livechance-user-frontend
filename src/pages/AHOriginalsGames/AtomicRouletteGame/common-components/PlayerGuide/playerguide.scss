@@ -76,12 +76,6 @@
                 svg {
                     fill: rgba(192, 206, 255, 1);
                 }
-
-                &:hover {
-                    .tooltip-modal-content {
-                        opacity: 1;
-                    }
-                }
             }
 
             li {
@@ -128,6 +122,13 @@
     padding: 1rem;
     border-radius: 8px;
     opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+
+    &.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
 
     &:after {
         height: 20px;

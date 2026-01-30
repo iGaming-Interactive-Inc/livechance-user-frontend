@@ -1,15 +1,16 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom/cjs/react-router-dom.min'
 import { ChipsIcon, InfoIcon } from '../../../../../icons'
 import { formatWalletAmount } from '../../../../../utils/common-functions'
 import './playerguide.scss'
-// import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
 import { useDispatch, useSelector } from 'react-redux'
 import { resetCreatorMode } from '../../redux/slices/atomicRouletteGame.slice'
-// import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
+import { isMobile } from 'react-device-detect'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
   const { sumsubKycStatus } = useSelector(state => state.user)
   const dispatch = useDispatch()
+  const [showTooltip, setShowTooltip] = useState(false)
 
   console.log('sumsubKycStatus in PlayerGuide:', sumsubKycStatus)
 
@@ -36,6 +37,24 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
     //   return
     // }
     setOpenPlayersGuide(false)
+  }
+
+  const handleTooltipToggle = () => {
+    if (isMobile) {
+      setShowTooltip(!showTooltip)
+    }
+  }
+
+  const handleMouseEnter = () => {
+    if (!isMobile) {
+      setShowTooltip(true)
+    }
+  }
+
+  const handleMouseLeave = () => {
+    if (!isMobile) {
+      setShowTooltip(false)
+    }
   }
 
   return (
@@ -103,9 +122,14 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
                 : (
                   <div>
                     <ul className='text-center list-unstyled d-flex flex-column gap-1 position-relative'>
-                      <div className='info-icon position-absolute'>
+                      <div
+                        className='info-icon position-absolute'
+                        onClick={handleTooltipToggle}
+                        onMouseEnter={handleMouseEnter}
+                        onMouseLeave={handleMouseLeave}
+                      >
                         <div className='position-relative'>
-                          <div className='position-absolute tooltip-modal-content'>
+                          <div className={`position-absolute tooltip-modal-content ${showTooltip ? 'show' : ''}`}>
                             <ul className='list-unstyled'>
                               <li>
                                 <b>
