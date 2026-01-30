@@ -169,7 +169,7 @@ const {
         atomicRouletteRunningRounds: [],
         likedStream: null,
         hostAllRoundDetails: null,
-        creatorModeState: loadCreatorModeState()
+        creatorModeState: DEFAULT_CREATOR_MODE_STATE
       }
     },
     setLikedStream: (state, action) => {
