@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 // import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
-import { useHistory, useLocation } from 'react-router-dom'
+import { useHistory, useLocation, useParams } from 'react-router-dom'
 import './streamingLobby.scss'
 
 // import Tooltip from 'rc-tooltip'
@@ -24,24 +24,32 @@ import {
 } from '../../utils/sessionStorage'
 import StreamingRulesRegulations from '../StreamingRulesRegulations'
 import Loader from '../../../../../components/Loader'
+import { useToast } from '../../../../../components/CustomAddToast'
 
 // The default values of the host streaming lobby will be stored in the session storage
 const PlayerGameLobbyPage = () => {
   const history = useHistory()
   const dispatch = useDispatch()
-
   const { state } = useLocation()
+  const params = useParams()
   const [openRuleRegulationsPopUp, setOpenRuleRegulationsPopUp] = useState(false)
   const [openPlayersGuide, setOpenPlayersGuide] = useState(true)
 
+  const { addToast } = useToast()
+
   const handleEnterGame = async () => {
     const payload = {
-      meetingId: state?.meetingId
+      meetingId: params?.streamId
       // ...(lobbyPassword && { password: lobbyPassword })
     }
     try {
-      await dispatch(joinStream({ payload }))
-      history.push(`/casino/game/atomic-roulette/player-lobby/${state?.userId}/${state?.meetingId}/game`)
+      const joinStreamResponse = await dispatch(joinStream({ payload }))
+      if (joinStreamResponse?.meta?.requestStatus === 'fulfilled' && joinStreamResponse?.payload?.meetingId) {
+        history.push(`/casino/game/atomic-roulette/player-lobby/${params?.streamerId}/${params?.streamId}/game`)
+      } else {
+        history.replace(ROUTE_PATHS.HOME)
+        addToast({ message: 'Unable to join the stream. Please try again', appearance: 'error' })
+      }
       // handleSetDefaultBetStates()
     } catch (error) {
       console.log('❌error --->', error)
@@ -51,13 +59,6 @@ const PlayerGameLobbyPage = () => {
   useEffect(() => {
     if (state && state?.defaultStreamUrl) {
       setMp4Setting(true, state?.defaultStreamUrl, state?.createdAt)
-    }
-  }, [state])
-
-  // This useEffect is to redirect the user to lobby page if there is no meetingId or hostId in url params
-  useEffect(() => {
-    if (state && (!state.meetingId || !state.userId)) {
-      history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
     }
   }, [state])
 
