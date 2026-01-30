@@ -832,6 +832,10 @@ body.home-wrap-styles {
         }
       }
     }
+
+    @media screen and (max-width: 699.98px) {
+      max-width: calc(100vw - 10px);
+    }
   }
 }
 
