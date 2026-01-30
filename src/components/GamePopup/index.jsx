@@ -1,8 +1,16 @@
+import { useRef } from 'react'
 import { ClosedIcn } from '../../icons'
 
-const GamePopup = ({ id, handleClose, title, modalContentClass, handleCloseModal, children, className }) => {
+const GamePopup = ({ id, handleClose, title, modalContentClass, children, className }) => {
+  const closeBtnRef = useRef(null)
+
   return (
-    <div className={`modal fade ${className}`} id={id} aria-hidden='true' onClick={() => modalContentClass && handleCloseModal()}>
+    <div
+      className={`modal fade ${className}`}
+      id={id}
+      aria-hidden='true'
+      onClick={() => closeBtnRef?.current?.click()}
+    >
       <div
         className='modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-scrollable'
         // Prevent clicks inside the dialog from bubbling to the backdrop wrapper
@@ -19,6 +27,7 @@ const GamePopup = ({ id, handleClose, title, modalContentClass, handleCloseModal
             </div>
 
             <button
+              ref={closeBtnRef}
               type='button'
               className='btn-close'
               data-bs-dismiss='modal'

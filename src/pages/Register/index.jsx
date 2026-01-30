@@ -108,7 +108,6 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
         title='Create an account'
         className={`auth-modal-form ${showsignUpPopup ? 'show d-block' : ''}`}
         handleClose={handlesignUpPopCloseWithReset}
-        handleCloseModal={handlesignUpPopCloseWithReset}
         modalContentClass='register-modal'
       >
         <RegisterPopupContent
