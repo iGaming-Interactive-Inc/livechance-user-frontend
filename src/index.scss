@@ -688,6 +688,7 @@ body.home-wrap-styles {
 
   .search-dilog {
     max-width: 700px;
+    width: 700px;
 
     .search-modal {
       background-color: #010813;
@@ -835,6 +836,7 @@ body.home-wrap-styles {
 
     @media screen and (max-width: 699.98px) {
       max-width: calc(100vw - 10px);
+      width: calc(100vw - 10px);
     }
   }
 }
