@@ -2,7 +2,7 @@ import { memo, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useParams } from 'react-router-dom'
 import Loader from '../../components/Loader'
-import { MaximizeIcon, MinimizeIcon, StarFillIcon, StarIcon } from '../../icons'
+import { StarFillIcon, StarIcon } from '../../icons'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import { setShowSideBetList } from '../../redux-store/redux-slices/settings'
 import { addFavoriteGame, launchTequityGame, removeFavoriteGame } from '../../redux-store/redux/thunk/game'
@@ -13,7 +13,8 @@ import './home.scss'
 
 const HomeCasinoGamePlay = () => {
   const [iframeLoading, setIframeLoading] = useState(true)
-  const [isTheatreMode, setIsTheatreMode] = useState(false)
+  const [iframeHeight, setIframeHeight] = useState('calc(100vh - 200px)')
+  const [isTheatreMode] = useState(false)
   const [isDemoMode, setIsDemoMode] = useState(false)
   const [gameUrl, setGameUrl] = useState('')
 
@@ -158,9 +159,41 @@ const HomeCasinoGamePlay = () => {
     // Add the class to the body when the component mounts
     document.body.classList.add('home-casino-iframe-styles')
 
+    const handleMessage = (event) => {
+      console.log('🎮 Iframe Event:', event.data)
+      let messageData = event.data
+      if (typeof messageData === 'string') {
+        try {
+          messageData = JSON.parse(messageData)
+        } catch (e) {
+          // message is not a JSON string, ignore it
+          return
+        }
+      }
+
+      if (messageData?.message === 'windowResize') {
+        if (window.innerWidth < 480 && messageData?.data?.height) {
+          setIframeHeight(`${messageData.data.height}px`)
+        } else if (window.innerWidth >= 480) {
+          setIframeHeight('calc(100vh - 200px)')
+        }
+      }
+    }
+
+    const handleResize = () => {
+      if (window.innerWidth >= 480) {
+        setIframeHeight('calc(100vh - 200px)')
+      }
+    }
+
+    window.addEventListener('message', handleMessage)
+    window.addEventListener('resize', handleResize)
+
     // Remove the class from the body when the component unmounts
     return () => {
       document.body.classList.remove('home-casino-iframe-styles')
+      window.removeEventListener('message', handleMessage)
+      window.removeEventListener('resize', handleResize)
     }
   }, [])
 
@@ -200,7 +233,7 @@ const HomeCasinoGamePlay = () => {
                 src={gameUrl}
                 loading='eager'
                 onLoad={handleIframeLoad}
-                style={{ display: iframeLoading ? 'none' : 'block' }}
+                style={{ display: iframeLoading ? 'none' : 'block', height: iframeHeight }}
                 className='mx-auto'
               />
             </div>
@@ -208,9 +241,9 @@ const HomeCasinoGamePlay = () => {
           {!isOriginalGame && (
             <div className='footer-controllers-box justify-content-between d-flex position-relative'>
               <div className='col-auto align-self-center border-end border-dark border-2 d-flex align-items-center pe-3'>
-                {/*<button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'>*/}
-                {/*  {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />}*/}
-                {/*</button>*/}
+                {/* <button type='button' className='btn text-btn d-none d-md-block' onClick={() => setIsTheatreMode(prev => !prev)} data-placement='top' data-toggle='tooltip' title='Theater'> */}
+                {/*  {isTheatreMode ? <MaximizeIcon /> : <MinimizeIcon />} */}
+                {/* </button> */}
                 <button type='button' className='btn text-btn' data-placement='top' data-toggle='tooltip' title='fav' onClick={favoriteGameHandler}>
                   {isGameFav ? <StarFillIcon /> : <StarIcon />}
                 </button>
