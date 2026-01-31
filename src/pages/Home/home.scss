@@ -581,15 +581,11 @@
     border-radius: 50px;
     color: #D9EEFD;
     font-weight: 300;
+    font-size: 1rem;
 
     &::placeholder {
       color: #D9EEFD;
       opacity: 1;
-    }
-
-    @media screen and (max-width:767px) {
-      font-size: 0.875rem;
-
     }
   }
 }
