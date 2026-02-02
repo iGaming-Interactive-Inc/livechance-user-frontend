@@ -2,18 +2,17 @@ import { useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { ROUTE_PATHS, LOADER } from '../../utils/constants'
+import { ROUTE_PATHS } from '../../utils/constants'
 import './homebanner.scss'
 import StreamerCard from './StreamerCard'
 import NoStreamsBanner from '../NoStreamsBanner/NoStreamsBanner'
-import Loader from '../Loader'
 
 const HomeBanner = () => {
   const { t } = useTranslation('home')
   const history = useHistory()
 
   const { user } = useSelector((state) => state.user)
-  const { atomicRouletteRunningRounds, atomicRouletteRunningRoundsLoading } = useSelector((state) => state.atomicRouletteGame)
+  const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
 
   const handleProtectedRoutes = (currentPath) => {
     if (getAuthToken()) {
@@ -52,17 +51,15 @@ const HomeBanner = () => {
           {t('homeBanner.playLive')}
         </button>
       </div>
-      {atomicRouletteRunningRoundsLoading
-        ? <Loader component={LOADER.STREAM_LOBBY} />
-        : allStreams.length > 0
-          ? (
-            <div className='streams-slider'>
-              {allStreams.map((data, idx) => (
-                <StreamerCard key={`${data.id}-${idx}`} data={data} />
-              ))}
-            </div>
-            )
-          : <NoStreamsBanner />}
+      {allStreams.length > 0
+        ? (
+          <div className='streams-slider'>
+            {allStreams.map((data, idx) => (
+              <StreamerCard key={`${data.id}-${idx}`} data={data} />
+            ))}
+          </div>
+          )
+        : <NoStreamsBanner />}
     </div>
   )
 }
