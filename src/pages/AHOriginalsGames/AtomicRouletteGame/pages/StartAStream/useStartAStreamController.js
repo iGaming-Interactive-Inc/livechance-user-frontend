@@ -343,7 +343,9 @@ const useStartAStreamController = () => {
   useEffect(() => {
     createZegoExpressEngineOption()
     dispatch(fetchZegoCloudToken())
-    dispatch(getAtomicRouletteLastRoundsDetails())
+    setTimeout(() => {
+      dispatch(getAtomicRouletteLastRoundsDetails())
+    }, 2000)
 
     setIsThisFirstStream(true)
     setNumberOfFreeSpins(0)
