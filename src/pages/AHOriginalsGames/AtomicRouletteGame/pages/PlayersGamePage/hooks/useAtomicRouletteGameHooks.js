@@ -626,7 +626,7 @@ const useAtomicRouletteGameHooks = () => {
         }
       }
     } else {
-      addToast({ message: 'Game Assets Not Loaded! Please reload the website', appearance: 'error' })
+      addToast({ message: 'Slow network detected, Bets not placed.', appearance: 'error' })
     }
   }
 

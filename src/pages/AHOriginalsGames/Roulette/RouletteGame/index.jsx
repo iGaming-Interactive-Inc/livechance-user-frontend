@@ -558,7 +558,7 @@ const RouletteGame = (props) => {
         }
       }
     } else {
-      openErrorToaster({ message: 'Game Assets Not Loaded! Please reload the website' })
+      openErrorToaster({ message: 'Slow network detected, Bets not placed.' })
     }
   }
 
