@@ -8,7 +8,7 @@ import KycVerification from '../pages/KycVerification'
 import MaintenancePage from '../pages/MaintenancePage'
 import PartnerPrograms from '../pages/PartnerProgram'
 import RecentlyPlayedGamesSection from '../pages/RecentlyPlayedGame'
-import SettingsSection from '../pages/SettingsSection'
+// import SettingsSection from '../pages/SettingsSection'
 import TransactionsSection from '../pages/TransactionsSection'
 import { ROUTE_PATHS } from '../utils/constants'
 
@@ -329,14 +329,14 @@ const routesList = [
     path: ROUTE_PATHS.SITE_INFO,
     component: SiteInfo
   },
-
-  {
-    path: ROUTE_PATHS.SETTINGS,
-    component: SettingsSection,
-    isPrivate: true,
-    showHeader: true,
-    showFooter: true
-  },
+  //
+  // {
+  //   path: ROUTE_PATHS.SETTINGS,
+  //   component: SettingsSection,
+  //   isPrivate: true,
+  //   showHeader: true,
+  //   showFooter: true
+  // },
   {
     path: ROUTE_PATHS.TRANSACTIONS,
     component: TransactionsSection,

@@ -148,6 +148,7 @@ import { ReactComponent as CrashGameIcon } from './CrashGameIcon.svg'
 import { ReactComponent as DiceGameIcon } from './DiceGameIcon.svg'
 import { ReactComponent as RouletteGameIcon } from './RouletteGameIcon.svg'
 import { ReactComponent as HamburgerMenuIcon } from './hamburger-menu.svg'
+import { ReactComponent as EllipsisVerticalIcon } from './ellipsis-vertical.svg'
 
 export {
   RepeatIcon,
@@ -299,5 +300,6 @@ export {
   CrashGameIcon,
   DiceGameIcon,
   RouletteGameIcon,
-  HamburgerMenuIcon
+  HamburgerMenuIcon,
+  EllipsisVerticalIcon
 }

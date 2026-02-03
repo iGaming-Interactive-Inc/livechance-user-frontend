@@ -440,19 +440,19 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
 
                 {/* Settings */}
                 {/* Note: Settings has a route. Use NavLink so it can receive the 'active' class and show the glow when the route is active. */}
-                <NavLink
-                  to={ROUTE_PATHS.SETTINGS}
-                  className='list-item'
-                  data-placement='top'
-                  data-toggle='tooltip'
-                  title='Settings'
-                  onClick={closeMobileMenu}
-                >
-                  <span className='icon'>
-                    <GlobalIcon />
-                  </span>
-                  <span className='text'>Settings</span>
-                </NavLink>
+                {/*<NavLink*/}
+                {/*  to={ROUTE_PATHS.SETTINGS}*/}
+                {/*  className='list-item'*/}
+                {/*  data-placement='top'*/}
+                {/*  data-toggle='tooltip'*/}
+                {/*  title='Settings'*/}
+                {/*  onClick={closeMobileMenu}*/}
+                {/*>*/}
+                {/*  <span className='icon'>*/}
+                {/*    <GlobalIcon />*/}
+                {/*  </span>*/}
+                {/*  <span className='text'>Settings</span>*/}
+                {/*</NavLink>*/}
 
                 {/* Become a Partner */}
                 <NavLink

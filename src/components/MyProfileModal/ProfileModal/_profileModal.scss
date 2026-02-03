@@ -28,6 +28,60 @@
       flex-grow: 1;
     }
 
+    .my-profile-more-option-wrapper {
+      position: relative;
+
+      .options-btn {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        padding: 2px;
+        align-items: center;
+        gap: 10px;
+
+        border-radius: 4px;
+        background: rgba(0, 224, 234, 0.10);
+
+        &:hover {
+          background: rgba(0, 224, 234, 0.2);
+          border: 1px solid #00e0ea;
+        }
+      }
+
+      .options-dropdown {
+        position: absolute;
+        top: 110%;
+        right: 0;
+        background: #112135;
+        border: 1px solid #1c2e4a;
+        border-radius: 8px;
+        width: 160px;
+        overflow: hidden;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+
+        .option-item {
+          width: 100%;
+          background: transparent;
+          border: none;
+          padding: 12px 16px;
+          color: #d9eefd;
+          text-align: left;
+          font-size: 14px;
+          cursor: pointer;
+          transition: background 0.2s;
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.05);
+          }
+
+          &:not(:last-child) {
+            border-bottom: 1px solid #1c2e4a;
+          }
+        }
+      }
+    }
+
     @media (max-width: 576px) {
       padding: 25px 12px;
       gap: 10px;

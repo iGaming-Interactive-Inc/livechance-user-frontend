@@ -9,6 +9,7 @@ import RedeemModal from '../RedeemModal'
 import { useToast } from '../CustomAddToast'
 import { getRedemptionEligibilityService } from '../../network/services/redemption.service'
 import Icon from '../Icon'
+import ChangePasswordModal from '../ChangePasswordModal'
 // import { useHistory } from 'react-router-dom'
 // import { KYC_LEVELS, KYC_STATUS, ROUTE_PATHS } from '../../utils/constants'
 // import { setSumsubKycLevelName } from '../../redux-store/redux-slices/sumsub.slice'
@@ -22,6 +23,7 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
   const [redeemAmount, setRedeemAmount] = useState(0)
   const closeRedeemModalSignal = useSelector(state => state.breezeCash?.closeRedeemModalSignal || 0)
   const [redemptionEligibilityResponse, setRedemptionEligibilityResponse] = useState(null)
+  const [showChangePasswordPopup, setShowChangePasswordPopup] = useState(false)
   // const history = useHistory()
 
   // Amount entry popup state
@@ -131,7 +133,25 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
           </div>
         </div>
       )}
-      <ProfileModal user={resolvedUser} setShowProfilePopup={setShowProfilePopup} onRedeem={handleRedeem} />
+      <ProfileModal
+        user={resolvedUser}
+        setShowProfilePopup={setShowProfilePopup}
+        onRedeem={handleRedeem}
+        setShowChangePasswordPopup={setShowChangePasswordPopup}
+      />
+
+      {/* Change Password Popup */}
+      {showChangePasswordPopup && (
+        <CommonPopup
+          modalCloseHandler={() => setShowChangePasswordPopup(false)}
+          id='change-password-popup'
+          modalDialogClass='change-password-dialog'
+          modalContentClass='purchase-modal-body'
+          classes='fairnessModal'
+        >
+          <ChangePasswordModal />
+        </CommonPopup>
+      )}
 
       {/* Amount Entry Popup */}
       {showAmountPopup && (
