@@ -31,6 +31,7 @@ import { getMetaUser, loginWithOtpService, verifyMetaSignature } from '../../../
 import { signIn } from '../../../../utils/common-services/cookie.services'
 import { setLoader, setQrcodeUrl, setTopBetTransactions } from '../../../redux-slices/Users/user'
 import { setShowLoginPopup } from '../../../redux-slices/gameSetting'
+import { userLogout } from '../Auth/Auth'
 /**
  * Fetch User info who is logged in
  */
@@ -443,10 +444,14 @@ export const generateServerSeed = createAsyncThunk('user/generate-server-seed', 
   }
 })
 
-export const changeUserPassword = createAsyncThunk('user/change-password', async ({ payload, addToast }, thunkApi) => {
+export const changeUserPassword = createAsyncThunk('user/change-password', async ({ payload, addToast, history, callback = () => {} }, thunkApi) => {
   try {
     const res = await changeUserPasswordService(payload)
     addToast({ message: 'Password Changed successfully!,', appearance: 'success' })
+    thunkApi.dispatch(userLogout({ history, addToast }))
+
+    callback()
+
     return res
   } catch (error) {
     addToast({ message: error[0].description, appearance: 'error' })

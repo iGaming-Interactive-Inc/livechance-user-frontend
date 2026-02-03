@@ -149,7 +149,7 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
           modalContentClass='purchase-modal-body'
           classes='fairnessModal'
         >
-          <ChangePasswordModal />
+          <ChangePasswordModal setShowProfilePopup={setShowProfilePopup} setShowChangePasswordPopup={setShowChangePasswordPopup} />
         </CommonPopup>
       )}
 

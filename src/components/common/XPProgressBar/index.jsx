@@ -15,7 +15,7 @@ const XPProgressBar = ({ currentXP }) => {
   const fillWidth = Math.round((percentage / 100) * BAR_TOTAL_WIDTH)
 
   // Format the XP count with a comma for better readability if needed
-  const formattedXP = currentXP.toLocaleString()
+  const formattedXP = currentXP?.toLocaleString()
 
   const overlayText = 'This is your progress until the next level. When you level up, you earn new rewards. Earn more XP and level up quicker by playing more games.'
 

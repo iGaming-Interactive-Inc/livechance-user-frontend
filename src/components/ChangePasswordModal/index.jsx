@@ -11,10 +11,12 @@ import { changeUserPassword } from '../../redux-store/redux/thunk/Users/User'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
 import { useToast } from '../CustomAddToast'
+import { useHistory } from 'react-router-dom'
 
-const ChangePasswordModal = () => {
+const ChangePasswordModal = ({ setShowProfilePopup = () => {}, setShowChangePasswordPopup = () => {} }) => {
   const { t } = useTranslation('home')
   const dispatch = useDispatch()
+  const history = useHistory()
   const { addToast } = useToast()
   const [showPassword, setShowPassword] = useState(false)
 
@@ -56,8 +58,11 @@ const ChangePasswordModal = () => {
       oldPassword: data.oldPassword,
       newPassword: data.newPassword
     }
-    dispatch(changeUserPassword({ payload, addToast }))
-    reset()
+    const callback = () => {
+      setShowProfilePopup(false)
+      setShowChangePasswordPopup(false)
+    }
+    dispatch(changeUserPassword({ payload, addToast, history, callback }))
   }
 
   return (
