@@ -9,7 +9,7 @@ import useLiveChatSocketNameSpace from '../socket-resources/useLiveChatSocketNam
 import { getLiveStreamingId } from '../utils/common-functions'
 import { MAX_MESSAGE_CHARACTERS_LIMIT } from '../utils/constants'
 
-const useChatHooks = () => {
+const useChatHooks = ({ isDelay }) => {
   const liveStreamId = getLiveStreamingId()
 
   const isLoggedIn = getAuthToken()
@@ -67,17 +67,27 @@ const useChatHooks = () => {
 
   useEffect(() => {
     if (isLoggedIn) {
-      dispatch(
-        getAllChats({
-          meetingId: liveStreamId
-        })
-      )
+      if (isDelay) {
+        setTimeout(() => {
+          dispatch(
+            getAllChats({
+              meetingId: liveStreamId
+            })
+          )
+        }, 2000)
+      } else {
+        dispatch(
+          getAllChats({
+            meetingId: liveStreamId
+          })
+        )
+      }
       const cleanUpListener = listenChatsUpdateEvent(handleLiveChatsData)
       return () => {
         cleanUpListener()
       }
     }
-  }, [liveStreamId])
+  }, [liveStreamId, isDelay])
 
   return {
     allChats,

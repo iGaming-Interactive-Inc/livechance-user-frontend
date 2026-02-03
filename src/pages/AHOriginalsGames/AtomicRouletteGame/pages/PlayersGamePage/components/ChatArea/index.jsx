@@ -8,7 +8,7 @@ const ChatArea = () => {
     handleSendMessage,
     setMessage,
     message
-  } = useChatHooks()
+  } = useChatHooks({})
 
   const currentChats = allChats
   const handleMessageChange = (e) => {

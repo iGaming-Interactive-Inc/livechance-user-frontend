@@ -854,7 +854,7 @@ const useAtomicRouletteGameHooks = () => {
     if (atomicRouletteCurrentHostPlacedBetsData?.data.length > 0) {
       const newBetMapWithHostBets = manipulateBetDetailsMapForHostBets(betDetailsMap, atomicRouletteCurrentHostPlacedBetsData?.data)
       setBetDetailsMap(newBetMapWithHostBets)
-    } else if (!atomicRouletteCurrentHostPlacedBetsData) {
+    } else if (!atomicRouletteCurrentHostPlacedBetsData || atomicRouletteCurrentHostPlacedBetsData?.data.length === 0) {
       const removeHostBets = makeBetDetailsMapForHostBetsCompletionEnd(betDetailsMap, atomicRouletteCurrentHostPlacedBetsData?.data)
       setBetDetailsMap(removeHostBets)
     }

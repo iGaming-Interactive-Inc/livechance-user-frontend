@@ -200,7 +200,7 @@ const StreamerGamePage = () => {
                     <div className='flex-basis-100 mb-3'>
                       <img src='/assets/images/info-icon.svg' alt='info icon' />
                     </div>
-                    <ChatSection />
+                    <ChatSection isDelay />
                     <div className='mt-3 d-flex justify-content-between host-footer align-items-center'>
                       <div className=''>
                         <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>

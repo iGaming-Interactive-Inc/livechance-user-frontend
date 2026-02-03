@@ -193,6 +193,10 @@ const useAtomicRouletteHooks = () => {
     setBetDetailsUndoSequence([])
     setBetAmountError('')
     setBetDetails([])
+
+    if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
+      atomicRouletteHostCurrentPlacedBets([])
+    }
   }
 
   const handleRecentRoundBets = () => {
