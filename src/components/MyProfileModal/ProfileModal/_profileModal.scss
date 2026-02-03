@@ -77,6 +77,16 @@
         height: 28px;
         width: 28px;
         scale: 2;
+        @media (max-width: 460px) {
+          height: 24px;
+          width: 24px;
+          scale: 1.5;
+        }
+        @media (max-width: 375.98px) {
+          height: 20px;
+          width: 20px;
+          scale: 1.5;
+        }
       }
     }
 
@@ -89,6 +99,12 @@
       font-weight: 400;
       font-size: 14px;
       color: #D9EEFD;
+      @media (max-width: 460px) {
+        font-size: 12px;
+      }
+      @media (max-width: 375.98px) {
+        font-size: 10px;
+      }
     }
 
     .xp-stats-bluechips,
@@ -103,6 +119,9 @@
       font-weight: 400;
       font-size: 14px;
       color: #c0ceff;
+      @media (max-width: 375.98px) {
+        font-size: 12px;
+      }
     }
 
     .stats-number {
@@ -112,6 +131,11 @@
     @media (max-width: 576px) {
       .section-title {
         font-size: 16px;
+      }
+    }
+    @media (max-width: 375.98px) {
+      .section-title {
+        font-size: 12px;
       }
     }
   }
