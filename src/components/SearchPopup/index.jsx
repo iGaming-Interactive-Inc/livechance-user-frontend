@@ -12,7 +12,7 @@ import AllGamesCard from '../GamesCard'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import Loader from '../Loader'
-import { LOADER, ROUTE_PATHS, gameDefaultDetails } from '../../utils/constants'
+import { LOADER, ROUTE_PATHS, gameDefaultDetails, ORIGINAL_GAME_PROVIDER } from '../../utils/constants'
 import { PopupFilter } from '../PopupFilter'
 import { getAllFavoriteGames, getRecentlyPlayedGames } from '../../redux-store/redux/thunk/game'
 
@@ -125,13 +125,17 @@ const SearchPopup = ({ providerId }) => {
     [isLoggedIn]
   )
 
-  const customGamesPage = useMemo(() => ({
-    crash: { path: ROUTE_PATHS.CRASH_GAME, imgUrl: '/assets/images/banner/CrashGame.png' },
-    blackjack: { path: ROUTE_PATHS.BLACKJACK_GAME, imgUrl: '/assets/images/banner/BlackjackGame.png' },
-    roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: '/assets/images/banner/RouletteGame.png' },
-    dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: '/assets/images/banner/DiceGame.png' },
-    atomicRoulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: '/assets/images/banner/atomic-roulette.png' }
-  }), [])
+  const customGamesPage = useMemo(() => {
+    const getIcon = (name) => gameDefaultDetails.find(g => g.name === name)?.gameSquareIcon
+    return {
+      crash: { path: ROUTE_PATHS.CRASH_GAME, imgUrl: getIcon('crash') },
+      blackjack: { path: ROUTE_PATHS.BLACKJACK_GAME, imgUrl: getIcon('blackjack') },
+      roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: getIcon('roulette') },
+      dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: getIcon('dice') },
+      atomicRoulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
+      atomic_roulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') }
+    }
+  }, [])
 
   const normalizeGameName = (name = '') => name.replace('-game', '').toLowerCase()
 
@@ -139,29 +143,57 @@ const SearchPopup = ({ providerId }) => {
     if (!favoriteGames) return []
     const custom = favoriteGames?.customGames?.rows || []
     const casino = favoriteGames?.casinoGames?.rows || []
-    return [...custom, ...casino]
+    return [...custom, ...casino].map(game => {
+      if (game?.CasinoGame?.provider?.name === ORIGINAL_GAME_PROVIDER) {
+        const detail = gameDefaultDetails.find(g => g.name === game.CasinoGame.gameCode)
+        if (detail) {
+          return { ...game, CasinoGame: { ...game.CasinoGame, image: detail.gameSquareIcon } }
+        }
+      }
+      return game
+    })
   }, [favoriteGames])
 
   // For Blackjack/Roulette tabs, append the originals custom game at the first position
   const itemsToRender = useMemo(() => {
     if (!items) return items
+    let rows = items?.rows || []
     if (selectFilter === 'blackjack' || selectFilter === 'roulette') {
-      const isBlackjack = selectFilter === 'blackjack'
-      const details = isBlackjack ? gameDefaultDetails[2] : gameDefaultDetails[3]
+      const details = gameDefaultDetails.find(g => g.name === selectFilter)
       const meta = customGamesPage[selectFilter]
       const customItem = (details && meta)
-        ? { id: `custom-${selectFilter}`, image: details?.nameUrl, path: meta.path, hasDemo: true }
+        ? { id: `custom-${selectFilter}`, image: details?.gameSquareIcon, path: meta.path, hasDemo: true }
         : null
-      return customItem ? { ...items, rows: [customItem, ...(items?.rows || [])] } : items
+      if (customItem) {
+        rows = [customItem, ...rows]
+      }
     }
-    return items
+
+    const mappedRows = rows.map(row => {
+      if (row?.provider?.name === ORIGINAL_GAME_PROVIDER) {
+        const gameDetail = gameDefaultDetails.find(g => g.name === row.gameCode)
+        if (gameDetail) {
+          return { ...row, image: gameDetail.gameSquareIcon }
+        }
+      }
+      return row
+    })
+    return { ...items, rows: mappedRows }
   }, [items, selectFilter, customGamesPage])
 
   const recentGamesToShow = useMemo(() => {
     if (!recentlyPlayedGames?.rows?.length) return []
     // Deduplicate by gameId like RecentlyPlayed page
     const uniqueIds = [...new Set(recentlyPlayedGames.rows.map((it) => it.gameId))]
-    return uniqueIds.map((id) => recentlyPlayedGames.rows.find((it) => it.gameId === id))
+    return uniqueIds.map((id) => recentlyPlayedGames.rows.find((it) => it.gameId === id)).map(game => {
+      if (game?.type === 'casino' && game?.provider?.name === ORIGINAL_GAME_PROVIDER) {
+        const detail = gameDefaultDetails.find(g => g.name === game.gameCode)
+        if (detail) {
+          return { ...game, image: detail.gameSquareIcon }
+        }
+      }
+      return game
+    })
   }, [recentlyPlayedGames])
 
   return (
