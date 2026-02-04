@@ -124,7 +124,8 @@
     .xp-right-section {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 6px;
       padding-top: 10px;
       padding-left: 9px;
       .clue-chip-32x, .live-cash-32x{
