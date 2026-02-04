@@ -43,12 +43,12 @@ const PlayerGameLobbyPage = () => {
       // ...(lobbyPassword && { password: lobbyPassword })
     }
     try {
-      const joinStreamResponse = await dispatch(joinStream({ payload }))
+      const joinStreamResponse = await dispatch(joinStream({ payload, addToast }))
       if (joinStreamResponse?.meta?.requestStatus === 'fulfilled' && joinStreamResponse?.payload?.meetingId) {
         history.push(`/casino/game/atomic-roulette/player-lobby/${params?.streamerId}/${params?.streamId}/game`)
       } else {
         history.replace(ROUTE_PATHS.HOME)
-        addToast({ message: 'Unable to join the stream. Please try again', appearance: 'error' })
+        // addToast({ message: 'Unable to join the stream. Please try again', appearance: 'error' })
       }
       // handleSetDefaultBetStates()
     } catch (error) {

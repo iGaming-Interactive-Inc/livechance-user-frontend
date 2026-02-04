@@ -32,6 +32,7 @@ import { signIn } from '../../../../utils/common-services/cookie.services'
 import { setLoader, setQrcodeUrl, setTopBetTransactions } from '../../../redux-slices/Users/user'
 import { setShowLoginPopup } from '../../../redux-slices/gameSetting'
 import { userLogout } from '../Auth/Auth'
+import { capitalizeFirstLetter } from '../../../../utils/common-functions'
 /**
  * Fetch User info who is logged in
  */
@@ -492,11 +493,12 @@ export const togglePrimaryWallet = createAsyncThunk('user/toggle-primary-wallet'
   }
 })
 
-export const joinStream = createAsyncThunk('user/join-stream', async ({ payload }, thunkApi) => {
+export const joinStream = createAsyncThunk('user/join-stream', async ({ payload, addToast }, thunkApi) => {
   try {
     const res = await joinStreamService(payload)
     return res
   } catch (error) {
+    addToast({ message: capitalizeFirstLetter(error[0].description), appearance: 'error' })
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
