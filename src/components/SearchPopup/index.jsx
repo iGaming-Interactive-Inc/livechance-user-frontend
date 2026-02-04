@@ -133,7 +133,8 @@ const SearchPopup = ({ providerId }) => {
       roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: getIcon('roulette') },
       dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: getIcon('dice') },
       atomicRoulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
-      atomic_roulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') }
+      atomic_roulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
+      'atomic-roulette': { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') }
     }
   }, [])
 
@@ -359,10 +360,11 @@ const SearchPopup = ({ providerId }) => {
                       {recentGamesToShow?.length > 0 && (
                         <div className='card-group'>
                           {recentGamesToShow.map((game) => {
-                            if (game?.type === 'custom') {
+                            if (/* game?.type === 'custom' */ !game?.image) {
                               const key = `recent-custom-${game?.gameId}`
-                              const img = customGamesPage[game?.gameName]?.imgUrl
-                              const path = customGamesPage[game?.gameName]?.path
+                              const norm = normalizeGameName(game?.gameName)
+                              const img = customGamesPage[norm]?.imgUrl
+                              const path = customGamesPage[norm]?.path
                               const item = { id: key, image: img, path, hasDemo: true }
                               return (
                                 <AllGamesCard

@@ -4,33 +4,20 @@ import { useHistory } from 'react-router-dom'
 // import { capitalize } from 'lodash'
 import { getRecentlyPlayedGames } from '../../redux-store/redux/thunk/game'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { ROUTE_PATHS } from '../../utils/constants'
+import { ROUTE_PATHS, gameDefaultDetails, ORIGINAL_GAME_PROVIDER } from '../../utils/constants'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import AllGamesCard from '../../components/GamesCard'
 
 const limit = 20
+const getIcon = (name) => gameDefaultDetails.find(g => g.name === name)?.gameSquareIcon
 const customGamesPage = {
-  crash: {
-    path: ROUTE_PATHS.CRASH_GAME,
-    imgUrl: '/assets/images/banner/CrashGame.png'
-  },
-  blackjack: {
-    path: ROUTE_PATHS.BLACKJACK_GAME,
-    imgUrl: '/assets/images/banner/BlackjackGame.png'
-
-  },
-  roulette: {
-    path: ROUTE_PATHS.ROULETTE,
-    imgUrl: '/assets/images/banner/RouletteGame.png'
-  },
-  dice: {
-    path: ROUTE_PATHS.DICE_GAME,
-    imgUrl: '/assets/images/banner/DiceGame.png'
-  },
-  atomicRoulette: {
-    path: ROUTE_PATHS.ATOMIC_ROULETTE,
-    imgUrl: '/assets/images/banner/atomic-roulette.png'
-  }
+  crash: { path: ROUTE_PATHS.CRASH_GAME, imgUrl: getIcon('crash') },
+  blackjack: { path: ROUTE_PATHS.BLACKJACK_GAME, imgUrl: getIcon('blackjack') },
+  roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: getIcon('roulette') },
+  dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: getIcon('dice') },
+  atomicRoulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
+  atomic_roulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
+  'atomic-roulette': { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') }
 }
 
 const GAME_TYPES = {
@@ -45,6 +32,8 @@ const RecentlyPlayedGamesSection = () => {
   const { recentlyPlayedGames } = useSelector(state => state.games)
   const [recentGames, setRecentGames] = useState([])
 
+  const normalizeGameName = (name = '') => name.replace('-game', '').toLowerCase()
+
   const goToPlayGamePage = useCallback(async (gameData) => {
     const { gameCode, gameId } = gameData
     if (isLoggedIn) {
@@ -55,8 +44,15 @@ const RecentlyPlayedGamesSection = () => {
 
   useEffect(() => {
     if (recentlyPlayedGames?.rows?.length > 0) {
-      const recGames = [...new Set(recentlyPlayedGames?.rows?.map(item => item.gameId))].map(id => {
-        return recentlyPlayedGames?.rows.find(item => item.gameId === id)
+      const uniqueIds = [...new Set(recentlyPlayedGames.rows.map((it) => it.gameId))]
+      const recGames = uniqueIds.map((id) => recentlyPlayedGames.rows.find((it) => it.gameId === id)).map(game => {
+        if (game?.type === GAME_TYPES.CASINO && game?.provider?.name === ORIGINAL_GAME_PROVIDER) {
+          const detail = gameDefaultDetails.find(g => g.name === game.gameCode)
+          if (detail) {
+            return { ...game, image: detail.gameSquareIcon }
+          }
+        }
+        return game
       })
       setRecentGames(recGames)
     }
@@ -73,7 +69,8 @@ const RecentlyPlayedGamesSection = () => {
   }, [])
 
   const onCustomGameClick = (game) => {
-    history.push(customGamesPage[game?.gameName]?.path)
+    const norm = normalizeGameName(game?.gameName)
+    history.push(customGamesPage[norm]?.path)
   }
 
   return (
@@ -84,10 +81,11 @@ const RecentlyPlayedGamesSection = () => {
           <div className='casino-container'>
             {recentlyPlayedGames?.count
               ? recentGames?.map(game => {
-                  if (game?.type === GAME_TYPES.CUSTOM) {
+                  if (/* game?.type === GAME_TYPES.CUSTOM */!game?.image) {
                     const key = `${GAME_TYPES.CUSTOM}${game?.gameId}`
-                    const img = customGamesPage[game?.gameName]?.imgUrl
-                    const path = customGamesPage[game?.gameName]?.path
+                    const norm = normalizeGameName(game?.gameName)
+                    const img = customGamesPage[norm]?.imgUrl
+                    const path = customGamesPage[norm]?.path
                     const item = { id: key, image: img, path, hasDemo: true }
                     return (
                       <AllGamesCard

@@ -5,33 +5,20 @@ import { useHistory } from 'react-router-dom'
 import { getAllFavoriteGames } from '../../redux-store/redux/thunk/game'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
 import Loader from '../../components/Loader'
-import { LOADER, ROUTE_PATHS } from '../../utils/constants'
+import { LOADER, ROUTE_PATHS, gameDefaultDetails, ORIGINAL_GAME_PROVIDER } from '../../utils/constants'
 import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import AllGamesCard from '../../components/GamesCard'
 
 const limit = 20
+const getIcon = (name) => gameDefaultDetails.find(g => g.name === name)?.gameSquareIcon
 const customGamesPage = {
-  crash: {
-    path: ROUTE_PATHS.CRASH_GAME,
-    imgUrl: '/assets/images/stock-images/crash-img.png',
-    bgImg: '/assets/images/banner/CrashGame.png'
-  },
-  blackjack: {
-    path: ROUTE_PATHS.BLACKJACK_GAME,
-    imgUrl: '/assets/images/stock-images/blackjack-img.png',
-    bgImg: '/assets/images/banner/BlackjackGame.png'
-
-  },
-  roulette: {
-    path: ROUTE_PATHS.ROULETTE,
-    imgUrl: '/assets/images/stock-images/roulette-img.png',
-    bgImg: '/assets/images/banner/RouletteGame.png'
-  },
-  dice: {
-    path: ROUTE_PATHS.DICE_GAME,
-    imgUrl: '/assets/images/stock-images/dice-img.png',
-    bgImg: '/assets/images/banner/DiceGame.png'
-  }
+  crash: { path: ROUTE_PATHS.CRASH_GAME, imgUrl: getIcon('crash') },
+  blackjack: { path: ROUTE_PATHS.BLACKJACK_GAME, imgUrl: getIcon('blackjack') },
+  roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: getIcon('roulette') },
+  dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: getIcon('dice') },
+  atomicRoulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
+  atomic_roulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
+  'atomic-roulette': { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') }
 }
 const favoritesGamesSection = () => {
   const dispatch = useDispatch()
@@ -61,7 +48,18 @@ const favoritesGamesSection = () => {
 
   useEffect(() => {
     if (favoriteGames) {
-      setFavGameToShow([...favoriteGames?.customGames?.rows, ...favoriteGames?.casinoGames?.rows])
+      const custom = favoriteGames?.customGames?.rows || []
+      const casino = favoriteGames?.casinoGames?.rows || []
+      const mappedCasino = casino.map(game => {
+        if (game?.CasinoGame?.provider?.name === ORIGINAL_GAME_PROVIDER) {
+          const detail = gameDefaultDetails.find(g => g.name === game.CasinoGame.gameCode)
+          if (detail) {
+            return { ...game, CasinoGame: { ...game.CasinoGame, image: detail.gameSquareIcon } }
+          }
+        }
+        return game
+      })
+      setFavGameToShow([...custom, ...mappedCasino])
     }
   }, [favoriteGames])
 
@@ -86,7 +84,7 @@ const favoritesGamesSection = () => {
               ? favGamesToShow?.map(game => {
                   if (game?.Game) {
                     const norm = normalizeGameName(game?.Game?.name)
-                    const img = customGamesPage[norm]?.bgImg || customGamesPage[norm]?.imgUrl
+                    const img = customGamesPage[norm]?.imgUrl
                     const path = customGamesPage[norm]?.path
                     const item = { id: `fav-custom-${norm}`, image: img, path, hasDemo: true }
                     return (
@@ -115,7 +113,7 @@ const favoritesGamesSection = () => {
 
           {!favGamesToShow?.length && <div className='d-flex justify-content-center mt-5 text-white h4'>No games found.</div>}
 
-          {favGamesToShow?.length && (
+          {Boolean(favGamesToShow?.length) && (
             <button
               className='btn btn-outline-primary d-flex mx-auto my-2 pt-2 px-4'
               disabled={favoriteGames?.casinoGames?.rows?.length >= favoriteGames?.casinoGames?.count}
