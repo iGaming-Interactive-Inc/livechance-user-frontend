@@ -19,6 +19,22 @@ const RedeemModal = ({ show, onClose, redeemAmount, currencyCode = 'USD', title 
     }
   }, [show, redeemAmount, currencyCode, dispatch])
 
+  useEffect(() => {
+    if (!show) return
+
+    const handleMessage = (event) => {
+      if (event.data === 'APP_OPENED_IN_IFRAME') {
+        onClose()
+      }
+    }
+
+    window.addEventListener('message', handleMessage)
+
+    return () => {
+      window.removeEventListener('message', handleMessage)
+    }
+  }, [onClose, show])
+
   if (!show) return null
 
   return (

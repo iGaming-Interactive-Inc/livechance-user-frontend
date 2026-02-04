@@ -23,6 +23,11 @@ const App = () => {
 
   // Check sessionStorage on first render
   useEffect(() => {
+    // Check if the application is opened in an iFrame
+    if (window.self !== window.top) {
+      window.parent.postMessage('APP_OPENED_IN_IFRAME', '*')
+    }
+
     const authStatus = sessionStorage.getItem('isAuthenticated')
     if (authStatus !== 'true') {
       setShowModal(true)
