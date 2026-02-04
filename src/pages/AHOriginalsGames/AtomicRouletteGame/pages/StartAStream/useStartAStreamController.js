@@ -307,7 +307,8 @@ const useStartAStreamController = () => {
     if (kycPopUp === KYC_STATUS.REJECTED) {
       // Close Rejected KYC Popup
       dispatch(setRejectedKycPopup(false))
-      history.push(ROUTE_PATHS.HOME)
+      // history.push(ROUTE_PATHS.HOME)
+      dispatch(setHostKycPopup(true))
       return
     }
 

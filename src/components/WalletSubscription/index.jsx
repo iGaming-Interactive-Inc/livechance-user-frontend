@@ -7,10 +7,10 @@ import { clearBreezeCashDetails, signalCloseRedeemModal } from '../../redux-stor
 import { getAuthToken, setCurrentSelectedCurrency } from '../../utils/common-services/cookie.services'
 import useWalletSocketNameSpace from '../../socket-resources/hooks/useWalletSocketNameSpace'
 import {
-  setHostKycPopup
-  //  setPendingKycPopup, setRejectedKycPopup, setApprovedKycPopup
+  setHostKycPopup,
+  setPendingKycPopup, setRejectedKycPopup, setApprovedKycPopup
 } from '../../redux-store/redux-slices/sumsub.slice'
-// import { KYC_STATUS } from '../../utils/constants'
+import { KYC_STATUS } from '../../utils/constants'
 
 const CurrencyDropdown = lazy(() => import('../CurrencyDropdown'))
 const WalletSubscription = (props) => {
@@ -38,24 +38,50 @@ const WalletSubscription = (props) => {
   }, [token])
 
   const handleUserWalletData = ({ data }) => {
-    console.log('Wallet socket data received:', data, data?.sumsubKycStatus?.advancedKyc)
+    // console.log('Wallet socket data received:', data)
     if (!data) return
 
     if (data?.sumsubKycStatus) {
-      // if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.PENDING || data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.ON_HOLD) {
-      //   dispatch(setHostKycPopup(false))
-      //   dispatch(setPendingKycPopup(true))
-      // }
-      // if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.REJECTED) {
-      //   dispatch(setHostKycPopup(false))
-      //   dispatch(setRejectedKycPopup(true))
-      // }
-      // if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.COMPLETED) {
-      //   dispatch(setApprovedKycPopup(true))
-      //   dispatch(setPendingKycPopup(false))
-      //   dispatch(setRejectedKycPopup(false))
-      // }
+      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.PENDING || data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.ON_HOLD) {
+        dispatch(setHostKycPopup(false))
+        dispatch(setPendingKycPopup(true))
+      }
+      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.REJECTED) {
+        dispatch(setHostKycPopup(false))
+        dispatch(setRejectedKycPopup(true))
+      }
+      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.COMPLETED) {
+        dispatch(setApprovedKycPopup(true))
+        dispatch(setPendingKycPopup(false))
+        dispatch(setRejectedKycPopup(false))
+      }
+      // Handle RETRY status
+      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.RETRY) {
+        dispatch(setHostKycPopup(false))
+        dispatch(setRejectedKycPopup(true))
+      }
+      // Handle FAILED status
+      if (data?.sumsubKycStatus?.advancedKyc === KYC_STATUS.FAILED) {
+        dispatch(setHostKycPopup(false))
+        dispatch(setRejectedKycPopup(true))
+      }
       dispatch(setSumsubKycStatus(data.sumsubKycStatus))
+    }
+
+    // Display backend KYC messages if present
+    if (data?.kycMessage) {
+      console.log('KYC Message:', data.kycMessage)
+      // You can add a toast notification here if you have a notification system
+    }
+
+    if (data?.kycApprovalMessage) {
+      console.log('KYC Approval:', data.kycApprovalMessage)
+      // Show success notification
+    }
+
+    if (data?.kycRejectionMessage) {
+      console.error('KYC Rejection:', data.kycRejectionMessage)
+      // Show error notification
     }
 
     if (data?.closeKycPopup) {

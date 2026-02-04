@@ -670,22 +670,42 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
 ]
 
 export const KYC_STATUS = {
+  // Initial state
+  INIT: 'init',
   // Pending states (user should return home)
   PENDING: 'pending',
   ON_HOLD: 'onHold',
   // Success (proceed to live stream)
   COMPLETED: 'completed',
   // Failure states (return home)
-  REJECTED: 'rejected'
+  REJECTED: 'rejected',
+  RETRY: 'retry',
+  FAILED: 'failed',
+  // Additional states
+  ACTION_PENDING: 'actionPending',
+  QUEUED: 'queued'
 }
 
 export const KYC_STATUS_MESSAGES = {
+  // Initial state
+  INIT: {
+    title: 'ID VERIFICATION',
+    subTitle: 'START VERIFICATION',
+    message: 'Please complete your identity verification to continue.',
+    type: 'info'
+  },
   // Pending states (user should return home)
   PENDING_OR_ON_HOLD: {
     title: 'ID VERIFICATION',
     subTitle: 'PENDING',
     message: 'We are reviewing your documents and will get back once approved. Reach out to support if any issues.',
     type: 'warning'
+  },
+  QUEUED: {
+    title: 'ID VERIFICATION',
+    subTitle: 'IN QUEUE',
+    message: 'Your verification is queued for review. This typically takes a few minutes.',
+    type: 'info'
   },
   // Success (proceed to live stream)
   COMPLETED: {
@@ -700,6 +720,24 @@ export const KYC_STATUS_MESSAGES = {
     subTitle: 'FAILED',
     message: 'There was an issue with your documents. Please reach out to support to submit additional documents.',
     type: 'error'
+  },
+  RETRY: {
+    title: 'ID VERIFICATION',
+    subTitle: 'RETRY REQUIRED',
+    message: 'Some documents need to be resubmitted. Please try again with correct documents.',
+    type: 'warning'
+  },
+  FAILED: {
+    title: 'ID VERIFICATION',
+    subTitle: 'VERIFICATION FAILED',
+    message: 'Verification workflow failed. Please try again or contact support.',
+    type: 'error'
+  },
+  ACTION_PENDING: {
+    title: 'ID VERIFICATION',
+    subTitle: 'ACTION REQUIRED',
+    message: 'Additional action required to complete your verification.',
+    type: 'warning'
   }
 }
 

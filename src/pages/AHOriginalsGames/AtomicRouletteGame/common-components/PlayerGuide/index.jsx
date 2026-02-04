@@ -6,36 +6,36 @@ import './playerguide.scss'
 import { useDispatch, useSelector } from 'react-redux'
 import { resetCreatorMode } from '../../redux/slices/atomicRouletteGame.slice'
 import { isMobile } from 'react-device-detect'
+import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
+import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
   const { sumsubKycStatus } = useSelector(state => state.user)
   const dispatch = useDispatch()
   const [showTooltip, setShowTooltip] = useState(false)
 
-  console.log('sumsubKycStatus in PlayerGuide:', sumsubKycStatus)
-
   const handleLetsPlay = () => {
     if (!hostView) handleEnterGame()
 
     dispatch(resetCreatorMode())
 
-    // const requiredKycLevel = KYC_LEVELS.ADVANCED
-    // const kycStatus = sumsubKycStatus?.advancedKyc
-    // if (kycStatus === KYC_STATUS.ON_HOLD || kycStatus === KYC_STATUS.PENDING) {
-    //   // dispatch pending status popup
-    //   dispatch(setPendingKycPopup(true))
-    //   return
-    // }
-    // if (kycStatus === KYC_STATUS.REJECTED || kycStatus === KYC_STATUS.FAILED) {
-    //   // dispatch rejection status popup
-    //   dispatch(setRejectedKycPopup(true))
-    //   return
-    // }
-    // if (kycStatus !== KYC_STATUS.COMPLETED) {
-    //   dispatch(setSumsubKycLevelName(requiredKycLevel))
-    //   dispatch(setHostKycPopup(true))
-    //   return
-    // }
+    const requiredKycLevel = KYC_LEVELS.ADVANCED
+    const kycStatus = sumsubKycStatus?.advancedKyc
+    if (kycStatus === KYC_STATUS.ON_HOLD || kycStatus === KYC_STATUS.PENDING) {
+      // dispatch pending status popup
+      dispatch(setPendingKycPopup(true))
+      return
+    }
+    if (kycStatus === KYC_STATUS.REJECTED || kycStatus === KYC_STATUS.FAILED) {
+      // dispatch rejection status popup
+      dispatch(setRejectedKycPopup(true))
+      return
+    }
+    if (kycStatus !== KYC_STATUS.COMPLETED) {
+      dispatch(setSumsubKycLevelName(requiredKycLevel))
+      dispatch(setHostKycPopup(true))
+      return
+    }
     setOpenPlayersGuide(false)
   }
 

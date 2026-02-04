@@ -17,8 +17,8 @@ import CustomSelect from '../../../../../components/CustomSelect'
 import RadioTabs from '../../../../../components/RadioTabs'
 import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../../../../icons'
 import PlayerGuide from '../../common-components/PlayerGuide'
-// import KycVerification from '../../../../KycVerification'
-// import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
+import KycVerification from '../../../../KycVerification'
+import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
 import StreamTypeSelectionCard from './StreamTypeSelectionCard'
 import GoLiveConfirmationPopup from './GoLiveConfirmationPopup/GoLiveConfirmationPopup'
 
@@ -81,12 +81,12 @@ const StartAStream = () => {
     setOpenGoLivePopup,
     openPlayersGuide,
     setOpenPlayersGuide,
-    // openHostKycPopup,
-    // handleKycPopupClose,
-    // openPendingKycPopup,
-    // openRejectedKycPopup,
-    // openApprovedKycPopup,
-    // handleCloseApprovedKYCPopup
+    openHostKycPopup,
+    handleKycPopupClose,
+    openPendingKycPopup,
+    openRejectedKycPopup,
+    openApprovedKycPopup,
+    handleCloseApprovedKYCPopup,
     handleSetCreatorMode,
     isCreatorModeEnabled
   } = useStartAStreamController()
@@ -157,7 +157,7 @@ const StartAStream = () => {
                     </div>
                   </div>
                 </div>
-                <div className="px-3 w-100">
+                <div className='px-3 w-100'>
                   <CommonButton
                     variant='live'
                     label='Go Live'
@@ -187,63 +187,65 @@ const StartAStream = () => {
                         <div className='table-responsive leaderboard-table'>
                           <table width='100%'>
                             <thead>
-                            <tr>
-                              <th>
-                                Date / time
-                              </th>
-                              <th>
-                                Time live
-                              </th>
-                              <th>
-                                Meeting Id
-                              </th>
-                              <th>
-                                Total # of <br /> players
-                              </th>
-                              <th>
-                                Players total Play<br /> (chips)
-                              </th>
-                              <th>
-                                Players total Play<br />(cash)
-                              </th>
-                            </tr>
+                              <tr>
+                                <th>
+                                  Date / time
+                                </th>
+                                <th>
+                                  Time live
+                                </th>
+                                <th>
+                                  Meeting Id
+                                </th>
+                                <th>
+                                  Total # of <br /> players
+                                </th>
+                                <th>
+                                  Players total Play<br /> (chips)
+                                </th>
+                                <th>
+                                  Players total Play<br />(cash)
+                                </th>
+                              </tr>
                             </thead>
                             <tbody>
-                            {tableData?.map((row, index) => (
-                              <tr key={index}>
-                                <td>
-                                  {formatStreamStartTime(row?.createdAt)}
-                                </td>
-                                <td>{getTotalStreamDuration(row?.createdAt, row?.deletedAt)}</td>
-                                <td>{row?.meetingId}</td>
-                                <td>{row?.noOfUsers}</td>
-                                <td>
-                                  <div className='d-flex align-items-center'>
-                                    {row?.blueChipWinningAmount}
-                                    <ChipWithGlowIcon
-                                      style={{
-                                        width: '1.5rem',
-                                        minWidth: '1.5rem',
-                                        height: '1.5rem',
-                                        minHeight: '1.5rem'
-                                      }}
-                                    />
-                                  </div>
-                                </td>
+                              {
+                                tableData?.map((row, index) => (
+                                  <tr key={index}>
+                                    <td>
+                                      {formatStreamStartTime(row?.createdAt)}
+                                    </td>
+                                    <td>{getTotalStreamDuration(row?.createdAt, row?.deletedAt)}</td>
+                                    <td>{row?.meetingId}</td>
+                                    <td>{row?.noOfUsers}</td>
+                                    <td>
+                                      <div className='d-flex align-items-center'>
+                                        {row?.blueChipWinningAmount}
+                                        <ChipWithGlowIcon
+                                          style={{
+                                            width: '1.5rem',
+                                            minWidth: '1.5rem',
+                                            height: '1.5rem',
+                                            minHeight: '1.5rem'
+                                          }}
+                                        />
+                                      </div>
+                                    </td>
 
-                                <td>
-                                  {row?.sweepsWinningAmount}
-                                  <LiveCashWithGlowIcon
-                                    style={{
-                                      width: '1.5rem',
-                                      minWidth: '1.5rem',
-                                      height: '1.5rem',
-                                      minHeight: '1.5rem'
-                                    }}
-                                  />
-                                </td>
-                              </tr>
-                            ))}
+                                    <td>
+                                      {row?.sweepsWinningAmount}
+                                      <LiveCashWithGlowIcon
+                                        style={{
+                                          width: '1.5rem',
+                                          minWidth: '1.5rem',
+                                          height: '1.5rem',
+                                          minHeight: '1.5rem'
+                                        }}
+                                      />
+                                    </td>
+                                  </tr>
+                                ))
+                                }
                             </tbody>
                           </table>
                         </div>}
@@ -599,7 +601,7 @@ const StartAStream = () => {
           />
         </CommonPopup>}
 
-      {/* {
+      {
           openHostKycPopup &&
             <CommonPopup
               modalCloseHandler={handleKycPopupClose}
@@ -611,7 +613,7 @@ const StartAStream = () => {
               <KycVerification />
             </CommonPopup>
         }
-        {
+      {
           openPendingKycPopup && (
             <CommonPopup
               closeOnOutsideClick
@@ -620,7 +622,7 @@ const StartAStream = () => {
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
-              headerImage={'/assets/images/png/pending-orange-icon.png'}
+              headerImage='/assets/images/png/pending-orange-icon.png'
             >
               <p style={{ fontSize: '0.9rem' }}>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.title}</p>
               <h2 className='fw-bolder'>{KYC_STATUS_MESSAGES.PENDING_OR_ON_HOLD.subTitle}</h2>
@@ -634,7 +636,7 @@ const StartAStream = () => {
             </CommonPopup>
           )
         }
-        {
+      {
           openRejectedKycPopup && (
             <CommonPopup
               closeOnOutsideClick
@@ -643,7 +645,7 @@ const StartAStream = () => {
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
-              headerImage={'/assets/images/png/rejected-red-icon.png'}
+              headerImage='/assets/images/png/rejected-red-icon.png'
             >
               <p style={{ fontSize: '0.9rem' }}>{KYC_STATUS_MESSAGES.REJECTED.title}</p>
               <h2 className='fw-bolder'>{KYC_STATUS_MESSAGES.REJECTED.subTitle}</h2>
@@ -652,12 +654,12 @@ const StartAStream = () => {
                 className='btn btn-primary w-100'
                 onClick={() => handleKycPopupClose(KYC_STATUS.REJECTED)}
               >
-                Return Home
+                Resubmit Documents
               </button>
             </CommonPopup>
           )
         }
-        {
+      {
           openApprovedKycPopup && (
             <CommonPopup
               closeOnOutsideClick
@@ -666,14 +668,14 @@ const StartAStream = () => {
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
-              headerImage={'/assets/images/png/verified-green-tick.png'}
+              headerImage='/assets/images/png/verified-green-tick.png'
             >
               <p style={{ fontSize: '0.9rem' }}>{KYC_STATUS_MESSAGES.COMPLETED.title}</p>
               <h2 className='fw-bolder'>{KYC_STATUS_MESSAGES.COMPLETED.subTitle}</h2>
               <p className='text-light mt-1'>{KYC_STATUS_MESSAGES.COMPLETED.message}</p>
             </CommonPopup>
           )
-        } */}
+        }
 
       <GoLiveConfirmationPopup
         isOpen={openGoLivePopup}
