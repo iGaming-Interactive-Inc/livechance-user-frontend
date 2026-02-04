@@ -59,7 +59,7 @@ const HomeBanner = () => {
             ))}
           </div>
           )
-        : <NoStreamsBanner />}
+        : <NoStreamsBanner onClick={() => handleProtectedRoutes(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)} />}
     </div>
   )
 }
