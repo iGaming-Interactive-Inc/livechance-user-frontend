@@ -25,6 +25,16 @@ const GAME_TYPES = {
   CASINO: 'casino'
 }
 
+// Helpers to identify Atomic Roulette game by various naming conventions
+const isAtomicRouletteName = (name = '') => {
+  const norm = String(name).toLowerCase().replace(/[\s_-]/g, '')
+  return norm === 'atomicroulette'
+}
+
+const isAtomicRouletteGame = (game = {}) => {
+  return isAtomicRouletteName(game?.gameCode) || isAtomicRouletteName(game?.gameName) || isAtomicRouletteName(game?.name)
+}
+
 const RecentlyPlayedGamesSection = () => {
   const dispatch = useDispatch()
   const isLoggedIn = getAuthToken()
@@ -54,7 +64,8 @@ const RecentlyPlayedGamesSection = () => {
         }
         return game
       })
-      setRecentGames(recGames)
+      // Exclude Atomic Roulette from Recently Played list
+      setRecentGames(recGames.filter(g => !isAtomicRouletteGame(g)))
     }
   }, [recentlyPlayedGames])
 

@@ -16,6 +16,25 @@ import { LOADER, ROUTE_PATHS, gameDefaultDetails, ORIGINAL_GAME_PROVIDER } from 
 import { PopupFilter } from '../PopupFilter'
 import { getAllFavoriteGames, getRecentlyPlayedGames } from '../../redux-store/redux/thunk/game'
 
+const isAtomicRouletteName = (name = '') => {
+  const norm = String(name).toLowerCase().replace(/[\s_-]/g, '')
+  return norm === 'atomicroulette'
+}
+
+const isAtomicRouletteGame = (game = {}) => {
+  return isAtomicRouletteName(game?.gameCode) || isAtomicRouletteName(game?.gameName) || isAtomicRouletteName(game?.name)
+}
+
+const isAtomicRouletteFavItem = (item = {}) => {
+  if (item?.Game) {
+    return isAtomicRouletteName(item?.Game?.name || item?.name)
+  }
+  if (item?.CasinoGame) {
+    return isAtomicRouletteName(item?.CasinoGame?.gameCode || item?.CasinoGame?.name)
+  }
+  return false
+}
+
 const SearchPopup = ({ providerId }) => {
   const dispatch = useDispatch()
   const history = useHistory()
@@ -144,7 +163,10 @@ const SearchPopup = ({ providerId }) => {
     if (!favoriteGames) return []
     const custom = favoriteGames?.customGames?.rows || []
     const casino = favoriteGames?.casinoGames?.rows || []
-    return [...custom, ...casino].map(game => {
+    // Exclude Atomic Roulette from favorites
+    const filtered = [...custom, ...casino].filter(it => !isAtomicRouletteFavItem(it))
+
+    return filtered.map(game => {
       if (game?.CasinoGame?.provider?.name === ORIGINAL_GAME_PROVIDER) {
         const detail = gameDefaultDetails.find(g => g.name === game.CasinoGame.gameCode)
         if (detail) {
@@ -186,7 +208,7 @@ const SearchPopup = ({ providerId }) => {
     if (!recentlyPlayedGames?.rows?.length) return []
     // Deduplicate by gameId like RecentlyPlayed page
     const uniqueIds = [...new Set(recentlyPlayedGames.rows.map((it) => it.gameId))]
-    return uniqueIds.map((id) => recentlyPlayedGames.rows.find((it) => it.gameId === id)).map(game => {
+    const recGames = uniqueIds.map((id) => recentlyPlayedGames.rows.find((it) => it.gameId === id)).map(game => {
       if (game?.type === 'casino' && game?.provider?.name === ORIGINAL_GAME_PROVIDER) {
         const detail = gameDefaultDetails.find(g => g.name === game.gameCode)
         if (detail) {
@@ -195,6 +217,8 @@ const SearchPopup = ({ providerId }) => {
       }
       return game
     })
+    // Exclude Atomic Roulette from Recent Games
+    return recGames.filter(g => !isAtomicRouletteGame(g))
   }, [recentlyPlayedGames])
 
   return (

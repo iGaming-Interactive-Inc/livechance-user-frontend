@@ -20,6 +20,22 @@ const customGamesPage = {
   atomic_roulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
   'atomic-roulette': { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') }
 }
+
+// Helpers to identify Atomic Roulette entries
+const isAtomicRouletteName = (name = '') => {
+  const norm = String(name).toLowerCase().replace(/[\s_-]/g, '')
+  return norm === 'atomicroulette'
+}
+
+const isAtomicRouletteFavItem = (item = {}) => {
+  if (item?.Game) {
+    return isAtomicRouletteName(item?.Game?.name || item?.name)
+  }
+  if (item?.CasinoGame) {
+    return isAtomicRouletteName(item?.CasinoGame?.gameCode || item?.CasinoGame?.name)
+  }
+  return false
+}
 const favoritesGamesSection = () => {
   const dispatch = useDispatch()
   const isLoggedIn = getAuthToken()
@@ -59,7 +75,10 @@ const favoritesGamesSection = () => {
         }
         return game
       })
-      setFavGameToShow([...custom, ...mappedCasino])
+      // Exclude Atomic Roulette from both custom and casino favorites
+      const customFiltered = custom.filter(it => !isAtomicRouletteFavItem(it))
+      const mappedCasinoFiltered = mappedCasino.filter(it => !isAtomicRouletteFavItem(it))
+      setFavGameToShow([...customFiltered, ...mappedCasinoFiltered])
     }
   }, [favoriteGames])
 
