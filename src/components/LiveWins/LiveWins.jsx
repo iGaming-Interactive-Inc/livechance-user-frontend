@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { isMobile } from 'react-device-detect'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 import Slider from 'react-slick'
@@ -6,7 +7,7 @@ import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
 import { getLiveWins } from '../../redux-store/redux/thunk/Users/User'
 import useLiveWinsSocketNameSpace from '../../socket-resources/hooks/useLiveWinsSocketNameSpace'
-import { mergeLiveWinsArrayObjectsToOne } from '../../utils/common-functions'
+import { formatWalletAmount, mergeLiveWinsArrayObjectsToOne } from '../../utils/common-functions'
 import { gameDefaultDetails } from '../../utils/constants'
 import './livewins.scss'
 
@@ -108,7 +109,7 @@ const LiveWins = () => {
                   }
                 }}
               />
-              <p className={`win-amount ${win?.currencyId === '1' ? 'win-amount-green' : 'win-amount-blue'}`}>{Number(win.amount).toFixed(2)}</p>
+              <p className={`win-amount ${win?.currencyId === '1' ? 'win-amount-green' : 'win-amount-blue'}`}>{isMobile ? formatWalletAmount(Number(win.amount).toFixed(2)) : Number(win.amount).toFixed(2)}</p>
             </div>
           )
         })}
