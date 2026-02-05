@@ -1,11 +1,11 @@
 
-import React, { useRef, useEffect } from 'react'
-import './liveStreamingWindow.scss'
+import { useEffect, useRef } from 'react'
 import useLiveStreamingWindowHook from '../../hooks/useLiveStreamingWindowHook'
+import './liveStreamingWindow.scss'
 
 const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
   const videoRef = useRef(null)
-  const { version, remoteVideoRef, mirrorVal, muteStream } = useLiveStreamingWindowHook()
+  const { version, remoteVideoRef, mirrorVal } = useLiveStreamingWindowHook()
   const mp4StreamUrl = mp4Setting?.mp4url
   // const s3BucketLocation = process.env.REACT_APP_S3_BUCKET_LOCATION
   const cloudFrontUrl = process.env.REACT_APP_CLOUD_FRONT_URL
@@ -87,7 +87,7 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
               loop
               playsInline
               onPlay={() => document.querySelector('.mp4-video-loader').classList.add('d-none')}
-              muted={muteStream}
+              muted
             />
             <div className='mp4-video-loader position-absolute d-flex justify-content-center align-items-center'>
               <div className='spinner-border text-primary' role='status'>

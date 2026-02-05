@@ -133,6 +133,6 @@
     "@babel/preset-react": "7.16.7",
     "husky": "7.0.4",
     "lint-staged": "12.1.2",
-    "standard": "16.0.4"
+    "standard": "^16.0.4"
   }
 }
