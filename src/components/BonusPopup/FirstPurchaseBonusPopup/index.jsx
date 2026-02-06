@@ -89,6 +89,7 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onPurchaseSuccess = () =
                   </div>
                 </div>
                 <div className='bonus-item live-cash'>
+                  <div className='bonus-free'>FREE</div>
                   <div className='bonus-value'>{(isMobile ? formatWalletAmount(cash?.toFixed(2)) : cash?.toFixed(2))}</div>
                   <div className='bonus-icon'>
                     <img src='/assets/images/common/livecash.png' className='live-cash-32x' alt='live-cash' />
