@@ -1,11 +1,11 @@
 import './commonmodal.scss'
 
-const CommonModal = ({ fairnessModal, footer, show, onClose, title, children, onConfirm, confirmText = 'OK', cancelText = 'Cancel', showHeader = true }) => {
+const CommonModal = ({ fairnessModal, footer, show, onClose, title, children, onConfirm, confirmText = 'OK', cancelText = 'Cancel', showHeader = true, closeOnOutsideClick = true }) => {
   if (!show) return null
 
   return (
-    <div className={`modal-overlay ${fairnessModal ? ' fairnessModal' : ''}`}>
-      <div className='modal-box'>
+    <div className={`modal-overlay ${fairnessModal ? ' fairnessModal' : ''}`} onClick={closeOnOutsideClick ? onClose : undefined}>
+      <div className='modal-box' onClick={(e) => e.stopPropagation()}>
         {
           showHeader && (
             <div className='modal-header border-0'>

@@ -7,12 +7,19 @@ import { LOADER } from '../../utils/constants'
 import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
 import { getReferralCode } from '../../utils/common-services/cookie.services'
+import TermsOfServiceModal from '../LegalPopups/TermsOfServiceModal'
+import PrivacyPolicyModal from '../LegalPopups/PrivacyPolicyModal'
 
 const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToTnC, handleSwitchToLogin, formMethods }) => {
   const { t } = useTranslation('home')
   const [showPassword, setShowPassword] = useState(false)
 
   const [openPromo, setOpenPromo] = useState(false)
+
+  const [legalModal, setLegalModal] = useState({ open: false, type: null })
+
+  const openLegal = (type) => setLegalModal({ open: true, type })
+  const closeLegal = () => setLegalModal({ open: false, type: null })
 
   // const handleShowPassword = () => setShowPassword(prev => !prev);
 
@@ -223,7 +230,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
           <div className='register-checkbox-design'>
             <input type='checkbox' name='agreementOne' id='agreementId' {...register('agreementOne')} />
             <label htmlFor='agreementId' />
-            I agree to the User Agreement & confirm I am at least 21 years old
+            <p className='mb-0'>I have read and agree to the <a onClick={() => openLegal('terms')}>Terms of Service</a></p>
           </div>
           {errors && errors.agreementOne && (
             <ErrorMessage
@@ -254,14 +261,22 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
               {t('signUp.loginBtn')}
             </button>
           </p>
+          {/* <p className='auth-bottom mb-0'> */}
+          {/*  LiveChance is protected by hCaptcha. */}
+          {/* </p> */}
           <p className='auth-bottom mb-0'>
-            LiveChance is protected by hCaptcha.
-          </p>
-          <p className='auth-bottom mb-0'>
-            Privacy Policy and <a href='#' onClick={handleRedirectToTnC}> Terms of Service apply. </a>
+            <a className='text-decoration-underline' onClick={() => openLegal('privacy')}>Privacy Policy</a> and <a className='text-decoration-underline' onClick={() => openLegal('terms')}>Terms of Service</a> apply.
           </p>
         </div>
       </div>
+      <TermsOfServiceModal
+        show={legalModal.open && legalModal.type === 'terms'}
+        onClose={closeLegal}
+      />
+      <PrivacyPolicyModal
+        show={legalModal.open && legalModal.type === 'privacy'}
+        onClose={closeLegal}
+      />
     </form>
   )
 }

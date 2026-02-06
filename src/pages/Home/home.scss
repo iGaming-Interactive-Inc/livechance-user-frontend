@@ -896,6 +896,11 @@
     font-weight: 300;
     color: var(--text-color);
   }
+
+  a {
+    color: var(--primaryColor);
+    text-decoration: underline !important;
+  }
 }
 
 .bets-table-section {
