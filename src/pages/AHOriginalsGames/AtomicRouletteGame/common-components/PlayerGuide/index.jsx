@@ -83,7 +83,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
 
             {hostView &&
               <p className='text-center'>
-                By Playing Live, you can earn money based on your audience
+                By playing live, you can earn chips based on engagement in your lobbies
               </p>}
 
             <div>
@@ -211,7 +211,7 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
             {hostView &&
               <div>
                 <p className='text-center'>
-                  To continue, you will need to submit additional information to receive a 1099 for your earnings
+                  To continue, you will need to verify that you are 21+ and not located in a prohibited territory
                 </p>
               </div>}
 
