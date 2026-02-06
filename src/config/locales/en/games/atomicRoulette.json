@@ -12,10 +12,10 @@
     "streamingRules": "Streaming Rules",
     "notAllowed": {
       "title": "Not Allowed",
-      "rule1": "Guarantee wins or profits",
-      "rule2": "Pressure, urge, or incentivize viewers to participate or increase play amounts",
+      "rule1": "Guarantee wins for prizes",
+      "rule2": "Pressure, urge, or incentivize viewers to participate or increase purchases",
       "rule3": "Tell viewers how or when to play",
-      "rule4": "Pool funds or play on behalf of others",
+      "rule4": "Pool chips or play on behalf of others",
       "rule5": "Share off-platform links, payments, or promos",
       "rule6": "Misrepresent game mechanics or outcomes"
     },

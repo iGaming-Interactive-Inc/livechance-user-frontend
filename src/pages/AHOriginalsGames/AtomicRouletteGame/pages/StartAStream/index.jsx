@@ -170,7 +170,7 @@ const StartAStream = () => {
 
                   <div className='check-box' style={{ marginTop: '20px' }}>
                     <label className='label-container mb-0' htmlFor='agreementId'>
-                      I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Hosting Rules and Regulations</NavLink>
+                      I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Streamer Rules</NavLink>
 
                       <input type='checkbox' name='agreementOne' id='agreementId' onChange={(e) => { setAgreementError(''); setAgreement(e.target.checked) }} />
                       <span className='check-mark' />

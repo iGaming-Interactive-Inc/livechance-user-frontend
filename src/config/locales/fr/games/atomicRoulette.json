@@ -12,10 +12,10 @@
     "streamingRules": "règles de diffusion",
     "notAllowed": {
       "title": "Pas autorisé",
-      "rule1": "Garantir des gains ou des bénéfices",
-      "rule2": "Presser, inciter ou encourager les téléspectateurs à participer ou à augmenter les montants de jeu",
+      "rule1": "Garantir des gains pour des prix",
+      "rule2": "Presser, inciter ou encourager les téléspectateurs à participer ou à augmenter les achats",
       "rule3": "Dire aux téléspectateurs comment ou quand jouer",
-      "rule4": "Mettre en commun des fonds ou jouer pour le compte d'autrui",
+      "rule4": "Mettre en commun des jetons ou jouer pour le compte d'autrui",
       "rule5": "Partager des liens hors plateforme, des paiements ou des promotions",
       "rule6": "Dénaturer la mécanique ou les résultats du jeu"
     },

@@ -12,10 +12,10 @@
     "streamingRules": "reglas de transmisión",
     "notAllowed": {
       "title": "No permitido",
-      "rule1": "Garantizar ganancias o beneficios",
-      "rule2": "Presionar, instar o incentivar a los espectadores a participar o aumentar los montos de juego",
+      "rule1": "Garantizar victorias por premios",
+      "rule2": "Presionar, instar o incentivar a los espectadores a participar o aumentar las compras",
       "rule3": "Decirles a los espectadores cómo o cuándo jugar",
-      "rule4": "Agrupar fondos o jugar en nombre de otros",
+      "rule4": "Agrupar fichas o jugar en nombre de otros",
       "rule5": "Compartir enlaces de fuera de la plataforma, pagos o promociones",
       "rule6": "Tergiversar la mecánica o los resultados del juego"
     },
