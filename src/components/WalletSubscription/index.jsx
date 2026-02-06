@@ -114,7 +114,7 @@ const WalletSubscription = (props) => {
     const userWalletData = user?.wallets
     const updatedUserWalletData = userWalletData?.map(ele => {
       if (ele.id === updatedWalletData.id) {
-        return { ...ele, amount: updatedWalletData.amount }
+        return { ...ele, amount: updatedWalletData.amount, scCoin: updatedWalletData.scCoin }
       } else {
         return ele
       }

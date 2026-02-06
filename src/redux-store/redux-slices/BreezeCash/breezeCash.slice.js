@@ -19,6 +19,9 @@ const { reducer, actions } = createSlice({
     },
     signalCloseRedeemModal: (state) => {
       state.closeRedeemModalSignal = (state.closeRedeemModalSignal || 0) + 1
+    },
+    resetSignalCloseRedeemModal: (state) => {
+      state.closeRedeemModalSignal = 0
     }
   },
   extraReducers: (builder) => {
@@ -58,6 +61,6 @@ const { reducer, actions } = createSlice({
   }
 })
 
-export const { clearBreezeCashDetails, signalCloseRedeemModal } = actions
+export const { clearBreezeCashDetails, signalCloseRedeemModal, resetSignalCloseRedeemModal } = actions
 
 export default reducer

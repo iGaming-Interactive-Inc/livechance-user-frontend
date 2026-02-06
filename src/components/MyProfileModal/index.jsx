@@ -10,6 +10,7 @@ import { useToast } from '../CustomAddToast'
 import { getRedemptionEligibilityService } from '../../network/services/redemption.service'
 import Icon from '../Icon'
 import ChangePasswordModal from '../ChangePasswordModal'
+import { resetSignalCloseRedeemModal } from '../../redux-store/redux-slices/BreezeCash/breezeCash.slice'
 // import { useHistory } from 'react-router-dom'
 // import { KYC_LEVELS, KYC_STATUS, ROUTE_PATHS } from '../../utils/constants'
 // import { setSumsubKycLevelName } from '../../redux-store/redux-slices/sumsub.slice'
@@ -59,6 +60,7 @@ const MyProfileModal = ({ showModal, setShowProfilePopup, onClose, user = {} }) 
       const prefill = Math.min(Math.max(min, 0), max)
       setAmountInput(prefill ? prefill.toFixed(2) : '')
       setShowAmountPopup(true)
+      dispatch(resetSignalCloseRedeemModal())
     } catch (e) {
       // Errors are already handled by interceptor toaster; optionally add a fallback
       !e && addToast && addToast({ message: 'Failed to check eligibility', appearance: 'error' })
