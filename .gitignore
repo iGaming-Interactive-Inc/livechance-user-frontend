@@ -32,3 +32,4 @@ yarn-error.log*
 # IDE Directories
 /.ai
 /.junie
+/.output.txt
