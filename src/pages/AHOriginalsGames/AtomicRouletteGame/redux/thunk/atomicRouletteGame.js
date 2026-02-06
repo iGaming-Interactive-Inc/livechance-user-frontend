@@ -210,9 +210,9 @@ export const likeDislikeStream = createAsyncThunk('host/send-tip',
 
 export const getAtomicRouletteLastRoundsDetails = createAsyncThunk(
   'atomic-roulette-game/last-rounds-details',
-  async (_, thunkApi) => {
+  async (data, _, thunkApi) => {
     try {
-      const res = await getAtomicRouletteLastRoundsDetailsService()
+      const res = await getAtomicRouletteLastRoundsDetailsService(data)
       return res
     } catch (error) {
       console.log('❌ error --->', error)

@@ -68,9 +68,10 @@ export const likeDislikeStreamService = (data) => {
   })
 }
 
-export const getAtomicRouletteLastRoundsDetailsService = () => {
+export const getAtomicRouletteLastRoundsDetailsService = (data) => {
   return axiosInstanceService(METHOD_TYPES.get, 'user-host/bet-details', {}, {
-    server: microServices.USER_URL
+    server: microServices.USER_URL,
+    params: data
   })
 }
 

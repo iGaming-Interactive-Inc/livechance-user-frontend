@@ -345,7 +345,10 @@ const useStartAStreamController = () => {
     createZegoExpressEngineOption()
     dispatch(fetchZegoCloudToken())
     setTimeout(() => {
-      dispatch(getAtomicRouletteLastRoundsDetails())
+      const data = {
+        limit: 5, offset: 0
+      }
+      dispatch(getAtomicRouletteLastRoundsDetails(data))
     }, 2000)
 
     setIsThisFirstStream(true)
