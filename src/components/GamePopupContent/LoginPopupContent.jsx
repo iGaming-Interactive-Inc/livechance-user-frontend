@@ -228,9 +228,6 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleS
             </button>
           </p>
           <p className='auth-bottom mb-0'>
-            LiveChance is protected by hCaptcha.
-          </p>
-          <p className='auth-bottom mb-0'>
             <a className='text-decoration-underline cursor-pointer' onClick={() => openLegal('privacy')}>Privacy Policy</a> and <a className='text-decoration-underline cursor-pointer' onClick={() => openLegal('terms')}>Terms of Service</a> apply.
           </p>
         </div>
