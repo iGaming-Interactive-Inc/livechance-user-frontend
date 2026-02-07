@@ -23,6 +23,7 @@ const Login = ({ showLoginPopUp, handleLogInPopClose, handleSwitchToRegister }) 
   const history = useHistory()
   const dispatch = useDispatch()
   const { addToast } = useToast()
+  const { state } = useLocation()
 
   const onLoginSuccess = () => {
     // Determine where to redirect the user after a successful login
@@ -54,7 +55,11 @@ const Login = ({ showLoginPopUp, handleLogInPopClose, handleSwitchToRegister }) 
 
     if (targetPath) {
       // Replace the current /login entry with the intended target
-      history.replace(targetPath)
+      if (targetPath.includes('/casino/game/atomic-roulette/join-stream')) {
+        history.replace(targetPath, state?.from?.state || {})
+      } else {
+        history.replace(targetPath)
+      }
     } else if (location.pathname === ROUTE_PATHS.LOGIN) {
       // Fallback: if we are on /login without a target, go to home
       history.push(ROUTE_PATHS.HOME)

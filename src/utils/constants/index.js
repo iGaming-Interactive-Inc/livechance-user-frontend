@@ -101,7 +101,7 @@ const ROUTE_PATHS = {
   HOME_SIGNUP: '/signUp',
   LOGIN: '/login',
   SIGNUP: '/signUp',
-  INVITE: '/invite/:refId',
+  INVITE: '/invite/:refId/:hostId?',
   FEEDBACK: '/user/feedback',
   PARTNER_PROGRAM: '/user/become-partner',
   LOYALTY_PROGRAM: '/user/loyalty-program',

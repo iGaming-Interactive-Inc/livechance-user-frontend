@@ -3,7 +3,7 @@ import { minus, plus } from 'number-precision'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
-import { useHistory } from 'react-router-dom'
+import { useHistory, useLocation } from 'react-router-dom'
 
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 import { ROUTE_PATHS } from '../../../../../../utils/constants'
@@ -55,6 +55,9 @@ const useAtomicRouletteGameHooks = () => {
   // const timer = new EasyTimer()
 
   const { t } = useTranslation('rouletteGame')
+
+  const { state } = useLocation()
+
   const dispatch = useDispatch()
   const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
@@ -89,7 +92,7 @@ const useAtomicRouletteGameHooks = () => {
 
   // const linkForUsers = `casino/game/atomic-roulette/join-stream/${hostId}/${meetingId}`
 
-  const linkForUsers = `${window.location.origin}/invite/${user?.referralCode || user?.userName}`
+  const linkForUsers = `${window.location.origin}/invite/${user?.referralCode || user?.userName}/${state?.hostName}`
 
   const [betDetails, setBetDetails] = useAsyncState([])
   const [betDetailsMap, setBetDetailsMap] = useAsyncState(initialStateBetDetailsMap)

@@ -6,7 +6,8 @@ import { ROUTE_PATHS } from '../../utils/constants'
 import { setShowsignUpPopup } from '../../redux-store/redux-slices/gameSetting'
 
 const InviteRedirect = () => {
-  const { refId } = useParams()
+  const params = useParams()
+  const { refId, hostId } = params
   const history = useHistory()
   const dispatch = useDispatch()
   const token = !!getAuthToken()
@@ -20,11 +21,11 @@ const InviteRedirect = () => {
       }
       // Mark that we should redirect to join-stream after the purchase flow
       sessionStorage.setItem('pendingInviteRedirect', 'true')
-      sessionStorage.setItem('pendingInviteHostName', refId)
+      sessionStorage.setItem('pendingInviteHostName', hostId || refId)
     }
 
     history.replace(ROUTE_PATHS.HOME)
-  }, [refId, token])
+  }, [refId, hostId, token])
 
   return null
 }
