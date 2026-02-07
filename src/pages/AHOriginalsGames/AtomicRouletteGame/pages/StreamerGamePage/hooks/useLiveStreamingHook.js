@@ -140,6 +140,19 @@ const useLiveStreamingHook = () => {
     }
   }
 
+  useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+
+    window.addEventListener('beforeunload', handleBeforeUnload)
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload)
+    }
+  }, [])
+
   const handleStartPublishingStream = async () => {
     const stream = await startPublishingStream(roomID, {
       camera: {
