@@ -9,6 +9,8 @@ import { LOADER } from '../../utils/constants'
 // import { checkIfLocationInGeoFence } from '../../utils/radar-functions/radarGeoFencing'
 import ErrorMessage from '../ErrorMessage'
 import Loader from '../Loader'
+import TermsOfServiceModal from '../LegalPopups/TermsOfServiceModal'
+import PrivacyPolicyModal from '../LegalPopups/PrivacyPolicyModal'
 
 import { useToast } from '../CustomAddToast'
 import { setLoader } from '../../redux-store/redux-slices/Users/user'
@@ -24,6 +26,11 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleS
 
   const userNameOrEmailRef = useRef(null) // Create a ref for the input field
   const [showPassword, setShowPassword] = useState(false)
+
+  const [legalModal, setLegalModal] = useState({ open: false, type: null })
+
+  const openLegal = (type) => setLegalModal({ open: true, type })
+  const closeLegal = () => setLegalModal({ open: false, type: null })
 
   const loginValidationSchema = yup.object().shape({
     userNameOrEmail: yup
@@ -224,10 +231,18 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleS
             LiveChance is protected by hCaptcha.
           </p>
           <p className='auth-bottom mb-0'>
-            Privacy Policy and <a href='#' onClick={handleRedirectToTnC}> Terms of Service apply. </a>
+            <a className='text-decoration-underline cursor-pointer' onClick={() => openLegal('privacy')}>Privacy Policy</a> and <a className='text-decoration-underline cursor-pointer' onClick={() => openLegal('terms')}>Terms of Service</a> apply.
           </p>
         </div>
       </div>
+      <TermsOfServiceModal
+        show={legalModal.open && legalModal.type === 'terms'}
+        onClose={closeLegal}
+      />
+      <PrivacyPolicyModal
+        show={legalModal.open && legalModal.type === 'privacy'}
+        onClose={closeLegal}
+      />
     </form>
   )
 }

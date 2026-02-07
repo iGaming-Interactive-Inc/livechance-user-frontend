@@ -230,7 +230,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
           <div className='register-checkbox-design'>
             <input type='checkbox' name='agreementOne' id='agreementId' {...register('agreementOne')} />
             <label htmlFor='agreementId' />
-            <p className='mb-0'>I have read and agree to the <a onClick={() => openLegal('terms')}>Terms of Service</a></p>
+            <p className='mb-0'>I have read and agree to the <a className='cursor-pointer' onClick={() => openLegal('terms')}>Terms of Service</a></p>
           </div>
           {errors && errors.agreementOne && (
             <ErrorMessage
@@ -265,7 +265,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
           {/*  LiveChance is protected by hCaptcha. */}
           {/* </p> */}
           <p className='auth-bottom mb-0'>
-            <a className='text-decoration-underline' onClick={() => openLegal('privacy')}>Privacy Policy</a> and <a className='text-decoration-underline' onClick={() => openLegal('terms')}>Terms of Service</a> apply.
+            <a className='text-decoration-underline cursor-pointer' onClick={() => openLegal('privacy')}>Privacy Policy</a> and <a className='text-decoration-underline cursor-pointer' onClick={() => openLegal('terms')}>Terms of Service</a> apply.
           </p>
         </div>
       </div>
