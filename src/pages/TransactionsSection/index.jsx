@@ -162,17 +162,30 @@ const TransactionsSection = () => {
   }, [currentTabInfo?.selectedType, transactions])
 
   const onPageChange = async (offsetData) => {
-    dispatch(
-      getUserTransactions(
-        {
-          limit: PAGINATION_LIMIT,
-          offset: offsetData,
-          transactionType:
-            TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType]
-        },
-        addToast
+    if (currentTabInfo.selectedType === TRANSACTION_TYPE_TABS.STREAMER) {
+      dispatch(
+        getStreamerTransactions(
+          {
+            limit: PAGINATION_LIMIT,
+            offset: offsetData,
+            transactionType: 'host_compensation'
+          },
+          addToast
+        )
       )
-    )
+    } else {
+      dispatch(
+        getUserTransactions(
+          {
+            limit: PAGINATION_LIMIT,
+            offset: offsetData,
+            transactionType:
+              TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType]
+          },
+          addToast
+        )
+      )
+    }
 
     setCurrentOffset(offsetData)
   }
@@ -347,12 +360,29 @@ const TransactionsSection = () => {
 
                     </div>
                     <div className='d-flex justify-content-center transaction-pagination'>
-                      {showPagination && (
-                        <Pagination
-                          currentOffset={currentOffset}
-                          onPageChange={onPageChange}
-                          disableNext={showNextBtn}
-                        />
+                      {currentTabInfo.selectedType !==
+                        TRANSACTION_TYPE_TABS.STREAMER && (
+                          <>
+                            {showPagination && (
+                              <Pagination
+                                currentOffset={currentOffset}
+                                onPageChange={onPageChange}
+                                disableNext={showNextBtn}
+                              />
+                            )}
+                          </>
+                      )}
+                      {currentTabInfo.selectedType ===
+                        TRANSACTION_TYPE_TABS.STREAMER && (
+                          <>
+                            {streamerTransactions?.count > PAGINATION_LIMIT && (
+                              <Pagination
+                                currentOffset={currentOffset}
+                                onPageChange={onPageChange}
+                                disableNext={(currentOffset + PAGINATION_LIMIT) > streamerTransactions?.count}
+                              />
+                            )}
+                          </>
                       )}
                     </div>
                   </div>
