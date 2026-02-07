@@ -15,7 +15,7 @@
     margin: 0;
 
     // Adjust modal positioning for shorter viewport heights to prevent content cutoff
-    @media (max-height: 1000px) {
+    @media (max-height: 850px) {
       top: 10px;
       left: 0;
       right: 0;
