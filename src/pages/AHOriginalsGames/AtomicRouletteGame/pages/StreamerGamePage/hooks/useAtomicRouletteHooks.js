@@ -57,6 +57,7 @@ const useAtomicRouletteHooks = () => {
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
   const { hostId: urlUserId, streamId: urlMeetingId } = useParams()
+  const selectedWalletRef = useRef(selectedWallet)
 
   const {
     betLock,
@@ -441,10 +442,16 @@ const useAtomicRouletteHooks = () => {
     if (systemGameData) {
       if (isCreatorModeEnabled) {
         setCurrentWallet(creatorModeSelectedWallet)
-        handleClearBets()
+        if (selectedWallet?.currencyId !== selectedWalletRef?.current?.currencyId) {
+          handleClearBets()
+        }
+        selectedWalletRef.current = selectedWallet
       } else if (selectedWallet) {
         setCurrentWallet(selectedWallet)
-        handleClearBets()
+        if (selectedWallet?.currencyId !== selectedWalletRef?.current?.currencyId) {
+          handleClearBets()
+        }
+        selectedWalletRef.current = selectedWallet
       }
     }
   }, [selectedWallet, systemGameData, isCreatorModeEnabled, creatorModeSelectedWallet?.currencyId])

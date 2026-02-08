@@ -1,6 +1,6 @@
 import { Timer as EasyTimer } from 'easytimer.js'
 import { minus, plus } from 'number-precision'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory, useLocation } from 'react-router-dom'
@@ -86,6 +86,8 @@ const useAtomicRouletteGameHooks = () => {
 
   const displayResult = recentRoundResults.slice(-3).reverse()
   const showOlderWins = recentRoundResults.length > 3 ? recentRoundResults.slice(-9, -3).reverse() : []
+
+  const selectedWalletReference = useRef(selectedWallet)
 
   const hostId = getHostId()
   const meetingId = getLiveStreamingId()
@@ -364,7 +366,10 @@ const useAtomicRouletteGameHooks = () => {
     if (systemGameData && selectedWallet) {
       const currentWalletData = selectedWallet
       setCurrentWallet(currentWalletData)
-      handleClearBets()
+      if (selectedWallet?.currencyId !== selectedWalletReference?.current?.currencyId) {
+        handleClearBets()
+      }
+      selectedWalletReference.current = selectedWallet
     }
   }, [selectedWallet, systemGameData])
 
@@ -838,7 +843,7 @@ const useAtomicRouletteGameHooks = () => {
         setBetDetailsMap(removeHostBets)
       }
     }
-  }, [atomicRouletteRoundStopped, atomicRouletteRoundResultData, atomicRouletteRoundResultData?.result?.winningNumber])
+  }, [atomicRouletteRoundStoppedData, atomicRouletteRoundResultData?.result?.winningNumber])
 
   // useEffect(() => {
   //   if (defaultGameSettings && Object.values(betDetailsMap).every(bet => bet.chips === 0 && bet.amount === 0)) {
