@@ -895,7 +895,7 @@ const useAtomicRouletteGameHooks = () => {
             winningNumber: 0
           })
         }, 4000)
-        if (roundResult?.winningNumber) {
+        if (roundResult?.winningNumber || roundResult?.winningNumber === 0) {
           const winningNumber = roundResult?.winningNumber
           const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`
           setTimeout(() => { handleShowWinningNumber(key) }, 1000)
@@ -921,7 +921,7 @@ const useAtomicRouletteGameHooks = () => {
         }
         // End display Winning Number
       }
-      if (roundResult?.winningNumber) {
+      if (roundResult?.winningNumber || roundResult?.winningNumber === 0) {
         dispatch(setUpdateSystemMyBet({ latestBets: [{ ...roundResult, game: { name: 'atomicRoulette' } }] }))
       }
     }

@@ -89,7 +89,8 @@ const StreamerGamePage = () => {
     setShowFairnessModal,
     showFairnessHistoryModal,
     setShowFairnessHistoryModal,
-    addToast
+    addToast,
+    isPreviousBetClean
   } = useAtomicRouletteHooks()
 
   const history = useHistory()
@@ -418,6 +419,7 @@ const StreamerGamePage = () => {
                     currentWalletBalance={currentWallet?.amount}
                     isCreatorMode={isCreatorModeEnabled}
                     creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
+                    isPreviousBetClean={isPreviousBetClean?.current}
                   />
                 </div>
 

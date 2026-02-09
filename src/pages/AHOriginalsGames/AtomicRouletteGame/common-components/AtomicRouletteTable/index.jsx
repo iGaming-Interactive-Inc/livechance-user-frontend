@@ -35,7 +35,8 @@ const AtomicRouletteTable = ({
   handleRecentRoundBets,
   currentWalletBalance,
   isCreatorMode,
-  creatorModeSelectedCurrency
+  creatorModeSelectedCurrency,
+  isPreviousBetClean = true
 }) => {
   const [resultAnnounced, setResultAnnounced] = useState(false)
 
@@ -264,7 +265,7 @@ const AtomicRouletteTable = ({
                   ? (
                     <button
                       type='button'
-                      disabled={betLock}
+                      disabled={betLock || !isPreviousBetClean}
                       className={`roulette-btn ${classes.join(' ')} ${betDetailsMap[item].hostBet ? 'host-bet' : ''} ${betDetailsMap[item].winningNumber ? 'winning-number' : ''}`}
                       key={uuid()}
                       onClick={handleSetBetDetails}

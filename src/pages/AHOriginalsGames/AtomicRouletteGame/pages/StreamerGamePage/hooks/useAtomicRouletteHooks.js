@@ -122,6 +122,7 @@ const useAtomicRouletteHooks = () => {
   const [atomicRouletteRoundStoppedData, setAtomicRouletteRoundStoppedData] = useState(null)
   const [atomicRouletteHostsPlacedBetsData, setAtomicRouletteHostsPlacedBetsData] = useState(null)
   const [atomicRouletteHostStreamEndedData, setAtomicRouletteHostStreamEndedData] = useState(false)
+  const isPreviousBetClean = useRef(true)
 
   // const linkForUsers = `livechance.com/join-stream/${user?.id}/${meetingId}`
 
@@ -209,7 +210,7 @@ const useAtomicRouletteHooks = () => {
 
   const onBallStoppedAfterSpin = (roundResult) => {
     setTimeout(() => {
-      if (roundResult?.winningNumber) setNewPlacedBetData(roundResult.winningNumber)
+      if (roundResult?.winningNumber || roundResult?.winningNumber === 0) setNewPlacedBetData(roundResult.winningNumber)
     }, 500)
   }
 
@@ -565,8 +566,10 @@ const useAtomicRouletteHooks = () => {
         betAmount <= rouletteGameSetting?.maxBetData) {
         handleBetPlace()
         if (!autoBet) {
+          isPreviousBetClean.current = false
           setTimeout(() => {
             handleClearBets()
+            isPreviousBetClean.current = true
           }, 12000)
         }
       }
@@ -620,7 +623,7 @@ const useAtomicRouletteHooks = () => {
       if (!isCreatorModeEnabled) {
         dispatch(setUpdateSystemMyBet({ latestBets: [{ ...hostResult, game: { name: 'atomicRoulette' } }] }))
       }
-      if (hostResult?.winningNumber) {
+      if (hostResult?.winningNumber || hostResult?.winningNumber === 0) {
         const winningNumber = hostResult?.winningNumber
         const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`
         if (hostResult?.result === 'won') {
@@ -767,7 +770,8 @@ const useAtomicRouletteHooks = () => {
     setShowFairnessModal,
     showFairnessHistoryModal,
     setShowFairnessHistoryModal,
-    addToast
+    addToast,
+    isPreviousBetClean
   }
 }
 
