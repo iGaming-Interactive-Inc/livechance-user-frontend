@@ -33,7 +33,7 @@ const RouletteGameCategory = () => {
           <h2 className='text-white mb-4'>Roulette</h2>
           <div className='casino-container'>
             <AllGamesCard
-              item={{ id: 'custom-roulette', image: gameDefaultDetails[3]?.nameUrl, path: ROUTE_PATHS.ROULETTE, hasDemo: true }}
+              item={{ id: 'custom-roulette', image: gameDefaultDetails.find(g => g.name === 'roulette')?.nameUrl, path: ROUTE_PATHS.ROULETTE, hasDemo: true }}
               onGamePlayRedirect={(it) => { if (it?.path) history.push(it.path) }}
               cardClasses='casino-card'
               isLoggedIn={isLoggedIn}
