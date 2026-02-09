@@ -3,6 +3,14 @@ textarea::placeholder {
   color: rgba(232, 237, 255, 0.5) !important
 }
 
+.kyc-popup-body {
+  padding: 20px;
+
+  @media screen and (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
 .error-message {
   font-size: 12px;
 }

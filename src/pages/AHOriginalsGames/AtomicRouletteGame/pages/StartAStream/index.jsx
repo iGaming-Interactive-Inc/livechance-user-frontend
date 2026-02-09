@@ -606,6 +606,7 @@ const StartAStream = () => {
             <CommonPopup
               modalCloseHandler={handleKycPopupClose}
               id='kycpopup'
+              modalBodyClasses='kyc-popup-body'
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
@@ -619,6 +620,7 @@ const StartAStream = () => {
               closeOnOutsideClick
               modalCloseHandler={() => handleKycPopupClose(KYC_STATUS.PENDING)}
               id='pending-kyc-popup'
+              modalBodyClasses='kyc-popup-body'
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
@@ -642,6 +644,7 @@ const StartAStream = () => {
               closeOnOutsideClick
               modalCloseHandler={() => handleKycPopupClose(KYC_STATUS.REJECTED)}
               id='rejected-kyc-popup'
+              modalBodyClasses='kyc-popup-body'
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
@@ -665,6 +668,7 @@ const StartAStream = () => {
               closeOnOutsideClick
               modalCloseHandler={handleCloseApprovedKYCPopup}
               id='approved-kyc-popup'
+              modalBodyClasses='kyc-popup-body'
               modalDialogClass='how-to-play-dialog justify-content-center'
               modalContentClass='how-to-play'
               RulesModal
