@@ -268,12 +268,12 @@ const PlayersGamePage = (props) => {
                   ))}
                 </div>
 
-                <ul className=' list-unstyled p-0 mb-4'>
+                <ul className=' list-unstyled p-0 mb-0'>
                   {filteredData?.length
                     ? (
                         filteredData?.map((bet) => {
                           return (
-                            <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                            <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
                               <span
                                 id='winning-username'
                               >
@@ -305,7 +305,7 @@ const PlayersGamePage = (props) => {
                           )
                         }))
                     : (
-                      <li className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                      <li className='d-flex justify-content-between w-100 align-items-center mb-2'>
                         <span />
                       </li>
                       )}
@@ -525,12 +525,12 @@ const PlayersGamePage = (props) => {
                   ))}
                 </div>
 
-                <ul className=' list-unstyled p-0 mb-4'>
+                <ul className=' list-unstyled p-0 mb-0'>
                   {filteredData?.length
                     ? (
                         filteredData?.map((bet) => {
                           return (
-                            <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                            <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
                               <span>
                                 {bet?.user?.userName}
                               </span>
@@ -560,7 +560,7 @@ const PlayersGamePage = (props) => {
                           )
                         }))
                     : (
-                      <li className='d-flex justify-content-between w-100 align-items-center mb-3 ' key='fallback'>
+                      <li className='d-flex justify-content-between w-100 align-items-center mb-2' key='fallback'>
                         <span />
                       </li>
                       )}

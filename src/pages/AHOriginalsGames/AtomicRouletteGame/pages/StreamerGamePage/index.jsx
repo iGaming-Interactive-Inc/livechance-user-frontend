@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useHistory } from 'react-router-dom'
 
 import useAtomicRouletteHooks from './hooks/useAtomicRouletteHooks'
@@ -8,7 +8,6 @@ import './hostGame.scss'
 import StreamEndModal from './components/StreamEndModal'
 
 import CommonPopup from '../../../../../components/CommonPopup'
-import CurrencySelector from '../../../../../components/CurrencySelector'
 import { CommonButton } from '../../../../../components/CustomButton'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import { ROUTE_PATHS } from '../../../../../utils/constants'
@@ -305,12 +304,12 @@ const StreamerGamePage = () => {
                       </button>
                     ))}
                   </div>
-                  <ul className=' list-unstyled p-0 mb-4'>
+                  <ul className=' list-unstyled p-0 mb-0'>
                     {filteredData?.length
                       ? (
                           filteredData?.map((bet) => {
                             return (
-                              <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                              <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
                                 <span>
                                   {bet?.user?.userName}
                                 </span>
@@ -340,7 +339,7 @@ const StreamerGamePage = () => {
                             )
                           }))
                       : (
-                        <li className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                        <li className='d-flex justify-content-between w-100 align-items-center mb-2'>
                           <span />
                         </li>
                         )}
@@ -555,12 +554,12 @@ const StreamerGamePage = () => {
                 ))}
               </div>
 
-              <ul className=' list-unstyled p-0 mb-4'>
+              <ul className=' list-unstyled p-0 mb-0'>
                 {filteredData?.length
                   ? (
                       filteredData?.map((bet) => {
                         return (
-                          <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                          <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
                             <span id='winning-username'>
                               {bet?.user?.userName}
                             </span>
@@ -592,7 +591,7 @@ const StreamerGamePage = () => {
                         )
                       }))
                   : (
-                    <li className='d-flex justify-content-between w-100 align-items-center mb-3 '>
+                    <li className='d-flex justify-content-between w-100 align-items-center mb-2'>
                       <span />
                     </li>
                     )}
