@@ -4,6 +4,7 @@ import 'react-responsive-carousel/lib/styles/carousel.min.css'
 import { CustomToastWrapper } from './components/CustomAddToast'
 import ErrorBoundary from './components/ErrorBoundary'
 import Loader from './components/Loader'
+import RegionBlockOverlay from './components/RegionBlockOverlay/RegionBlockOverlay'
 import store from './redux-store/store'
 import Routes from './routes'
 
@@ -17,6 +18,8 @@ import Routes from './routes'
 const App = () => {
   const [showModal, setShowModal] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
+  // eslint-disable-next-line no-unused-vars
+  const [isRegionRestricted, setIsRegionRestricted] = useState(false)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -60,42 +63,44 @@ const App = () => {
       setError('Invalid username or password')
     }
   }
-  if (!isAuthenticated && showModal) {
-    return (
-      <div style={styles.overlay}>
-        <div style={styles.modal}>
-          <h3>Login</h3>
-          <input
-            type='text'
-            placeholder='Username'
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            style={styles.input}
-          />
-          <input
-            type='password'
-            placeholder='Password'
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={styles.input}
-          />
-          {error && <p style={{ color: 'red' }}>{error}</p>}
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button style={styles.button} onClick={handleLogin}>Login</button>
-          </div>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <CustomToastWrapper autoDismiss delay={4000}>
+      {isRegionRestricted && <RegionBlockOverlay />}
       <Suspense fallback={<Loader />}>
-        <Provider store={store}>
-          <ErrorBoundary>
-            <Routes />
-          </ErrorBoundary>
-        </Provider>
+        {!isAuthenticated && showModal
+          ? (
+            <div style={styles.overlay}>
+              <div style={styles.modal}>
+                <h3>Login</h3>
+                <input
+                  type='text'
+                  placeholder='Username'
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  style={styles.input}
+                />
+                <input
+                  type='password'
+                  placeholder='Password'
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={styles.input}
+                />
+                {error && <p style={{ color: 'red' }}>{error}</p>}
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <button style={styles.button} onClick={handleLogin}>Login</button>
+                </div>
+              </div>
+            </div>
+            )
+          : (
+            <Provider store={store}>
+              <ErrorBoundary>
+                <Routes />
+              </ErrorBoundary>
+            </Provider>
+            )}
       </Suspense>
     </CustomToastWrapper>
   )

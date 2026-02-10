@@ -1,0 +1,232 @@
+.region-block-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #010813; // var(--mainColor)
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 1.25rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: 'Montserrat', sans-serif;
+  box-sizing: border-box;
+
+  @media (max-width: 992px) {
+    padding: calc(env(safe-area-inset-top, 0px) + 0.75rem) 0.75rem calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+
+  .region-block-content {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .logo-section {
+    margin-bottom: 2.5rem;
+    .logo-img {
+      height: 40px;
+      width: auto;
+    }
+  }
+
+  .restricted-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4rem;
+    text-align: center;
+
+    @media (max-width: 992px) {
+      font-size: 18px;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .info-container {
+    display: flex;
+    gap: 4rem;
+    width: 100%;
+    align-items: flex-start;
+
+    @media (max-width: 992px) {
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+
+  .map-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+
+    .map-placeholder {
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+
+      .map-img {
+        width: 100%;
+        height: auto;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .details-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 600px;
+    width: 100%;
+
+    .states-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .tag {
+        display: inline-block;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.72px;
+        border-radius: 2px;
+        width: fit-content;
+      }
+
+      .states-text {
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 20px;
+        color: var(--white);
+        margin: 0;
+      }
+
+      &.included {
+        .tag {
+          background-color: var(--secondaryButtonColor);
+          color: #010813;
+        }
+      }
+
+      &.excluded {
+        .tag {
+          background-color: #253747;
+          color: #94a5b5;
+        }
+      }
+    }
+
+    .cta-card {
+      background-color: #07152c;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 0.5rem;
+
+      .cta-content {
+        h3 {
+          font-size: 18px;
+          font-weight: 700;
+          color: var(--white);
+          margin: 0 0 4px 0;
+        }
+        p {
+          font-size: 12px;
+          color: var(--white);
+          margin: 0;
+        }
+      }
+
+      .cta-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background-color: var(--secondaryButtonColor);
+        color: #020922;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        width: fit-content;
+        transition: opacity 0.2s;
+
+        &:hover {
+          opacity: 0.9;
+        }
+
+        .button-icon {
+          width: 20px;
+          height: 20px;
+          path {
+            fill: #020922;
+          }
+        }
+      }
+    }
+
+    .footer-links {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .mistake-text {
+        font-size: 12px;
+        font-weight: 500;
+        color: #e8edff;
+        margin: 0;
+      }
+
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .footer-link {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--secondaryButtonColor);
+          text-decoration: none;
+          opacity: 0.9;
+
+          &:hover {
+            opacity: 1;
+          }
+        }
+
+        .divider {
+          width: 1px;
+          height: 12px;
+          background-color: rgba(255, 255, 255, 0.5);
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
