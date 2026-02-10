@@ -853,6 +853,10 @@ video {
       display: flex;
       flex-direction: column;
 
+      @media screen and (max-width: 549px) {
+        width: 100%;
+      }
+
       .right-section-content {
         width: 100%;
         height: 100%;
