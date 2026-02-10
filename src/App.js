@@ -7,6 +7,7 @@ import Loader from './components/Loader'
 import RegionBlockOverlay from './components/RegionBlockOverlay/RegionBlockOverlay'
 import store from './redux-store/store'
 import Routes from './routes'
+import { checkIfLocationInGeoFence } from './utils/radar-functions/radarGeoFencing'
 
 /**
  * The top-level component for the application.
@@ -18,8 +19,7 @@ import Routes from './routes'
 const App = () => {
   const [showModal, setShowModal] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
-  // eslint-disable-next-line no-unused-vars
-  const [isRegionRestricted, setIsRegionRestricted] = useState(false)
+  const [isRegionRestricted, setIsRegionRestricted] = useState(null)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -38,6 +38,21 @@ const App = () => {
       setIsAuthenticated(true)
       setShowModal(false)
     }
+  }, [])
+
+  // Run geofence check on mount and log the result
+  useEffect(() => {
+    (async () => {
+      try {
+        const isAllowed = await checkIfLocationInGeoFence()
+        setIsRegionRestricted(!isAllowed)
+        console.log('Geofence allowed:', isAllowed)
+      } catch (err) {
+        // Treat failures as restricted to be safe
+        setIsRegionRestricted(true)
+        console.log('Geofence allowed:', false)
+      }
+    })()
   }, [])
 
   const handleLogin = () => {
@@ -63,10 +78,50 @@ const App = () => {
       setError('Invalid username or password')
     }
   }
+  // Wait for geofence check result before rendering the app or restriction overlay
+  if (isRegionRestricted === null) {
+    return <Loader />
+  }
+
+  // If region is restricted, show the overlay and block the rest of the app
+  if (isRegionRestricted) {
+    return (
+      <CustomToastWrapper autoDismiss delay={4000}>
+        <RegionBlockOverlay />
+      </CustomToastWrapper>
+    )
+  }
+
+  if (!isAuthenticated && showModal) {
+    return (
+      <div style={styles.overlay}>
+        <div style={styles.modal}>
+          <h3>Login</h3>
+          <input
+            type='text'
+            placeholder='Username'
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            style={styles.input}
+          />
+          <input
+            type='password'
+            placeholder='Password'
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            style={styles.input}
+          />
+          {error && <p style={{ color: 'red' }}>{error}</p>}
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <button style={styles.button} onClick={handleLogin}>Login</button>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <CustomToastWrapper autoDismiss delay={4000}>
-      {isRegionRestricted && <RegionBlockOverlay />}
       <Suspense fallback={<Loader />}>
         {!isAuthenticated && showModal
           ? (

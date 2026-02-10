@@ -51,7 +51,7 @@ const RegionBlockOverlay = () => {
                 <p>Visit LiveChance for live-streamed skill games</p>
               </div>
               <a href='https://livechance.us' target='_blank' rel='noreferrer' className='cta-button'>
-                <RedirectIcon className='button-icon' />
+                <RedirectIcon className='button-icon' href='https://livechance.us/' />
                 Go to LiveChance.us
               </a>
             </div>
