@@ -15,7 +15,7 @@ import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
-import { useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { useToast } from '../../../../../components/CustomAddToast'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
@@ -96,7 +96,8 @@ const PlayersGamePage = (props) => {
     setSelectedRoundSeeds,
     showProvableFair,
     setShowProvableFair,
-    lastRoundData
+    lastRoundData,
+    resetTimer
   } = useAtomicRouletteGameHooks()
 
   const volumeRef = useRef(null)
@@ -167,7 +168,9 @@ const PlayersGamePage = (props) => {
                               max='1'
                               step='0.01'
                               value={gameVolume}
+                              onMouseMove={resetTimer}
                               onChange={(e) => {
+                                resetTimer()
                                 setVolume(parseFloat(e?.target?.value))
                                 setGameVolume(parseFloat(e?.target?.value))
                               }}
@@ -428,7 +431,7 @@ const PlayersGamePage = (props) => {
                         Lobby link
                       </p>
                       <div className='copy-section'>
-                        {linkForUsers}
+                        <p className='p-0 m-0 text-ellipses'>{linkForUsers}</p>
                         <span>
                           <img
                             src='/assets/images/copy-icon.svg'

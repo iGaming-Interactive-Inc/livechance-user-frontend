@@ -121,6 +121,34 @@ const useAtomicRouletteGameHooks = () => {
   // const [hostBoard, setHostBoard] = useState(true)
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
+  const timerRef = useRef(null)
+
+  const resetTimer = useCallback(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current)
+    }
+    timerRef.current = setTimeout(() => {
+      setMuted(false)
+    }, 2000)
+  }, [])
+
+  useEffect(() => {
+    if (muted) {
+      resetTimer()
+    } else {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current)
+      }
+    }
+  }, [muted, resetTimer])
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current)
+      }
+    }
+  }, [])
   const [likeDislike, setLikeDislike] = useState(likedStream)
   const [redirectToLobbyPageTimer, setRedirectToLobbyPageTimer] = useState(10)
   const [gameVolume, setGameVolume] = useState(gameWiseSounds?.volume || 0.5)
@@ -220,8 +248,10 @@ const useAtomicRouletteGameHooks = () => {
       parseFloat(betAmount) >= rouletteGameSetting?.maxBetData
     ) {
       disableDouble = true
+      disableTriple = true
     } else if (parseFloat(betAmount) > 0) {
       disableDouble = false
+      disableTriple = false
     }
   }
 
@@ -1091,7 +1121,8 @@ const useAtomicRouletteGameHooks = () => {
     selectedRoundSeeds,
     setSelectedRoundSeeds,
     showProvableFair,
-    setShowProvableFair
+    setShowProvableFair,
+    resetTimer
   }
 }
 
