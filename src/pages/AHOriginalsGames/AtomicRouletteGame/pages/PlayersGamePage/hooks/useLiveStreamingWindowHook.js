@@ -157,7 +157,7 @@ const useLiveStreamingWindowHook = () => {
     if (streamID && userID && userName && token && version !== 0) {
       handleJoinStream()
     }
-  }, [version, token])
+  }, [version, token, user, userID, userName])
 
   useEffect(() => {
     if (isLogin && remoteVideoRef?.current) {
