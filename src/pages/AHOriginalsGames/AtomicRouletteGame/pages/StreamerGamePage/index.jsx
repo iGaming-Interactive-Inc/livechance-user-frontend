@@ -381,13 +381,27 @@ const StreamerGamePage = () => {
               <div className='d-flex gap-3 w-100 position-relative roulette-bet-table-wrapper'>
                 {betLock && (
                   <div
-                    className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}
+                    className={`
+                      position-absolute d-flex align-items-center w-100 
+                      justify-content-center mx-auto atomic-roulette-game-bg 
+                      ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}
+                      `}
                   >
                     <div
-                      className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'
+                      className='
+                      align-items-center h-100 mx-0 gx-0
+                      gx-lg-0 w-100 d-flex justify-content-center
+                      mx-auto'
                     >
                       <div
-                        className={`${betLock && !getIsThisFirstStream() ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}
+                        className={`
+                        ${betLock && !getIsThisFirstStream()
+                          ? 'roulette-show w-100 d-lg-grid'
+                          : 'd-none'} 
+                          col-auto col-lg-12 col-xl-auto 
+                          order-lg-1 order-xl-2 text-center 
+                          align-self-center  mx-auto
+                          `}
                       >
                         <div
                           id='pixi-atomic-roulette-game' ref={loadPixiDivRef}

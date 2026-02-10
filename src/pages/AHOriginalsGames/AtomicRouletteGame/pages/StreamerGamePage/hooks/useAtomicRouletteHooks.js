@@ -486,10 +486,14 @@ const useAtomicRouletteHooks = () => {
   }, [isPixiAssetsLoaded, gameWiseSounds])
 
   useEffect(() => {
+    // Preload PIXI assets immediately on page load so bets aren't blocked
+    startLoadingAssets(setIsPixiAssetsLoaded)
+  }, [])
+
+  useEffect(() => {
     const loadPixiDiv = loadPixiDivRef.current
     if (loadPixiDiv && !loadPixiDiv.contains(app.view)) {
       loadPixiDiv.appendChild(app.view)
-      startLoadingAssets(setIsPixiAssetsLoaded)
     }
 
     return () => {

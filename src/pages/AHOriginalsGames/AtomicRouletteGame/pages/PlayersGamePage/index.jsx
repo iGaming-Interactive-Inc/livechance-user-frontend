@@ -316,13 +316,6 @@ const PlayersGamePage = (props) => {
             <div className='roulette-table-bet d-flex gap-3 position-relative '>
               <div className='table-roulette d-flex gap-2 flex-column'>
                 <div className='d-flex gap-3 w-100 position-relative'>
-                  {/* <div className={`atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
-                    <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0'>
-                      <div className={`${betLock ? 'roulette-show d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
-                        <div id='pixi-atomic-roulette-game' className='atomic-roulette-pixi-container ratio ratio-1x1' />
-                      </div>
-                    </div>
-                  </div> */}
 
                   {betLock && !getIsThisFirstStream() && (
                     <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>

@@ -342,10 +342,14 @@ const useAtomicRouletteGameHooks = () => {
   //   }))
   // }
 
+  // Preload PIXI assets immediately on mount so bets aren't blocked
+  useEffect(() => {
+    startLoadingAssets(setIsPixiAssetsLoaded)
+  }, [])
+
   useEffect(() => {
     if (loadPixiDiv) {
       loadPixiDiv.appendChild(app.view)
-      startLoadingAssets(setIsPixiAssetsLoaded)
 
       return () => {
         stopStartBetSound()
