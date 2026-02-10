@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useHistory } from 'react-router-dom'
 
 import useAtomicRouletteHooks from './hooks/useAtomicRouletteHooks'
@@ -19,7 +19,9 @@ import { useUtcTime } from '../../game-helper/useUtcTime'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
-import ChatSection from './components/ChatSection'
+import CreatorModeCurrencySelector from './components/CreatorModeCurrencySelector'
+import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
+import CreatorModeCurrencySelectorMobile from './components/CreatorModeCurrencySelectorMobile'
 
 const StreamerGamePage = () => {
   const {
@@ -93,7 +95,12 @@ const StreamerGamePage = () => {
     isPreviousBetClean
   } = useAtomicRouletteHooks()
 
+  // console.log('#### streamer game page')
+
   const history = useHistory()
+  const userName = user?.userName
+  const [activeTab, setActiveTab] = useState('Wins')
+  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
   const time = useUtcTime()
 
   const utcSeconds = time.getUTCSeconds()
@@ -103,16 +110,22 @@ const StreamerGamePage = () => {
   const msLeft = (nextTarget - utcSeconds) * 1000 - utcMilliseconds
   const timeLeft = Math.ceil(msLeft / 1000)
 
-  // const shouldShowWheel = useRef(false)
-  // useEffect(() => {
-  //   if (+timeLeft === 25) {
-  //     shouldShowWheel.current = true
-  //   }
-  // }, [timeLeft])
+  const shouldShowWheel = useRef(false)
+  useEffect(() => {
+    if (+timeLeft === 25) {
+      shouldShowWheel.current = true
+    }
+  }, [timeLeft])
 
-  const userName = user?.userName
-  const [activeTab, setActiveTab] = useState('Wins')
-  const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
+  // Creator mode currency selector state
+  const handleSetCreatorModeWalletCallback = useCallback((e) => handleSetCreatorModeWallet(e), [])
+  const handleMuteCallback = useCallback(() => {
+    handleMute()
+  }, [])
+
+  const handleHideVideoCallback = useCallback(() => {
+    handleHideVideo()
+  }, [])
 
   const handleVerifyFairness = async () => {
     try {
@@ -164,19 +177,13 @@ const StreamerGamePage = () => {
       <div className='roulette-wrapper'>
         <div className='parent streamer-section'>
           <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
-            {isCreatorModeEnabled && (
-              <div className='creator-mode-left-section d-lg-none'>
-                <div className='d-flex justify-content-between align-items-center creator-mode-title-wrapper'>
-                  <div className='creator-mode-title'>CreatorMode</div>
-                  <CurrencySelector
-                    activeCurrency={creatorModeSelectedWallet?.currencyId}
-                    handleCurrencyChange={handleSetCreatorModeWallet}
-                    scAmount={liveCashWallet?.amount}
-                    gcAmount={blueChipWallet?.amount}
-                  />
-                </div>
-              </div>
-            )}
+            <CreatorModeCurrencySelector
+              isCreatorModeEnabled={isCreatorModeEnabled}
+              activeCurrency={creatorModeSelectedWallet?.currencyId}
+              handleCurrencyChange={handleSetCreatorModeWalletCallback}
+              scAmount={liveCashWallet?.amount}
+              gcAmount={blueChipWallet?.amount}
+            />
             <div className='leftSection position-relative'>
               <div className={`leftSection-bg-streamer-side position-relative ${hostWins?.win ? 'border-glow' : ''}`}>
                 <div
@@ -197,34 +204,12 @@ const StreamerGamePage = () => {
               </div>
               <div className='top-section position-absolute'>
                 <div className='d-flex justify-content-between w-100 h-100'>
-                  <div className='d-flex flex-column stream-chat'>
-                    <div className='flex-basis-100 mb-3'>
-                      <img src='/assets/images/info-icon.svg' alt='info icon' />
-                    </div>
-                    <ChatSection isDelay />
-                    <div className='mt-3 d-flex justify-content-between host-footer align-items-center'>
-                      <div className=''>
-                        <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
-                          <li>
-                            {!mute
-                              ? <img src='/assets/images/unmute.svg' alt='mic' onClick={() => { handleMute() }} />
-                              : <img src='/assets/images/mic.svg' alt='mic' onClick={() => { handleMute() }} />}
-                          </li>
-                          <li>
-                            {!hideVideo
-                              ? <img
-                                  src='/assets/images/no-video.svg' alt='camera'
-                                  onClick={() => { handleHideVideo() }}
-                                />
-                              : <img
-                                  src='/assets/images/camera.svg' alt='camera'
-                                  onClick={() => { handleHideVideo() }}
-                                />}
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
+                  <StreamerChatSectionAndVideoControl
+                    mute={mute}
+                    handleMute={handleMuteCallback}
+                    hideVideo={hideVideo}
+                    handleHideVideo={handleHideVideoCallback}
+                  />
                   <div className='endstream d-flex flex-column align-items-end'>
                     <CommonButton
                       variant='outline'
@@ -272,21 +257,13 @@ const StreamerGamePage = () => {
             {/* Live Stats Section */}
             <div className='rightSection d-none d-lg-block'>
               <div className='right-section-content'>
-                <div className='right-top-section'>
-                  {
-                    isCreatorModeEnabled && (
-                      <div className='d-flex justify-content-between align-items-center creator-mode-title-wrapper'>
-                        <div className='creator-mode-title'>CreatorMode</div>
-                        <CurrencySelector
-                          activeCurrency={creatorModeSelectedWallet?.currencyId}
-                          handleCurrencyChange={handleSetCreatorModeWallet}
-                          scAmount={liveCashWallet?.amount}
-                          gcAmount={blueChipWallet?.amount}
-                        />
-                      </div>
-                    )
-                  }
-                </div>
+                <CreatorModeCurrencySelectorMobile
+                  isCreatorModeEnabled={isCreatorModeEnabled}
+                  activeCurrency={creatorModeSelectedWallet?.currencyId}
+                  handleCurrencyChange={handleSetCreatorModeWalletCallback}
+                  scAmount={liveCashWallet?.amount}
+                  gcAmount={blueChipWallet?.amount}
+                />
                 <div className='right-bottom-section'>
 
                   <div className='d-flex justify-content-between align-items-center'>

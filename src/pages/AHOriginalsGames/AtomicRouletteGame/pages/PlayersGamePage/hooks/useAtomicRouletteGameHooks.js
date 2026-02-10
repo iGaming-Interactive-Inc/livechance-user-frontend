@@ -1,6 +1,6 @@
 import { Timer as EasyTimer } from 'easytimer.js'
 import { minus, plus } from 'number-precision'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory, useLocation } from 'react-router-dom'
@@ -281,7 +281,7 @@ const useAtomicRouletteGameHooks = () => {
     }, 500)
   }
 
-  const handleUndoLastChip = e => {
+  const handleUndoLastChip = useCallback(e => {
     const removedChip = betDetailsUndoSequence[betDetailsUndoSequence.length - 1]
     if (removedChip) {
       const { currentBetDetail, undoChips, undoAmount } = removedChip
@@ -299,7 +299,7 @@ const useAtomicRouletteGameHooks = () => {
 
       setBetAmountError('')
     }
-  }
+  }, [betDetailsUndoSequence, betDetailsMap, setBetDetailsMap, setBetDetailsUndoSequence])
 
   // const chipElement = useMemo(() => chips.map(ele => (
   //   <button key={uuid()} disabled={!user || parseFloat(rouletteGameSetting?.maxBetData || 0) < ele || parseFloat(betAmount) + ele > parseFloat(rouletteGameSetting?.maxBetData || 0)} className={`chips-coin border-0 game-control-slide-coin ${ele <= 9 ? '' : ele <= 99 ? 'chips-10k' : 'chips-100k'} ${ele === selectedChip ? 'active' : ''}`} onClick={(e) => setSelectedChip(ele)}>
@@ -642,7 +642,7 @@ const useAtomicRouletteGameHooks = () => {
     }
   }
 
-  const handleClearBets = (e) => {
+  const handleClearBets = useCallback((e) => {
     setBetDetailsMap(prev => {
       const newBetDetailsMap = {}
       for (const x in prev) {
@@ -656,14 +656,14 @@ const useAtomicRouletteGameHooks = () => {
     })
     setBetDetailsUndoSequence([])
     setBetAmountError('')
-  }
+  }, [setBetDetailsMap, setBetDetailsUndoSequence])
 
-  const handleRecentRoundBets = () => {
+  const handleRecentRoundBets = useCallback(() => {
     if (recentRoundBets?.betDetails?.length > 0) {
       setBetDetails(recentRoundBets.betDetails)
       setBetDetailsMap(recentBetMapDetails(recentRoundBets.betDetailsMap, betDetailsMap))
     }
-  }
+  }, [recentRoundBets, betDetailsMap, setBetDetails, setBetDetailsMap])
 
   const handleCopyCode = () => {
     const isCopySuccessful = copyToClipboard(linkForUsers)

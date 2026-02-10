@@ -1,5 +1,5 @@
 import { minus, plus } from 'number-precision'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { shallowEqual, useDispatch, useSelector } from 'react-redux'
 import { useHistory, useParams, useLocation } from 'react-router-dom'
@@ -170,7 +170,7 @@ const useAtomicRouletteHooks = () => {
     setBetAmount(e.target.value)
   }
 
-  const handleUndoLastChip = e => {
+  const handleUndoLastChip = useCallback(e => {
     const removedChip = betDetailsUndoSequence[betDetailsUndoSequence.length - 1]
     if (removedChip) {
       const { currentBetDetail, undoChips, undoAmount } = removedChip
@@ -188,9 +188,9 @@ const useAtomicRouletteHooks = () => {
 
       setBetAmountError('')
     }
-  }
+  }, [betDetailsUndoSequence, betDetailsMap, setBetDetailsMap, setBetDetailsUndoSequence])
 
-  const handleClearBets = () => {
+  const handleClearBets = useCallback(() => {
     setBetDetailsMap(initialStateBetDetailsMap)
     setBetDetailsUndoSequence([])
     setBetAmountError('')
@@ -199,14 +199,14 @@ const useAtomicRouletteHooks = () => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
       atomicRouletteHostCurrentPlacedBets([])
     }
-  }
+  }, [setBetDetailsMap, setBetDetailsUndoSequence, setBetDetails, atomicRouletteRoundWaitingTimerData?.betHold, atomicRouletteHostCurrentPlacedBets])
 
-  const handleRecentRoundBets = () => {
+  const handleRecentRoundBets = useCallback(() => {
     if (recentRoundBets?.betDetails?.length > 0) {
       setBetDetails(recentRoundBets.betDetails)
       setBetDetailsMap(recentRoundBets.betDetailsMap)
     }
-  }
+  }, [recentRoundBets, setBetDetails, setBetDetailsMap])
 
   const onBallStoppedAfterSpin = (roundResult) => {
     setTimeout(() => {
@@ -385,8 +385,14 @@ const useAtomicRouletteHooks = () => {
   }
 
   const handleRoundWaitingTime = ({ data }) => {
-    setAtomicRouletteRoundWaitingTimerData(data)
+    setAtomicRouletteRoundWaitingTimerData((oldData) => {
+      if (oldData?.betHold !== data?.betHold || data?.seconds === 18 || data?.seconds === 4 || data?.seconds === 0 || data?.secondTenths === 0) {
+        return data
+      }
+      return oldData
+    })
   }
+
   const handleRoundResult = ({ data }) => {
     setAtomicRouletteRoundResultData(data)
     setTimeout(() => {

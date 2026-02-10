@@ -1,0 +1,37 @@
+import React from 'react'
+import ChatSection from './ChatSection'
+
+const StreamerChatSectionAndVideoControl = React.memo(({ mute, handleMute, hideVideo, handleHideVideo }) => {
+  return (
+    <div className='d-flex flex-column stream-chat'>
+      <div className='flex-basis-100 mb-3'>
+        <img src='/assets/images/info-icon.svg' alt='info icon' />
+      </div>
+      <ChatSection isDelay />
+      <div className='mt-3 d-flex justify-content-between host-footer align-items-center'>
+        <div className=''>
+          <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
+            <li>
+              {!mute
+                ? <img src='/assets/images/unmute.svg' alt='mic' onClick={() => { handleMute() }} />
+                : <img src='/assets/images/mic.svg' alt='mic' onClick={() => { handleMute() }} />}
+            </li>
+            <li>
+              {!hideVideo
+                ? <img
+                    src='/assets/images/no-video.svg' alt='camera'
+                    onClick={() => { handleHideVideo() }}
+                  />
+                : <img
+                    src='/assets/images/camera.svg' alt='camera'
+                    onClick={() => { handleHideVideo() }}
+                  />}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+})
+
+export default StreamerChatSectionAndVideoControl
