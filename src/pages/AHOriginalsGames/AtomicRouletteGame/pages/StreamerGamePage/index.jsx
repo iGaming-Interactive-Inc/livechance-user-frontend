@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useHistory } from 'react-router-dom'
 
 import useAtomicRouletteHooks from './hooks/useAtomicRouletteHooks'
@@ -19,9 +19,9 @@ import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import CreatorModeCurrencySelector from './components/CreatorModeCurrencySelector'
-import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 import CreatorModeCurrencySelectorMobile from './components/CreatorModeCurrencySelectorMobile'
 import LobbyWinsTable from './components/LobbyWinsTable'
+import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 
 const StreamerGamePage = () => {
   const {

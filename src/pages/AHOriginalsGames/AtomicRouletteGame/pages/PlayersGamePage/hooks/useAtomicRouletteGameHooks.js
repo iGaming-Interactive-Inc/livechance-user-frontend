@@ -228,7 +228,12 @@ const useAtomicRouletteGameHooks = () => {
   } = atomicRouletteSocketNameSpace({ meetingId: meetingId })
   const { setVolume } = soundManagerHook()
 
-  const loadPixiDiv = document.getElementById('pixi-atomic-roulette-game')
+  // const loadPixiDiv = document.getElementById('pixi-atomic-roulette-game')
+  const [pixiContainer, setPixiContainer] = useState(null)
+  const loadPixiDivRef = useCallback((el) => {
+    // Receive the DOM element when it mounts/updates
+    setPixiContainer(el)
+  }, [])
   const generateRandomClientSeed = () => {
     const newSeed = generateString(16)
     setCurrentClientSeed(newSeed)
@@ -378,17 +383,18 @@ const useAtomicRouletteGameHooks = () => {
   }, [])
 
   useEffect(() => {
-    if (loadPixiDiv) {
-      loadPixiDiv.appendChild(app.view)
+    if (!pixiContainer) return
+    if (!pixiContainer.contains(app.view)) {
+      pixiContainer.appendChild(app.view)
+    }
 
-      return () => {
-        stopStartBetSound()
-        if (loadPixiDiv.contains(app.view)) {
-          loadPixiDiv.removeChild(app.view)
-        }
+    return () => {
+      stopStartBetSound()
+      if (pixiContainer.contains(app.view)) {
+        pixiContainer.removeChild(app.view)
       }
     }
-  }, [loadPixiDiv])
+  }, [pixiContainer])
 
   // useEffect(() => {
   //   if (+betAmount || (!(+betAmount) && !!(+prevBetAmount))) {
@@ -1122,7 +1128,8 @@ const useAtomicRouletteGameHooks = () => {
     setSelectedRoundSeeds,
     showProvableFair,
     setShowProvableFair,
-    resetTimer
+    resetTimer,
+    loadPixiDivRef
   }
 }
 

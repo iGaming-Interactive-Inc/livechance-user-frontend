@@ -15,7 +15,7 @@ import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useToast } from '../../../../../components/CustomAddToast'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
@@ -97,7 +97,8 @@ const PlayersGamePage = (props) => {
     showProvableFair,
     setShowProvableFair,
     lastRoundData,
-    resetTimer
+    resetTimer,
+    loadPixiDivRef
   } = useAtomicRouletteGameHooks()
 
   const volumeRef = useRef(null)
@@ -119,7 +120,7 @@ const PlayersGamePage = (props) => {
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-    // If click is outside volumeRef
+      // If click is outside volumeRef
       if (volumeRef.current && !volumeRef.current.contains(event.target)) {
         setMuted(false) // or toggle: setMuted(prev => !prev)
       }
@@ -324,7 +325,11 @@ const PlayersGamePage = (props) => {
                     <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
                       <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
                         <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
-                          <div id='pixi-atomic-roulette-game' className='atomic-roulette-pixi-container ratio ratio-1x1' />
+                          <div
+                            id='pixi-atomic-roulette-game'
+                            ref={loadPixiDivRef}
+                            className='atomic-roulette-pixi-container ratio ratio-1x1'
+                          />
                         </div>
                       </div>
                     </div>
