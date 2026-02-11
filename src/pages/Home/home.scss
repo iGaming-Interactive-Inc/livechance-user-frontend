@@ -1,47 +1,37 @@
 @import '../../sass/_variables';
 
+.view-card, .theme-card-wrap {
+  width: 172.5px;
+  @media screen and (max-width: 767.98px) {
+    width: 127.5px;
+  }
+}
+
 .theme-card-wrap {
   .theme-card {
     padding: 0;
     transition: all 0.2s linear;
 
     .casino-img-wrap {
-      width: auto;
+      width: 172.5px;
+      @media screen and (max-width: 767.98px) {
+        width: 127.5px;
+      }
       position: relative;
       border-radius: 0.5rem;
       cursor: pointer;
       overflow: hidden;
 
       img {
-        width: auto;
+        width: 172.5px;
         height: 230px;
+        @media screen and (max-width: 767.98px) {
+          width: 127.5px;
+          height: 170px;
+        }
         cursor: pointer;
         aspect-ratio: 3/4;
         object-fit: cover;
-
-        @media screen and (max-width: 430px) {
-          height: 170px;
-        }
-
-        @media screen and (max-width: 410px) {
-          height: 165px;
-        }
-
-        @media screen and (max-width: 395px) {
-          height: 155px;
-        }
-
-        @media screen and (max-width: 375px) {
-          height: 145px;
-        }
-
-        @media screen and (max-width: 360px) {
-          height: 135px;
-        }
-
-        @media screen and (max-width: 330px) {
-          height: 125px;
-        }
       }
 
       &.original-game-image-wrapper {
@@ -677,8 +667,22 @@
       margin: 0 8px;
     }
     .slick-list {
-      @media screen and (max-width: 767) {
-        margin: 0 -13px;
+      margin: 0 -5px;
+      .slick-track {
+        margin: unset;
+      }
+      @media screen and (max-width: 767.98px) {
+        margin: 0 -5px;
+      }
+    }
+    .slick-slide {
+      width: auto !important;
+      padding: 0 5px;
+      @media screen and (max-width: 767.98px) {
+        padding: 0 5px;
+      }
+      .theme-card-wrap {
+        margin: 0;
       }
     }
   }
@@ -738,16 +742,6 @@
 
   .fw-semi-bold {
     font-weight: 600 !important;
-  }
-
-  .slick-list {
-    .slick-track {
-      margin: unset;
-    }
-
-    @media screen and (max-width: 767.98px) {
-      margin: 0 0px;
-    }
   }
 
   .slick-arrow {
@@ -1007,7 +1001,8 @@
       height: fit-content;
 
       .card-overlay {
-        height: 230px;
+        height: 100%;
+        width: 100%;
         overflow: hidden;
       }
     }
@@ -1035,8 +1030,12 @@
       margin: 0 auto;
       border-radius: 0.5rem;
       object-fit: cover;
-      width: auto;
+      width: 172.5px;
       height: 230px;
+      @media screen and (max-width: 767.98px) {
+        width: 127.5px;
+        height: 170px;
+      }
       cursor: pointer;
       aspect-ratio: 3 / 4;
       padding: 0 4px;

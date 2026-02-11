@@ -581,9 +581,38 @@ export const TRANSACTION_STATUS = {
 
 export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
+    breakpoint: 1600,
+    settings: {
+      slidesToScroll: 8
+    }
+  },
+  {
+    breakpoint: 1440,
+    settings: {
+      slidesToScroll: 7
+    }
+  },
+  {
+    breakpoint: 1280,
+    settings: {
+      slidesToScroll: 6
+    }
+  },
+  {
+    breakpoint: 1024,
+    settings: {
+      slidesToScroll: 5
+    }
+  },
+  {
+    breakpoint: 940,
+    settings: {
+      slidesToScroll: 4
+    }
+  },
+  {
     breakpoint: 767,
     settings: {
-      slidesToShow: 3.8,
       slidesToScroll: 3,
       rows: 2
     }
@@ -591,7 +620,6 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
     breakpoint: 700,
     settings: {
-      slidesToShow: 3.5,
       slidesToScroll: 3,
       rows: 2
     }
@@ -599,7 +627,6 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
     breakpoint: 640,
     settings: {
-      slidesToShow: 3.2,
       slidesToScroll: 3,
       rows: 2
     }
@@ -607,23 +634,20 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
     breakpoint: 590,
     settings: {
-      slidesToShow: 3.1,
-      slidesToScroll: 3,
+      slidesToScroll: 2,
       rows: 2
     }
   },
   {
     breakpoint: 570,
     settings: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
+      slidesToScroll: 2,
       rows: 2
     }
   },
   {
     breakpoint: 550,
     settings: {
-      slidesToShow: 2.8,
       slidesToScroll: 2,
       rows: 2
     }
@@ -631,7 +655,6 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
     breakpoint: 520,
     settings: {
-      slidesToShow: 2.6,
       slidesToScroll: 2,
       rows: 2
     }
@@ -639,7 +662,6 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
     breakpoint: 490,
     settings: {
-      slidesToShow: 2.4,
       slidesToScroll: 2,
       rows: 2
     }
@@ -647,7 +669,6 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
     breakpoint: 460,
     settings: {
-      slidesToShow: 2.3,
       slidesToScroll: 2,
       rows: 2
     }
@@ -655,8 +676,7 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
     breakpoint: 430,
     settings: {
-      slidesToShow: 3,
-      slidesToScroll: 3,
+      slidesToScroll: 2,
       rows: 2
     }
   }
