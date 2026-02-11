@@ -494,13 +494,6 @@ export const gameDefaultDetails = [
     name: 'hilo',
     comingSoon: false,
     isVisible: true
-  },
-  {
-    id: '16',
-    altGameImgUrl: '/assets/images/stock-images/livechance-fallback.png',
-    name: 'crosstheroad',
-    comingSoon: false,
-    isVisible: true
   }
 ]
 
