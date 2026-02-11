@@ -17,12 +17,12 @@ import { checkIfLocationInGeoFence } from './utils/radar-functions/radarGeoFenci
  * @return {ReactElement} The rendered component.
  */
 const App = () => {
-  const [showModal, setShowModal] = useState(false)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  // const [showModal, setShowModal] = useState(false)
+  // const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isRegionRestricted, setIsRegionRestricted] = useState(null)
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
+  // const [username, setUsername] = useState('')
+  // const [password, setPassword] = useState('')
+  // const [error, setError] = useState('')
 
   // Check sessionStorage on first render
   useEffect(() => {
@@ -31,13 +31,13 @@ const App = () => {
       window.parent.postMessage('APP_OPENED_IN_IFRAME', '*')
     }
 
-    const authStatus = sessionStorage.getItem('isAuthenticated')
-    if (authStatus !== 'true') {
-      setShowModal(true)
-    } else {
-      setIsAuthenticated(true)
-      setShowModal(false)
-    }
+  //   const authStatus = sessionStorage.getItem('isAuthenticated')
+  //   if (authStatus !== 'true') {
+  //     setShowModal(true)
+  //   } else {
+  //     setIsAuthenticated(true)
+  //     setShowModal(false)
+  //   }
   }, [])
 
   // Run geofence check on mount and log the result
@@ -55,29 +55,29 @@ const App = () => {
     })()
   }, [])
 
-  const handleLogin = () => {
-    let credentialsArray
-    try {
-      credentialsArray = JSON.parse(process.env.REACT_APP_CREDENTIALS || '[]')
-    } catch (err) {
-      console.error('Failed to parse credentials from .env', err)
-      setError('Configuration error.')
-      return
-    }
+  // const handleLogin = () => {
+  //   let credentialsArray
+  //   try {
+  //     credentialsArray = JSON.parse(process.env.REACT_APP_CREDENTIALS || '[]')
+  //   } catch (err) {
+  //     console.error('Failed to parse credentials from .env', err)
+  //     setError('Configuration error.')
+  //     return
+  //   }
 
-    const isValid = credentialsArray.some(
-      (user) => user.username === username && user.password === password
-    )
+  //   const isValid = credentialsArray.some(
+  //     (user) => user.username === username && user.password === password
+  //   )
 
-    if (isValid) {
-      sessionStorage.setItem('isAuthenticated', 'true')
-      setIsAuthenticated(true)
-      setShowModal(false)
-      setError('')
-    } else {
-      setError('Invalid username or password')
-    }
-  }
+  //   if (isValid) {
+  //     sessionStorage.setItem('isAuthenticated', 'true')
+  //     setIsAuthenticated(true)
+  //     setShowModal(false)
+  //     setError('')
+  //   } else {
+  //     setError('Invalid username or password')
+  //   }
+  // }
   // Wait for geofence check result before rendering the app or restriction overlay
   if (isRegionRestricted === null) {
     return <Loader />
@@ -92,38 +92,38 @@ const App = () => {
     )
   }
 
-  if (!isAuthenticated && showModal) {
-    return (
-      <div style={styles.overlay}>
-        <div style={styles.modal}>
-          <h3>Login</h3>
-          <input
-            type='text'
-            placeholder='Username'
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            style={styles.input}
-          />
-          <input
-            type='password'
-            placeholder='Password'
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={styles.input}
-          />
-          {error && <p style={{ color: 'red' }}>{error}</p>}
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button style={styles.button} onClick={handleLogin}>Login</button>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  // if (!isAuthenticated && showModal) {
+  //   return (
+  //     <div style={styles.overlay}>
+  //       <div style={styles.modal}>
+  //         <h3>Login</h3>
+  //         <input
+  //           type='text'
+  //           placeholder='Username'
+  //           value={username}
+  //           onChange={(e) => setUsername(e.target.value)}
+  //           style={styles.input}
+  //         />
+  //         <input
+  //           type='password'
+  //           placeholder='Password'
+  //           value={password}
+  //           onChange={(e) => setPassword(e.target.value)}
+  //           style={styles.input}
+  //         />
+  //         {error && <p style={{ color: 'red' }}>{error}</p>}
+  //         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+  //           <button style={styles.button} onClick={handleLogin}>Login</button>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   )
+  // }
 
   return (
     <CustomToastWrapper autoDismiss delay={4000}>
       <Suspense fallback={<Loader />}>
-        {!isAuthenticated && showModal
+        {/* {!isAuthenticated && showModal
           ? (
             <div style={styles.overlay}>
               <div style={styles.modal}>
@@ -149,60 +149,60 @@ const App = () => {
               </div>
             </div>
             )
-          : (
-            <Provider store={store}>
-              <ErrorBoundary>
-                <Routes />
-              </ErrorBoundary>
-            </Provider>
-            )}
+          : ( */}
+        <Provider store={store}>
+          <ErrorBoundary>
+            <Routes />
+          </ErrorBoundary>
+        </Provider>
+        {/* )} */}
       </Suspense>
     </CustomToastWrapper>
   )
 }
 
 // Inline styles
-const styles = {
-  overlay: {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)', // semi-transparent white
-    backdropFilter: 'blur(8px)', // <-- This is the key
-    WebkitBackdropFilter: 'blur(8px)', // for Safari
-    display: 'flex',
-    justifyContent: 'center',
-    zIndex: 9999,
-    paddingTop: '40px'
-  },
-  modal: {
-    background: '#00091b',
-    padding: '20px',
-    borderRadius: '10px',
-    minWidth: '300px',
-    boxShadow: '0 4px 10px rgba(0,0,0,0.2)',
-    height: 'fit-content'
-  },
-  input: {
-    display: 'block',
-    width: '100%',
-    margin: '10px 0',
-    padding: '8px',
-    fontSize: '16px'
-  },
-  button: {
-    background: '#00E0EA',
-    border: '0',
-    color: '#000',
-    display: 'flex',
-    justifyContent: 'flex-end',
-    marginTop: '10px',
-    fontWeight: 'bold',
-    padding: '0.4rem 2rem',
-    borderRadius: '0.5rem'
-  }
-}
+// const styles = {
+//   overlay: {
+//     position: 'fixed',
+//     top: 0,
+//     left: 0,
+//     right: 0,
+//     bottom: 0,
+//     backgroundColor: 'rgba(255, 255, 255, 0.2)', // semi-transparent white
+//     backdropFilter: 'blur(8px)', // <-- This is the key
+//     WebkitBackdropFilter: 'blur(8px)', // for Safari
+//     display: 'flex',
+//     justifyContent: 'center',
+//     zIndex: 9999,
+//     paddingTop: '40px'
+//   },
+//   modal: {
+//     background: '#00091b',
+//     padding: '20px',
+//     borderRadius: '10px',
+//     minWidth: '300px',
+//     boxShadow: '0 4px 10px rgba(0,0,0,0.2)',
+//     height: 'fit-content'
+//   },
+//   input: {
+//     display: 'block',
+//     width: '100%',
+//     margin: '10px 0',
+//     padding: '8px',
+//     fontSize: '16px'
+//   },
+//   button: {
+//     background: '#00E0EA',
+//     border: '0',
+//     color: '#000',
+//     display: 'flex',
+//     justifyContent: 'flex-end',
+//     marginTop: '10px',
+//     fontWeight: 'bold',
+//     padding: '0.4rem 2rem',
+//     borderRadius: '0.5rem'
+//   }
+// }
 
 export default App
