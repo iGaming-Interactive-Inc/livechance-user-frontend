@@ -104,7 +104,11 @@ const useLiveStreamingWindowHook = () => {
       //   remoteVideoRef.current.srcObject = remoteStream
       // } else {
       const remoteView = window.zg.createRemoteStreamView(remoteStream)
-      remoteView.play(remoteVideoRef.current, { })
+      // Prevent Zego autoplay popup and satisfy browser autoplay policies
+      remoteView.play(remoteVideoRef.current, {
+        enableAutoplayDialog: false,
+        muted: true
+      })
       // }
       // setRemoteStream(remoteStream)
       return true
@@ -115,7 +119,7 @@ const useLiveStreamingWindowHook = () => {
   }
 
   const handleStartPlayingStream = async () => {
-    const stream = await startPlayingStream(streamID)
+    const stream = await startPlayingStream(streamID, { audio: true, video: true })
     if (stream) {
       setPlayStreamStatus(stream)
     }
