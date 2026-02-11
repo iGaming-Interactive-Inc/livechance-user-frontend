@@ -1,7 +1,7 @@
 import React from 'react'
 import ChatSection from './ChatSection'
 
-const StreamerChatSectionAndVideoControl = React.memo(({ mute, handleMute, hideVideo, handleHideVideo }) => {
+const StreamerChatSectionAndVideoControl = React.memo(({ mute, handleMute, showVideo, handleToggleVideo }) => {
   return (
     <div className='d-flex flex-column stream-chat'>
       <div className='flex-basis-100 mb-3'>
@@ -12,19 +12,19 @@ const StreamerChatSectionAndVideoControl = React.memo(({ mute, handleMute, hideV
         <div className=''>
           <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>
             <li>
-              {!mute
-                ? <img src='/assets/images/unmute.svg' alt='mic' onClick={() => { handleMute() }} />
-                : <img src='/assets/images/mic.svg' alt='mic' onClick={() => { handleMute() }} />}
+              {mute
+                ? <img src='/assets/images/mic.svg' alt='mic' onClick={() => { handleMute() }} />
+                : <img src='/assets/images/unmute.svg' alt='mic' onClick={() => { handleMute() }} />}
             </li>
             <li>
-              {!hideVideo
+              {showVideo
                 ? <img
-                    src='/assets/images/no-video.svg' alt='camera'
-                    onClick={() => { handleHideVideo() }}
+                    src='/assets/images/camera.svg' alt='camera'
+                    onClick={() => { handleToggleVideo() }}
                   />
                 : <img
-                    src='/assets/images/camera.svg' alt='camera'
-                    onClick={() => { handleHideVideo() }}
+                    src='/assets/images/no-video.svg' alt='camera'
+                    onClick={() => { handleToggleVideo() }}
                   />}
             </li>
           </ul>

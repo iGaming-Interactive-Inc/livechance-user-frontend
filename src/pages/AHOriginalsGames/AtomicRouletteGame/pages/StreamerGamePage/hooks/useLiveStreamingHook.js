@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory, useLocation } from 'react-router-dom'
 
@@ -41,7 +41,7 @@ const useLiveStreamingHook = () => {
   const [zg, setZg] = useState(null)
   const [isLogin, setIsLogin] = useState(false)
   const [mute, setMute] = useState(streamData?.micOn)
-  const [hideVideo, setHideVideo] = useState(streamData?.cameraOn)
+  const [showVideo, setShowVideo] = useState(streamData?.cameraOn)
 
   const videoCodec = localStorage.getItem('VideoCodec') === 'H.264' ? 'H264' : 'VP8'
   const [checkSystemRequireStatus, setCheckSystemRequireStatus] = useState('')
@@ -213,25 +213,28 @@ const useLiveStreamingHook = () => {
     return stopPublishingStream
   }
 
-  const handleMute = async () => {
-    setMute(prev => !prev)
-    if (!mute) {
+  const handleMute = useCallback(async () => {
+    const toggleMute = !mute
+    if (toggleMute) {
       await publishedStream?.startCaptureMicrophone()
     } else {
       await publishedStream?.stopCaptureAudio()
     }
+    setMute(toggleMute)
     zg.updatePublishingStream(publishedStream)
-  }
+  }, [mute, publishedStream, zg])
 
-  const handleHideVideo = async () => {
-    setHideVideo(prev => !prev)
-    if (!hideVideo) {
+  const handleToggleVideo = useCallback(async () => {
+    const toggleVideo = !showVideo
+
+    if (toggleVideo) {
       await publishedStream?.startCaptureCamera()
     } else {
       await publishedStream?.stopCaptureVideo()
     }
+    setShowVideo(toggleVideo)
     zg.updatePublishingStream(publishedStream)
-  }
+  }, [publishedStream, showVideo, zg])
 
   useEffect(() => {
     createZegoExpressEngineOption()
@@ -257,10 +260,10 @@ const useLiveStreamingHook = () => {
   }, [zg])
 
   useEffect(() => {
-    if (checkSystemRequireStatus) {
+    if (checkSystemRequireStatus && userID && userName && token) {
       handleLogin()
     }
-  }, [checkSystemRequireStatus])
+  }, [checkSystemRequireStatus, userID, userName, token])
 
   useEffect(() => {
     if (isLogin) {
@@ -283,7 +286,7 @@ const useLiveStreamingHook = () => {
   useEffect(async () => {
     if (publishedStream) {
       setMute(streamData?.micOn)
-      setHideVideo(streamData?.cameraOn)
+      setShowVideo(streamData?.cameraOn)
       if (streamData?.micOn) {
         await publishedStream?.startCaptureMicrophone()
       } else {
@@ -297,7 +300,7 @@ const useLiveStreamingHook = () => {
       }
       zg.updatePublishingStream(publishedStream)
     }
-  }, [publishedStream])
+  }, [publishedStream, streamData?.micOn, streamData?.cameraOn, zg])
 
   // This code is used to block the navigation when streaming is live
   useEffect(() => {
@@ -324,9 +327,9 @@ const useLiveStreamingHook = () => {
     handleStopStreaming,
     // numberOfUsers,
     mute,
-    hideVideo,
+    showVideo,
     handleMute,
-    handleHideVideo
+    handleToggleVideo
   }
 }
 

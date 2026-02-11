@@ -27,10 +27,10 @@ const StreamerGamePage = () => {
     localVideoRef,
     mirrorVal,
     handleStopStreaming,
-    hideVideo,
+    showVideo,
     mute,
     handleMute,
-    handleHideVideo
+    handleToggleVideo
   } = useLiveStreamingHook()
 
   const {
@@ -118,13 +118,6 @@ const StreamerGamePage = () => {
 
   // Creator mode currency selector state
   const handleSetCreatorModeWalletCallback = useCallback((e) => handleSetCreatorModeWallet(e), [])
-  const handleMuteCallback = useCallback(() => {
-    handleMute()
-  }, [])
-
-  const handleHideVideoCallback = useCallback(() => {
-    handleHideVideo()
-  }, [])
 
   const handleVerifyFairness = async () => {
     try {
@@ -193,7 +186,7 @@ const StreamerGamePage = () => {
                 />
 
                 {
-                  !hideVideo &&
+                  !showVideo &&
                     <div
                       className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'
                     >
@@ -205,9 +198,9 @@ const StreamerGamePage = () => {
                 <div className='d-flex justify-content-between w-100 h-100'>
                   <StreamerChatSectionAndVideoControl
                     mute={mute}
-                    handleMute={handleMuteCallback}
-                    hideVideo={hideVideo}
-                    handleHideVideo={handleHideVideoCallback}
+                    handleMute={handleMute}
+                    showVideo={showVideo}
+                    handleToggleVideo={handleToggleVideo}
                   />
                   <div className='endstream d-flex flex-column align-items-end'>
                     <CommonButton
