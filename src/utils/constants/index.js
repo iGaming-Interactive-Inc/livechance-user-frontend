@@ -583,19 +583,19 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
     breakpoint: 1600,
     settings: {
-      slidesToScroll: 8
+      slidesToScroll: 7
     }
   },
   {
     breakpoint: 1440,
     settings: {
-      slidesToScroll: 7
+      slidesToScroll: 6
     }
   },
   {
     breakpoint: 1280,
     settings: {
-      slidesToScroll: 6
+      slidesToScroll: 5
     }
   },
   {
