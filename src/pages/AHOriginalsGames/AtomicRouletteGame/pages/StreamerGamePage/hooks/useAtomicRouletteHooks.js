@@ -62,7 +62,6 @@ const useAtomicRouletteHooks = () => {
   const {
     betLock,
     recentRoundResults,
-    atomicRouletteTopWins,
     isCreatorModeEnabled,
     creatorModeSelectedWallet,
     liveCashWallet,
@@ -76,7 +75,6 @@ const useAtomicRouletteHooks = () => {
       return {
         betLock: atomicRouletteGame.betLock,
         recentRoundResults: atomicRouletteGame.recentRoundResults,
-        atomicRouletteTopWins: atomicRouletteGame.atomicRouletteTopWins,
         isCreatorModeEnabled: creatorModeState.isCreatorModeEnabled,
         creatorModeSelectedWallet: creatorModeState.selectedWallet,
         liveCashWallet: creatorModeState.liveCashWallet,
@@ -449,10 +447,10 @@ const useAtomicRouletteHooks = () => {
     if (systemGameData) {
       if (isCreatorModeEnabled) {
         setCurrentWallet(creatorModeSelectedWallet)
-        if (selectedWallet?.currencyId !== selectedWalletRef?.current?.currencyId) {
+        if (creatorModeSelectedWallet?.currencyId !== selectedWalletRef?.current?.currencyId) {
           handleClearBets()
         }
-        selectedWalletRef.current = selectedWallet
+        selectedWalletRef.current = creatorModeSelectedWallet
       } else if (selectedWallet) {
         setCurrentWallet(selectedWallet)
         if (selectedWallet?.currencyId !== selectedWalletRef?.current?.currencyId) {
@@ -759,7 +757,6 @@ const useAtomicRouletteHooks = () => {
     // setCurrentDefaultBetAmount,
     autoBet,
     setAutoBet,
-    atomicRouletteTopWins,
     numberOfBets,
     setNumberOfBets,
     handleRecentRoundBets,

@@ -9,7 +9,7 @@ import StreamEndModal from './components/StreamEndModal'
 
 import CommonPopup from '../../../../../components/CommonPopup'
 import { CommonButton } from '../../../../../components/CustomButton'
-import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
+import { ChipsIcon, NoteIcon } from '../../../../../icons'
 import { ROUTE_PATHS } from '../../../../../utils/constants'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
@@ -21,6 +21,7 @@ import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import CreatorModeCurrencySelector from './components/CreatorModeCurrencySelector'
 import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 import CreatorModeCurrencySelectorMobile from './components/CreatorModeCurrencySelectorMobile'
+import LobbyWinsTable from './components/LobbyWinsTable'
 
 const StreamerGamePage = () => {
   const {
@@ -69,7 +70,6 @@ const StreamerGamePage = () => {
     // setCurrentDefaultBetAmount,
     autoBet,
     setAutoBet,
-    atomicRouletteTopWins,
     numberOfBets,
     setNumberOfBets,
     handleRecentRoundBets,
@@ -97,8 +97,7 @@ const StreamerGamePage = () => {
   // console.log('#### streamer game page')
 
   const history = useHistory()
-  const userName = user?.userName
-  const [activeTab, setActiveTab] = useState('Wins')
+
   const [currentSelectedCurrencyType, setCurrentSelectedCurrencyType] = useState(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
   const time = useUtcTime()
 
@@ -132,33 +131,6 @@ const StreamerGamePage = () => {
       addToast({ message: 'Error occurred while verifying fairness.', appearance: 'error' })
     }
   }
-
-  // Get filtered data depending on tab
-  const getFilteredData = () => {
-    if (activeTab === 'Me') {
-      return atomicRouletteTopWins?.rows?.filter(
-        bet =>
-          bet?.user?.userName === userName &&
-          Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-      )
-    }
-
-    if (activeTab === 'Wins') {
-      return atomicRouletteTopWins?.rows?.filter(
-        bet => Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-      )
-    }
-
-    if (activeTab === 'Totals') {
-      return atomicRouletteTopWins?.totalsRows?.filter(
-        bet => Number(bet?.user?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-      )
-    }
-
-    return []
-  }
-
-  const filteredData = getFilteredData()
 
   useEffect(() => {
     if (currentWallet) setCurrentSelectedCurrencyType(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
@@ -286,57 +258,7 @@ const StreamerGamePage = () => {
                     </div>
                   </div>
 
-                  <div className='d-flex justify-content-center gap-3 tabs-container'>
-                    {['Me', 'Wins', 'Totals'].map((tab) => (
-                      <button
-                        key={tab}
-                        className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
-                        onClick={() => setActiveTab(tab)}
-                      >
-                        {tab}
-                      </button>
-                    ))}
-                  </div>
-                  <ul className=' list-unstyled p-0 mb-0'>
-                    {filteredData?.length
-                      ? (
-                          filteredData?.map((bet) => {
-                            return (
-                              <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
-                                <span>
-                                  {bet?.user?.userName}
-                                </span>
-                                <span>
-                                  {currentSelectedCurrencyType === 'Chips'
-                                    ? <ChipWithGlowIcon
-                                        style={{
-                                          width: '1.5rem',
-                                          minWidth: '1.5rem',
-                                          height: '1.5rem',
-                                          minHeight: '1.5rem'
-                                        }}
-                                      />
-                                    : <LiveCashWithGlowIcon
-                                        style={{
-                                          width: '1.5rem',
-                                          minWidth: '1.5rem',
-                                          height: '1.5rem',
-                                          minHeight: '1.5rem'
-                                        }}
-                                      />}
-                                  {activeTab === 'Totals'
-                                    ? bet?.user?.totalWinningAmount
-                                    : bet?.winningAmount}
-                                </span>
-                              </li>
-                            )
-                          }))
-                      : (
-                        <li className='d-flex justify-content-between w-100 align-items-center mb-2'>
-                          <span />
-                        </li>
-                        )}
-                  </ul>
+                  <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
                 </div>
               </div>
             </div>
@@ -535,60 +457,7 @@ const StreamerGamePage = () => {
                   </ul>
                 </div>
               </div>
-              <div className='d-flex justify-content-center gap-3 tabs-container'>
-                {['Me', 'Wins', 'Totals'].map((tab) => (
-                  <button
-                    key={tab}
-                    className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
-                    onClick={() => setActiveTab(tab)}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-
-              <ul className=' list-unstyled p-0 mb-0'>
-                {filteredData?.length
-                  ? (
-                      filteredData?.map((bet) => {
-                        return (
-                          <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
-                            <span id='winning-username'>
-                              {bet?.user?.userName}
-                            </span>
-                            <span
-                              className={`${currentSelectedCurrencyType === 'Chips' ? 'blue-chip-icon' : 'green-chip-icon'}`}
-                            >
-                              {currentSelectedCurrencyType === 'Chips'
-                                ? <ChipWithGlowIcon
-                                    style={{
-                                      width: '1.5rem',
-                                      minWidth: '1.5rem',
-                                      height: '1.5rem',
-                                      minHeight: '1.5rem'
-                                    }}
-                                  />
-                                : <LiveCashWithGlowIcon
-                                    style={{
-                                      width: '1.5rem',
-                                      minWidth: '1.5rem',
-                                      height: '1.5rem',
-                                      minHeight: '1.5rem'
-                                    }}
-                                  />}
-                              {activeTab === 'Totals'
-                                ? bet?.user?.totalWinningAmount
-                                : bet?.winningAmount}
-                            </span>
-                          </li>
-                        )
-                      }))
-                  : (
-                    <li className='d-flex justify-content-between w-100 align-items-center mb-2'>
-                      <span />
-                    </li>
-                    )}
-              </ul>
+              <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
             </div>
 
             <div className='d-none d-lg-block roulette-bet-section px-3'>
