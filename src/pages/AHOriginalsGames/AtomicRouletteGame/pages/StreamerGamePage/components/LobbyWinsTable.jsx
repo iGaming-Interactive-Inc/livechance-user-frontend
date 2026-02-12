@@ -14,8 +14,10 @@ const LobbyWinsTable = React.memo(({ currentSelectedCurrencyType }) => {
 
   useEffect(() => {
     const getFilteredData = () => {
+      const { rowsGc = [], rows = [] } = atomicRouletteTopWins || {}
+      const dataRows = currentSelectedCurrencyType === 'Chips' ? rowsGc : rows
       if (activeTab === 'Me') {
-        return atomicRouletteTopWins?.rows?.filter(
+        return dataRows?.filter(
           bet =>
             bet?.user?.userName === userName &&
             Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
@@ -23,7 +25,7 @@ const LobbyWinsTable = React.memo(({ currentSelectedCurrencyType }) => {
       }
 
       if (activeTab === 'Wins') {
-        return atomicRouletteTopWins?.rows?.filter(
+        return dataRows?.filter(
           bet => Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
         )
       }
