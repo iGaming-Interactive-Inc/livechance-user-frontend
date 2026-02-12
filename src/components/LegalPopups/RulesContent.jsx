@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 import { ROUTE_PATHS } from '../../utils/constants'
 
 const RulesContent = ({ onClose }) => {
@@ -11,7 +10,7 @@ const RulesContent = ({ onClose }) => {
 
       <p>Alternatively, if you think you can hold the room, then be a Streamer. The brand of entertainment is your choice. Tell jokes, play music, serve up some eye candy or do whatever else will keep the party rolling. And remember, LiveChance is an adults-only website, so (almost) anything goes!</p>
 
-      <p>These LiveChance Rules (the “Rules”) are to be read in conjunction with the LiveChance Terms of Service <Link to={ROUTE_PATHS.TERMS_AND_CONDITION} onClick={onClose}>livechance.com/terms-condition</Link> and the LiveChance Privacy Policy <Link to={ROUTE_PATHS.PRIVACY_POLICY} onClick={onClose}>livechance.com/privacy-policy</Link>. Terms that are defined in the Terms of Service have the same meaning in these Rules.</p>
+      <p>These LiveChance Rules (the “Rules”) are to be read in conjunction with the LiveChance Terms of Service <a href={ROUTE_PATHS.TERMS_AND_CONDITION} onClick={onClose}>livechance.com/terms-condition</a> and the LiveChance Privacy Policy <a href={ROUTE_PATHS.PRIVACY_POLICY} onClick={onClose}>livechance.com/privacy-policy</a>. Terms that are defined in the Terms of Service have the same meaning in these Rules.</p>
 
       <h4>ACCEPTANCE OF THESE RULES</h4>
       <p>Participation constitutes your full and unconditional agreement to these Rules and our decisions, which are final and binding in all matters related to your use of the LiveChance platform.</p>
@@ -186,7 +185,7 @@ const RulesContent = ({ onClose }) => {
 
       <h4>LIVE STREAMING</h4>
       <p>Streamers stream live video that can be viewed by anyone who has entered their Lobbies. Participants access and watch the video streams through an intuitive and user-friendly interface. Unlike traditional on-demand video platforms, where users select individual videos to play, LiveChance delivers a live streaming experience. The Players play alongside Streamers, who also play, enhancing the game with real-time interaction and excitement. The Streamer actively engages in the game, placing his or her bets and reacting to the outcomes, adding an element of unpredictability and entertainment. Players and the Streamers are seated together at virtual tables, allowing all participants to place bets simultaneously and fostering a sense of community and shared excitement. The Streamer provides live commentary, explaining the game, encouraging bets and keeping the atmosphere energetic.</p>
-      <p>You must register an account to play Atomic Roulette at LiveChance or participate as a Streamer. You do this by clicking the “Register” link and following the prompts. Throughout the registration process, you will select a username and password and provide certain personal information. (This information is shared and handled in accordance with our Privacy Policy <Link to={ROUTE_PATHS.PRIVACY_POLICY} onClick={onClose}>livechance.com/privacy-policy</Link>). After you’ve entered all the information, you will receive an automated verification email. Through a link in this email, you will be signed into your account and directed to Livechance.com, where you will create an account page.</p>
+      <p>You must register an account to play Atomic Roulette at LiveChance or participate as a Streamer. You do this by clicking the “Register” link and following the prompts. Throughout the registration process, you will select a username and password and provide certain personal information. (This information is shared and handled in accordance with our Privacy Policy <a href={ROUTE_PATHS.PRIVACY_POLICY} onClick={onClose}>livechance.com/privacy-policy</a>). After you’ve entered all the information, you will receive an automated verification email. Through a link in this email, you will be signed into your account and directed to Livechance.com, where you will create an account page.</p>
 
       <h4>LIVE CHAT</h4>
       <p>The Live Chat feature in Atomic Roulette allows Players to communicate with Streamers and other Players in real time, creating a highly interactive and engaging multiplayer experience.</p>
@@ -287,7 +286,7 @@ const RulesContent = ({ onClose }) => {
         <li>Avoid impersonation. Misrepresenting your identity or pretending to be another user, Streamer or LiveChance employee is prohibited.</li>
         <li>Comply with our Privacy Policy, which outlines how we collect, use, and store data.</li>
       </ul>
-      <p>All user data is handled in accordance with our Privacy Policy (located at <Link to={ROUTE_PATHS.PRIVACY_POLICY} onClick={onClose}>livechance.com/privacy-policy</Link>) and applicable laws. We use encryption and industry-standard safeguards to protect account and gameplay information. Access to certain platform features may be restricted to users who enable enhanced security features (e.g., email verification or two-factor authentication).</p>
+      <p>All user data is handled in accordance with our Privacy Policy (located at <a href={ROUTE_PATHS.PRIVACY_POLICY} onClick={onClose}>livechance.com/privacy-policy</a>) and applicable laws. We use encryption and industry-standard safeguards to protect account and gameplay information. Access to certain platform features may be restricted to users who enable enhanced security features (e.g., email verification or two-factor authentication).</p>
       <p>We reserve the right to suspend accounts engaged in suspicious behavior or data misuse. If you believe your account has been compromised or see activity that threatens your safety, contact us immediately at <a href='mailto:support@livechance.com'>support@livechance.com</a>.</p>
 
       <h4>ENFORCEMENT AND ACCOUNT TERMINATION</h4>
@@ -315,7 +314,7 @@ const RulesContent = ({ onClose }) => {
       <p>Any attempt by any person to deliberately undermine the legitimate operation of the Sweepstakes may be a violation of criminal and civil law, and, should such an attempt be made, Sponsor/Promoter reserves the right to seek damages from any such person to the fullest extent permitted by law. Sponsor’s/Promoter’s failure to enforce any term of these Official Sweeps Rules shall not constitute a waiver of that provision.</p>
       <p>In all other cases, Sponsor/Promoter reserves the right to cancel, suspend and/or modify the Sweepstakes. Any notice regarding cancellation, suspension and/or modification will be posted at livechance.com</p>
       <p>In the event of modifying the Sweepstakes, a participant’s continued enrollment and/or participation in the Sweepstakes constitutes acceptance of the modified terms.</p>
-      <p>Information collected from participants is subject to the Sponsor’s/Promoter’s Privacy Policy which is available at <Link to={ROUTE_PATHS.PRIVACY_POLICY} onClick={onClose}>livechance.com/privacy-policy</Link></p>
+      <p>Information collected from participants is subject to the Sponsor’s/Promoter’s Privacy Policy which is available at <a href={ROUTE_PATHS.PRIVACY_POLICY} onClick={onClose}>livechance.com/privacy-policy</a></p>
 
       <h4>CONTACT & SUPPORT</h4>
       <p>Problems? Feedback? Questions? Use the in-platform feedback button or email us directly via the customer support feature on the site.</p>

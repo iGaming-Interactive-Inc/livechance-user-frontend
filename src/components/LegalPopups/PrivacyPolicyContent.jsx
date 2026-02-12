@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 import { ROUTE_PATHS } from '../../utils/constants'
 
 const PrivacyPolicyContent = ({ onClose }) => {
@@ -7,7 +6,7 @@ const PrivacyPolicyContent = ({ onClose }) => {
     <>
       <p>At Livechance.com (“LiveChance,” “we,” “us” and “our”), we respect your privacy and are committed to protecting your Personal Information by complying with this policy (the “Privacy Policy”).</p>
       <p>
-        The Privacy Policy is part of the LiveChance Terms of Service <Link to={ROUTE_PATHS.TERMS_AND_CONDITION} onClick={onClose}>livechance.com/terms-condition</Link> and applies to all users of our services (each, a “User,” collectively, the “Users”), which includes our products, content, website and applications (collectively, the “Services”), and to people that create accounts (“Accounts”) with us through our website and/or mobile applications (collectively, the “Applications”), upload content to our platform (the “Platform”), purchase products through the Applications or link their other online profiles to the Applications. By using the Services, or by creating or linking an Account, you signify your consent to the terms of the Privacy Policy. If you do not agree with any terms of the Privacy Policy, please do not use the Services or submit any personal information to us.
+        The Privacy Policy is part of the LiveChance Terms of Service <a href={ROUTE_PATHS.TERMS_AND_CONDITION} onClick={onClose}>livechance.com/terms-condition</a> and applies to all users of our services (each, a “User,” collectively, the “Users”), which includes our products, content, website and applications (collectively, the “Services”), and to people that create accounts (“Accounts”) with us through our website and/or mobile applications (collectively, the “Applications”), upload content to our platform (the “Platform”), purchase products through the Applications or link their other online profiles to the Applications. By using the Services, or by creating or linking an Account, you signify your consent to the terms of the Privacy Policy. If you do not agree with any terms of the Privacy Policy, please do not use the Services or submit any personal information to us.
       </p>
 
       <p>This Privacy Policy contains the following information, which you can access by scrolling down:</p>
