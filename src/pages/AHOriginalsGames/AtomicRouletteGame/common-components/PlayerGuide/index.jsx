@@ -6,7 +6,7 @@ import './playerguide.scss'
 import { useDispatch, useSelector } from 'react-redux'
 import { resetCreatorMode } from '../../redux/slices/atomicRouletteGame.slice'
 import { isMobile } from 'react-device-detect'
-import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
+import { KYC_LEVELS, KYC_STATUS, ROUTE_PATHS } from '../../../../../utils/constants'
 import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
@@ -233,14 +233,14 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
             </div>
             <div>
               <p className='footer-links'>
-                <Link to='/'>
+                <Link to={ROUTE_PATHS.PRIVACY_POLICY}>
                   Privacy Policy <span> | </span>
                 </Link>
 
-                <Link to='/'>
+                <Link to={ROUTE_PATHS.TERMS_AND_CONDITION}>
                   Terms of Service  <span> | </span>
                 </Link>
-                <Link to='/'>
+                <Link to={ROUTE_PATHS.RULES}>
                   Sweeps rules
                 </Link>
               </p>

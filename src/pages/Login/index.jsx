@@ -6,7 +6,7 @@ import { useHistory, useLocation } from 'react-router-dom'
 import { useToast } from '../../components/CustomAddToast'
 import GamePopup from '../../components/GamePopup'
 import LoginPopupContent from '../../components/GamePopupContent/LoginPopupContent'
-import { setShowLoginPopup, setShowsignUpPopup } from '../../redux-store/redux-slices/gameSetting'
+import { setShowLoginPopup } from '../../redux-store/redux-slices/gameSetting'
 import { setLoader, setRedirectToAfterLogin, showLoginOtpHandle } from '../../redux-store/redux-slices/Users/user'
 import { userLogin } from '../../redux-store/redux/thunk/Auth/Auth'
 import { ROUTE_PATHS } from '../../utils/constants'
@@ -16,7 +16,6 @@ import './login.scss'
 const Login = ({ showLoginPopUp, handleLogInPopClose, handleSwitchToRegister }) => {
   const { t } = useTranslation('home')
 
-  const { siteInfo } = useSelector(state => state.gameSetting)
   const { redirectToAfterLogin } = useSelector(state => state.user)
 
   const location = useLocation()
@@ -86,17 +85,10 @@ const Login = ({ showLoginPopUp, handleLogInPopClose, handleSwitchToRegister }) 
   }, [onLoginSuccess, OnLoginError, dispatch])
 
   const handleRedirectToTnC = useCallback(() => {
-    const info = siteInfo?.find(info => info?.slug === 'terms-condition')
-    if (info) {
-      closeBootStrapModal('#loginModal')
-      history.push(`/site-info/${info?.slug}`)
-    }
-  }, [siteInfo])
+    closeBootStrapModal('#loginModal')
+    history.push(ROUTE_PATHS.TERMS_AND_CONDITION)
+  }, [history])
 
-  const modalCloseHandler = () => {
-    dispatch(setShowLoginPopup(false))
-    dispatch(setShowsignUpPopup(false))
-  }
   return (
     <>
       {/* <!-- LOGIN MODAL START --> */}
