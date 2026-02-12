@@ -12,7 +12,7 @@ const TermsOfServiceModal = ({ show, onClose }) => {
       footer
     >
       <div className='legal-modal-content'>
-        <TermsOfServiceContent />
+        <TermsOfServiceContent onClose={onClose} />
       </div>
     </CommonModal>
   )

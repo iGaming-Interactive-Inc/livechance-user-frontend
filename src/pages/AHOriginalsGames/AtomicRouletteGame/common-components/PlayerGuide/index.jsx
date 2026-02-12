@@ -1,18 +1,29 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom/cjs/react-router-dom.min'
 import { ChipsIcon, InfoIcon } from '../../../../../icons'
 import { formatWalletAmount } from '../../../../../utils/common-functions'
 import './playerguide.scss'
 import { useDispatch, useSelector } from 'react-redux'
 import { resetCreatorMode } from '../../redux/slices/atomicRouletteGame.slice'
 import { isMobile } from 'react-device-detect'
-import { KYC_LEVELS, KYC_STATUS, ROUTE_PATHS } from '../../../../../utils/constants'
+import { KYC_LEVELS, KYC_STATUS } from '../../../../../utils/constants'
 import { setHostKycPopup, setPendingKycPopup, setRejectedKycPopup, setSumsubKycLevelName } from '../../../../../redux-store/redux-slices/sumsub.slice'
+import TermsOfServiceModal from '../../../../../components/LegalPopups/TermsOfServiceModal'
+import PrivacyPolicyModal from '../../../../../components/LegalPopups/PrivacyPolicyModal'
+import RulesModal from '../../../../../components/LegalPopups/RulesModal'
 
 const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGame }) => {
   const { sumsubKycStatus } = useSelector(state => state.user)
   const dispatch = useDispatch()
   const [showTooltip, setShowTooltip] = useState(false)
+  const [legalModal, setLegalModal] = useState({ open: false, type: null })
+
+  const openLegal = (type) => {
+    setLegalModal({ open: true, type })
+    // We don't close player guide here because user might want to come back
+    // and legal modals are overlays that can sit on top
+  }
+
+  const closeLegal = () => setLegalModal({ open: false, type: null })
 
   const handleLetsPlay = () => {
     if (!hostView) handleEnterGame()
@@ -233,21 +244,33 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
             </div>
             <div>
               <p className='footer-links'>
-                <Link to={ROUTE_PATHS.PRIVACY_POLICY}>
+                <a className='cursor-pointer' onClick={() => openLegal('privacy')}>
                   Privacy Policy <span> | </span>
-                </Link>
+                </a>
 
-                <Link to={ROUTE_PATHS.TERMS_AND_CONDITION}>
+                <a className='cursor-pointer' onClick={() => openLegal('terms')}>
                   Terms of Service  <span> | </span>
-                </Link>
-                <Link to={ROUTE_PATHS.RULES}>
+                </a>
+                <a className='cursor-pointer' onClick={() => openLegal('rules')}>
                   Sweeps rules
-                </Link>
+                </a>
               </p>
             </div>
           </div>
         </div>
       </section>
+      <TermsOfServiceModal
+        show={legalModal.open && legalModal.type === 'terms'}
+        onClose={closeLegal}
+      />
+      <PrivacyPolicyModal
+        show={legalModal.open && legalModal.type === 'privacy'}
+        onClose={closeLegal}
+      />
+      <RulesModal
+        show={legalModal.open && legalModal.type === 'rules'}
+        onClose={closeLegal}
+      />
     </>
   )
 }

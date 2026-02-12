@@ -12,7 +12,7 @@ const PrivacyPolicyModal = ({ show, onClose }) => {
       footer
     >
       <div className='legal-modal-content'>
-        <PrivacyPolicyContent />
+        <PrivacyPolicyContent onClose={onClose} />
       </div>
     </CommonModal>
   )

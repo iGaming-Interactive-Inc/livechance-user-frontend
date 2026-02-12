@@ -12,7 +12,7 @@ const RulesModal = ({ show, onClose }) => {
       footer
     >
       <div className='legal-modal-content'>
-        <RulesContent />
+        <RulesContent onClose={onClose} />
       </div>
     </CommonModal>
   )
