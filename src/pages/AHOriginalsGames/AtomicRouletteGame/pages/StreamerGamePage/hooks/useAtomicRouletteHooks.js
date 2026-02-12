@@ -444,6 +444,12 @@ const useAtomicRouletteHooks = () => {
   }, [currentClientSeed])
 
   useEffect(() => {
+    if (isCreatorModeEnabled) {
+      setCurrentWallet(creatorModeSelectedWallet)
+    }
+  }, [creatorModeSelectedWallet?.amount])
+
+  useEffect(() => {
     if (systemGameData) {
       if (isCreatorModeEnabled) {
         setCurrentWallet(creatorModeSelectedWallet)
