@@ -191,10 +191,10 @@ const useLiveStreamingWindowHook = () => {
   }, [version, token, user, userID, userName])
 
   useEffect(() => {
-    if (isLogin && remoteVideoRef?.current) {
+    if (isLogin && remoteVideoRef?.current && !showStreamEndPopup) {
       handleStartPlayingStream()
     }
-  }, [zg, isLogin, remoteVideoRef])
+  }, [zg, isLogin, remoteVideoRef, showStreamEndPopup])
 
   useEffect(() => {
     window.addEventListener('beforeunload', (e) => {
@@ -221,8 +221,6 @@ const useLiveStreamingWindowHook = () => {
     version,
     remoteVideoRef,
     mirrorVal,
-    showStreamEndPopup,
-    setShowStreamEndPopup,
     playStreamStatus,
     muteStream,
     setMuteStream,
