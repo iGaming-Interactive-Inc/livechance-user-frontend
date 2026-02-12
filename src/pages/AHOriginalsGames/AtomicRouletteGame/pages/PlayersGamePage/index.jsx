@@ -98,7 +98,8 @@ const PlayersGamePage = (props) => {
     setShowProvableFair,
     lastRoundData,
     resetTimer,
-    loadPixiDivRef
+    loadPixiDivRef,
+    isPreviousBetClean
   } = useAtomicRouletteGameHooks()
 
   const volumeRef = useRef(null)
@@ -354,7 +355,7 @@ const PlayersGamePage = (props) => {
                       betLock={betLock}
                       timeLeft={timeLeft}
                       currentWalletBalance={currentWallet?.amount}
-
+                      isPreviousBetClean={isPreviousBetClean}
                     />
                   </div>
                 </div>
@@ -488,7 +489,7 @@ const PlayersGamePage = (props) => {
                 </div>
               </div>
 
-              <div className='rightSection d-lg-none px-3'>
+              <div className='rightSection right-section-mobile d-lg-none px-3'>
                 <div className='d-flex justify-content-between align-items-center'>
 
                   <h3 className='mb-3'>

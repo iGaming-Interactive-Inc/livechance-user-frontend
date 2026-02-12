@@ -122,6 +122,7 @@ const useAtomicRouletteGameHooks = () => {
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
   const timerRef = useRef(null)
+  const isPreviousBetClean = useRef(true)
 
   const resetTimer = useCallback(() => {
     if (timerRef.current) {
@@ -843,10 +844,12 @@ const useAtomicRouletteGameHooks = () => {
         betAmount <= rouletteGameSetting?.maxBetData) {
         handleBetPlace()
         if (!autoBet) {
+          isPreviousBetClean.current = false
           setTimeout(() => {
             setBetDetailsMap(initialStateBetDetailsMap)
             setBetDetailsUndoSequence([])
             setBetAmountError('')
+            isPreviousBetClean.current = true
           }, 12000)
         }
       }
@@ -1132,7 +1135,8 @@ const useAtomicRouletteGameHooks = () => {
     showProvableFair,
     setShowProvableFair,
     resetTimer,
-    loadPixiDivRef
+    loadPixiDivRef,
+    isPreviousBetClean: isPreviousBetClean.current
   }
 }
 

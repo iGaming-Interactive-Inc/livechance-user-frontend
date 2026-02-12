@@ -613,7 +613,7 @@ const useAtomicRouletteHooks = () => {
 
   // This use effect will be emitting socket for hosts bets
   useEffect(() => {
-    if (betDetails?.length > 0 && atomicRouletteRoundWaitingTimerData?.betHold === false) {
+    if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
       atomicRouletteHostCurrentPlacedBets(betDetails)
     }
   }, [betDetails])
