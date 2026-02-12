@@ -7,7 +7,7 @@ import Loader from './components/Loader'
 import RegionBlockOverlay from './components/RegionBlockOverlay/RegionBlockOverlay'
 import store from './redux-store/store'
 import Routes from './routes'
-import { checkIfLocationInGeoFence } from './utils/radar-functions/radarGeoFencing'
+import { checkFraudVerification } from './utils/radar-functions/radarGeoFencing'
 
 /**
  * The top-level component for the application.
@@ -44,9 +44,10 @@ const App = () => {
   useEffect(() => {
     (async () => {
       try {
-        const isAllowed = await checkIfLocationInGeoFence()
-        setIsRegionRestricted(!isAllowed)
-        console.log('Geofence allowed:', isAllowed)
+        // const isAllowed = await checkIfLocationInGeoFence()
+        const isAllowed = await checkFraudVerification()
+        setIsRegionRestricted(!isAllowed?.passed)
+        console.log('Geofence allowed:', isAllowed?.passed)
       } catch (err) {
         // Treat failures as restricted to be safe
         setIsRegionRestricted(true)
