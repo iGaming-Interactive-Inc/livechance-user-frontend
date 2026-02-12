@@ -46,11 +46,11 @@ const App = () => {
       try {
         // const isAllowed = await checkIfLocationInGeoFence()
         const isAllowed = await checkFraudVerification()
-        setIsRegionRestricted(false)
+        setIsRegionRestricted(!isAllowed?.passed)
         console.log('Geofence allowed:', isAllowed?.passed)
       } catch (err) {
         // Treat failures as restricted to be safe
-        setIsRegionRestricted(false)
+        setIsRegionRestricted(true)
         console.log('Geofence allowed:', false)
       }
     })()
