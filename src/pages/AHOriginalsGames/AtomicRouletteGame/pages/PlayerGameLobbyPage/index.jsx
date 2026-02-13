@@ -22,7 +22,7 @@ import {
   setMp4Setting,
   setNumberOfFreeSpins
 } from '../../utils/sessionStorage'
-import StreamingRulesRegulations from '../StreamingRulesRegulations'
+import RulesModal from '../../../../../components/LegalPopups/RulesModal'
 import Loader from '../../../../../components/Loader'
 import { useToast } from '../../../../../components/CustomAddToast'
 
@@ -151,24 +151,10 @@ const PlayerGameLobbyPage = () => {
         </div>
       </section>
       */}
-      {openRuleRegulationsPopUp &&
-        <CommonPopup
-          modalCloseHandler={() => {
-            setOpenRuleRegulationsPopUp(false)
-          }}
-          id='rules-modal'
-          modalBodyClasses='p-0'
-          modalDialogClass='rules-modal-dialog justify-content-center'
-          modalContentClass='rules-modal-content'
-          RulesModal
-        >
-          <StreamingRulesRegulations
-            closeEndStreamPopup={() => {
-              setOpenRuleRegulationsPopUp(false)
-            }}
-            openRuleRegulationsPopUp={openRuleRegulationsPopUp}
-          />
-        </CommonPopup>}
+      <RulesModal
+        show={openRuleRegulationsPopUp}
+        onClose={() => setOpenRuleRegulationsPopUp(false)}
+      />
 
       {openPlayersGuide &&
         <CommonPopup
