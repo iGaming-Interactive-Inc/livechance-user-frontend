@@ -15,7 +15,6 @@ import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
-import { useEffect, useRef } from 'react'
 import { useToast } from '../../../../../components/CustomAddToast'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
@@ -73,9 +72,7 @@ const PlayersGamePage = (props) => {
     // atomicRouletteTopWins,
     playerWins,
     mp4Setting,
-    setVolume,
     gameVolume,
-    setGameVolume,
     numberOfBets,
     setNumberOfBets,
     handleRecentRoundBets,
@@ -89,7 +86,6 @@ const PlayersGamePage = (props) => {
     // shouldShowWheel,
     kickedOut,
     handleKickedToGamesLobbyPage,
-    setMuted,
     provableFairResult,
     setProvableFairResult,
     selectedRoundSeeds,
@@ -97,12 +93,10 @@ const PlayersGamePage = (props) => {
     showProvableFair,
     setShowProvableFair,
     lastRoundData,
-    resetTimer,
     loadPixiDivRef,
     isPreviousBetClean
   } = useAtomicRouletteGameHooks()
 
-  const volumeRef = useRef(null)
   const { addToast } = useToast()
 
   const handleVerifyFairness = async () => {
@@ -118,22 +112,6 @@ const PlayersGamePage = (props) => {
       addToast({ message: 'Error occurred while verifying fairness.', appearance: 'error' })
     }
   }
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      // If click is outside volumeRef
-      if (volumeRef.current && !volumeRef.current.contains(event.target)) {
-        setMuted(false) // or toggle: setMuted(prev => !prev)
-      }
-    }
-
-    document.addEventListener('mousedown', handleClickOutside)
-
-    // Cleanup listener on unmount
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [setMuted])
 
   return (
     <>
@@ -155,32 +133,13 @@ const PlayersGamePage = (props) => {
                     <div className='d-flex flex-column stream-chat'>
                       <HostTipModal />
 
-                      <div className='volume-up-down' ref={volumeRef}>
-                        <div className={`d-flex align-items-center gap-3 ${muted ? 'volume-bg' : 'volume-bg-none'}`} style={{ height: 'fit-content', flexGrow: '1' }}>
+                      <div className='volume-up-down'>
+                        <div className='d-flex align-items-center gap-3 volume-bg' style={{ height: 'fit-content', flexGrow: '1' }}>
                           <button onClick={toggleSlider} className=' bg-transparent border-0 p-0'>
-                            {!muted
-                              ? (<img src='/assets/images/sound.svg' alt='info icon' style={{ width: '19px', height: '17px' }} />)
-                              : (<img src='/assets/images/no-sound.svg' alt='sound icon' style={{ width: '19px', height: '17px' }} />)}
+                            {muted
+                              ? (<img src='/assets/images/no-sound.svg' alt='sound icon' style={{ width: '19px', height: '17px' }} />)
+                              : (<img src='/assets/images/sound.svg' alt='info icon' style={{ width: '19px', height: '17px' }} />)}
                           </button>
-
-                          {muted &&
-                            <input
-                              type='range'
-                              min='0'
-                              max='1'
-                              step='0.01'
-                              value={gameVolume}
-                              onMouseMove={resetTimer}
-                              onChange={(e) => {
-                                resetTimer()
-                                setVolume(parseFloat(e?.target?.value))
-                                setGameVolume(parseFloat(e?.target?.value))
-                              }}
-                              style={{
-                                background: `linear-gradient(to right, #00E0EA 0%,
-                            #00E0EA ${gameVolume * 100}%, rgba(0, 224, 234, 0.2) ${gameVolume > 0.50 ? gameVolume * 100 : 0}%, rgba(0, 224, 234, 0.2) 100%)`
-                              }}
-                            />}
                         </div>
                       </div>
                       <ChatArea />

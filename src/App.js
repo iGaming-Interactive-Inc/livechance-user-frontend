@@ -19,7 +19,7 @@ import { checkFraudVerification } from './utils/radar-functions/radarGeoFencing'
 const App = () => {
   // const [showModal, setShowModal] = useState(false)
   // const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isRegionRestricted, setIsRegionRestricted] = useState(null)
+  const [isRegionRestricted, setIsRegionRestricted] = useState(false)
   // const [username, setUsername] = useState('')
   // const [password, setPassword] = useState('')
   // const [error, setError] = useState('')
@@ -41,20 +41,20 @@ const App = () => {
   }, [])
 
   // Run geofence check on mount and log the result
-  useEffect(() => {
-    (async () => {
-      try {
-        // const isAllowed = await checkIfLocationInGeoFence()
-        const isAllowed = await checkFraudVerification()
-        setIsRegionRestricted(!isAllowed?.passed)
-        console.log('Geofence allowed:', isAllowed?.passed)
-      } catch (err) {
-        // Treat failures as restricted to be safe
-        setIsRegionRestricted(true)
-        console.log('Geofence allowed:', false)
-      }
-    })()
-  }, [])
+  // useEffect(() => {
+  //   (async () => {
+  //     try {
+  //       // const isAllowed = await checkIfLocationInGeoFence()
+  //       const isAllowed = await checkFraudVerification()
+  //       setIsRegionRestricted(!isAllowed?.passed)
+  //       console.log('Geofence allowed:', isAllowed?.passed)
+  //     } catch (err) {
+  //       // Treat failures as restricted to be safe
+  //       setIsRegionRestricted(true)
+  //       console.log('Geofence allowed:', false)
+  //     }
+  //   })()
+  // }, [])
 
   // const handleLogin = () => {
   //   let credentialsArray

@@ -175,9 +175,9 @@ const useLiveStreamingWindowHook = () => {
     })
   }
 
-  const handleMuteUnMute = () => {
-    setMuteStream(!muteStream)
-    toggleMuteAudioStream(streamID, !muteStream)
+  const handleMuteUnMute = (isMute) => {
+    setMuteStream(isMute)
+    toggleMuteAudioStream(streamID, isMute)
   }
 
   useEffect(() => {

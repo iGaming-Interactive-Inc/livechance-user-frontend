@@ -121,38 +121,12 @@ const useAtomicRouletteGameHooks = () => {
   // const [hostBoard, setHostBoard] = useState(true)
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
-  const timerRef = useRef(null)
+  const previousVolume = useRef(gameWiseSounds?.volume !== undefined ? gameWiseSounds.volume : 0.5)
   const isPreviousBetClean = useRef(true)
 
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current)
-    }
-    timerRef.current = setTimeout(() => {
-      setMuted(false)
-    }, 2000)
-  }, [])
-
-  useEffect(() => {
-    if (muted) {
-      resetTimer()
-    } else {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current)
-      }
-    }
-  }, [muted, resetTimer])
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current)
-      }
-    }
-  }, [])
   const [likeDislike, setLikeDislike] = useState(likedStream)
   const [redirectToLobbyPageTimer, setRedirectToLobbyPageTimer] = useState(10)
-  const [gameVolume, setGameVolume] = useState(gameWiseSounds?.volume || 0.5)
+  const [gameVolume, setGameVolume] = useState(gameWiseSounds?.volume !== undefined ? gameWiseSounds.volume : 0.5)
   const [numberOfBets, setNumberOfBets] = useState(0)
   const [recentRoundBets, setRecentRoundBets] = useState({ betDetails: [], betDetailsMap: {} })
   const [roundResult, setRoundResult] = useState(null)
@@ -265,7 +239,19 @@ const useAtomicRouletteGameHooks = () => {
   }
 
   const toggleSlider = () => {
-    setMuted((prev) => !prev)
+    setMuted((prev) => {
+      const nextMuted = !prev
+      if (nextMuted) {
+        previousVolume.current = gameVolume
+        setVolume(0)
+        setGameVolume(0)
+      } else {
+        const volumeToRestore = previousVolume.current > 0 ? previousVolume.current : 1
+        setVolume(volumeToRestore)
+        setGameVolume(volumeToRestore)
+      }
+      return nextMuted
+    })
   }
   const handleLikeDislike = (like) => {
     // Handle like/dislike functionality here
@@ -1134,7 +1120,6 @@ const useAtomicRouletteGameHooks = () => {
     setSelectedRoundSeeds,
     showProvableFair,
     setShowProvableFair,
-    resetTimer,
     loadPixiDivRef,
     isPreviousBetClean: isPreviousBetClean.current
   }

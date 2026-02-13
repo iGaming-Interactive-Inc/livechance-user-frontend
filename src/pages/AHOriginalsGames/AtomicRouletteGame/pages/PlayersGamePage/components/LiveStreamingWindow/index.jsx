@@ -5,7 +5,7 @@ import './liveStreamingWindow.scss'
 
 const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
   const videoRef = useRef(null)
-  const { version, remoteVideoRef, mirrorVal } = useLiveStreamingWindowHook()
+  const { version, remoteVideoRef, mirrorVal, handleMuteUnMute } = useLiveStreamingWindowHook()
   const mp4StreamUrl = mp4Setting?.mp4url
   // const s3BucketLocation = process.env.REACT_APP_S3_BUCKET_LOCATION
   const cloudFrontUrl = process.env.REACT_APP_CLOUD_FRONT_URL
@@ -49,10 +49,14 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.volume = gameVolume
+      videoRef.current.muted = gameVolume === 0
     }
     if (remoteVideoRef.current) {
       remoteVideoRef.current.volume = gameVolume
+      remoteVideoRef.current.muted = gameVolume === 0
     }
+
+    handleMuteUnMute(gameVolume === 0)
   }, [gameVolume])
 
   return (
@@ -87,7 +91,6 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
               loop
               playsInline
               onPlay={() => document.querySelector('.mp4-video-loader').classList.add('d-none')}
-              muted
             />
             <div className='mp4-video-loader position-absolute d-flex justify-content-center align-items-center'>
               <div className='spinner-border text-primary' role='status'>
@@ -104,7 +107,6 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
           id='streaming-div'
           autoPlay
           playsInline
-          muted
           className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''}`}
           style={{ height: '100%', transform: 'scaleX(-1)' }}
         />
