@@ -8,6 +8,7 @@ import { ChipsIcon, NoteIcon } from '../../icons'
 import { formatWalletAmount, getTransactionStatusClass } from '../../utils/common-functions'
 import { useToast } from '../../components/CustomAddToast'
 import { cancelBreezeCashPayout, getBreezeCashPayoutPage } from '../../redux-store/redux/thunk/BreezeCash/BreezeCash'
+import '../../components/GamePopupContent/purchasePage.scss'
 
 const ACTIONABLE_STATUSES = ['created', 'pending']
 
@@ -336,7 +337,7 @@ const TransactionTable = ({ currentTabInfo, tabSymbols, TRANSACTION_MODE_TABS, t
         <CommonPopup
           closeOnOutsideClick
           modalCloseHandler={closePayoutModal}
-          id='breeze_payout_continue_popup'
+          id='breeze_cash_popup'
           modalContentClass='purchase-modal-body'
           classes='fairnessModal'
         >
