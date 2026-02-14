@@ -67,9 +67,12 @@
             }
 
             & .collapse-icon {
+              transform: scaleX(-1);
+
               svg {
                 width: auto;
                 height: auto;
+
               }
             }
           }

@@ -50,6 +50,7 @@ import Bonus from '../Bonus'
 import { useToast } from '../CustomAddToast'
 import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
+import { isMobile } from 'react-device-detect'
 import WelcomeBonusPopup from '../BonusPopup/WelcomeBonusPopup'
 import FirstPurchaseBonusPopup from '../BonusPopup/FirstPurchaseBonusPopup'
 import { loadSweepPackages } from '../../redux-store/redux/thunk/purchase/purchase'
@@ -344,7 +345,11 @@ const Header = (props) => {
         <div className='d-flex justify-content-between align-items-center w-100 h-100'>
           <div className='d-flex justify-content-start align-items-center flex-1'>
             <NavLink to={ROUTE_PATHS.HOME} onClick={handleLogoClick} className='header-logo'>
-              <img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-block' alt='Brand-logo' />
+              <img src='/assets/images/logo/logo.svg' className='img-fluid d-none mx-auto d-sm-block' alt='Brand-logo' />
+              {isMobile &&
+                (token
+                  ? (<img src='/assets/images/logo/logo-icon.svg' className='img-fluid mx-auto d-block d-sm-none' alt='Brand-logo' style={{ maxWidth: '35px', maxHeight: '35px' }} />)
+                  : (<img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-sm-block' alt='Brand-logo' />))}
             </NavLink>
           </div>
           {!!token && !isDemoGame &&

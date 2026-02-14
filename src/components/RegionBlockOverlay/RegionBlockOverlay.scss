@@ -50,15 +50,29 @@
     }
   }
 
+  .info-container {
+    display: flex;
+    gap: 4rem;
+    width: 100%;
+    align-items: flex-start;
+
+    @media (max-width: 992px) {
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+
   .map-section {
+    flex: 1;
     display: flex;
     justify-content: center;
     width: 100%;
-    margin-bottom: 2rem;
 
     .map-placeholder {
       width: 100%;
       max-width: 600px;
+      position: relative;
 
       .map-img {
         width: 100%;
@@ -68,17 +82,61 @@
     }
   }
 
-  .cta-card {
-    background-color: #07152c;
-    border-radius: 12px;
-    padding: 1.25rem;
+  .details-section {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1rem;
+    gap: 1.5rem;
     max-width: 600px;
     width: 100%;
+
+    .states-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .tag {
+        display: inline-block;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.72px;
+        border-radius: 2px;
+        width: fit-content;
+      }
+
+      .states-text {
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 20px;
+        color: var(--white);
+        margin: 0;
+      }
+
+      &.included {
+        .tag {
+          background-color: var(--secondaryButtonColor);
+          color: #010813;
+        }
+      }
+
+      &.excluded {
+        .tag {
+          background-color: #253747;
+          color: #94a5b5;
+        }
+      }
+    }
+
+    .cta-card {
+      background-color: #07152c;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 0.5rem;
 
       .cta-content {
         h3 {
@@ -122,41 +180,41 @@
       }
     }
 
-  .footer-links {
-    margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-
-    .mistake-text {
-      font-size: 12px;
-      font-weight: 500;
-      color: #e8edff;
-      margin: 0;
-    }
-
-    .links {
+    .footer-links {
+      margin-top: 1rem;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      gap: 0.5rem;
 
-      .footer-link {
+      .mistake-text {
         font-size: 12px;
-        font-weight: 600;
-        color: var(--secondaryButtonColor);
-        text-decoration: none;
-        opacity: 0.9;
-
-        &:hover {
-          opacity: 1;
-        }
+        font-weight: 500;
+        color: #e8edff;
+        margin: 0;
       }
 
-      .divider {
-        width: 1px;
-        height: 12px;
-        background-color: rgba(255, 255, 255, 0.5);
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .footer-link {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--secondaryButtonColor);
+          text-decoration: none;
+          opacity: 0.9;
+
+          &:hover {
+            opacity: 1;
+          }
+        }
+
+        .divider {
+          width: 1px;
+          height: 12px;
+          background-color: rgba(255, 255, 255, 0.5);
+        }
       }
     }
   }
