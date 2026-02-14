@@ -13,6 +13,7 @@ import RegisterPopupContent from '../../components/GamePopupContent/RegisterPopu
 import { setLoader } from '../../redux-store/redux-slices/Users/user'
 import { userSignUp } from '../../redux-store/redux/thunk/Auth/Auth'
 import { closeBootStrapModal } from '../../utils/helper'
+import { ROUTE_PATHS } from '../../utils/constants'
 import './register.scss'
 
 const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleSwitchToLogin }) => {
@@ -22,7 +23,6 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
   const { search } = useLocation()
   const affiliateCode = new URLSearchParams(search).get('affiliateCode')
   const { loading } = useSelector(state => state.user)
-  const { siteInfo } = useSelector(state => state.gameSetting)
 
   const { addToast } = useToast()
 
@@ -94,12 +94,9 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
   }, [affiliateCode, addToast])
 
   const handleRedirectToTnC = useCallback(() => {
-    const info = siteInfo?.find(info => info?.slug === 'terms-condition')
-    if (info) {
-      closeBootStrapModal('#registerModal')
-      history.push(`/site-info/${info?.slug}`)
-    }
-  }, [siteInfo])
+    closeBootStrapModal('#registerModal')
+    history.push(ROUTE_PATHS.TERMS_AND_CONDITION)
+  }, [history])
 
   return (
     <>

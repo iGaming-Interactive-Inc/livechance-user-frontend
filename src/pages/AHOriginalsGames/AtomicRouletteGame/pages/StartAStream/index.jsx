@@ -7,7 +7,6 @@ import TimeSpin from '../../common-components/CustomTimeSpin'
 
 import { formatStreamStartTime, getTotalStreamDuration } from '../../utils/common-functions'
 import { DEFAULT_ENTRY_FEES_OPTIONS, STREAM_RATINGS } from '../../utils/constants'
-import StreamingRulesRegulations from '../StreamingRulesRegulations'
 import useStartAStreamController from './useStartAStreamController'
 
 import CommonPopup from '../../../../../components/CommonPopup'
@@ -21,6 +20,7 @@ import KycVerification from '../../../../KycVerification'
 import { KYC_STATUS, KYC_STATUS_MESSAGES } from '../../../../../utils/constants'
 import StreamTypeSelectionCard from './StreamTypeSelectionCard'
 import GoLiveConfirmationPopup from './GoLiveConfirmationPopup/GoLiveConfirmationPopup'
+import RulesModal from '../../../../../components/LegalPopups/RulesModal'
 
 const StartAStream = () => {
   const {
@@ -559,26 +559,10 @@ const StartAStream = () => {
           </div>
         </div>
       </section>
-      {openRuleRegulationsPopUp &&
-        <CommonPopup
-          modalCloseHandler={() => {
-            history.back()
-            setOpenRuleRegulationsPopUp(false)
-          }}
-          closeOnOutsideClick
-          id='rules-modal'
-          modalBodyClasses='p-0'
-          modalDialogClass='rules-modal-dialog justify-content-center'
-          modalContentClass='rules-modal-content'
-          RulesModal
-        >
-          <StreamingRulesRegulations
-            closeEndStreamPopup={() => {
-              setOpenRuleRegulationsPopUp(false)
-            }}
-            openRuleRegulationsPopUp={openRuleRegulationsPopUp}
-          />
-        </CommonPopup>}
+      <RulesModal
+        show={openRuleRegulationsPopUp}
+        onClose={() => setOpenRuleRegulationsPopUp(false)}
+      />
 
       {openPlayersGuide &&
         <CommonPopup

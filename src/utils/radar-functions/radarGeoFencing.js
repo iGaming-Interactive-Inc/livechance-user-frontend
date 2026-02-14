@@ -1,6 +1,7 @@
 import Radar from 'radar-sdk-js'
+import 'radar-sdk-js/dist/radar.css'
 
-// Country-only check using IP geocode and a public IP fallback
+// Country-only check using Radar SDK (client-side only)
 export async function checkIfLocationInGeoFence () {
   const publishableKey = process.env.REACT_APP_RADAR_PUBLISHABLE_KEY
   const allowedCountries = (process.env.REACT_APP_ALLOWED_COUNTRIES)
@@ -11,8 +12,8 @@ export async function checkIfLocationInGeoFence () {
   try {
     if (publishableKey) {
       Radar.initialize(publishableKey)
-      const ctx = await Radar.ipGeocode()
-      const countryCode = ctx?.address?.countryCode || null
+      const result = await Radar.ipGeocode()
+      const countryCode = result?.address?.countryCode || null
       if (countryCode) {
         return allowedCountries.includes(countryCode.toUpperCase())
       }
@@ -36,7 +37,7 @@ export async function checkIfLocationInGeoFence () {
   throw new Error('Geolocation error')
 }
 
-// Fraud + jurisdiction verification using Radar.trackVerified
+// Fraud + jurisdiction verification using Radar SDK (client-side only)
 export async function checkFraudVerification () {
   const publishableKey = process.env.REACT_APP_RADAR_PUBLISHABLE_KEY
   const skipVerifyApp = String(process.env.REACT_APP_RADAR_SKIP_VERIFY_APP || 'true').toLowerCase() === 'true'

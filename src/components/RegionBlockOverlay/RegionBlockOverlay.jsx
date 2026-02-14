@@ -2,9 +2,13 @@ import React, { useEffect, useState } from 'react'
 import './RegionBlockOverlay.scss'
 import { RedirectIcon } from '../../icons'
 import TermsOfServiceModal from '../LegalPopups/TermsOfServiceModal'
+import PrivacyPolicyModal from '../LegalPopups/PrivacyPolicyModal'
+import RulesModal from '../LegalPopups/RulesModal'
 
 const RegionBlockOverlay = () => {
   const [showTos, setShowTos] = useState(false)
+  const [showPrivacy, setShowPrivacy] = useState(false)
+  const [showRules, setShowRules] = useState(false)
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -45,13 +49,19 @@ const RegionBlockOverlay = () => {
           <div className='links'>
             <a href='#tos' className='footer-link' onClick={(e) => { e.preventDefault(); setShowTos(true) }}>Terms & Conditions</a>
             <span className='divider' />
+            <a href='#privacy' className='footer-link' onClick={(e) => { e.preventDefault(); setShowPrivacy(true) }}>Privacy Policy</a>
+            <span className='divider' />
+            <a href='#rules' className='footer-link' onClick={(e) => { e.preventDefault(); setShowRules(true) }}>Official Rules</a>
+            <span className='divider' />
             <a href='mailto:support@livechance.com' className='footer-link'>support@livechance.com</a>
           </div>
         </div>
       </div>
 
-      {/* Terms of Service Modal */}
+      {/* Legal Modals */}
       <TermsOfServiceModal show={showTos} onClose={() => setShowTos(false)} />
+      <PrivacyPolicyModal show={showPrivacy} onClose={() => setShowPrivacy(false)} />
+      <RulesModal show={showRules} onClose={() => setShowRules(false)} />
     </div>
   )
 }

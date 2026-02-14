@@ -64,6 +64,9 @@ const ProfileWrapper = lazy(() =>
   import('../pages/ProfileContentWrapper/index')
 )
 const SiteInfo = lazy(() => import('../pages/SiteInfo'))
+const PrivacyPolicy = lazy(() => import('../pages/SiteInfo/PrivacyPolicy'))
+const Rules = lazy(() => import('../pages/SiteInfo/Rules'))
+const TermsCondition = lazy(() => import('../pages/SiteInfo/TermsCondition'))
 const Home = lazy(() => import('../pages/Home'))
 const CasinoLandingPage = lazy(() => import('../pages/Casino'))
 const ResetPassword = lazy(() => import('../pages/ResetPassword'))
@@ -328,6 +331,24 @@ const routesList = [
   {
     path: ROUTE_PATHS.SITE_INFO,
     component: SiteInfo
+  },
+  {
+    path: ROUTE_PATHS.TERMS_AND_CONDITION,
+    component: TermsCondition,
+    showHeader: true,
+    showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.PRIVACY_POLICY,
+    component: PrivacyPolicy,
+    showHeader: true,
+    showFooter: true
+  },
+  {
+    path: ROUTE_PATHS.RULES,
+    component: Rules,
+    showHeader: true,
+    showFooter: true
   },
   //
   // {

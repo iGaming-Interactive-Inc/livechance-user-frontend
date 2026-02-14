@@ -1,42 +1,27 @@
-import React, { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { getAllSiteinfo } from '../../redux-store/redux/thunk/gameSetting'
-import { Link } from 'react-router-dom'
+import React from 'react'
 import { useTranslation } from 'react-i18next'
 import './footer.scss'
 
 const Footer = () => {
-  const dispatch = useDispatch()
   const { t } = useTranslation('home')
-  const { siteInfo } = useSelector(state => state.gameSetting)
   const copyRightYear = new Date().getFullYear()
-
-  useEffect(() => {
-    if (!siteInfo) { dispatch(getAllSiteinfo()) }
-  }, [])
 
   return (
     <footer className='footer-section'>
       <div className='footer-wrapper'>
         <a href='#' className='footer-logo-box'>
-          <img src='/assets/images/logo/logo.svg' className='img-fluid d-block mx-auto' alt='Brand-logo' />
+          <img src='/assets/images/logo/logo.svg' className='img-fluid d-block' alt='Brand-logo' />
         </a>
 
-        <p className='pera-text text-center my-4'>&copy; {`${copyRightYear} ${t('footer.copyright')}`}</p>
-
-        <div className='site-info-container mb-2 justify-content-center gap-3 d-flex'>
-          {siteInfo?.map(info => (
-            <span key={info?.id} className='footer-quick-links'>
-              <Link to={`site-info/${info?.slug}`} className='site-info-title'>{info?.title}</Link>
-            </span>
-          ))}
-        </div>
-
         <p
-          className='pera-text text-center mb-5 mb-sm-0'
+          className='pera-text text-left mb-4 mb-sm-0 mt-4'
         >
-          LiveChance offers an electrifying gaming experience with a diverse selection of classic and modern casino games. Dive into the thrill of real-time action, from traditional card games to cutting-edge slots. Our user-friendly app ensures seamless navigation, while exclusive bonuses and promotions elevate the excitement. Join us for an immersive journey into the world of LiveChance Casino – where the fun never stops!
+          At LiveChance, it is ALWAYS FREE to enter or win our games. <br />
+          No Purchase Necessary. Void where prohibited by law. <br />
+          You must be 21+ to register or log into this platform.<br />
         </p>
+
+        <p className='pera-text text-left'>&copy; {`${copyRightYear} ${t('footer.copyright')}`}</p>
 
       </div>
     </footer>

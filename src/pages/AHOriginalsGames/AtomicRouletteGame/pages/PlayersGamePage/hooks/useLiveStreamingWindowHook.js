@@ -95,23 +95,49 @@ const useLiveStreamingWindowHook = () => {
     }
   }
 
+  // Auto-click resume button if Zego dialog appears
+  const setupAutoResumeWatcher = () => {
+    const observer = new MutationObserver((mutations) => {
+      const resumeButton = document.querySelector('.zg_autoplay_wrapper button')
+      if (resumeButton && resumeButton.textContent.includes('Resume')) {
+        console.log('Auto-clicking Zego resume button')
+        resumeButton.click()
+        observer.disconnect()
+      }
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    // Stop watching after 5 seconds
+    setTimeout(() => observer.disconnect(), 5000)
+  }
+
   // Playing Live Stream Code
   const startPlayingStream = async (streamID, options = {}) => {
     try {
       const remoteStream = await window.zg.startPlayingStream(streamID, options)
-
-      // if (zg.getVersion() < '2.17.0') {
-      //   remoteVideoRef.current.srcObject = remoteStream
-      // } else {
       const remoteView = window.zg.createRemoteStreamView(remoteStream)
-      // Prevent Zego autoplay popup and satisfy browser autoplay policies
-      // remoteView.play(remoteVideoRef.current, {
-      //   enableAutoplayDialog: false,
-      //   muted: true
-      // })
-      remoteView.play(remoteVideoRef.current, { })
-      // }
-      // setRemoteStream(remoteStream)
+
+      // Start watching for autoplay dialog
+      setupAutoResumeWatcher()
+
+      // Try to play with autoplay dialog disabled
+      try {
+        await remoteView.play(remoteVideoRef.current, {
+          enableAutoplayDialog: false,
+          muted: false
+        })
+      } catch (playError) {
+        console.log('First play attempt failed, retrying muted:', playError)
+        // Fallback: play muted if unmuted fails
+        await remoteView.play(remoteVideoRef.current, {
+          enableAutoplayDialog: false,
+          muted: true
+        })
+        // Try to unmute after a short delay
+        setTimeout(() => {
+          window.zg.mutePlayStreamAudio(streamID, false)
+        }, 500)
+      }
+
       return true
     } catch (err) {
       console.log('❌err --->', err)
@@ -165,10 +191,10 @@ const useLiveStreamingWindowHook = () => {
   }, [version, token, user, userID, userName])
 
   useEffect(() => {
-    if (isLogin && remoteVideoRef?.current) {
+    if (isLogin && remoteVideoRef?.current && !showStreamEndPopup) {
       handleStartPlayingStream()
     }
-  }, [zg, isLogin, remoteVideoRef])
+  }, [zg, isLogin, remoteVideoRef, showStreamEndPopup])
 
   useEffect(() => {
     window.addEventListener('beforeunload', (e) => {
@@ -195,8 +221,6 @@ const useLiveStreamingWindowHook = () => {
     version,
     remoteVideoRef,
     mirrorVal,
-    showStreamEndPopup,
-    setShowStreamEndPopup,
     playStreamStatus,
     muteStream,
     setMuteStream,

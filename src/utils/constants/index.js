@@ -123,6 +123,8 @@ const ROUTE_PATHS = {
   GAME_CATEGORY: '/casino/games/:gameCategory',
   FAV_CATEGORY: '/games/favorites',
   TERMS_AND_CONDITION: '/terms-condition',
+  PRIVACY_POLICY: '/privacy-policy',
+  RULES: '/rules',
   SPORTS_BOOK: '/sports-book',
   CASINO_GAMES: '/casino/play-game/:gameId/:gameCode',
   SETTINGS: '/settings',

@@ -1,18 +1,7 @@
-.legal-modal-content {
-  max-height: 80vh;
-  overflow-y: auto;
-  padding-right: 1rem;
+.legal-content {
   color: var(--color200);
   font-size: 0.875rem;
   line-height: 1.6;
-
-  &::-webkit-scrollbar {
-    width: 4px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: var(--secondaryButtonColor);
-    border-radius: 10px;
-  }
 
   h4 {
     color: var(--white);
@@ -68,5 +57,43 @@
         list-style-type: circle;
       }
     }
+  }
+
+  .payout-table {
+    width: auto;
+    min-width: 300px;
+    border-collapse: collapse;
+    margin: 1.5rem auto;
+    color: var(--white);
+
+    td {
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      vertical-align: middle;
+    }
+
+    tr td:first-child {
+      font-weight: 600;
+    }
+
+    tr td:last-child {
+      text-align: center;
+      width: 120px;
+    }
+  }
+}
+
+.legal-modal-content {
+  @extend .legal-content;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-right: 1rem;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--secondaryButtonColor);
+    border-radius: 10px;
   }
 }

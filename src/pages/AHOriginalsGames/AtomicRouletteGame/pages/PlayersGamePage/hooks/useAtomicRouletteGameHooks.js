@@ -122,6 +122,7 @@ const useAtomicRouletteGameHooks = () => {
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
   const timerRef = useRef(null)
+  const isPreviousBetClean = useRef(true)
 
   const resetTimer = useCallback(() => {
     if (timerRef.current) {
@@ -192,8 +193,11 @@ const useAtomicRouletteGameHooks = () => {
 
   // Get filtered data depending on tab
   const getFilteredData = () => {
+    const { rowsGc = [], rows = [] } = atomicRouletteTopWins || {}
+    const dataRows = currentSelectedCurrencyType === 'Chips' ? rowsGc : rows
+
     if (activeTab === 'Me') {
-      return atomicRouletteTopWins?.rows?.filter(
+      return dataRows?.filter(
         bet =>
           bet?.user?.userName === userName &&
           Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
@@ -201,7 +205,7 @@ const useAtomicRouletteGameHooks = () => {
     }
 
     if (activeTab === 'Wins') {
-      return atomicRouletteTopWins?.rows?.filter(
+      return dataRows?.filter(
         bet => Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
       )
     }
@@ -840,10 +844,12 @@ const useAtomicRouletteGameHooks = () => {
         betAmount <= rouletteGameSetting?.maxBetData) {
         handleBetPlace()
         if (!autoBet) {
+          isPreviousBetClean.current = false
           setTimeout(() => {
             setBetDetailsMap(initialStateBetDetailsMap)
             setBetDetailsUndoSequence([])
             setBetAmountError('')
+            isPreviousBetClean.current = true
           }, 12000)
         }
       }
@@ -1129,7 +1135,8 @@ const useAtomicRouletteGameHooks = () => {
     showProvableFair,
     setShowProvableFair,
     resetTimer,
-    loadPixiDivRef
+    loadPixiDivRef,
+    isPreviousBetClean: isPreviousBetClean.current
   }
 }
 

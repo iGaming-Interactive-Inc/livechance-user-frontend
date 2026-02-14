@@ -45,7 +45,7 @@ body[data-att="dark"] .copyright-section {
 
 footer {
   overflow: hidden;
-  padding: 2rem 0;
+  padding: 2rem 2.25rem;
   margin-top: 1rem;
   background-color: #010813;
   border-radius: .3125rem;
@@ -55,7 +55,7 @@ footer {
 
   .footer-wrapper {
     width: 590px;
-    margin: 0 auto;
+    //margin: 0 auto;
 
     @media screen and (max-width: 767.98px) {
       width: 100%;

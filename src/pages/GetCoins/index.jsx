@@ -22,7 +22,7 @@ const GetCoins = () => {
   }, [])
 
   const openSamplePdf = useCallback(async () => {
-    const staticUrl = '/assets/docs/get-coins-mail-in.pdf'
+    const staticUrl = 'https://livechance-stage-storage.s3.us-east-1.amazonaws.com/assets/documents/livechance_rules.pdf'
 
     // Try to open directly in a new tab
     const win = window.open(staticUrl, '_blank', 'noopener,noreferrer')
