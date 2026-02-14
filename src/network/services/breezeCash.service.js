@@ -15,15 +15,23 @@ export const createBreezeCashPayoutService = (payload) => {
   })
 }
 
+export const cancelBreezeCashPayoutService = (payload) => {
+  return axiosInstanceService(METHOD_TYPES.post, '/breeze/cancel-payout', payload, {
+    server: microServices.SERVICE_URL_1,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}
+
+export const getBreezeCashPayoutPageService = (params) => {
+  return axiosInstanceService(METHOD_TYPES.get, `/breeze/get-payout-page?transactionId=${params.transactionId}`, null, {
+    server: microServices.SERVICE_URL_1,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}
+
 export const breezeCashDepositCallBackService = (payload) => {
   return axiosInstanceService(METHOD_TYPES.post, '/breeze/callback', payload, {
     server: microServices.SERVICE_URL_1,
     loader: LOADER_HANDLER_TYPES.submit
   })
 }
-
-// export const createBreezeCustomerService = (payload) => {
-//   return axiosInstanceService(METHOD_TYPES.post, '/breeze/customer', {
-//     server: microServices.SERVICE_URL_1
-//   })
-// }

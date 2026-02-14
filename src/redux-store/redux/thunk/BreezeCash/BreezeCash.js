@@ -1,5 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { breezeCashDepositCallBackService, createBreezeCashService, createBreezeCashPayoutService } from '../../../../network/services/breezeCash.service'
+import {
+  breezeCashDepositCallBackService,
+  createBreezeCashService,
+  createBreezeCashPayoutService,
+  cancelBreezeCashPayoutService,
+  getBreezeCashPayoutPageService
+} from '../../../../network/services/breezeCash.service'
 
 export const loadBreezeCashPurchasePage = createAsyncThunk(
   'breeze/purchase-page',
@@ -27,6 +33,33 @@ export const loadBreezeCashPayoutPage = createAsyncThunk(
   }
 )
 
+export const cancelBreezeCashPayout = createAsyncThunk(
+  'breeze/cancel-payout',
+  async ({ payload, addToast }, thunkApi) => {
+    try {
+      const res = await cancelBreezeCashPayoutService(payload)
+      addToast && addToast({ message: 'Withdrawal cancelled. Balance restored.', appearance: 'success' })
+      return res
+    } catch (error) {
+      addToast && addToast({ message: error[0].description, appearance: 'error' })
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const getBreezeCashPayoutPage = createAsyncThunk(
+  'breeze/get-payout-page',
+  async ({ payload, addToast }, thunkApi) => {
+    try {
+      const res = await getBreezeCashPayoutPageService(payload)
+      return res
+    } catch (error) {
+      addToast && addToast({ message: error[0].description, appearance: 'error' })
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
 export const breezeCashDepositCallBack = createAsyncThunk(
   'breeze/deposit-callback',
   async ({ payload, addToast }, thunkApi) => {
@@ -39,15 +72,3 @@ export const breezeCashDepositCallBack = createAsyncThunk(
     }
   }
 )
-
-// export const createBreezeCashCustomer = createAsyncThunk(
-//   'breeze/customer-page',
-//   async (_, thunkApi) => {
-//     try {
-//       const res = await createBreezeCustomerService()
-//       return res
-//     } catch (error) {
-//       return thunkApi.rejectWithValue(error[0].description)
-//     }
-//   }
-// )

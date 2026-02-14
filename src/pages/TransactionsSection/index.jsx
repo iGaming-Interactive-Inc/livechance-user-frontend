@@ -336,6 +336,18 @@ const TransactionsSection = () => {
                               transactions={transactions}
                               allCurrencies={allCurrencies}
                               handleTabCryptoCurrency={handleTabCryptoCurrency}
+                              onTransactionUpdate={() => {
+                                dispatch(
+                                  getUserTransactions(
+                                    {
+                                      limit: PAGINATION_LIMIT,
+                                      offset: currentOffset,
+                                      transactionType: TRANSACTION_ENUM_TYPE_MAPPING[currentTabInfo.selectedType]
+                                    },
+                                    addToast
+                                  )
+                                )
+                              }}
                             />
                       )}
 
