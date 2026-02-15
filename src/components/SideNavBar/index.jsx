@@ -9,10 +9,9 @@ import {
   BaccaratIcon,
   BecomeAPartnerIcon,
   BlackJackIcon,
-  CollapseMenuIcon,
+  HamburgerMenuIcon,
   FavoritesIcon,
   GameShowsIcon,
-  GlobalIcon,
   LiveSupportIcon,
   PromotionIcon,
   RecentIcon,
@@ -196,7 +195,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
               <div className='sub-list d-none d-sm-block' onClick={toggleClass}>
                 <a href='#' className='list-item' data-placement='top' data-toggle='tooltip'>
                   <span className='icon collapse-icon'>
-                    <CollapseMenuIcon />
+                    <HamburgerMenuIcon />
                   </span>
                   <span className='text fw-light'>Collapse menu</span>
                 </a>
@@ -440,19 +439,19 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
 
                 {/* Settings */}
                 {/* Note: Settings has a route. Use NavLink so it can receive the 'active' class and show the glow when the route is active. */}
-                {/*<NavLink*/}
-                {/*  to={ROUTE_PATHS.SETTINGS}*/}
-                {/*  className='list-item'*/}
-                {/*  data-placement='top'*/}
-                {/*  data-toggle='tooltip'*/}
-                {/*  title='Settings'*/}
-                {/*  onClick={closeMobileMenu}*/}
-                {/*>*/}
-                {/*  <span className='icon'>*/}
-                {/*    <GlobalIcon />*/}
-                {/*  </span>*/}
-                {/*  <span className='text'>Settings</span>*/}
-                {/*</NavLink>*/}
+                {/* <NavLink */}
+                {/*  to={ROUTE_PATHS.SETTINGS} */}
+                {/*  className='list-item' */}
+                {/*  data-placement='top' */}
+                {/*  data-toggle='tooltip' */}
+                {/*  title='Settings' */}
+                {/*  onClick={closeMobileMenu} */}
+                {/* > */}
+                {/*  <span className='icon'> */}
+                {/*    <GlobalIcon /> */}
+                {/*  </span> */}
+                {/*  <span className='text'>Settings</span> */}
+                {/* </NavLink> */}
 
                 {/* Become a Partner */}
                 <NavLink
