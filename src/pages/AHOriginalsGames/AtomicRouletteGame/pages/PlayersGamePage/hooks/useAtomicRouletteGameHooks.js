@@ -1,4 +1,5 @@
 import { Timer as EasyTimer } from 'easytimer.js'
+import { Howler } from 'howler'
 import { minus, plus } from 'number-precision'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -121,38 +122,9 @@ const useAtomicRouletteGameHooks = () => {
   // const [hostBoard, setHostBoard] = useState(true)
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
-  const timerRef = useRef(null)
   const isPreviousBetClean = useRef(true)
-
-  const resetTimer = useCallback(() => {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current)
-    }
-    timerRef.current = setTimeout(() => {
-      setMuted(false)
-    }, 2000)
-  }, [])
-
-  useEffect(() => {
-    if (muted) {
-      resetTimer()
-    } else {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current)
-      }
-    }
-  }, [muted, resetTimer])
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current)
-      }
-    }
-  }, [])
   const [likeDislike, setLikeDislike] = useState(likedStream)
   const [redirectToLobbyPageTimer, setRedirectToLobbyPageTimer] = useState(10)
-  const [gameVolume, setGameVolume] = useState(gameWiseSounds?.volume || 0.5)
   const [numberOfBets, setNumberOfBets] = useState(0)
   const [recentRoundBets, setRecentRoundBets] = useState({ betDetails: [], betDetailsMap: {} })
   const [roundResult, setRoundResult] = useState(null)
@@ -264,8 +236,11 @@ const useAtomicRouletteGameHooks = () => {
     }
   }
 
-  const toggleSlider = () => {
-    setMuted((prev) => !prev)
+  const toggleMute = () => {
+    setMuted((prev) => {
+      Howler.mute(!prev)
+      return !prev
+    })
   }
   const handleLikeDislike = (like) => {
     // Handle like/dislike functionality here
@@ -1096,7 +1071,7 @@ const useAtomicRouletteGameHooks = () => {
     autoBet,
     setAutoBet,
     // timeLeft,
-    toggleSlider,
+    toggleMute,
     handleLikeDislike,
     likeDislike,
     muted,
@@ -1109,9 +1084,6 @@ const useAtomicRouletteGameHooks = () => {
     // atomicRouletteTopWins,
     playerWins,
     mp4Setting,
-    setVolume,
-    gameVolume,
-    setGameVolume,
     numberOfBets,
     setNumberOfBets,
     handleRecentRoundBets,
@@ -1125,7 +1097,6 @@ const useAtomicRouletteGameHooks = () => {
     // shouldShowWheel,
     kickedOut,
     handleKickedToGamesLobbyPage,
-    setMuted,
     recentRoundResults,
     lastRoundData: recentRoundResults?.length > 0 ? recentRoundResults[recentRoundResults?.length - 1]?.result : {},
     provableFairResult,
@@ -1134,7 +1105,6 @@ const useAtomicRouletteGameHooks = () => {
     setSelectedRoundSeeds,
     showProvableFair,
     setShowProvableFair,
-    resetTimer,
     loadPixiDivRef,
     isPreviousBetClean: isPreviousBetClean.current
   }

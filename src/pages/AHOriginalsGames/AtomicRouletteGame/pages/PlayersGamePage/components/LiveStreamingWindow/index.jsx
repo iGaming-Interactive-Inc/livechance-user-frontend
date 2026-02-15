@@ -3,11 +3,10 @@ import { useEffect, useRef } from 'react'
 import useLiveStreamingWindowHook from '../../hooks/useLiveStreamingWindowHook'
 import './liveStreamingWindow.scss'
 
-const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
+const LiveStreamingWindow = ({ mp4Setting, playerWins, isMuted }) => {
   const videoRef = useRef(null)
-  const { version, remoteVideoRef, mirrorVal } = useLiveStreamingWindowHook()
+  const { version, remoteVideoRef, mirrorVal } = useLiveStreamingWindowHook({ isMuted })
   const mp4StreamUrl = mp4Setting?.mp4url
-  // const s3BucketLocation = process.env.REACT_APP_S3_BUCKET_LOCATION
   const cloudFrontUrl = process.env.REACT_APP_CLOUD_FRONT_URL
 
   useEffect(() => {
@@ -19,7 +18,6 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
 
         const video = videoRef.current
 
-        // Ensure metadata is loaded before accessing duration
         const handleLoadedMetadata = () => {
           const duration = video.duration
 
@@ -34,10 +32,8 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
         }
 
         if (video.readyState >= 1) {
-          // Metadata already loaded
           handleLoadedMetadata()
         } else {
-          // Wait until metadata is available
           video.addEventListener('loadedmetadata', handleLoadedMetadata, { once: true })
         }
       }
@@ -48,37 +44,20 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
 
   useEffect(() => {
     if (videoRef.current) {
-      videoRef.current.volume = gameVolume
+      videoRef.current.muted = isMuted
     }
-    if (remoteVideoRef.current) {
-      remoteVideoRef.current.volume = gameVolume
-    }
-  }, [gameVolume])
+  }, [isMuted])
 
   return (
     <div id='view-stream' className={`preview-content w-100 h-100 ${playerWins?.win ? 'border-glow' : ''} `}>
-      {/* <div className='mute-icon'>
-        {!muteStream
-          ? <MusicMuteIcon onClick={handleMuteUnMute} />
-          : <MusicUnmuteIcon onClick={handleMuteUnMute} />}
-      </div> */}
-
-      {/* {!playStreamStatus && !isThisMp4Stream && (
-        <div className='host-image position-absolute d-flex h-100 w-100 justify-content-center align-items-center'>
-          <img src='/assets/images/casino/profile-img.png' alt='profile img' />
-        </div>
-      )} */}
-
       {mp4Setting?.isMp4 && mp4StreamUrl &&
         <>
-          {/* Add content for MP4 stream here */}
           <div className='d-flex justify-content-center align-items-center h-100'>
             <video
               id='player-mp4-view'
               preload='auto'
               className='mp4-video'
               ref={videoRef}
-              // src={mp4StreamUrl.replace(s3BucketLocation, cloudFrontUrl) + '.mp4'}
               src={cloudFrontUrl + mp4StreamUrl.split('/input')[1] + '.mp4'}
               width='100%'
               height='100%'
@@ -95,7 +74,6 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, gameVolume }) => {
               </div>
             </div>
           </div>
-
         </>}
 
       {version !== 0 && !mp4Setting?.isMp4 && (

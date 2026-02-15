@@ -7,7 +7,7 @@ import { getZegoCloudToken } from '../../../../../../utils/common-services/cooki
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { fetchZegoCloudToken } from '../../../redux/thunk/atomicRouletteGame'
 
-const useLiveStreamingWindowHook = () => {
+const useLiveStreamingWindowHook = ({ isMuted } = {}) => {
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
   const { user } = useSelector(state => state?.user)
@@ -29,7 +29,6 @@ const useLiveStreamingWindowHook = () => {
   const [showStreamEndPopup, setShowStreamEndPopup] = useState(false)
   const [, setConnectStatus] = useState('DISCONNECTED')
   const [, setPlayInfoStreamID] = useState('')
-  const [muteStream, setMuteStream] = useState(false)
 
   useEffect(() => {
     if (!token) {
@@ -167,18 +166,11 @@ const useLiveStreamingWindowHook = () => {
     handleLogin()
   }
 
-  const toggleMuteAudioStream = (streamID, mute) => {
-    window.zg.mutePlayStreamAudio(streamID, mute).then(() => {
-      console.log(`Audio stream ${mute ? 'muted' : 'unmuted'} successfully`)
-    }).catch(error => {
-      console.error('Failed to mute/unmute audio stream:', error)
-    })
-  }
-
-  const handleMuteUnMute = () => {
-    setMuteStream(!muteStream)
-    toggleMuteAudioStream(streamID, !muteStream)
-  }
+  useEffect(() => {
+    if (window.zg && streamID && playStreamStatus && isMuted !== undefined) {
+      window.zg.mutePlayStreamAudio(streamID, isMuted).catch(() => {})
+    }
+  }, [isMuted, streamID, playStreamStatus])
 
   useEffect(() => {
     createZegoExpressEngineOption()
@@ -205,26 +197,10 @@ const useLiveStreamingWindowHook = () => {
     }
   }, [])
 
-  // useEffect(() => {
-  //   if (zg && streamID) {
-  //     // Mute or unmute the audio based on the isMuted state
-  //     zg.mutePlayStreamAudio(streamID, muteStream).then(() => {
-  //       console.log(`✌️Audio for stream ${streamID} ${muteStream ? 'muted' : 'unmuted'}`)
-  //     }).catch((error) => {
-  //       console.log('❌error --->', error)
-  //       console.error('✌️Failed to mute/unmute audio:', streamID, muteStream)
-  //     })
-  //   }
-  // }, [zg, streamID, muteStream])
-
   return {
     version,
     remoteVideoRef,
-    mirrorVal,
-    playStreamStatus,
-    muteStream,
-    setMuteStream,
-    handleMuteUnMute
+    mirrorVal
   }
 }
 
