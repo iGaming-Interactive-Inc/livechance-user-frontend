@@ -30,6 +30,11 @@ const PlayerGuide = ({ setOpenPlayersGuide, hostView, costToEnter, handleEnterGa
 
     dispatch(resetCreatorMode())
 
+    if (process.env.REACT_APP_SKIP_KYC === 'true') {
+      setOpenPlayersGuide(false)
+      return
+    }
+
     const requiredKycLevel = KYC_LEVELS.ADVANCED
     const kycStatus = sumsubKycStatus?.advancedKyc
     if (kycStatus === KYC_STATUS.ON_HOLD || kycStatus === KYC_STATUS.PENDING) {
