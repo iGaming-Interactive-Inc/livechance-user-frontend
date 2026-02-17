@@ -1,12 +1,11 @@
-import React, { useCallback, useEffect } from 'react'
-import { useHistory } from 'react-router-dom'
-import '../blackjack.scss'
-import { gameDefaultDetails, ROUTE_PATHS } from '../../../../../utils/constants'
+import { useCallback, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { useHistory } from 'react-router-dom'
+import AllGamesCard from '../../../../../components/GamesCard'
+import { setSelectedCasinoGame } from '../../../../../redux-store/redux-slices/Games/casinoGame'
 import { getAllCasinoGameFromProvider } from '../../../../../redux-store/redux/thunk/Games/casinoGame'
 import { getAuthToken } from '../../../../../utils/common-services/cookie.services'
-import { setSelectedCasinoGame } from '../../../../../redux-store/redux-slices/Games/casinoGame'
-import AllGamesCard from '../../../../../components/GamesCard'
+import '../blackjack.scss'
 
 const BlackjackGameCategory = () => {
   const dispatch = useDispatch()
@@ -32,12 +31,12 @@ const BlackjackGameCategory = () => {
         <div className='custom-wrapper'>
           <h2 className='text-white mb-4'>Blackjack</h2>
           <div className='casino-container'>
-            <AllGamesCard
+            {/* <AllGamesCard
               item={{ id: 'custom-blackjack', image: gameDefaultDetails.find(g => g.name === 'blackjack')?.nameUrl, path: ROUTE_PATHS.BLACKJACK_GAME, hasDemo: true }}
               onGamePlayRedirect={(it) => { if (it?.path) history.push(it.path) }}
               cardClasses='casino-card'
               isLoggedIn={isLoggedIn}
-            />
+            /> */}
             {casinoGameList?.rows?.map((game) => (
               <AllGamesCard
                 key={game.id}

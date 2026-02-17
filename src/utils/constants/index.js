@@ -112,10 +112,10 @@ const ROUTE_PATHS = {
   PARTNER_TYPE: '/user/become-partner/:id',
   // Get Coins flow
   GET_COINS: '/get-coins',
-  CRASH_GAME: '/casino/game/crash-game',
-  DICE_GAME: '/casino/game/dice-game',
-  DICE_GAME_DEMO: '/dice-game/demo',
-  MINE_GAME: '/mine-game',
+  // CRASH_GAME: '/casino/game/crash-game',
+  // DICE_GAME: '/casino/game/dice-game',
+  // DICE_GAME_DEMO: '/dice-game/demo',
+  // MINE_GAME: '/mine-game',
   VERIFY_EMAIL: '/verify/:userId/:verificationToken',
   RESET_PASSWORD: '/reset-password/:userId/:resetToken',
   ABOUT: '/about',
@@ -131,10 +131,10 @@ const ROUTE_PATHS = {
   KYC: '/kyc',
   TRANSACTIONS: '/transactions',
   CASINO: '/casino',
-  BLACKJACK_GAME: '/casino/game/blackjack',
+  // BLACKJACK_GAME: '/casino/game/blackjack',
   ALL_BLACKJACK_GAMES: '/casino/game/blackjack-category',
   ALL_ROULETTE_GAMES: '/casino/game/roulette-category',
-  ROULETTE: '/casino/game/roulette',
+  // ROULETTE: '/casino/game/roulette',
 
   REWARDS: '/rewards',
   COMING_SOON: '/coming-soon',
@@ -264,33 +264,9 @@ const LANGUAGE_LIST = [
 
 // Export All constant variables
 export {
-  LANGUAGES,
-  TOASTER_TYPE,
-  TOKEN,
-  ZEGO_CLOUD_TOKEN,
-  LANGUAGE,
-  OPERATOR_ID,
-  ROLE,
-  OPERATOR_ROLES,
-  ROUTE_PATHS,
-  LOADER,
-  METHOD_TYPES,
-  LOADER_HANDLER_TYPES,
-  BET_RESULT,
-  TABLE_CELL_TYPE,
-  DIALOG_TYPE,
-  WALLET_SETTING,
-  DEFAULT_GAME_ID,
-  DEFAULT_SPORTS_BOOK_GAME_ID,
-  TABLE_TABS,
-  DEFAULT_LIVE_STATS,
-  MAX_BET_COUNT,
-  MAX_INCREASED_BY_PERCENTAGE,
-  MIN_PAYOUT,
-  LANGUAGE_LIST,
-  IS_MP4_STREAM,
-  MP4_LINK,
-  REFERRAL_CODE
+  BET_RESULT, DEFAULT_GAME_ID, DEFAULT_LIVE_STATS, DEFAULT_SPORTS_BOOK_GAME_ID, DIALOG_TYPE, IS_MP4_STREAM, LANGUAGE, LANGUAGE_LIST, LANGUAGES, LOADER, LOADER_HANDLER_TYPES, MAX_BET_COUNT,
+  MAX_INCREASED_BY_PERCENTAGE, METHOD_TYPES, MIN_PAYOUT, MP4_LINK, OPERATOR_ID, OPERATOR_ROLES, REFERRAL_CODE, ROLE, ROUTE_PATHS, TABLE_CELL_TYPE, TABLE_TABS, TOASTER_TYPE,
+  TOKEN, WALLET_SETTING, ZEGO_CLOUD_TOKEN
 }
 
 export const PartnerProgramsTabs = [

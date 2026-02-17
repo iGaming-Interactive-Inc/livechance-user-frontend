@@ -1,12 +1,11 @@
-import React, { useCallback, useEffect } from 'react'
-import { useHistory } from 'react-router-dom'
-import '../../roulette.scss'
+import { useCallback, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { gameDefaultDetails, ROUTE_PATHS } from '../../../../../../utils/constants'
+import { useHistory } from 'react-router-dom'
+import AllGamesCard from '../../../../../../components/GamesCard'
 import { setSelectedCasinoGame } from '../../../../../../redux-store/redux-slices/Games/casinoGame'
 import { getAllCasinoGameFromProvider } from '../../../../../../redux-store/redux/thunk/Games/casinoGame'
 import { getAuthToken } from '../../../../../../utils/common-services/cookie.services'
-import AllGamesCard from '../../../../../../components/GamesCard'
+import '../../roulette.scss'
 
 const RouletteGameCategory = () => {
   const dispatch = useDispatch()
@@ -32,12 +31,12 @@ const RouletteGameCategory = () => {
         <div className='container'>
           <h2 className='text-white mb-4'>Roulette</h2>
           <div className='casino-container'>
-            <AllGamesCard
+            {/* <AllGamesCard
               item={{ id: 'custom-roulette', image: gameDefaultDetails.find(g => g.name === 'roulette')?.nameUrl, path: ROUTE_PATHS.ROULETTE, hasDemo: true }}
               onGamePlayRedirect={(it) => { if (it?.path) history.push(it.path) }}
               cardClasses='casino-card'
               isLoggedIn={isLoggedIn}
-            />
+            /> */}
             {casinoGameList?.rows?.map((game) => (
               <AllGamesCard
                 key={game.id}

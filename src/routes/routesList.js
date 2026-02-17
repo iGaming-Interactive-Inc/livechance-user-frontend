@@ -12,18 +12,18 @@ import RecentlyPlayedGamesSection from '../pages/RecentlyPlayedGame'
 import TransactionsSection from '../pages/TransactionsSection'
 import { ROUTE_PATHS } from '../utils/constants'
 
-const BlackjackGame = lazy(() =>
-  import('../pages/AHOriginalsGames/Blackjack/BlackjackGame')
-)
+// const BlackjackGame = lazy(() =>
+//   import('../pages/AHOriginalsGames/Blackjack/BlackjackGame')
+// )
 const BlackjackGameCategory = lazy(() =>
   import('../pages/AHOriginalsGames/Blackjack/BlackjackGame/BlackjackGameCategory')
 )
 const RouletteGameCategory = lazy(() =>
   import('../pages/AHOriginalsGames/Roulette/RouletteGame/components/RouletteGameCategory')
 )
-const RouletteGame = lazy(() =>
-  import('../pages/AHOriginalsGames/Roulette/RouletteGame')
-)
+// const RouletteGame = lazy(() =>
+//   import('../pages/AHOriginalsGames/Roulette/RouletteGame')
+// )
 
 const LandingPageContainer = lazy(() =>
   import('../pages/LandingPageContainer')
@@ -54,12 +54,12 @@ const TransactionSection = lazy(() =>
 const WithdrawSection = lazy(() =>
   import('../pages/ProfileContentWrapper/ContentPage/WithdrawSection')
 )
-const CrashGame = lazy(() =>
-  import('../pages/AHOriginalsGames/CrashGame/CrashGame')
-)
-const DiceGame = lazy(() =>
-  import('../pages/AHOriginalsGames/DiceGame')
-)
+// const CrashGame = lazy(() =>
+//   import('../pages/AHOriginalsGames/CrashGame/CrashGame')
+// )
+// const DiceGame = lazy(() =>
+//   import('../pages/AHOriginalsGames/DiceGame')
+// )
 const ProfileWrapper = lazy(() =>
   import('../pages/ProfileContentWrapper/index')
 )
@@ -150,20 +150,20 @@ const routesList = [
     showFooter: true,
     component: InviteRedirect
   },
-  {
-    path: ROUTE_PATHS.CRASH_GAME,
-    component: CrashGame,
-    isPrivate: false,
-    showHeader: true,
-    showFooter: false
-  },
-  {
-    path: ROUTE_PATHS.DICE_GAME,
-    component: DiceGame,
-    // isPrivate: true,
-    showHeader: true,
-    showFooter: true
-  },
+  // {
+  //   path: ROUTE_PATHS.CRASH_GAME,
+  //   component: CrashGame,
+  //   isPrivate: false,
+  //   showHeader: true,
+  //   showFooter: false
+  // },
+  // {
+  //   path: ROUTE_PATHS.DICE_GAME,
+  //   component: DiceGame,
+  //   // isPrivate: true,
+  //   showHeader: true,
+  //   showFooter: true
+  // },
   {
     path: ROUTE_PATHS.PROFILE.ROOT,
     component: ProfileWrapper,
@@ -365,12 +365,12 @@ const routesList = [
     showHeader: true,
     showFooter: true
   },
-  {
-    path: ROUTE_PATHS.BLACKJACK_GAME,
-    component: BlackjackGame,
-    showHeader: true,
-    showFooter: true
-  },
+  // {
+  //   path: ROUTE_PATHS.BLACKJACK_GAME,
+  //   component: BlackjackGame,
+  //   showHeader: true,
+  //   showFooter: true
+  // },
   {
     path: ROUTE_PATHS.ALL_BLACKJACK_GAMES,
     component: BlackjackGameCategory,
@@ -389,12 +389,12 @@ const routesList = [
     showHeader: true,
     showFooter: true
   },
-  {
-    path: ROUTE_PATHS.ROULETTE,
-    component: RouletteGame,
-    showHeader: true,
-    showFooter: true
-  },
+  // {
+  //   path: ROUTE_PATHS.ROULETTE,
+  //   component: RouletteGame,
+  //   showHeader: true,
+  //   showFooter: true
+  // },
   // {
   //   path: ROUTE_PATHS.ATOMIC_ROULETTE,
   //   component: AtomicRoulette,

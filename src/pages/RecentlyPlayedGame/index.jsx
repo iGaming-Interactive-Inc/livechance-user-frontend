@@ -1,20 +1,20 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
 // import { capitalize } from 'lodash'
+import AllGamesCard from '../../components/GamesCard'
+import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import { getRecentlyPlayedGames } from '../../redux-store/redux/thunk/game'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { ROUTE_PATHS, gameDefaultDetails, ORIGINAL_GAME_PROVIDER } from '../../utils/constants'
-import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
-import AllGamesCard from '../../components/GamesCard'
+import { gameDefaultDetails, ORIGINAL_GAME_PROVIDER, ROUTE_PATHS } from '../../utils/constants'
 
 const limit = 20
 const getIcon = (name) => gameDefaultDetails.find(g => g.name === name)?.gameSquareIcon
 const customGamesPage = {
-  crash: { path: ROUTE_PATHS.CRASH_GAME, imgUrl: getIcon('crash') },
-  blackjack: { path: ROUTE_PATHS.BLACKJACK_GAME, imgUrl: getIcon('blackjack') },
-  roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: getIcon('roulette') },
-  dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: getIcon('dice') },
+  // crash: { path: ROUTE_PATHS.CRASH_GAME, imgUrl: getIcon('crash') },
+  // blackjack: { path: ROUTE_PATHS.BLACKJACK_GAME, imgUrl: getIcon('blackjack') },
+  // roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: getIcon('roulette') },
+  // dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: getIcon('dice') },
   atomicRoulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
   atomic_roulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
   'atomic-roulette': { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') }

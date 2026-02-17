@@ -1,20 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 // import { v4 as uuidv4 } from 'uuid'
-import { useDispatch, useSelector } from 'react-redux'
-import { setShowSearchPopup } from '../../redux-store/redux-slices/settings'
-import CommonPopup from '../CommonPopup'
-import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casinoGame'
 import { isEmpty } from 'lodash'
+import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
-import ProvidersSearchBar from '../ProvidersSearchBar'
+import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
+import { setShowSearchPopup } from '../../redux-store/redux-slices/settings'
+import { getAllFavoriteGames, getRecentlyPlayedGames } from '../../redux-store/redux/thunk/game'
+import { getAllCasinoPageGames } from '../../redux-store/redux/thunk/Games/casinoGame'
+import { getAuthToken } from '../../utils/common-services/cookie.services'
+import { gameDefaultDetails, LOADER, ORIGINAL_GAME_PROVIDER, ROUTE_PATHS } from '../../utils/constants'
+import CommonPopup from '../CommonPopup'
 import ContentNotFound from '../ContentNotFound'
 import AllGamesCard from '../GamesCard'
-import { getAuthToken } from '../../utils/common-services/cookie.services'
-import { setSelectedCasinoGame } from '../../redux-store/redux-slices/Games/casinoGame'
 import Loader from '../Loader'
-import { LOADER, ROUTE_PATHS, gameDefaultDetails, ORIGINAL_GAME_PROVIDER } from '../../utils/constants'
 import { PopupFilter } from '../PopupFilter'
-import { getAllFavoriteGames, getRecentlyPlayedGames } from '../../redux-store/redux/thunk/game'
+import ProvidersSearchBar from '../ProvidersSearchBar'
 
 const isAtomicRouletteName = (name = '') => {
   const norm = String(name).toLowerCase().replace(/[\s_-]/g, '')
@@ -147,10 +147,10 @@ const SearchPopup = ({ providerId }) => {
   const customGamesPage = useMemo(() => {
     const getIcon = (name) => gameDefaultDetails.find(g => g.name === name)?.gameSquareIcon
     return {
-      crash: { path: ROUTE_PATHS.CRASH_GAME, imgUrl: getIcon('crash') },
-      blackjack: { path: ROUTE_PATHS.BLACKJACK_GAME, imgUrl: getIcon('blackjack') },
-      roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: getIcon('roulette') },
-      dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: getIcon('dice') },
+      // crash: { path: ROUTE_PATHS.CRASH_GAME, imgUrl: getIcon('crash') },
+      // blackjack: { path: ROUTE_PATHS.BLACKJACK_GAME, imgUrl: getIcon('blackjack') },
+      // roulette: { path: ROUTE_PATHS.ROULETTE, imgUrl: getIcon('roulette') },
+      // dice: { path: ROUTE_PATHS.DICE_GAME, imgUrl: getIcon('dice') },
       atomicRoulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
       atomic_roulette: { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') },
       'atomic-roulette': { path: ROUTE_PATHS.ATOMIC_ROULETTE, imgUrl: getIcon('atomic_roulette') }
