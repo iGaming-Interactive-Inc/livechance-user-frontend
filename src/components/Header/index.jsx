@@ -344,7 +344,16 @@ const Header = (props) => {
         <div className='d-flex justify-content-between align-items-center w-100 h-100'>
           <div className='d-flex justify-content-start align-items-center flex-1'>
             <NavLink to={ROUTE_PATHS.HOME} onClick={handleLogoClick} className='header-logo'>
-              <img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-block' alt='Brand-logo' />
+              {token
+                ? (
+                  <>
+                    <img src='/assets/images/logo/logo-icon.svg' className='d-block d-sm-none logo-icon-only' alt='Brand-logo' />
+                    <img src='/assets/images/logo/logo.svg' className='img-fluid d-none d-sm-block' alt='Brand-logo' />
+                  </>
+                  )
+                : (
+                  <img src='/assets/images/logo/logo.svg' className='img-fluid mx-auto d-block' alt='Brand-logo' />
+                  )}
             </NavLink>
           </div>
           {!!token && !isDemoGame &&
@@ -483,14 +492,6 @@ const Header = (props) => {
                       onClick={() => dispatch(setShowsignUpPopup(true))}
                     >
                       {t('register')}
-                    </button>
-                    <button
-                      type='button'
-                      className='border-0 bg-transparent px-1 d-block d-sm-none'
-                      id='hamburger-menu-button'
-                      onClick={toggleMobileSideMenu}
-                    >
-                      <HamburgerMenuIcon />
                     </button>
                   </>
                   )}
