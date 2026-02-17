@@ -45,6 +45,14 @@ const useLiveStreamingWindowHook = ({ isMuted } = {}) => {
         setPlayInfoStreamID('')
       }
     })
+    window.zg.on('remoteCameraStatusUpdate', (streamID, status) => {
+      console.log(`📷 Camera ${status} for stream ${streamID}`)
+      if (status === 'OPEN') {
+        handleStartPlayingStream()
+      } else if (status === 'CLOSE') {
+        window.zg.stopPlayingStream(streamID)
+      }
+    })
     window.zg.on('roomStreamUpdate', async (streamID, updateType, streamList, extendedData) => {
       if (updateType === 'ADD') {
         // Handle new streams being added

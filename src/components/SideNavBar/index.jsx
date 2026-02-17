@@ -193,12 +193,12 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
           <div className='sidenav-warp'>
             <div className='sidenav-list'>
               <div className='sub-list d-none d-sm-block' onClick={toggleClass}>
-                <a href='#' className='list-item' data-placement='top' data-toggle='tooltip'>
+                <div className='list-item' data-placement='top' data-toggle='tooltip'>
                   <span className='icon collapse-icon'>
                     <HamburgerMenuIcon />
                   </span>
                   <span className='text fw-light'>Collapse menu</span>
-                </a>
+                </div>
               </div>
 
               {isLoggedIn &&
