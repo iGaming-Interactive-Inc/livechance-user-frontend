@@ -28,7 +28,6 @@ import { getAuthToken } from '../../utils/common-services/cookie.services'
 import { CasinoGameTypeList } from './constant'
 import './sideNavBar.scss'
 import MyProfileModal from '../MyProfileModal'
-import { isMobile } from 'react-device-detect'
 import LevelIcon from '../common/LevelIcon'
 import { getCurrentLevelProgressPercentage } from '../../utils/common-functions'
 
@@ -57,7 +56,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
   }
 
   const closeMobileMenu = () => {
-    if (isMobile && sideMobileMenuOpen) {
+    if (windowWidth <= 1024 && sideMobileMenuOpen) {
       setMobileSideMenuOpen(false)
     }
   }
@@ -97,11 +96,13 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
   }
 
   const getSideMenuToggleClass = () => {
-    if (isMobile && sideMobileMenuOpen) {
+    const isMobileWidth = windowWidth <= 1024
+
+    if (isMobileWidth && sideMobileMenuOpen) {
       return 'mob-sidebar-open-bg'
     }
 
-    if (!isMobile && isToggled) {
+    if (!isMobileWidth && isToggled) {
       return 'sidebar-open-bg'
     }
 
@@ -156,7 +157,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
 
   useEffect(() => {
     // Register outside click only when mobile side menu is open
-    if (isMobile && sideMobileMenuOpen) {
+    if (windowWidth <= 1024 && sideMobileMenuOpen) {
       document.addEventListener('mousedown', handleClickOutside)
       return () => {
         document.removeEventListener('mousedown', handleClickOutside)
@@ -164,7 +165,7 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
     }
     // If menu is closed or not on mobile, do not register the listener
     return undefined
-  }, [isMobile, sideMobileMenuOpen])
+  }, [windowWidth, sideMobileMenuOpen])
 
   useEffect(() => {
     dispatch(setShowSideNav(getItem('showSideNav')))
@@ -181,6 +182,9 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
     if (windowWidth <= 768) {
       setItem('showSideNav', false)
       dispatch(setShowSideNav(false))
+    } else {
+      setItem('showSideNav', true)
+      dispatch(setShowSideNav(true))
     }
   }, [windowHeight, windowWidth])
 

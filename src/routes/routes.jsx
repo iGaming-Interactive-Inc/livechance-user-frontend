@@ -10,8 +10,6 @@ import PublicRoutes from './HOC/PublicRoutes/index'
 import routes from './routesList'
 import NotificationSideBar from '../pages/NotificationSideBar'
 import SideBetHistory from '../pages/SideBetHistory'
-import { isMobile } from 'react-device-detect'
-
 import { useTranslation } from 'react-i18next'
 import LiveStatsContent from '../components/GamePopupContent/LiveStatsContent'
 import { handleLiveStatsVisibilityChange } from '../utils/helper'
@@ -76,7 +74,7 @@ const Wrapper = ({ showLandingPage }) => {
   }
 
   const toggleMobileSideMenu = () => {
-    if (isMobile) {
+    if (window.innerWidth <= 1024) {
       setMobileSideMenuOpen(prevSideMobileMenuOpen => !prevSideMobileMenuOpen)
     } else {
       setIsToggled(prevIsToggled => !prevIsToggled)
