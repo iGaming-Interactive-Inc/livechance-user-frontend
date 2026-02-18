@@ -308,19 +308,19 @@ const StartAStream = () => {
                 <div className='d-flex flex-column gap-3'>
                   <StreamTypeSelectionCard
                     onSelectCard={() => {
-                      handleSetCreatorMode(true)
-                    }}
-                    title='Creator Mode'
-                    desc='Stream Live for fun without using your real coin balances.'
-                    isActive={isCreatorModeEnabled}
-                  />
-                  <StreamTypeSelectionCard
-                    onSelectCard={() => {
                       handleSetCreatorMode(false)
                     }}
                     title='Play with Balance'
                     desc='Stream Live using your real BlueChips and LiveCash balances'
                     isActive={!isCreatorModeEnabled}
+                  />
+                  <StreamTypeSelectionCard
+                    onSelectCard={() => {
+                      handleSetCreatorMode(true)
+                    }}
+                    title='Creator Mode'
+                    desc='Stream Live for fun without using your real coin balances.'
+                    isActive={isCreatorModeEnabled}
                   />
                 </div>
 

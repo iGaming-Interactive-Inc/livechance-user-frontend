@@ -15,6 +15,7 @@ import { useToast } from '../CustomAddToast'
 import './CurrencyDropdown.scss'
 import { isMobile } from 'react-device-detect'
 import { useLocation } from 'react-router-dom'
+import { setCreatorModeSelectedWallet } from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/slices/atomicRouletteGame.slice'
 
 const CurrencyDropdown = (props) => {
   const { addToast } = useToast()
@@ -24,6 +25,9 @@ const CurrencyDropdown = (props) => {
 
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
+  const { isCreatorModeEnabled, liveCashWallet } = useSelector((state) => state.atomicRouletteGame.creatorModeState)
+  const isOnStreamerPage = location.pathname.includes('/host-lobby/') && location.pathname.includes('/game')
+  const isCreatorModeActive = isCreatorModeEnabled && isOnStreamerPage
   const allCurencyObj = {}
   const updatedCurrencyList = {}
 
@@ -50,6 +54,17 @@ const CurrencyDropdown = (props) => {
   // }
 
   const handleWalletChange = async (index) => {
+    if (isCreatorModeActive && index === 1) {
+      // In creator mode, switching to SC uses the fake balance
+      setActiveIndex(0)
+      dispatch(setCreatorModeSelectedWallet({ currencyId: '1', amount: liveCashWallet?.amount, currencyCode: 'SC' }))
+      return
+    }
+    if (isCreatorModeActive && index === 2) {
+      setActiveIndex(1)
+      dispatch(setCreatorModeSelectedWallet({ currencyId: '2', amount: getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC), currencyCode: 'GC' }))
+      return
+    }
     setActiveIndex(index - 1)
     const payload = { walletId: index }
     const result = await dispatch(togglePrimaryWallet({ payload, addToast }))
@@ -88,7 +103,9 @@ const CurrencyDropdown = (props) => {
               className={`d-flex align-items-center ${activeIndex === 0 ? 'activeIndex' : ''}`}
               onClick={() => handleWalletChange(1)}
             >
-              {isInGame && activeIndex === 0 ? '(In Game)' : user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : 0.00}
+              {isCreatorModeActive
+                ? (isMobile ? formatWalletAmount(liveCashWallet?.amount?.toFixed(2)) : liveCashWallet?.amount?.toFixed(2))
+                : isInGame && activeIndex === 0 ? '(In Game)' : user?.wallets ? (isMobile ? formatWalletAmount(getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.SC).toFixed(2)) : 0.00}
               <div className='icon-bg2'>
                 <NoteIcon />
               </div>

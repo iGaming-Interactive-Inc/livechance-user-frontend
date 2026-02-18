@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useHistory } from 'react-router-dom'
 
 import useAtomicRouletteHooks from './hooks/useAtomicRouletteHooks'
@@ -18,8 +18,6 @@ import { useUtcTime } from '../../game-helper/useUtcTime'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
-import CreatorModeCurrencySelector from './components/CreatorModeCurrencySelector'
-import CreatorModeCurrencySelectorMobile from './components/CreatorModeCurrencySelectorMobile'
 import LobbyWinsTable from './components/LobbyWinsTable'
 import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 
@@ -77,10 +75,6 @@ const StreamerGamePage = () => {
     showOlderWins,
     currentWallet,
     isCreatorModeEnabled,
-    handleSetCreatorModeWallet,
-    creatorModeSelectedWallet,
-    liveCashWallet,
-    blueChipWallet,
     lastRoundData,
     provableFairResult,
     setProvableFairResult,
@@ -115,9 +109,6 @@ const StreamerGamePage = () => {
     }
   }, [timeLeft])
 
-  // Creator mode currency selector state
-  const handleSetCreatorModeWalletCallback = useCallback((e) => handleSetCreatorModeWallet(e), [])
-
   const handleVerifyFairness = async () => {
     try {
       const response = await checkFairnessService({
@@ -141,13 +132,6 @@ const StreamerGamePage = () => {
       <div className='roulette-wrapper'>
         <div className='parent streamer-section'>
           <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
-            <CreatorModeCurrencySelector
-              isCreatorModeEnabled={isCreatorModeEnabled}
-              activeCurrency={creatorModeSelectedWallet?.currencyId}
-              handleCurrencyChange={handleSetCreatorModeWalletCallback}
-              scAmount={liveCashWallet?.amount}
-              gcAmount={blueChipWallet?.amount}
-            />
             <div className='leftSection position-relative'>
               <div className={`leftSection-bg-streamer-side position-relative ${hostWins?.win ? 'border-glow' : ''}`}>
                 <div
@@ -221,13 +205,6 @@ const StreamerGamePage = () => {
             {/* Live Stats Section */}
             <div className='rightSection d-none d-lg-block'>
               <div className='right-section-content'>
-                <CreatorModeCurrencySelectorMobile
-                  isCreatorModeEnabled={isCreatorModeEnabled}
-                  activeCurrency={creatorModeSelectedWallet?.currencyId}
-                  handleCurrencyChange={handleSetCreatorModeWalletCallback}
-                  scAmount={liveCashWallet?.amount}
-                  gcAmount={blueChipWallet?.amount}
-                />
                 <div className='right-bottom-section'>
 
                   <div className='d-flex justify-content-between align-items-center'>

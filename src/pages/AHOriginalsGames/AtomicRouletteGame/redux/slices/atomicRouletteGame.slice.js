@@ -7,7 +7,7 @@ import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicR
 const CREATOR_MODE_STORAGE_KEY = 'atomicRouletteCreatorModeState'
 
 const DEFAULT_CREATOR_MODE_STATE = {
-  isCreatorModeEnabled: true,
+  isCreatorModeEnabled: false,
   selectedWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
   liveCashWallet: { currencyId: '1', amount: 500, currencyCode: 'SC' },
   blueChipWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
@@ -23,8 +23,8 @@ const loadCreatorModeState = () => {
       const data = window.localStorage.getItem(CREATOR_MODE_STORAGE_KEY)
       if (data) {
         const parsed = JSON.parse(data)
-        // Shallow merge to keep compatibility with future defaults
-        return { ...DEFAULT_CREATOR_MODE_STATE, ...parsed }
+        // Shallow merge but always use default for isCreatorModeEnabled
+        return { ...DEFAULT_CREATOR_MODE_STATE, ...parsed, isCreatorModeEnabled: DEFAULT_CREATOR_MODE_STATE.isCreatorModeEnabled }
       }
     }
   } catch (e) {
