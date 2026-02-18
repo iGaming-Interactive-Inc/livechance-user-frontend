@@ -7,40 +7,33 @@ const LobbyWinsTable = React.memo(({ currentSelectedCurrencyType }) => {
     atomicRouletteTopWins
   } = useSelector((state) => state.atomicRouletteGame)
 
-  const { user } = useSelector((state) => state.user)
-  const userName = user?.userName
   const [activeTab, setActiveTab] = useState('Wins')
   const [filteredData, setFilteredData] = useState([])
+  const currentCurrencyId = currentSelectedCurrencyType === 'Chips' ? '2' : '1'
 
   useEffect(() => {
     const getFilteredData = () => {
-      const { rowsGc = [], rows = [] } = atomicRouletteTopWins || {}
-      const dataRows = currentSelectedCurrencyType === 'Chips' ? rowsGc : rows
+      const { me, wins, totalsByCurrency } = atomicRouletteTopWins || {}
+      const meRows = currentSelectedCurrencyType === 'Chips' ? me?.gc?.rows : me?.sc?.rows
+      const winRows = currentSelectedCurrencyType === 'Chips' ? wins?.gc?.rows : wins?.sc?.rows
+      const totalsRows = totalsByCurrency?.[currentCurrencyId]
       if (activeTab === 'Me') {
-        return dataRows?.filter(
-          bet =>
-            bet?.user?.userName === userName &&
-            Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-        )
+        return meRows || []
       }
 
       if (activeTab === 'Wins') {
-        return dataRows?.filter(
-          bet => Number(bet?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-        )
+        return winRows || []
       }
 
       if (activeTab === 'Totals') {
-        return atomicRouletteTopWins?.totalsRows?.filter(
-          bet => Number(bet?.user?.currencyId) === Number(currentSelectedCurrencyType === 'Chips' ? '2' : '1')
-        )
+        return totalsRows || []
       }
 
       return []
     }
 
     setFilteredData(getFilteredData())
-  }, [activeTab, atomicRouletteTopWins?.rows, currentSelectedCurrencyType])
+  }, [activeTab, atomicRouletteTopWins, currentSelectedCurrencyType])
 
   return (
     <>

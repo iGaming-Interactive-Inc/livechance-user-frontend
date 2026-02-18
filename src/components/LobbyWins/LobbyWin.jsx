@@ -17,7 +17,7 @@ const LobbyWin = ({ gameId }) => {
   const [activeTab, setActiveTab] = useState('Wins')
   const dispatch = useDispatch()
   // Getting currency type to fetch data accordingly
-  const [currencyType, setActiveCurrcenyType] = useState(1)
+  const [currencyType, setActiveCurrencyType] = useState(1)
   const { listenLeaderboardUpdate } = useLeaderboardSocketNameSpace({ gameId })
 
   useEffect(() => {
@@ -67,7 +67,7 @@ const LobbyWin = ({ gameId }) => {
             <ul className='d-flex justify-content-center list-unstyled'>
               <li
                 className={currencyType === 2 ? 'active' : ''}
-                onClick={() => setActiveCurrcenyType(2)}
+                onClick={() => setActiveCurrencyType(2)}
               >
                 <span className='icon-bg'>
                   <ChipsIcon />
@@ -75,7 +75,7 @@ const LobbyWin = ({ gameId }) => {
               </li>
               <li
                 className={currencyType === 1 ? 'active' : ''}
-                onClick={() => setActiveCurrcenyType(1)}
+                onClick={() => setActiveCurrencyType(1)}
               >
                 <span className='icon-bg2'>
                   <NoteIcon />
