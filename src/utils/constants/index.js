@@ -559,11 +559,83 @@ export const TRANSACTION_STATUS = {
 
 export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
   {
+    breakpoint: 9999,
+    settings: {
+      slidesToShow: 10,
+      slidesToScroll: 10,
+      rows: 1
+    }
+  },
+  {
+    breakpoint: 5000,
+    settings: {
+      slidesToShow: 10,
+      slidesToScroll: 10,
+      rows: 1
+    }
+  },
+  {
+    breakpoint: 4000,
+    settings: {
+      slidesToShow: 9,
+      slidesToScroll: 9,
+      rows: 1
+    }
+  },
+  {
+    breakpoint: 3000,
+    settings: {
+      slidesToShow: 8,
+      slidesToScroll: 8,
+      rows: 1
+    }
+  },
+  {
+    breakpoint: 2000,
+    settings: {
+      slidesToShow: 7,
+      slidesToScroll: 7,
+      rows: 1
+    }
+  },
+  {
+    breakpoint: 1800,
+    settings: {
+      slidesToShow: 6,
+      slidesToScroll: 6,
+      rows: 1
+    }
+  },
+  {
+    breakpoint: 1400,
+    settings: {
+      slidesToShow: 5.5,
+      slidesToScroll: 5,
+      rows: 1
+    }
+  },
+  {
+    breakpoint: 1200,
+    settings: {
+      slidesToShow: 5.3,
+      slidesToScroll: 5,
+      rows: 1
+    }
+  },
+  {
+    breakpoint: 992,
+    settings: {
+      slidesToShow: 4.6,
+      slidesToScroll: 4,
+      rows: 2
+    }
+  },
+  {
     breakpoint: 767,
     settings: {
       slidesToShow: 3.8,
       slidesToScroll: 3,
-      rows: 2
+      rows: 1
     }
   },
   {
