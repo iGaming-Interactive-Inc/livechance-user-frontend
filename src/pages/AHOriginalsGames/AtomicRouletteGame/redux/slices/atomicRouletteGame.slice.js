@@ -3,34 +3,13 @@ import { getWinningBetTypes } from '../../game-helper'
 import { DEFAULT_PAGE_CALLS } from '../../utils/constants'
 import { checkIfUserLikedStream, getAtomicRouletteDefaultGameDetails, getAtomicRouletteDefaultGameDetailsForPlayer, getAtomicRouletteLastRoundsDetails, getAtomicRouletteLobbyListing, getLiveStreamingListing, getRoundTopWins, getUserTopBets, placedBetAtomicRouletteGame, updateStreamDetails } from '../thunk/atomicRouletteGame'
 
-// Local persistence for creator mode
-const CREATOR_MODE_STORAGE_KEY = 'atomicRouletteCreatorModeState'
-
 const DEFAULT_CREATOR_MODE_STATE = {
   isCreatorModeEnabled: false,
-  selectedWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
+  selectedWallet: { currencyId: '1', amount: 500, currencyCode: 'SC' },
   liveCashWallet: { currencyId: '1', amount: 500, currencyCode: 'SC' },
-  blueChipWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
   liveCashTransactions: [],
-  blueChipTransactions: [],
   hostPlacedBetsByRoundId: {},
   currentRoundId: null
-}
-
-const loadCreatorModeState = () => {
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      const data = window.localStorage.getItem(CREATOR_MODE_STORAGE_KEY)
-      if (data) {
-        const parsed = JSON.parse(data)
-        // Shallow merge but always use default for isCreatorModeEnabled
-        return { ...DEFAULT_CREATOR_MODE_STATE, ...parsed, isCreatorModeEnabled: DEFAULT_CREATOR_MODE_STATE.isCreatorModeEnabled }
-      }
-    }
-  } catch (e) {
-    // ignore parse/storage errors and fallback to defaults
-  }
-  return DEFAULT_CREATOR_MODE_STATE
 }
 
 const initialState = {
@@ -56,7 +35,7 @@ const initialState = {
   hostAllRoundDetails: null,
   defaultGameDetails: null,
   defaultPlayerGameDetails: null,
-  creatorModeState: loadCreatorModeState()
+  creatorModeState: DEFAULT_CREATOR_MODE_STATE
 }
 
 const {
@@ -75,10 +54,10 @@ const {
     setCreatorMode,
     setCreatorModeCurrentRoundId,
     setCreatorModeHostPlacedBetsByRoundId,
-    updateCreatorModeBlueChipWallet,
     updateCreatorModeLiveCashWallet,
     setCreatorModeSelectedWallet,
-    resetCreatorMode
+    resetCreatorMode,
+    restoreCreatorModeState
   },
   reducer
 } = createSlice({
@@ -229,26 +208,6 @@ const {
         }
       }
     },
-    updateCreatorModeBlueChipWallet: (state, action) => {
-      let updatedSelectedWallet = state?.creatorModeState?.selectedWallet
-      if (updatedSelectedWallet?.currencyId === '2') {
-        updatedSelectedWallet = {
-          ...updatedSelectedWallet,
-          amount: updatedSelectedWallet.amount + action.payload
-        }
-      }
-      return {
-        ...state,
-        creatorModeState: {
-          ...state.creatorModeState,
-          selectedWallet: updatedSelectedWallet,
-          blueChipWallet: {
-            ...state?.creatorModeState?.blueChipWallet,
-            amount: state?.creatorModeState?.blueChipWallet.amount + action.payload
-          }
-        }
-      }
-    },
     setCreatorModeSelectedWallet: (state, action) => {
       return {
         ...state,
@@ -262,15 +221,15 @@ const {
       return {
         ...state,
         creatorModeState: {
-          isCreatorModeEnabled: true,
-          selectedWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
-          liveCashWallet: { currencyId: '1', amount: 500, currencyCode: 'SC' },
-          blueChipWallet: { currencyId: '2', amount: 10000, currencyCode: 'GC' },
-          liveCashTransactions: [],
-          blueChipTransactions: [],
-          hostPlacedBetsByRoundId: {},
-          currentRoundId: null
+          ...DEFAULT_CREATOR_MODE_STATE,
+          isCreatorModeEnabled: state.creatorModeState?.isCreatorModeEnabled ?? false
         }
+      }
+    },
+    restoreCreatorModeState: (state, action) => {
+      return {
+        ...state,
+        creatorModeState: action.payload
       }
     }
   },
@@ -422,10 +381,10 @@ export {
   setCreatorMode,
   setCreatorModeCurrentRoundId,
   setCreatorModeHostPlacedBetsByRoundId,
-  updateCreatorModeBlueChipWallet,
   updateCreatorModeLiveCashWallet,
   setCreatorModeSelectedWallet,
-  resetCreatorMode
+  resetCreatorMode,
+  restoreCreatorModeState
 }
 
 export default reducer

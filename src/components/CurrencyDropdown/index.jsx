@@ -25,7 +25,7 @@ const CurrencyDropdown = (props) => {
 
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
-  const { isCreatorModeEnabled, liveCashWallet } = useSelector((state) => state.atomicRouletteGame.creatorModeState)
+  const { isCreatorModeEnabled, liveCashWallet, selectedWallet: creatorModeSelectedWallet } = useSelector((state) => state.atomicRouletteGame.creatorModeState)
   const isOnStreamerPage = location.pathname.includes('/host-lobby/') && location.pathname.includes('/game')
   const isCreatorModeActive = isCreatorModeEnabled && isOnStreamerPage
   const allCurencyObj = {}
@@ -60,12 +60,12 @@ const CurrencyDropdown = (props) => {
       dispatch(setCreatorModeSelectedWallet({ currencyId: '1', amount: liveCashWallet?.amount, currencyCode: 'SC' }))
       return
     }
-    if (isCreatorModeActive && index === 2) {
-      setActiveIndex(1)
-      dispatch(setCreatorModeSelectedWallet({ currencyId: '2', amount: getAmountByCurrencyCode(user?.wallets, CURRENCY_CODE.GC), currencyCode: 'GC' }))
-      return
-    }
+    // GC in creator mode falls through to normal wallet switch
     setActiveIndex(index - 1)
+    if (isCreatorModeActive && index === 2) {
+      // Tell creator mode state we're on GC so hooks know to use real wallet
+      dispatch(setCreatorModeSelectedWallet({ currencyId: '2', currencyCode: 'GC' }))
+    }
     const payload = { walletId: index }
     const result = await dispatch(togglePrimaryWallet({ payload, addToast }))
     if (togglePrimaryWallet.fulfilled.match(result)) {
@@ -78,10 +78,12 @@ const CurrencyDropdown = (props) => {
   }
 
   useEffect(() => {
-    if (selectedWallet && selectedWallet?.currency?.id) {
+    if (isCreatorModeActive) {
+      setActiveIndex(creatorModeSelectedWallet?.currencyId === '2' ? 1 : 0)
+    } else if (selectedWallet && selectedWallet?.currency?.id) {
       setActiveIndex(selectedWallet?.currency?.id - 1)
     }
-  }, [selectedWallet, user?.wallets, user?.wallets?.length, user])
+  }, [selectedWallet, user?.wallets, user?.wallets?.length, user, isCreatorModeActive, creatorModeSelectedWallet?.currencyId])
 
   const isInGame = location.pathname.includes('/casino/play-game/')
 

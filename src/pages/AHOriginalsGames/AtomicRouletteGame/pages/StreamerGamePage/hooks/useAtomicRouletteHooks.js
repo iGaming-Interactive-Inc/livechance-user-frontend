@@ -17,8 +17,8 @@ import soundManagerHook, { stopStartBetSound } from '../../../game-helper/soundM
 import {
   setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue,
   setCreatorModeCurrentRoundId, setCreatorModeHostPlacedBetsByRoundId,
-  setCreatorModeSelectedWallet, setCurrentRouletteRound, updateCreatorModeBlueChipWallet,
-  updateCreatorModeLiveCashWallet
+  setCreatorModeSelectedWallet, setCurrentRouletteRound,
+  updateCreatorModeLiveCashWallet, restoreCreatorModeState
 } from '../../../redux/slices/atomicRouletteGame.slice'
 import {
   getRoundTopWins,
@@ -65,7 +65,6 @@ const useAtomicRouletteHooks = () => {
     isCreatorModeEnabled,
     creatorModeSelectedWallet,
     liveCashWallet,
-    blueChipWallet,
     atomicRouletteRunningRounds
   } = useSelector(
     (state) => {
@@ -78,7 +77,6 @@ const useAtomicRouletteHooks = () => {
         isCreatorModeEnabled: creatorModeState.isCreatorModeEnabled,
         creatorModeSelectedWallet: creatorModeState.selectedWallet,
         liveCashWallet: creatorModeState.liveCashWallet,
-        blueChipWallet: creatorModeState.blueChipWallet,
         atomicRouletteRunningRounds
       }
     },
@@ -125,6 +123,30 @@ const useAtomicRouletteHooks = () => {
   // const linkForUsers = `livechance.com/join-stream/${user?.id}/${meetingId}`
 
   const linkForUsers = `${window.location.origin}/invite/${user?.referralCode || user?.userName}`
+
+  // Restore creator mode state on mount (survives refresh)
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem('creatorModeStream')
+      if (saved) {
+        dispatch(restoreCreatorModeState(JSON.parse(saved)))
+      }
+    } catch (e) {}
+  }, [])
+
+  // Save creator mode state to sessionStorage while streaming
+  useEffect(() => {
+    if (isCreatorModeEnabled) {
+      sessionStorage.setItem('creatorModeStream', JSON.stringify({
+        isCreatorModeEnabled,
+        selectedWallet: creatorModeSelectedWallet,
+        liveCashWallet,
+        liveCashTransactions: [],
+        hostPlacedBetsByRoundId: {},
+        currentRoundId: null
+      }))
+    }
+  }, [isCreatorModeEnabled, creatorModeSelectedWallet, liveCashWallet])
 
   // This use effect is responsible for checking if the user is the host of the stream and redirecting him to the
   // join stream page if he is not the host.
@@ -223,9 +245,9 @@ const useAtomicRouletteHooks = () => {
     setIsGameRunning(true)
     if (isPixiAssetsLoaded) {
       const realBetAmount = betAmount
-      // If the creator mode is enabled, then the bet amount will be calculated based on the creator mode currency.
+      // If creator mode is enabled with SC, use fake balance. GC always uses real balance.
       let amount = currentWallet?.amount
-      if (isCreatorModeEnabled) {
+      if (isCreatorModeEnabled && creatorModeSelectedWallet?.currencyId === '1') {
         amount = creatorModeSelectedWallet?.amount
       }
 
@@ -247,12 +269,13 @@ const useAtomicRouletteHooks = () => {
           addToast({ message: `Min bet amount of ${rouletteGameSetting?.minBetData} reached`, appearance: 'error' })
           setBetAmountError(`Min bet amount of ${rouletteGameSetting?.minBetData} reached`)
         } else {
+          const isCreatorSC = isCreatorModeEnabled && creatorModeSelectedWallet?.currencyId === '1'
           const payload = {
             betDetails: newBetDetail || betDetails,
             clientSeed,
-            currencyId: isCreatorModeEnabled ? creatorModeSelectedWallet?.currencyId : selectedWallet?.currency?.id,
+            currencyId: isCreatorSC ? creatorModeSelectedWallet?.currencyId : selectedWallet?.currency?.id,
             meetingId: meetingId,
-            isCreatorMode: isCreatorModeEnabled
+            isCreatorMode: isCreatorSC
           }
           const isAutoBet = false
           try {
@@ -417,15 +440,11 @@ const useAtomicRouletteHooks = () => {
         dispatch(setCreatorModeHostPlacedBetsByRoundId(betsByRoundId))
       }
 
-      // For winning amount calculation
+      // Creator mode SC wins: update fake wallet
       if (data?.hostBets?.length > 0) {
         const currentBet = data?.hostBets[0]
-        if (currentBet?.result === 'won') {
-          if (currentBet?.currencyId === '2') {
-            dispatch(updateCreatorModeBlueChipWallet(Number(currentBet.winningAmount)))
-          } else if (currentBet?.currencyId === '1') {
-            dispatch(updateCreatorModeLiveCashWallet(Number(currentBet.winningAmount)))
-          }
+        if (currentBet?.result === 'won' && currentBet?.currencyId === '1') {
+          dispatch(updateCreatorModeLiveCashWallet(Number(currentBet.winningAmount)))
         }
       }
     }
@@ -433,6 +452,7 @@ const useAtomicRouletteHooks = () => {
 
   const handleHostEndedStream = ({ data }) => {
     if (data) {
+      sessionStorage.removeItem('creatorModeStream')
       setAtomicRouletteHostStreamEndedData(true)
     }
   }
@@ -444,20 +464,23 @@ const useAtomicRouletteHooks = () => {
   }, [currentClientSeed])
 
   useEffect(() => {
-    if (isCreatorModeEnabled) {
+    if (isCreatorModeEnabled && creatorModeSelectedWallet?.currencyId === '1') {
       setCurrentWallet(creatorModeSelectedWallet)
     }
   }, [creatorModeSelectedWallet?.amount])
 
   useEffect(() => {
     if (systemGameData) {
-      if (isCreatorModeEnabled) {
+      const isCreatorSC = isCreatorModeEnabled && creatorModeSelectedWallet?.currencyId === '1'
+      if (isCreatorSC) {
+        // SC in creator mode: use fake wallet
         setCurrentWallet(creatorModeSelectedWallet)
         if (creatorModeSelectedWallet?.currencyId !== selectedWalletRef?.current?.currencyId) {
           handleClearBets()
         }
         selectedWalletRef.current = creatorModeSelectedWallet
       } else if (selectedWallet) {
+        // GC in creator mode or normal mode: use real wallet
         setCurrentWallet(selectedWallet)
         if (selectedWallet?.currencyId !== selectedWalletRef?.current?.currencyId) {
           handleClearBets()
@@ -470,24 +493,15 @@ const useAtomicRouletteHooks = () => {
   // Watcher for selected wallet
   useEffect(() => {
     if (systemGameData) {
-      if (isCreatorModeEnabled) {
-        const gamesSettings = systemGameData?.find(
-          (ele) => ele.gameId === currentGameId
-        )
-        const maxBetData = +gamesSettings?.maxBet?.[creatorModeSelectedWallet?.currencyCode]
-        const maxProfitData = +gamesSettings?.maxProfit?.[creatorModeSelectedWallet?.currencyCode]
-        const minBetData = +gamesSettings?.minBet?.[creatorModeSelectedWallet?.currencyCode]
-
-        setRouletteGameSetting({ maxBetData, maxProfitData, minBetData })
-      } else {
-        const gamesSettings = systemGameData?.find(
-          (ele) => ele.gameId === currentGameId
-        )
-        const maxBetData = +gamesSettings?.maxBet?.[selectedWallet?.currency?.code]
-        const maxProfitData = +gamesSettings?.maxProfit?.[selectedWallet?.currency?.code]
-        const minBetData = +gamesSettings?.minBet?.[selectedWallet?.currency?.code]
-        setRouletteGameSetting({ maxBetData, maxProfitData, minBetData })
-      }
+      const isCreatorSC = isCreatorModeEnabled && creatorModeSelectedWallet?.currencyId === '1'
+      const currencyCode = isCreatorSC ? creatorModeSelectedWallet?.currencyCode : selectedWallet?.currency?.code
+      const gamesSettings = systemGameData?.find(
+        (ele) => ele.gameId === currentGameId
+      )
+      const maxBetData = +gamesSettings?.maxBet?.[currencyCode]
+      const maxProfitData = +gamesSettings?.maxProfit?.[currencyCode]
+      const minBetData = +gamesSettings?.minBet?.[currencyCode]
+      setRouletteGameSetting({ maxBetData, maxProfitData, minBetData })
     }
   }, [systemGameData, selectedWallet?.currency?.code, creatorModeSelectedWallet?.currencyId])
 
@@ -720,7 +734,8 @@ const useAtomicRouletteHooks = () => {
 
   const handleSetCreatorModeWallet = (currencyId) => {
     if (currencyId === '2') {
-      dispatch(setCreatorModeSelectedWallet(blueChipWallet))
+      // GC: just flag the currencyId so hooks use real wallet
+      dispatch(setCreatorModeSelectedWallet({ currencyId: '2', currencyCode: 'GC' }))
     } else if (currencyId === '1') {
       dispatch(setCreatorModeSelectedWallet(liveCashWallet))
     }
@@ -773,7 +788,6 @@ const useAtomicRouletteHooks = () => {
     handleSetCreatorModeWallet,
     creatorModeSelectedWallet,
     liveCashWallet,
-    blueChipWallet,
     lastRoundData: recentRoundResults?.length > 0 ? recentRoundResults[recentRoundResults?.length - 1]?.result : {},
     provableFairResult,
     setProvableFairResult,

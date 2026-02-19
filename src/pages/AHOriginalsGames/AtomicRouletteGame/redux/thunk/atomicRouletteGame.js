@@ -4,7 +4,7 @@ import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamO
 import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
 import { setCurrentSelectedCurrency, setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
 import { delay } from '../../../../../utils/helper'
-import { updateCreatorModeBlueChipWallet, updateCreatorModeLiveCashWallet } from '../slices/atomicRouletteGame.slice'
+import { updateCreatorModeLiveCashWallet } from '../slices/atomicRouletteGame.slice'
 
 const updateUserBalanceOnWallet = (thunkApi, payload) => {
   const { user, selectedWallet } = thunkApi?.getState()?.user
@@ -72,20 +72,13 @@ export const hostPlacedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette
         const state = thunkApi?.getState()?.atomicRouletteGame
         const creatorModeState = state?.creatorModeState || {}
 
-        if (!creatorModeState?.isCreatorModeEnabled) {
-          updateUserBalanceOnWallet(thunkApi, payload)
+        if (creatorModeState?.isCreatorModeEnabled && creatorModeState?.selectedWallet?.currencyId === '1') {
+          // Creator mode SC: deduct from fake wallet
+          const totalBetAmount = res?.betDetails?.reduce((acc, cur) => acc + +cur.amount, 0)
+          thunkApi?.dispatch(updateCreatorModeLiveCashWallet(-Number(totalBetAmount)))
         } else {
-          const { betDetails } = res
-          const totalBetAmount = betDetails?.reduce(
-            (acc, cur) => acc + +cur.amount,
-            0
-          )
-          const creatorModeWallet = creatorModeState.selectedWallet
-          if (creatorModeWallet?.currencyId === '2') {
-            thunkApi?.dispatch(updateCreatorModeBlueChipWallet(-Number(totalBetAmount)))
-          } else if (creatorModeWallet?.currencyId === '1') {
-            thunkApi?.dispatch(updateCreatorModeLiveCashWallet(-Number(totalBetAmount)))
-          }
+          // Everything else (GC, or not in creator mode): normal behavior
+          updateUserBalanceOnWallet(thunkApi, payload)
         }
 
         if (isAutoBet) addToast({ message: 'Auto Bet Started', appearance: 'success' })
