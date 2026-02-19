@@ -132,3 +132,10 @@ export const updateLiveStreamDetailsService = (data) => {
     server: microServices.USER_URL
   })
 }
+
+export const createUserReportService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.post, 'reporting/report', data, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}

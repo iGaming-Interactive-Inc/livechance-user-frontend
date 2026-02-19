@@ -3,6 +3,8 @@ import 'slick-carousel/slick/slick.css'
 import '../StreamerGamePage/hostGame.scss'
 import './playerGame.scss'
 
+import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import '../../common-components/HostBet/HostBet.scss'
 import ChatArea from './components/ChatArea'
 import LiveStreamingWindow from './components/LiveStreamingWindow'
@@ -18,9 +20,11 @@ import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { useToast } from '../../../../../components/CustomAddToast'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
+import { createUserReport } from '../../redux/thunk/atomicRouletteGame'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import HostTipModal from './components/HostTipModal'
+import ReportModal from './components/ReportModal'
 
 const PlayersGamePage = (props) => {
   const {
@@ -97,6 +101,8 @@ const PlayersGamePage = (props) => {
   } = useAtomicRouletteGameHooks()
 
   const { addToast } = useToast()
+  const [showReportModal, setShowReportModal] = useState(false)
+  const dispatch = useDispatch()
 
   const handleVerifyFairness = async () => {
     try {
@@ -109,6 +115,17 @@ const PlayersGamePage = (props) => {
     } catch (error) {
       console.error('Error verifying fairness:', error)
       addToast({ message: 'Error occurred while verifying fairness.', appearance: 'error' })
+    }
+  }
+
+  const handleSubmitReport = async (payload) => {
+    try {
+      await dispatch(createUserReport({ payload })).unwrap()
+      addToast({ message: 'Report submitted successfully.', appearance: 'success' })
+      setShowReportModal(false)
+    } catch (error) {
+      console.error('Error submitting report:', error)
+      addToast({ message: 'Unable to submit report. Please try again.', appearance: 'error' })
     }
   }
 
@@ -428,7 +445,7 @@ const PlayersGamePage = (props) => {
                         </li>
 
                         <li className='d-flex gap-3' key='report'>
-                          <button className='report'>
+                          <button className='report' onClick={() => setShowReportModal(true)}>
                             <img src='/assets/images/report.svg' alt='report' />
                             Report
                           </button>
@@ -652,6 +669,14 @@ const PlayersGamePage = (props) => {
                 result={provableFairResult}
                 onClickVerify={handleVerifyFairness}
                 isHistorySection
+              />
+            )}
+
+            {showReportModal && (
+              <ReportModal
+                show={showReportModal}
+                onClose={() => setShowReportModal(false)}
+                onSubmit={handleSubmitReport}
               />
             )}
 

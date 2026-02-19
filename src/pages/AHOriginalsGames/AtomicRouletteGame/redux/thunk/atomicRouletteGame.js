@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { pixiResetRoulette } from '../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
-import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService, updateLiveStreamDetailsService } from '../../services/atomicRouletteGame.service'
+import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, createUserReportService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService, updateLiveStreamDetailsService } from '../../services/atomicRouletteGame.service'
 import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
 import { setCurrentSelectedCurrency, setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
 import { delay } from '../../../../../utils/helper'
@@ -130,6 +130,17 @@ export const sendHostTip = createAsyncThunk('host/send-tip',
     } catch (error) {
       addToast({ message: error[0].description, appearance: 'error' })
       return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const createUserReport = createAsyncThunk('reporting/create-user-report',
+  async ({ payload }, thunkApi) => {
+    try {
+      const res = await createUserReportService(payload)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error?.[0]?.description || error?.message)
     }
   }
 )
