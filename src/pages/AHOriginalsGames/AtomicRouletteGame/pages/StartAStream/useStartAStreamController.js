@@ -273,6 +273,7 @@ const useStartAStreamController = () => {
 
   const handlePublishStream = async () => {
     if (handleValidate()) {
+      sessionStorage.removeItem('creatorModeStream')
       handleSetDefaultBetStates()
       dispatch(hostPublishStream(publishStreamParams))
 
