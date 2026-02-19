@@ -45,7 +45,7 @@ const RouteRenderer = (route, showLandingPage) => {
 }
 
 const Wrapper = ({ showLandingPage }) => {
-  const { showSideBetList, showSideNav, showNotification } = useSelector(state => state?.settings)
+  const { showSideBetList, showNotification } = useSelector(state => state?.settings)
 
   const { liveStatsData } = useSelector(state => state.games)
   const { t } = useTranslation('home')
@@ -110,7 +110,7 @@ const Wrapper = ({ showLandingPage }) => {
             <Route component={() => <NotFoundComponent />} />
           </Switch>
         </div>
-        {!showLandingPage && !showSideNav && showSideBetList && (<SideBetHistory />)}
+        {!showLandingPage && showSideBetList && (<SideBetHistory />)}
         {!showLandingPage && !showSideBetList && showNotification && (<NotificationSideBar />)}
         {/* LIVE STATS MODAL START */}
         <DraggablePopup id='liveStatsModal' title={t('liveStats')} onClose={() => handleLiveStatsVisibilityChange(false)}>
