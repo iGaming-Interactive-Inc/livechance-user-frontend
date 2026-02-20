@@ -425,7 +425,7 @@ export const withdrawRequest = createAsyncThunk(
   async ({ values, reset, addToast }, thunkApi) => {
     try {
       const res = await withdrawAmountRequest(values)
-      addToast({ message: 'Withdraw request sent to Admin, Please wait for approval!,', appearance: 'success' })
+      addToast({ message: 'Redeem request sent to Admin, Please wait for approval!', appearance: 'success' })
       reset()
       return res
     } catch (error) {

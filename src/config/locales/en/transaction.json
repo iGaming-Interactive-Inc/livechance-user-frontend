@@ -45,7 +45,7 @@
   "deposit": {
     "title": "Deposit",
     "history": "History",
-    "sub-title":"User can not deposit or withdraw fiat currency. Please contact Admin to transact in fiat currency.",
+    "sub-title":"User can not deposit or redeem fiat currency. Please contact Admin to transact in fiat currency.",
     "copyNotSupported": "Your browser does not support automatic Copy to Clipboard.\nPlease try to copy the code manually.",
     "copied": "Address copied.",
     "addressCreated": "Address created successfully.",
@@ -57,16 +57,16 @@
     "copied": "Text copied."
   },
   "withdraw": {
-    "title": "Withdraw",
-    "sub-title":"User can not deposit or withdraw fiat currency. Please contact Admin to transact in fiat currency.",
-    "noteDesc":"Please ensure that you do NOT input BEP2, BEP20 (BSC) address as a LTC withdraw address wallets",
-    "note-Sublist":" Please do NOT withdraw as cross-chain transfer",
+    "title": "Redeem",
+    "sub-title":"User can not deposit or redeem fiat currency. Please contact Admin to transact in fiat currency.",
+    "noteDesc":"Please ensure that you do NOT input BEP2, BEP20 (BSC) address as a LTC redeem address wallets",
+    "note-Sublist":" Please do NOT redeem as cross-chain transfer",
     "history": "History",
-    "withdrawBtn": "Withdraw Request",
-    "fees": "Withdrawal fee {{fees}} {{token}}",
-    "withdrawPending": "Your withdraw request is pending. Admin will Appprove it soon.",
-    "enterFields": "Enter withdraw amount and your wallet address.",
-    "selectWallet": "Please select wallet to withdraw.",
+    "withdrawBtn": "Redeem Request",
+    "fees": "Redemption fee {{fees}} {{token}}",
+    "withdrawPending": "Your redeem request is pending. Admin will Appprove it soon.",
+    "enterFields": "Enter redeem amount and your wallet address.",
+    "selectWallet": "Please select wallet to redeem.",
     "amountField": {
       "title": "Amount (Min. 0.03 {{wallet.currency.code}})",
       "placeholder": "0"
@@ -78,7 +78,7 @@
     "noBalance": "Not enough balance.",
     "minAmount": "Please enter amount greater than or equal to {{min}} ."
   },
-  "fiatCurrencyInfo": "User can not deposit or withdraw fiat currency. Please contact Admin to transact in fiat currency.",
+  "fiatCurrencyInfo": "User can not deposit or redeem fiat currency. Please contact Admin to transact in fiat currency.",
   "pagination": {
     "nextBtn": "Next",
     "prevBtn": "Previous"
