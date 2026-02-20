@@ -38,12 +38,13 @@ const initialState = {
   sumsubKycStatus: {
     basicKyc: '',
     advancedKyc: ''
-  }
+  },
+  isRegionRestricted: null
 }
 const {
   actions: {
     resetUserStates, setUserData, setQrcodeUrl, setLoader, setSelectedWallet, setRedirectToAfterLogin, setAfterResetPassword, setTransactions, showLoginOtpHandle, setRoundData, setWalletSetting, setTopBetTransactions,
-    setSumsubKycStatus
+    setSumsubKycStatus, setRegionRestricted
   },
   reducer
 } = createSlice({
@@ -110,6 +111,10 @@ const {
     setSumsubKycStatus: (state, action) => ({
       ...state,
       sumsubKycStatus: action.payload
+    }),
+    setRegionRestricted: (state, action) => ({
+      ...state,
+      isRegionRestricted: action.payload
     })
   },
   extraReducers: (builder) => {
@@ -277,5 +282,5 @@ const {
 export default reducer
 export {
   resetUserStates, setAfterResetPassword, setLoader, setQrcodeUrl, setRedirectToAfterLogin, setRoundData, setSelectedWallet, setTopBetTransactions, setTransactions, setUserData, setWalletSetting, showLoginOtpHandle,
-  setSumsubKycStatus
+  setSumsubKycStatus, setRegionRestricted
 }

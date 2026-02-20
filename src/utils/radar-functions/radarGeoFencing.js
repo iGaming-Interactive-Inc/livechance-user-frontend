@@ -8,13 +8,14 @@ export async function checkIfLocationInGeoFence () {
     .split(',')
     .map(s => s.trim().toUpperCase())
     .filter(Boolean)
-
+  console.log('Allowed countries:', allowedCountries)
   try {
     if (publishableKey) {
       Radar.initialize(publishableKey)
       const result = await Radar.ipGeocode()
       const countryCode = result?.address?.countryCode || null
       if (countryCode) {
+        console.log('✌️allowedCountries.includes(countryCode.toUpperCase()) --->', allowedCountries.includes(countryCode.toUpperCase()))
         return allowedCountries.includes(countryCode.toUpperCase())
       }
     }
@@ -38,7 +39,7 @@ export async function checkIfLocationInGeoFence () {
 }
 
 // Fraud + jurisdiction verification using Radar SDK (client-side only)
-export async function checkFraudVerification () {
+export async function checkFraudVerification (userId) {
   const publishableKey = process.env.REACT_APP_RADAR_PUBLISHABLE_KEY
   const skipVerifyApp = String(process.env.REACT_APP_RADAR_SKIP_VERIFY_APP || 'true').toLowerCase() === 'true'
 
@@ -49,12 +50,15 @@ export async function checkFraudVerification () {
 
   try {
     Radar.initialize(publishableKey)
+    Radar.setUserId(userId) // set user ID after initialize, before tracking
     const token = await Radar.trackVerified({ skipVerifyApp })
+    console.log('✌️token --->', token)
     return {
-      passed: !!token?.passed,
+      passed: token?.passed,
       failureReasons: token?.failureReasons || [],
       user: token?.user || null,
-      token
+      token,
+      state: token?.state || null
     }
   } catch (err) {
     console.error('❌ Radar trackVerified error:', err)
