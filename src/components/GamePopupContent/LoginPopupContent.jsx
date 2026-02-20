@@ -13,8 +13,9 @@ import TermsOfServiceModal from '../LegalPopups/TermsOfServiceModal'
 import PrivacyPolicyModal from '../LegalPopups/PrivacyPolicyModal'
 
 import { useToast } from '../CustomAddToast'
-import { setLoader } from '../../redux-store/redux-slices/Users/user'
+import { setLoader, setRegionRestricted } from '../../redux-store/redux-slices/Users/user'
 import { useDispatch, useSelector } from 'react-redux'
+import { checkFraudVerification } from '../../utils/radar-functions/radarGeoFencing'
 
 const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleSwitchToRegister }) => {
   const dispatch = useDispatch()
@@ -100,11 +101,12 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleS
 
   const handleLocationCheckBeforeLogin = async (formData) => {
     dispatch(setLoader(true))
+    console.log('Username:', formData.userNameOrEmail)
     try {
-      const isAllowed = true // await checkIfLocationInGeoFence()
-      if (!isAllowed) {
-        addToast({ message: 'Login is not allowed in this location', appearance: 'warning' })
-        console.log('Location not allowed for login')
+      const isAllowed = await checkFraudVerification(formData.userNameOrEmail)
+      console.log('✌️isAllowed --->', isAllowed?.passed)
+      if (!isAllowed?.passed) {
+        dispatch(setRegionRestricted(true))
         return
       }
 
