@@ -23,7 +23,7 @@ const Wallet = ({ setShowWalletPopup }) => {
                 <button className='nav-link active' id='pills-home-tab' data-bs-toggle='pill' data-bs-target='#pills-deposit' type='button' role='tab' aria-controls='pills-home' aria-selected='true'>Deposit</button>
               </li>
               <li className='nav-item' role='presentation'>
-                <button className='nav-link' id='pills-contact-tab' data-bs-toggle='pill' data-bs-target='#pills-withdraw' type='button' role='tab' aria-controls='pills-contact' aria-selected='false'>Withdraw</button>
+                <button className='nav-link' id='pills-contact-tab' data-bs-toggle='pill' data-bs-target='#pills-withdraw' type='button' role='tab' aria-controls='pills-contact' aria-selected='false'>Redeem</button>
               </li>
             </ul>
             <div className='tab-content' id='pills-tabContent'>

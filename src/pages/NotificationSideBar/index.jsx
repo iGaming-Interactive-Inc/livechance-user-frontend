@@ -83,7 +83,7 @@ const SideNotificationSection = () => {
                     </span>
 
                     <div className='notification-card-header'>
-                      <h6>Withdrawl successful</h6>
+                      <h6>Redemption successful</h6>
                       <button className='trash-btn'><TrashIcn /></button>
                     </div>
 
@@ -92,7 +92,7 @@ const SideNotificationSection = () => {
                         <WidthdrawSuccessicn />
                       </div>
                       <div className='msg-content'>
-                        <p>Your withdrawal of $50 to wallet: 21314....sxspl has been successfully processed. Founds will appear in your wallet shortly.</p>
+                        <p>Your redemption of $50 to wallet: 21314....sxspl has been successfully processed. Founds will appear in your wallet shortly.</p>
                       </div>
                     </div>
                   </div>
