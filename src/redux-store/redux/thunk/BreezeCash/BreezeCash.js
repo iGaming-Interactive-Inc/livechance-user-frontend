@@ -38,7 +38,7 @@ export const cancelBreezeCashPayout = createAsyncThunk(
   async ({ payload, addToast }, thunkApi) => {
     try {
       const res = await cancelBreezeCashPayoutService(payload)
-      addToast && addToast({ message: 'Withdrawal cancelled. Balance restored.', appearance: 'success' })
+      addToast && addToast({ message: 'Redemption cancelled. Balance restored.', appearance: 'success' })
       return res
     } catch (error) {
       addToast && addToast({ message: error[0].description, appearance: 'error' })

@@ -31,10 +31,10 @@ const WithdrawSection = ({
       .required('Please enter your wallet address.'),
     withdrawalAmount: yup
       .number()
-      .required('Please specify the amount to be withdrawn'),
+      .required('Please specify the amount to be redeemed'),
     withdrawalAmountUSD: yup
       .number()
-      .required('Please specify the amount to be withdrawn')
+      .required('Please specify the amount to be redeemed')
       .min(0, 'Invalid value for amount')
       .max(selectedWallet?.amount || 0, 'Insufficient Balance')
   })
@@ -229,7 +229,7 @@ const WithdrawSection = ({
                         <Loader component={LOADER.BUTTON} />
                         )
                       : (
-                          'Withdraw'
+                          'Redeem'
                         )}
                   </button>
                 </div>
@@ -239,7 +239,7 @@ const WithdrawSection = ({
                   Minimum withdrawal is 0.00020000 <img src='/assets/images/currency/currency-default.png' className='img-fluid align-top' alt='Icon' />. Your withdrawal will have 0.00007000 <img src='/assets/images/currency/currency-default.png' className='img-fluid align-top' alt='Icon' /> subtracted from your remaining balance to cover the fee required to process the transaction.
                 </p> */}
                 <p className='pera-text text-center'>
-                  The minimum withdrawal amount is $20<img src='/assets/images/currency/currency-usd.png' className='img-fluid align-text-top' alt='Icon' />.
+                  The minimum redemption amount is $20<img src='/assets/images/currency/currency-usd.png' className='img-fluid align-text-top' alt='Icon' />.
                 </p>
               </div>
             </form>
