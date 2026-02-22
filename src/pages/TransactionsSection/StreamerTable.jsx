@@ -1,45 +1,22 @@
-import { useState } from 'react'
 import moment from 'moment'
 import './streamerTable.scss'
 import Loader from '../../components/Loader'
 import { LOADER } from '../../utils/constants'
+import { ChipsIcon, NoteIcon } from '../../icons'
 import { getTransactionStatusClass } from '../../utils/common-functions'
-import StreamerWithdrawModal from './StreamerWithdrawModal'
 
 const TRANSACTION_TYPE_MAP = {
   host_compensation: 'STREAM',
-  tip_transaction: 'TIP',
-  streamer_referral_commission: 'REFERRAL',
-  redemption: 'WITHDRAWAL'
+  tip_transaction: 'TIP'
 }
 
-const StreamerTable = ({ streamerTransactions, transactionLoading, streamerWalletBalance, streamerWithdrawLoading }) => {
-  const [showWithdrawModal, setShowWithdrawModal] = useState(false)
-
+const StreamerTable = ({ streamerTransactions, transactionLoading }) => {
   return (
     <div
       className='tab-pane fade show active'
       aria-labelledby='pills-depositsCrypto-tab'
     >
       <div className='content-box'>
-        {/* Balance + Withdraw header */}
-        <div className='streamer-balance-header'>
-          <div className='streamer-balance-info'>
-            <span className='streamer-balance-label'>Streamer Balance:</span>
-            <span className='streamer-balance-amount'>
-              ${streamerWalletBalance != null ? Number(streamerWalletBalance).toFixed(2) : '0.00'}
-            </span>
-          </div>
-          <button
-            type='button'
-            className='btn primary-btn streamer-withdraw-btn'
-            disabled={!streamerWalletBalance || streamerWalletBalance < 100 || streamerWithdrawLoading}
-            onClick={() => setShowWithdrawModal(true)}
-          >
-            {streamerWithdrawLoading ? 'Processing...' : 'Withdraw'}
-          </button>
-        </div>
-
         <div className='table-wrap'>
           <div className='table-responsive'>
             <table className='table table-striped table-default'>
@@ -73,6 +50,9 @@ const StreamerTable = ({ streamerTransactions, transactionLoading, streamerWalle
                           <tr key={item?.id}>
                             <td>
                               <div className='text-box'>
+                                {/* <span className='icon'>
+                                                        <FontAwesomeIcon icon={faFlagCheckered} />
+                                                      </span> */}
                                 <span className='text'>
                                   {item?.transactionId}
                                 </span>
@@ -80,7 +60,7 @@ const StreamerTable = ({ streamerTransactions, transactionLoading, streamerWalle
                             </td>
                             <td>
                               <div className='text-box'>
-                                <span className='text'>{TRANSACTION_TYPE_MAP[item?.transactionType] || item?.transactionType}</span>
+                                <span className='text'>{TRANSACTION_TYPE_MAP[item?.transactionType]}</span>
                               </div>
                             </td>
                             <td>
@@ -95,9 +75,9 @@ const StreamerTable = ({ streamerTransactions, transactionLoading, streamerWalle
                             <td>
                               <div className='text-box justify-content-center'>
                                 <span className='text'>
-                                  {item?.transactionType === 'redemption' ? '-' : '+'}
-                                  ${item?.amount?.toFixed(2)}
+                                  {item?.amount?.toFixed(2)}
                                 </span>
+                                {item.currencyId === '2' ? <ChipsIcon /> : <NoteIcon />}
                               </div>
                             </td>
                             <td>
@@ -127,13 +107,6 @@ const StreamerTable = ({ streamerTransactions, transactionLoading, streamerWalle
           </div>
         </div>
       </div>
-
-      {showWithdrawModal && (
-        <StreamerWithdrawModal
-          balance={streamerWalletBalance}
-          onClose={() => setShowWithdrawModal(false)}
-        />
-      )}
     </div>
   )
 }
