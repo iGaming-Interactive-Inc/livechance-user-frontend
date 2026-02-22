@@ -1,5 +1,5 @@
-import { Suspense, useEffect, useState } from 'react'
-import { Provider } from 'react-redux'
+import { Suspense, useEffect } from 'react'
+import { Provider, useSelector, useDispatch } from 'react-redux'
 import 'react-responsive-carousel/lib/styles/carousel.min.css'
 import { CustomToastWrapper } from './components/CustomAddToast'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -7,7 +7,8 @@ import Loader from './components/Loader'
 import RegionBlockOverlay from './components/RegionBlockOverlay/RegionBlockOverlay'
 import store from './redux-store/store'
 import Routes from './routes'
-import { checkFraudVerification } from './utils/radar-functions/radarGeoFencing'
+import { checkIfLocationInGeoFence } from './utils/radar-functions/radarGeoFencing'
+import { setRegionRestricted } from './redux-store/redux-slices/Users/user'
 
 /**
  * The top-level component for the application.
@@ -16,10 +17,11 @@ import { checkFraudVerification } from './utils/radar-functions/radarGeoFencing'
  *
  * @return {ReactElement} The rendered component.
  */
-const App = () => {
+const AppContent = () => {
   // const [showModal, setShowModal] = useState(false)
   // const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isRegionRestricted, setIsRegionRestricted] = useState(null)
+  const dispatch = useDispatch()
+  const isRegionRestricted = useSelector((state) => state.user?.isRegionRestricted)
   // const [username, setUsername] = useState('')
   // const [password, setPassword] = useState('')
   // const [error, setError] = useState('')
@@ -51,19 +53,21 @@ const App = () => {
     }
 
     if (bypassKey && localStorage.getItem('geo_bypass') === bypassKey) {
-      setIsRegionRestricted(false)
+      dispatch(setRegionRestricted(false))
       return
     }
 
     ;(async () => {
       try {
-        // const isAllowed = await checkIfLocationInGeoFence()
-        const isAllowed = await checkFraudVerification()
-        setIsRegionRestricted(!isAllowed?.passed)
-        console.log('Geofence allowed:', isAllowed?.passed)
+        const isAllowed = await checkIfLocationInGeoFence()
+        // const isAllowed = true //await checkFraudVerification()
+        // setIsRegionRestricted(!isAllowed?.passed)
+        dispatch(setRegionRestricted(!isAllowed))
+        // console.log('Geofence allowed:', isAllowed?.passed)
+        console.log('Geofence allowed:', !isAllowed)
       } catch (err) {
         // Treat failures as restricted to be safe
-        setIsRegionRestricted(true)
+        dispatch(setRegionRestricted(true))
         console.log('Geofence allowed:', false)
       }
     })()
@@ -164,11 +168,9 @@ const App = () => {
             </div>
             )
           : ( */}
-        <Provider store={store}>
-          <ErrorBoundary>
-            <Routes />
-          </ErrorBoundary>
-        </Provider>
+        <ErrorBoundary>
+          <Routes />
+        </ErrorBoundary>
         {/* )} */}
       </Suspense>
     </CustomToastWrapper>
@@ -218,5 +220,11 @@ const App = () => {
 //     borderRadius: '0.5rem'
 //   }
 // }
+
+const App = () => (
+  <Provider store={store}>
+    <AppContent />
+  </Provider>
+)
 
 export default App
