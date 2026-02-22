@@ -12,8 +12,9 @@ import { TransactionIcon2 } from '../../icons'
 import {
   getBonusTransactions,
   getReferralTransactions,
-  getStreamerTransactions,
-  getUserTransactions
+  getUserTransactions,
+  fetchStreamerWalletBalance,
+  fetchStreamerWalletTransactions
 } from '../../redux-store/redux/thunk/Users/User'
 import { PAGINATION_LIMIT } from '../../utils/constants'
 import RolloverDetails from './rolloverDetails'
@@ -73,7 +74,7 @@ const TransactionsSection = () => {
   const [rolloverModal, setRolloverModal] = useState(false)
   const [rolloverData, setRolloverData] = useState(false)
 
-  const { transactions, transactionLoading, bonusTransactions, streamerTransactions, referralTransactions } = useSelector(
+  const { transactions, transactionLoading, bonusTransactions, streamerTransactions, referralTransactions, streamerWalletBalance, streamerWithdrawLoading } = useSelector(
     (state) => state.user
   )
   const { allCurrencies } = useSelector((state) => state.gameSetting)
@@ -97,15 +98,12 @@ const TransactionsSection = () => {
         )
       )
     } else if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'streamer') {
+      dispatch(fetchStreamerWalletBalance())
       dispatch(
-        getStreamerTransactions(
-          {
-            limit: PAGINATION_LIMIT,
-            offset: 0,
-            transactionType: 'host_compensation'
-          },
-          addToast
-        )
+        fetchStreamerWalletTransactions({
+          limit: PAGINATION_LIMIT,
+          offset: 0
+        })
       )
     } else if (TRANSACTION_ENUM_TYPE_MAPPING[tabType] === 'bonus') {
       dispatch(getBonusTransactions({}, addToast))
@@ -164,14 +162,10 @@ const TransactionsSection = () => {
   const onPageChange = async (offsetData) => {
     if (currentTabInfo.selectedType === TRANSACTION_TYPE_TABS.STREAMER) {
       dispatch(
-        getStreamerTransactions(
-          {
-            limit: PAGINATION_LIMIT,
-            offset: offsetData,
-            transactionType: 'host_compensation'
-          },
-          addToast
-        )
+        fetchStreamerWalletTransactions({
+          limit: PAGINATION_LIMIT,
+          offset: offsetData
+        })
       )
     } else {
       dispatch(
@@ -358,6 +352,8 @@ const TransactionsSection = () => {
                             streamerTransactions={streamerTransactions}
                             showInfoHandler={showInfoHandler}
                             transactionLoading={transactionLoading}
+                            streamerWalletBalance={streamerWalletBalance}
+                            streamerWithdrawLoading={streamerWithdrawLoading}
                           />
                       )}
 
