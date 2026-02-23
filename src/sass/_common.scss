@@ -30,6 +30,13 @@
   padding: 0 1rem;
   margin: 0 auto;
 
+  @media screen and (max-width: 2000px) {
+    width: 100%;
+    max-width: 1450px;
+    padding: 0 1rem;
+    margin: 0 auto;
+  }
+
   @media screen and (max-width: 1536px) {
     width: 100%;
     max-width: 1496px;
