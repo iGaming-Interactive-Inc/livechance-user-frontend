@@ -33,6 +33,11 @@ import { setLoader, setQrcodeUrl, setTopBetTransactions } from '../../../redux-s
 import { setShowLoginPopup } from '../../../redux-slices/gameSetting'
 import { userLogout } from '../Auth/Auth'
 import { capitalizeFirstLetter } from '../../../../utils/common-functions'
+import {
+  getStreamerWalletBalanceService,
+  getStreamerWalletTransactionsService,
+  createStreamerWithdrawalService
+} from '../../../../network/services/streamerWallet.service'
 /**
  * Fetch User info who is logged in
  */
@@ -511,3 +516,42 @@ export const getLiveWins = createAsyncThunk('user/get-live-wins', async (data, t
     return thunkApi.rejectWithValue(error[0].description)
   }
 })
+
+export const fetchStreamerWalletBalance = createAsyncThunk(
+  'user/streamer-wallet-balance',
+  async (_, thunkApi) => {
+    try {
+      const res = await getStreamerWalletBalanceService()
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0]?.description || 'Failed to fetch balance')
+    }
+  }
+)
+
+export const fetchStreamerWalletTransactions = createAsyncThunk(
+  'user/streamer-wallet-transactions',
+  async (data, thunkApi) => {
+    try {
+      const res = await getStreamerWalletTransactionsService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0]?.description || 'Failed to fetch transactions')
+    }
+  }
+)
+
+export const createStreamerWithdrawal = createAsyncThunk(
+  'user/streamer-wallet-withdraw',
+  async ({ amount, addToast }, thunkApi) => {
+    try {
+      const res = await createStreamerWithdrawalService({ amount })
+      addToast({ message: 'Withdrawal initiated successfully', appearance: 'success' })
+      thunkApi.dispatch(fetchStreamerWalletBalance())
+      return res
+    } catch (error) {
+      addToast({ message: error[0]?.description || 'Withdrawal failed', appearance: 'error' })
+      return thunkApi.rejectWithValue(error[0]?.description || 'Withdrawal failed')
+    }
+  }
+)

@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { getLocalWalletSetting, setLocalWalletSetting } from '../../../utils/common-services/localstorage.services'
-import { fetchUserInformation, getActiveJoiningBonus, getActiveReferralBonus, getBonusTransactions, getStreamerTransactions, getLiveWins, getUserPlacedBets, getWithdrawRequest, updateProfilePic, getReferralTransactions, fetchUserReferralDetails } from '../../redux/thunk/Users/User'
+import { fetchUserInformation, getActiveJoiningBonus, getActiveReferralBonus, getBonusTransactions, getStreamerTransactions, getLiveWins, getUserPlacedBets, getWithdrawRequest, updateProfilePic, getReferralTransactions, fetchUserReferralDetails, fetchStreamerWalletBalance, fetchStreamerWalletTransactions, createStreamerWithdrawal } from '../../redux/thunk/Users/User'
 
 const initialState = {
   user: null,
@@ -35,6 +35,8 @@ const initialState = {
     loading: false,
     error: null
   },
+  streamerWalletBalance: null,
+  streamerWithdrawLoading: false,
   sumsubKycStatus: {
     basicKyc: '',
     advancedKyc: ''
@@ -274,6 +276,40 @@ const {
         return {
           ...state,
           referralDetails: { data: state.referralDetails.data, loading: false, error: action.payload || true }
+        }
+      })
+      // Streamer wallet balance
+      .addCase(fetchStreamerWalletBalance.fulfilled, (state, action) => {
+        return {
+          ...state,
+          streamerWalletBalance: action.payload?.balance ?? null
+        }
+      })
+      // Streamer wallet transactions (reuses streamerTransactions state)
+      .addCase(fetchStreamerWalletTransactions.fulfilled, (state, action) => {
+        return {
+          ...state,
+          streamerTransactions: action.payload
+        }
+      })
+      // Streamer withdrawal
+      .addCase(createStreamerWithdrawal.pending, (state) => {
+        return {
+          ...state,
+          streamerWithdrawLoading: true
+        }
+      })
+      .addCase(createStreamerWithdrawal.fulfilled, (state, action) => {
+        return {
+          ...state,
+          streamerWithdrawLoading: false,
+          streamerWalletBalance: action.payload?.currentBalance ?? state.streamerWalletBalance
+        }
+      })
+      .addCase(createStreamerWithdrawal.rejected, (state) => {
+        return {
+          ...state,
+          streamerWithdrawLoading: false
         }
       })
   }
