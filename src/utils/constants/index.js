@@ -615,15 +615,15 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
     }
   },
   {
-    breakpoint: 1200,
+    breakpoint: 1264,
     settings: {
-      slidesToShow: 5.3,
-      slidesToScroll: 5,
+      slidesToShow: 4.6,
+      slidesToScroll: 4,
       rows: 1
     }
   },
   {
-    breakpoint: 992,
+    breakpoint: 1099,
     settings: {
       slidesToShow: 4.6,
       slidesToScroll: 4,
