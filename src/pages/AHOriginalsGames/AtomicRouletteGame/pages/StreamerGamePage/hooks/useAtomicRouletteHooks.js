@@ -39,7 +39,6 @@ const useAtomicRouletteHooks = () => {
   const history = useHistory()
   const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
-  const meetingId = getLiveStreamingId()
   const { setVolume } = soundManagerHook()
   const { t } = useTranslation('rouletteGames')
 
@@ -53,6 +52,8 @@ const useAtomicRouletteHooks = () => {
 
   // const loadPixiDiv = document.getElementById('pixi-atomic-roulette-game')
   const loadPixiDivRef = useRef(null)
+  const pendingDeselectRef = useRef(false)
+  const betLockRef = useRef(false)
 
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
@@ -65,7 +66,8 @@ const useAtomicRouletteHooks = () => {
     isCreatorModeEnabled,
     creatorModeSelectedWallet,
     liveCashWallet,
-    atomicRouletteRunningRounds
+    atomicRouletteRunningRounds,
+    streamProfile
   } = useSelector(
     (state) => {
       const { atomicRouletteGame } = state
@@ -77,11 +79,14 @@ const useAtomicRouletteHooks = () => {
         isCreatorModeEnabled: creatorModeState.isCreatorModeEnabled,
         creatorModeSelectedWallet: creatorModeState.selectedWallet,
         liveCashWallet: creatorModeState.liveCashWallet,
-        atomicRouletteRunningRounds
+        atomicRouletteRunningRounds,
+        streamProfile: atomicRouletteGame.streamProfile
       }
     },
     shallowEqual
   )
+
+  const meetingId = getLiveStreamingId(streamProfile?.stream?.meetingId)
 
   const displayResult = recentRoundResults.slice(-3).reverse()
   const showOlderWins = recentRoundResults.length > 3 ? recentRoundResults.slice(-9, -3).reverse() : []
@@ -559,7 +564,11 @@ const useAtomicRouletteHooks = () => {
         if (data?.activeGameId) dispatch(setActiveGameId(data.activeGameId))
       })
       const clearGameDeselected = atomicRouletteGameDeselected(() => {
-        dispatch(setActiveGameId(null))
+        if (betLockRef.current) {
+          pendingDeselectRef.current = true
+        } else {
+          dispatch(setActiveGameId(null))
+        }
       })
 
       return () => {
@@ -576,6 +585,22 @@ const useAtomicRouletteHooks = () => {
     }
   }, [isLoggedIn])
   // Socket Logic Ends Here
+
+  // Keep betLockRef in sync so socket callbacks read the current value
+  useEffect(() => {
+    betLockRef.current = betLock
+  }, [betLock])
+
+  // When betLock releases and a deselect was pending, wait for result display then clear
+  useEffect(() => {
+    if (!betLock && pendingDeselectRef.current) {
+      const timer = setTimeout(() => {
+        pendingDeselectRef.current = false
+        dispatch(setActiveGameId(null))
+      }, 5000)
+      return () => clearTimeout(timer)
+    }
+  }, [betLock])
 
   useEffect(() => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
@@ -807,7 +832,8 @@ const useAtomicRouletteHooks = () => {
     showFairnessHistoryModal,
     setShowFairnessHistoryModal,
     addToast,
-    isPreviousBetClean
+    isPreviousBetClean,
+    pendingDeselectRef
   }
 }
 

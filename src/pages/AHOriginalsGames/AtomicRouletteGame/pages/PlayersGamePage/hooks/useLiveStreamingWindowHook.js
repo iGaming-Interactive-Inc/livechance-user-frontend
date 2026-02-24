@@ -11,11 +11,12 @@ const useLiveStreamingWindowHook = ({ isMuted } = {}) => {
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
   const { user } = useSelector(state => state?.user)
+  const { streamProfile } = useSelector(state => state?.atomicRouletteGame)
 
   const userID = user?.id
   const userName = user?.userName
   const token = getZegoCloudToken()
-  const streamID = getLiveStreamingId()
+  const streamID = getLiveStreamingId(streamProfile?.stream?.meetingId)
   const mirrorVal = 'false'
   const dispatch = useDispatch()
 

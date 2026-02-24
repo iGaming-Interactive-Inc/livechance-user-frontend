@@ -12,6 +12,7 @@ import { hostStopPublishStream, updateStreamDetails } from '../../../redux/thunk
 import { getHostStreamId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 import { removeAllChatsData } from '../../../redux/slices/chat.slice'
+import { ROUTE_PATHS } from '../../../../../../utils/constants'
 
 const useLiveStreamingHook = () => {
   const { addToast } = useToast()
@@ -27,13 +28,14 @@ const useLiveStreamingHook = () => {
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
   const token = getZegoCloudToken()
   const { user } = useSelector((state) => state.user)
+  const { streamProfile } = useSelector((state) => state.atomicRouletteGame)
 
   const localVideoRef = useRef(null)
   const mirrorVal = 'true'
 
   const userID = user?.id
   const userName = user?.userName
-  const roomID = getHostStreamId()
+  const roomID = getHostStreamId(streamProfile?.stream?.meetingId)
   // const isMuted = getIsMuted()
   // const isHideVideo = getIsHideVideo()
   const streamData = getDefaultBetDetailsForStreamer()
@@ -177,7 +179,7 @@ const useLiveStreamingHook = () => {
       dispatch(resetRouletteRoundDetails())
       dispatch(removeAllChatsData())
       history.push({
-        pathname: `/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`,
+        pathname: ROUTE_PATHS.LOBBY_STREAMS_LIST,
         state: { previousPath: currentPath }
       })
       if (streamData?.saveSetupForNextTime) {

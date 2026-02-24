@@ -26,7 +26,9 @@ const CurrencyDropdown = (props) => {
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
   const { isCreatorModeEnabled, liveCashWallet, selectedWallet: creatorModeSelectedWallet } = useSelector((state) => state.atomicRouletteGame.creatorModeState)
-  const isOnStreamerPage = location.pathname.includes('/host-lobby/') && location.pathname.includes('/game')
+  const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
+  const isOnProfileStreamPage = location.pathname.startsWith('/@') && streamProfile?.user?.id === user?.id && activeGameId
+  const isOnStreamerPage = (location.pathname.includes('/host-lobby/') && location.pathname.includes('/game')) || isOnProfileStreamPage
   const isCreatorModeActive = isCreatorModeEnabled && isOnStreamerPage
   const allCurencyObj = {}
   const updatedCurrencyList = {}

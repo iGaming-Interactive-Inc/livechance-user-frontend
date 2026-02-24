@@ -1,13 +1,15 @@
 import { BLUE_NUMBERS, RED_NUMBERS } from './constants'
 
-export const getLiveStreamingId = () => {
+export const getLiveStreamingId = (override) => {
+  if (override) return override
   const pathParts = window.location.pathname.split('/')
   if (pathParts) {
     return pathParts[6]
   }
   return null
 }
-export const getHostId = () => {
+export const getHostId = (override) => {
+  if (override) return override
   const pathParts = window.location.pathname.split('/')
   if (pathParts) {
     return pathParts[5]
@@ -31,7 +33,8 @@ export const getHostId = () => {
 //   // return Math.ceil(totalMillisecondsLeft / 1000)
 // }
 
-export const getRoomId = () => {
+export const getRoomId = (override) => {
+  if (override) return override
   const pathParts = window.location.pathname.split('/')
   if (pathParts) {
     return pathParts[5]
@@ -39,7 +42,8 @@ export const getRoomId = () => {
   return null
 }
 
-export const getHostStreamId = () => {
+export const getHostStreamId = (override) => {
+  if (override) return override
   const pathParts = window.location.pathname.split('/')
   if (pathParts) {
     return pathParts[6]

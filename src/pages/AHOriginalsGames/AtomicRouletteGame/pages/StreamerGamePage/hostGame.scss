@@ -1172,6 +1172,11 @@ video {
   }
 }
 
+.game-not-selected-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .roulette-overlay-state {
   background-color: #000;
   position: absolute;
