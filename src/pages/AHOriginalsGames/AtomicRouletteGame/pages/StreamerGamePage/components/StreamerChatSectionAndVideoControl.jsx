@@ -1,13 +1,13 @@
 import React from 'react'
 import ChatSection from './ChatSection'
 
-const StreamerChatSectionAndVideoControl = React.memo(({ mute, handleMute, showVideo, handleToggleVideo }) => {
+const StreamerChatSectionAndVideoControl = React.memo(({ mute, handleMute, showVideo, handleToggleVideo, propMeetingId }) => {
   return (
     <div className='d-flex flex-column stream-chat'>
       <div className='flex-basis-100 mb-3'>
         <img src='/assets/images/info-icon.svg' alt='info icon' />
       </div>
-      <ChatSection isDelay />
+      <ChatSection isDelay propMeetingId={propMeetingId} />
       <div className='mt-3 d-flex justify-content-between host-footer align-items-center'>
         <div className=''>
           <ul className='p-0 m-0 d-flex gap-4 list-unstyled'>

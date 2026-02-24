@@ -190,6 +190,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     handleMute={handleMute}
                     showVideo={showVideo}
                     handleToggleVideo={handleToggleVideo}
+                    propMeetingId={meetingId}
                   />
                   <div className='endstream d-flex flex-column align-items-end'>
                     {activeGameId && (

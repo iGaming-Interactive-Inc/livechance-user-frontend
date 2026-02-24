@@ -14,7 +14,7 @@ const useLiveChatSocketNameSpace = ({ meetingId }) => {
           meetingId: meetingId
         }
       }).socket(`${LIVE_CHAT}`)
-  }, [])
+  }, [meetingId])
 
   const listenChatsUpdateEvent = (cb) => {
     if (cb) {

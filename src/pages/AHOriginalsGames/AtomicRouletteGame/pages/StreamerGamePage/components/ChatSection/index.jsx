@@ -2,13 +2,13 @@ import React, { useRef, useState, useEffect } from 'react'
 import useChatHooks from '../../../../game-helper/useChatHooks'
 import { LongTextFormatter } from '../../../../utils/common-functions'
 
-const ChatSection = ({ isDelay }) => {
+const ChatSection = ({ isDelay, propMeetingId }) => {
   const {
     allChats,
     handleSendMessage,
     setMessage,
     message
-  } = useChatHooks({ isDelay })
+  } = useChatHooks({ isDelay, propMeetingId })
 
   const messagesEndRef = useRef(null)
   const scrollContainerRef = useRef(null)

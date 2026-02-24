@@ -2,13 +2,13 @@ import React, { useRef, useState, useEffect } from 'react'
 import useChatHooks from '../../../../game-helper/useChatHooks'
 import { LongTextFormatter } from '../../../../utils/common-functions'
 
-const ChatArea = () => {
+const ChatArea = ({ propMeetingId }) => {
   const {
     allChats,
     handleSendMessage,
     setMessage,
     message
-  } = useChatHooks({})
+  } = useChatHooks({ propMeetingId })
 
   const currentChats = allChats
   const handleMessageChange = (e) => {
