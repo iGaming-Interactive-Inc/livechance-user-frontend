@@ -159,7 +159,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                             : (<img src='/assets/images/sound.svg' alt='mute' style={{ width: '19px', height: '17px' }} />)}
                         </button>
                       </div>
-                      <ChatArea />
+                      <ChatArea propMeetingId={propMeetingId} />
                     </div>
 
                     {activeGameId && (
