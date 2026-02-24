@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { useParams, useLocation } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { getStreamByUsername } from '../AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 import { setActiveGameId, setStreamProfile } from '../AHOriginalsGames/AtomicRouletteGame/redux/slices/atomicRouletteGame.slice'
@@ -7,37 +7,57 @@ import StreamerGamePage from '../AHOriginalsGames/AtomicRouletteGame/pages/Strea
 import PlayersGamePage from '../AHOriginalsGames/AtomicRouletteGame/pages/PlayersGamePage'
 import './UserProfilePage.scss'
 
+const MAX_RETRIES = 3
+const RETRY_DELAY = 2000
+
 const UserProfilePage = () => {
   const { username } = useParams()
+  const location = useLocation()
   const dispatch = useDispatch()
   const { user: currentUser } = useSelector((state) => state.user)
   const [profileData, setProfileData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [reduxReady, setReduxReady] = useState(false)
+  const retriesRef = useRef(0)
 
   useEffect(() => {
     if (!username) return
 
-    setLoading(true)
-    setReduxReady(false)
-    dispatch(getStreamByUsername(username))
-      .unwrap()
-      .then((data) => {
-        setProfileData(data)
+    const isPublishStream = location.state?.isPublishStream
+    retriesRef.current = 0
 
-        if (data?.user?.isLive && data?.stream) {
-          dispatch(setActiveGameId(data.stream.activeGameId))
-          dispatch(setStreamProfile(data))
-          setReduxReady(true)
-        }
+    const fetchStream = () => {
+      setLoading(true)
+      setReduxReady(false)
+      dispatch(getStreamByUsername(username))
+        .unwrap()
+        .then((data) => {
+          // If we just published and the stream isn't showing as live yet (read replica lag),
+          // retry a few times before giving up
+          if (isPublishStream && !data?.user?.isLive && retriesRef.current < MAX_RETRIES) {
+            retriesRef.current += 1
+            setTimeout(fetchStream, RETRY_DELAY)
+            return
+          }
 
-        setLoading(false)
-      })
-      .catch((err) => {
-        setError(err)
-        setLoading(false)
-      })
+          setProfileData(data)
+
+          if (data?.user?.isLive && data?.stream) {
+            dispatch(setActiveGameId(data.stream.activeGameId))
+            dispatch(setStreamProfile(data))
+            setReduxReady(true)
+          }
+
+          setLoading(false)
+        })
+        .catch((err) => {
+          setError(err)
+          setLoading(false)
+        })
+    }
+
+    fetchStream()
   }, [username, dispatch])
 
   if (loading) {
@@ -70,9 +90,9 @@ const UserProfilePage = () => {
   if (profileData?.user?.isLive && profileData?.stream && reduxReady) {
     const isHost = currentUser?.id === profileData.user.id
     if (isHost) {
-      return <StreamerGamePage />
+      return <StreamerGamePage meetingId={profileData.stream.meetingId} />
     }
-    return <PlayersGamePage />
+    return <PlayersGamePage meetingId={profileData.stream.meetingId} />
   }
 
   // If not live, show offline profile card

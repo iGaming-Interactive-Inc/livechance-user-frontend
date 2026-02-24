@@ -14,7 +14,7 @@ import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, se
 import { removeAllChatsData } from '../../../redux/slices/chat.slice'
 import { ROUTE_PATHS } from '../../../../../../utils/constants'
 
-const useLiveStreamingHook = () => {
+const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const { addToast } = useToast()
   const location = useLocation()
   const history = useHistory()
@@ -35,7 +35,7 @@ const useLiveStreamingHook = () => {
 
   const userID = user?.id
   const userName = user?.userName
-  const roomID = getHostStreamId(streamProfile?.stream?.meetingId)
+  const roomID = propMeetingId || getHostStreamId(streamProfile?.stream?.meetingId)
   // const isMuted = getIsMuted()
   // const isHideVideo = getIsHideVideo()
   const streamData = getDefaultBetDetailsForStreamer()

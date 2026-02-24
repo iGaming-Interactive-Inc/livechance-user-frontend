@@ -7,7 +7,7 @@ import { getZegoCloudToken } from '../../../../../../utils/common-services/cooki
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { fetchZegoCloudToken } from '../../../redux/thunk/atomicRouletteGame'
 
-const useLiveStreamingWindowHook = ({ isMuted } = {}) => {
+const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
   const { user } = useSelector(state => state?.user)
@@ -16,7 +16,7 @@ const useLiveStreamingWindowHook = ({ isMuted } = {}) => {
   const userID = user?.id
   const userName = user?.userName
   const token = getZegoCloudToken()
-  const streamID = getLiveStreamingId(streamProfile?.stream?.meetingId)
+  const streamID = propMeetingId || getLiveStreamingId(streamProfile?.stream?.meetingId)
   const mirrorVal = 'false'
   const dispatch = useDispatch()
 

@@ -27,7 +27,7 @@ import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import HostTipModal from './components/HostTipModal'
 import ReportModal from './components/ReportModal'
 
-const PlayersGamePage = (props) => {
+const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
   const {
     selectedWallet,
     betAmount,
@@ -99,7 +99,7 @@ const PlayersGamePage = (props) => {
     lastRoundData,
     loadPixiDivRef,
     isPreviousBetClean
-  } = useAtomicRouletteGameHooks()
+  } = useAtomicRouletteGameHooks({ propMeetingId })
 
   const { addToast } = useToast()
   const [showReportModal, setShowReportModal] = useState(false)
@@ -144,6 +144,7 @@ const PlayersGamePage = (props) => {
                     playerWins={playerWins}
                     mp4Setting={mp4Setting}
                     isMuted={muted}
+                    propMeetingId={propMeetingId}
                   />
                 </div>
                 <div className='top-section position-absolute'>
