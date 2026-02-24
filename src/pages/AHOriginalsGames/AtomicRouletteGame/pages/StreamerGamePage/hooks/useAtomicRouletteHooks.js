@@ -54,6 +54,9 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
   const loadPixiDivRef = useRef(null)
   const pendingDeselectRef = useRef(false)
   const betLockRef = useRef(false)
+  const wheelSpinningRef = useRef(false)
+  const [wheelSpinning, setWheelSpinning] = useState(false)
+  const [deselectPending, setDeselectPending] = useState(false)
 
   const { user, selectedWallet } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
@@ -403,6 +406,7 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
 
   // Functions for socket events handling
   const handleRoundStarted = ({ data }) => {
+    setWheelSpinning(true) // Mark round as visually active from the start
     dispatch(setCreatorModeCurrentRoundId(data?.result?.roundId))
     setAtomicRouletteRoundStartedData(data)
   }
@@ -564,11 +568,8 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
         if (data?.activeGameId) dispatch(setActiveGameId(data.activeGameId))
       })
       const clearGameDeselected = atomicRouletteGameDeselected(() => {
-        if (betLockRef.current) {
-          pendingDeselectRef.current = true
-        } else {
-          dispatch(setActiveGameId(null))
-        }
+        pendingDeselectRef.current = true
+        setDeselectPending(true)
       })
 
       return () => {
@@ -586,21 +587,39 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
   }, [isLoggedIn])
   // Socket Logic Ends Here
 
-  // Keep betLockRef in sync so socket callbacks read the current value
+  // Keep refs in sync so socket callbacks read current values
   useEffect(() => {
     betLockRef.current = betLock
   }, [betLock])
 
-  // When betLock releases and a deselect was pending, wait for result display then clear
   useEffect(() => {
-    if (!betLock && pendingDeselectRef.current) {
-      const timer = setTimeout(() => {
-        pendingDeselectRef.current = false
-        dispatch(setActiveGameId(null))
-      }, 5000)
-      return () => clearTimeout(timer)
-    }
-  }, [betLock])
+    wheelSpinningRef.current = wheelSpinning
+  }, [wheelSpinning])
+
+  // Deferred deselect: wait for wheel to stop spinning and betLock to release
+  useEffect(() => {
+    if (!deselectPending) return
+    if (betLock || wheelSpinning) return
+
+    // Both betLock and wheelSpinning are false — safe to deselect
+    const timer = setTimeout(() => {
+      pendingDeselectRef.current = false
+      setDeselectPending(false)
+      dispatch(setActiveGameId(null))
+    }, 500) // small buffer for any remaining animations
+    return () => clearTimeout(timer)
+  }, [deselectPending, betLock, wheelSpinning])
+
+  // Safety fallback: force deselect after 30s if something goes wrong
+  useEffect(() => {
+    if (!deselectPending) return
+    const safetyTimer = setTimeout(() => {
+      pendingDeselectRef.current = false
+      setDeselectPending(false)
+      dispatch(setActiveGameId(null))
+    }, 30000)
+    return () => clearTimeout(safetyTimer)
+  }, [deselectPending])
 
   useEffect(() => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
@@ -621,6 +640,7 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === true) {
       dispatch(setBetLockTrue())
       if (atomicRouletteRoundWaitingTimerData?.secondTenths === 0 && atomicRouletteRoundWaitingTimerData?.seconds === 0) {
+        setWheelSpinning(true)
         pixiStartRoulette()
       }
       if (atomicRouletteRoundWaitingTimerData?.seconds === 4 &&
@@ -673,8 +693,17 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
         setTimeout(() => {
           pixiStopRoulette(result)
         }, 500)
+        // Clear wheel spinning after result display animation completes
+        setTimeout(() => {
+          setWheelSpinning(false)
+        }, 5500) // 500ms pixiStop delay + 5s result display
         setAtomicRouletteRoundWaitingTimerData(null)
         setAtomicRouletteRoundStartedData(null)
+      } else {
+        // Safety: clear spinning even without a valid result
+        setTimeout(() => {
+          setWheelSpinning(false)
+        }, 2000)
       }
     }
   }, [atomicRouletteRoundStopped])
@@ -766,6 +795,12 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
   //   handleClearBets()
   // }, [currentDefaultBet, currentDefaultBetAmount])
 
+  // Called by StreamerGamePage after deselectGame API succeeds
+  const requestDeselect = useCallback(() => {
+    pendingDeselectRef.current = true
+    setDeselectPending(true)
+  }, [])
+
   const handleSetCreatorModeWallet = (currencyId) => {
     if (currencyId === '2') {
       // GC: just flag the currencyId so hooks use real wallet
@@ -833,7 +868,8 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
     setShowFairnessHistoryModal,
     addToast,
     isPreviousBetClean,
-    pendingDeselectRef
+    pendingDeselectRef,
+    requestDeselect
   }
 }
 

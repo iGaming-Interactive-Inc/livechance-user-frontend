@@ -58,7 +58,7 @@ const AtomicRouletteBanner = () => {
         <button
           className='live-btn bg-transparent w-100 d-flex justify-content-center align-items-center gap-2 cursor-pointer'
           onClick={() => {
-            if (isAuthenticated) history.push(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)
+            if (isAuthenticated) history.push(`/go-live/${user?.id}`)
             else history.push(ROUTE_PATHS.ATOMIC_ROULETTE_LANDING)
           }}
         >

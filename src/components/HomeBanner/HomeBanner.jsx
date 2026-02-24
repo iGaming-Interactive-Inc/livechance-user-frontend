@@ -45,7 +45,7 @@ const HomeBanner = () => {
         </div>
         <button
           className='play-live-btn'
-          onClick={() => handleProtectedRoutes(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)}
+          onClick={() => handleProtectedRoutes(`/go-live/${user?.id}`)}
         >
           <img src='/assets/images/live-icon.svg' alt='Live' className='btn-icon' />
           {t('homeBanner.playLive')}
@@ -59,7 +59,7 @@ const HomeBanner = () => {
             ))}
           </div>
           )
-        : <NoStreamsBanner onClick={() => handleProtectedRoutes(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)} />}
+        : <NoStreamsBanner onClick={() => handleProtectedRoutes(`/go-live/${user?.id}`)} />}
     </div>
   )
 }
