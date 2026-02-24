@@ -275,7 +275,7 @@ const useStartAStreamController = () => {
     if (handleValidate()) {
       sessionStorage.removeItem('creatorModeStream')
       handleSetDefaultBetStates()
-      dispatch(hostPublishStream(publishStreamParams))
+      await dispatch(hostPublishStream(publishStreamParams))
 
       const location = {
         pathname: `/@${user?.userName}`,

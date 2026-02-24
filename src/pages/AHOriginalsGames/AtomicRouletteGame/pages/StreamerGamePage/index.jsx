@@ -137,7 +137,12 @@ const StreamerGamePage = () => {
   }, [currentWallet, currentWallet?.currencyId])
 
   const handleSelectGame = (gameId, mtgId) => {
-    dispatch(selectGame({ gameId, meetingId: mtgId || meetingId }))
+    const resolvedMeetingId = mtgId || meetingId
+    if (!resolvedMeetingId) {
+      console.warn('[StreamerGamePage] meetingId is undefined — cannot select game')
+      return
+    }
+    dispatch(selectGame({ gameId, meetingId: resolvedMeetingId }))
       .unwrap()
       .then((res) => {
         dispatch(setActiveGameId(res?.gameId))
@@ -146,6 +151,7 @@ const StreamerGamePage = () => {
   }
 
   const handleDeselectGame = () => {
+    if (!meetingId) return
     dispatch(deselectGame({ meetingId }))
       .unwrap()
       .then(() => {
