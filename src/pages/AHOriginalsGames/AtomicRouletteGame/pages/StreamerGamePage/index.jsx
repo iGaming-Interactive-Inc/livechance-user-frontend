@@ -147,7 +147,12 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
       .then((res) => {
         dispatch(setActiveGameId(res?.gameId))
       })
-      .catch(() => {})
+      .catch((err) => {
+        // If backend says game is already active, sync the frontend to match
+        if (typeof err === 'string' && err.includes('already active')) {
+          dispatch(setActiveGameId(gameId))
+        }
+      })
   }
 
   const handleDeselectGame = () => {
