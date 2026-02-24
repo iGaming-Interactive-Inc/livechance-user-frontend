@@ -183,7 +183,7 @@ const LobbyListingForStreams = () => {
                   <StreamCard
                     key={index}
                     item={item}
-                    onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}
+                    onClick={() => history.push(`/@${item?.user?.userName || item?.userId}`, item)}
                   />
                 ))}
               </div>
@@ -201,7 +201,7 @@ const LobbyListingForStreams = () => {
             <StreamCard
               key={index}
               item={item}
-              onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}
+              onClick={() => history.push(`/@${item?.user?.userName || item?.userId}`, item)}
             />
           ))}
         </div>

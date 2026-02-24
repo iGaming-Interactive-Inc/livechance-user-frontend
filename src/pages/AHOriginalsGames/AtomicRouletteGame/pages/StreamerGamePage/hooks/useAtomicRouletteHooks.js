@@ -15,7 +15,7 @@ import { useToast } from '../../../../../../components/CustomAddToast'
 import { initialStateBetDetailsMap, removeWinningNumberFromBetDetailsMap } from '../../../game-helper'
 import soundManagerHook, { stopStartBetSound } from '../../../game-helper/soundManagerHook'
 import {
-  setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue,
+  setActiveGameId, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue,
   setCreatorModeCurrentRoundId, setCreatorModeHostPlacedBetsByRoundId,
   setCreatorModeSelectedWallet, setCurrentRouletteRound,
   updateCreatorModeLiveCashWallet, restoreCreatorModeState
@@ -179,7 +179,8 @@ const useAtomicRouletteHooks = () => {
     atomicRouletteRoundStarted, atomicRouletteWaitingTimer,
     atomicRouletteRoundResult, atomicRouletteRoundStopped,
     atomicRoulettePlacedBets, atomicRouletteHostCurrentPlacedBets,
-    atomicRouletteHostPlacedBets, atomicRouletteHostStreamEnded
+    atomicRouletteHostPlacedBets, atomicRouletteHostStreamEnded,
+    atomicRouletteGameSelected, atomicRouletteGameDeselected
   } = atomicRouletteSocketNameSpace({ meetingId: meetingId })
 
   const handleBetAmountChange = (e) => {
@@ -554,6 +555,12 @@ const useAtomicRouletteHooks = () => {
       const clearPlacedBets = atomicRoulettePlacedBets(handlePlacedBets)
       const clearHostsPlacedBets = atomicRouletteHostPlacedBets(handleHostsPlacedBets)
       const clearHostStreamEnded = atomicRouletteHostStreamEnded(handleHostEndedStream)
+      const clearGameSelected = atomicRouletteGameSelected(({ data }) => {
+        if (data?.activeGameId) dispatch(setActiveGameId(data.activeGameId))
+      })
+      const clearGameDeselected = atomicRouletteGameDeselected(() => {
+        dispatch(setActiveGameId(null))
+      })
 
       return () => {
         clearRoundStarted()
@@ -563,6 +570,8 @@ const useAtomicRouletteHooks = () => {
         clearPlacedBets()
         clearHostsPlacedBets()
         clearHostStreamEnded()
+        clearGameSelected()
+        clearGameDeselected()
       }
     }
   }, [isLoggedIn])

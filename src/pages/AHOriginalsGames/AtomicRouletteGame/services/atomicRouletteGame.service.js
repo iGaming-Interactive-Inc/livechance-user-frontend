@@ -139,3 +139,23 @@ export const createUserReportService = (data) => {
     loader: LOADER_HANDLER_TYPES.submit
   })
 }
+
+export const selectGameService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.post, 'user-host/select-game', data, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}
+
+export const deselectGameService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.post, 'user-host/deselect-game', data, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}
+
+export const getStreamByUsernameService = (username) => {
+  return axiosInstanceService(METHOD_TYPES.get, `user-host/stream-by-username/${username}`, {}, {
+    server: microServices.USER_URL
+  })
+}

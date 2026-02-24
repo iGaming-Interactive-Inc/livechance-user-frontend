@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Manager } from 'socket.io-client'
 import { ATOMIC_ROULETTE } from '../../../../socket-resources/namespaces/index'
-import { AR_CURRENT_HOST_PLACED_BETS, AR_CURRENT_HOST_STREAM_ENDED, AR_HOST_CURRENT_PLACED_BETS, AR_ROUND_HOST_PLACED_BETS, AR_ROUND_PLACED_BETS, AR_ROUND_RESULT, AR_ROUND_STARTED, AR_ROUND_STOPPED, AR_WAITING_TIMER } from './event-constants/common-events'
+import { AR_CURRENT_HOST_PLACED_BETS, AR_CURRENT_HOST_STREAM_ENDED, AR_GAME_DESELECTED, AR_GAME_SELECTED, AR_HOST_CURRENT_PLACED_BETS, AR_ROUND_HOST_PLACED_BETS, AR_ROUND_PLACED_BETS, AR_ROUND_RESULT, AR_ROUND_STARTED, AR_ROUND_STOPPED, AR_WAITING_TIMER } from './event-constants/common-events'
 
 let atomicRouletteSocketInstance
 
@@ -104,6 +104,24 @@ const atomicRouletteSocketNameSpace = ({ meetingId }) => {
     }
   }
 
+  const atomicRouletteGameSelected = (cb) => {
+    if (cb) {
+      atomicRouletteSocketInstance?.on(AR_GAME_SELECTED, cb)
+    }
+    return () => {
+      atomicRouletteSocketInstance.off(AR_GAME_SELECTED, cb)
+    }
+  }
+
+  const atomicRouletteGameDeselected = (cb) => {
+    if (cb) {
+      atomicRouletteSocketInstance?.on(AR_GAME_DESELECTED, cb)
+    }
+    return () => {
+      atomicRouletteSocketInstance.off(AR_GAME_DESELECTED, cb)
+    }
+  }
+
   return {
     atomicRouletteRoundStarted,
     atomicRouletteWaitingTimer,
@@ -114,7 +132,9 @@ const atomicRouletteSocketNameSpace = ({ meetingId }) => {
     atomicRouletteCurrentHostPlacedBets, // This is for player to know the current placed bets
     atomicRouletteHostStreamEnded,
     atomicRouletteHostCurrentPlacedBets, // This is for host to know the current host placing bets
-    atomicRouletteHostEndedStream
+    atomicRouletteHostEndedStream,
+    atomicRouletteGameSelected,
+    atomicRouletteGameDeselected
   }
 }
 

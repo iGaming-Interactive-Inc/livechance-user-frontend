@@ -108,6 +108,9 @@ const HostLobbyPage = lazy(() =>
 const CasinoGamesCategoryWise = lazy(() =>
   import('../pages/Casino/CasinoGamesCategoryWise')
 )
+const UserProfilePage = lazy(() =>
+  import('../pages/UserProfilePage')
+)
 
 const routesList = [
   {
@@ -440,6 +443,15 @@ const routesList = [
     path: ROUTE_PATHS.FEEDBACK_PAGE,
     component: FeedbackPage,
     isPrivate: true,
+    showHeader: true,
+    showFooter: true
+  },
+
+  // User Profile Page (/@username)
+  {
+    path: ROUTE_PATHS.USER_PROFILE,
+    component: UserProfilePage,
+    isPrivate: false,
     showHeader: true,
     showFooter: true
   },
