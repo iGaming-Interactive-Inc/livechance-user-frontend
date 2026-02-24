@@ -26,7 +26,7 @@ import {
   // getDefaultBetDetailsForPlayers,  setDefaultBetDetailsForPlayers
 } from '../../../utils/sessionStorage'
 
-import { resetNetProfitLoss, resetRouletteRoundDetails, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
+import { resetNetProfitLoss, resetRouletteRoundDetails, setActiveGameId, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
 import { checkIfUserLikedStream, getRoundTopWins, getUserTopBets, likeDislikeStream, placedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import { setNewSeed } from '../../../../../../redux-store/redux-slices/gameSetting'
 
@@ -194,7 +194,8 @@ const useAtomicRouletteGameHooks = () => {
     atomicRouletteRoundStarted, atomicRouletteWaitingTimer,
     atomicRouletteRoundResult, atomicRouletteRoundStopped,
     atomicRoulettePlacedBets, atomicRouletteHostPlacedBets,
-    atomicRouletteCurrentHostPlacedBets, atomicRouletteHostStreamEnded
+    atomicRouletteCurrentHostPlacedBets, atomicRouletteHostStreamEnded,
+    atomicRouletteGameSelected, atomicRouletteGameDeselected
   } = atomicRouletteSocketNameSpace({ meetingId: meetingId })
   const { setVolume } = soundManagerHook()
 
@@ -773,6 +774,12 @@ const useAtomicRouletteGameHooks = () => {
       const clearHostsPlacedBets = atomicRouletteHostPlacedBets(handleHostsPlacedBets)
       const clearCurrentHostPlacedBets = atomicRouletteCurrentHostPlacedBets(handleGetCurrentHostsPlacedBets)
       const clearHostEndedStream = atomicRouletteHostStreamEnded(handleHostEndedStream)
+      const clearGameSelected = atomicRouletteGameSelected(({ data }) => {
+        if (data?.activeGameId) dispatch(setActiveGameId(data.activeGameId))
+      })
+      const clearGameDeselected = atomicRouletteGameDeselected(() => {
+        dispatch(setActiveGameId(null))
+      })
 
       return () => {
         clearRoundStarted()
@@ -783,6 +790,8 @@ const useAtomicRouletteGameHooks = () => {
         clearHostsPlacedBets()
         clearCurrentHostPlacedBets()
         clearHostEndedStream()
+        clearGameSelected()
+        clearGameDeselected()
       }
     }
   }, [isLoggedIn])

@@ -159,6 +159,9 @@ const ROUTE_PATHS = {
   FEEDBACK_PAGE: '/feedback',
   MAINTENANCE_PAGE: '/maintenance',
 
+  // User Profile (/@username)
+  USER_PROFILE: '/@:username',
+
   // Atomic Roulette Pages
   ATOMIC_ROULETTE_LANDING: '/casino/game/atomic-roulette',
   LOBBY_STREAMS_LIST: '/casino/game/atomic-roulette/lobby-streams-list', // Shows listing of all the streams available
@@ -788,5 +791,7 @@ export const KYC_LEVELS = {
   BASIC: 'basic-kyc-level',
   ADVANCED: 'advanced-kyc-level'
 }
+
+export const PROFILE_PREFIX = '/@'
 
 export const ORIGINAL_GAME_PROVIDER = 'tequity'

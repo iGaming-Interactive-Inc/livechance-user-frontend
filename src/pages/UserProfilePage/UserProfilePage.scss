@@ -1,0 +1,72 @@
+.user-profile-page {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #030e1f;
+    border-top-color: #00e0ea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &__card {
+    background: #030e1f;
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  &__avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 3px solid #1a2744;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__username {
+    font-size: 24px;
+    font-weight: 600;
+    color: #c0ceff;
+    margin: 0 0 12px;
+  }
+
+  &__status {
+    font-size: 14px;
+    margin: 0;
+
+    &--offline {
+      color: #8a9cc5;
+    }
+
+    &--live {
+      color: #00e0ea;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

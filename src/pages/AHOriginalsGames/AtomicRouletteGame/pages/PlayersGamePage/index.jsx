@@ -4,7 +4,7 @@ import '../StreamerGamePage/hostGame.scss'
 import './playerGame.scss'
 
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import '../../common-components/HostBet/HostBet.scss'
 import ChatArea from './components/ChatArea'
 import LiveStreamingWindow from './components/LiveStreamingWindow'
@@ -14,6 +14,7 @@ import CommonModal from '../../../../../components/CommonModal'
 import { CommonButton } from '../../../../../components/CustomButton'
 // import CustomSelect from '../../../../../components/CustomSelect'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
+import GameSelectionGallery from '../../common-components/GameSelectionGallery'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
@@ -103,6 +104,7 @@ const PlayersGamePage = (props) => {
   const { addToast } = useToast()
   const [showReportModal, setShowReportModal] = useState(false)
   const dispatch = useDispatch()
+  const { activeGameId } = useSelector((state) => state.atomicRouletteGame)
 
   const handleVerifyFairness = async () => {
     try {
@@ -127,6 +129,47 @@ const PlayersGamePage = (props) => {
       console.error('Error submitting report:', error)
       addToast({ message: 'Unable to submit report. Please try again.', appearance: 'error' })
     }
+  }
+
+  // If no game is selected, show the gallery (view-only for players)
+  if (!activeGameId) {
+    return (
+      <section className='bg-color'>
+        <div className='roulette-wrapper'>
+          <div className='parent player-section'>
+            <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
+              <div className='leftSection position-relative'>
+                <div className='leftSection-bg position-relative'>
+                  <LiveStreamingWindow
+                    playerWins={playerWins}
+                    mp4Setting={mp4Setting}
+                    isMuted={muted}
+                  />
+                </div>
+                <div className='top-section position-absolute'>
+                  <div className='d-flex justify-content-between h-100'>
+                    <div className='d-flex flex-column stream-chat'>
+                      <HostTipModal />
+                      <div className='volume-up-down'>
+                        <button onClick={toggleMute} className='bg-transparent border-0 p-0'>
+                          {muted
+                            ? (<img src='/assets/images/no-sound.svg' alt='unmute' style={{ width: '19px', height: '17px' }} />)
+                            : (<img src='/assets/images/sound.svg' alt='mute' style={{ width: '19px', height: '17px' }} />)}
+                        </button>
+                      </div>
+                      <ChatArea />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className='parent'>
+            <GameSelectionGallery isHost={false} />
+          </div>
+        </div>
+      </section>
+    )
   }
 
   return (

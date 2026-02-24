@@ -35,7 +35,9 @@ const initialState = {
   hostAllRoundDetails: null,
   defaultGameDetails: null,
   defaultPlayerGameDetails: null,
-  creatorModeState: DEFAULT_CREATOR_MODE_STATE
+  creatorModeState: DEFAULT_CREATOR_MODE_STATE,
+  activeGameId: null,
+  streamProfile: null
 }
 
 const {
@@ -57,7 +59,9 @@ const {
     updateCreatorModeLiveCashWallet,
     setCreatorModeSelectedWallet,
     resetCreatorMode,
-    restoreCreatorModeState
+    restoreCreatorModeState,
+    setActiveGameId,
+    setStreamProfile
   },
   reducer
 } = createSlice({
@@ -149,7 +153,9 @@ const {
         atomicRouletteRunningRounds: [],
         likedStream: null,
         hostAllRoundDetails: null,
-        creatorModeState: DEFAULT_CREATOR_MODE_STATE
+        creatorModeState: DEFAULT_CREATOR_MODE_STATE,
+        activeGameId: null,
+        streamProfile: null
       }
     },
     setLikedStream: (state, action) => {
@@ -230,6 +236,18 @@ const {
       return {
         ...state,
         creatorModeState: action.payload
+      }
+    },
+    setActiveGameId: (state, action) => {
+      return {
+        ...state,
+        activeGameId: action.payload
+      }
+    },
+    setStreamProfile: (state, action) => {
+      return {
+        ...state,
+        streamProfile: action.payload
       }
     }
   },
@@ -384,7 +402,9 @@ export {
   updateCreatorModeLiveCashWallet,
   setCreatorModeSelectedWallet,
   resetCreatorMode,
-  restoreCreatorModeState
+  restoreCreatorModeState,
+  setActiveGameId,
+  setStreamProfile
 }
 
 export default reducer

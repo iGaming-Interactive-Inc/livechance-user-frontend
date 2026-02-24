@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { pixiResetRoulette } from '../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
-import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, createUserReportService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, sendHostTipService, updateLiveStreamDetailsService } from '../../services/atomicRouletteGame.service'
+import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, createUserReportService, deselectGameService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getStreamByUsernameService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, selectGameService, sendHostTipService, updateLiveStreamDetailsService } from '../../services/atomicRouletteGame.service'
 import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
 import { setCurrentSelectedCurrency, setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
 import { delay } from '../../../../../utils/helper'
@@ -319,5 +319,32 @@ export const updateStreamDetails = createAsyncThunk('host/update-live-streaming-
     return res
   } catch (error) {
     return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const selectGame = createAsyncThunk('host/select-game', async (data, thunkApi) => {
+  try {
+    const res = await selectGameService(data)
+    return res
+  } catch (error) {
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const deselectGame = createAsyncThunk('host/deselect-game', async (data, thunkApi) => {
+  try {
+    const res = await deselectGameService(data)
+    return res
+  } catch (error) {
+    return thunkApi.rejectWithValue(error[0].description)
+  }
+})
+
+export const getStreamByUsername = createAsyncThunk('host/stream-by-username', async (username, thunkApi) => {
+  try {
+    const res = await getStreamByUsernameService(username)
+    return res
+  } catch (error) {
+    return thunkApi.rejectWithValue(error?.[0]?.description || error?.message)
   }
 })

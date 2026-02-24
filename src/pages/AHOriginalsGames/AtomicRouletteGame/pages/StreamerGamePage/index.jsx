@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useHistory } from 'react-router-dom'
+import { useHistory, useParams } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
 
 import useAtomicRouletteHooks from './hooks/useAtomicRouletteHooks'
 import useLiveStreamingHook from './hooks/useLiveStreamingHook'
@@ -13,8 +14,11 @@ import { ChipsIcon, NoteIcon } from '../../../../../icons'
 import { ROUTE_PATHS } from '../../../../../utils/constants'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
+import GameSelectionGallery from '../../common-components/GameSelectionGallery'
 import HostBet from '../../common-components/HostBet'
 import { useUtcTime } from '../../game-helper/useUtcTime'
+import { setActiveGameId } from '../../redux/slices/atomicRouletteGame.slice'
+import { selectGame, deselectGame } from '../../redux/thunk/atomicRouletteGame'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
@@ -22,6 +26,9 @@ import LobbyWinsTable from './components/LobbyWinsTable'
 import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 
 const StreamerGamePage = () => {
+  const dispatch = useDispatch()
+  const { streamId: meetingId } = useParams()
+  const { activeGameId } = useSelector((state) => state.atomicRouletteGame)
   const {
     localVideoRef,
     mirrorVal,
@@ -127,6 +134,92 @@ const StreamerGamePage = () => {
     if (currentWallet) setCurrentSelectedCurrencyType(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
   }, [currentWallet, currentWallet?.currencyId])
 
+  const handleSelectGame = (gameId, mtgId) => {
+    dispatch(selectGame({ gameId, meetingId: mtgId || meetingId }))
+      .unwrap()
+      .then((res) => {
+        dispatch(setActiveGameId(res?.gameId))
+      })
+      .catch(() => {})
+  }
+
+  const handleDeselectGame = () => {
+    dispatch(deselectGame({ meetingId }))
+      .unwrap()
+      .then(() => {
+        dispatch(setActiveGameId(null))
+      })
+      .catch(() => {})
+  }
+
+  // If no game is selected, show the game gallery with video + chat
+  if (!activeGameId) {
+    return (
+      <section className='bg-color'>
+        <div className='roulette-wrapper'>
+          <div className='parent streamer-section'>
+            <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
+              <div className='leftSection position-relative'>
+                <div className='leftSection-bg-streamer-side position-relative'>
+                  <div
+                    controls
+                    ref={localVideoRef}
+                    autoPlay playsInline muted
+                    className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''} h-100 w-100 object-fit-cover`}
+                  />
+                  {!showVideo &&
+                    <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
+                      <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
+                    </div>}
+                </div>
+                <div className='top-section position-absolute'>
+                  <div className='d-flex justify-content-between w-100 h-100'>
+                    <StreamerChatSectionAndVideoControl
+                      mute={mute}
+                      handleMute={handleMute}
+                      showVideo={showVideo}
+                      handleToggleVideo={handleToggleVideo}
+                    />
+                    <div className='endstream d-flex flex-column align-items-end'>
+                      <CommonButton
+                        variant='outline'
+                        label='End stream'
+                        className='mb-3'
+                        onClick={() => handleStopStreaming()}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className='parent'>
+            <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} />
+          </div>
+        </div>
+
+        {atomicRouletteHostStreamEndedData &&
+          <CommonPopup
+            modalCloseHandler={() => {
+              setTimeout(() => {
+                setAtomicRouletteHostStreamEndedData(!atomicRouletteHostStreamEndedData)
+                history.push(ROUTE_PATHS.CREATE_LIVE_ROOM)
+              }, 2000)
+            }}
+            id='stream-end-modal'
+            modalBodyClasses='p-0'
+            modalDialogClass='stream-end-dialog justify-content-center'
+            modalContentClass='stream-end-modal-content'
+          >
+            <StreamEndModal
+              closeEndStreamPopup={() => handleStopStreaming()}
+              showStreamEndPopup={atomicRouletteHostStreamEndedData}
+            />
+          </CommonPopup>}
+      </section>
+    )
+  }
+
   return (
     <section className='bg-color'>
       <div className='roulette-wrapper'>
@@ -159,6 +252,12 @@ const StreamerGamePage = () => {
                     handleToggleVideo={handleToggleVideo}
                   />
                   <div className='endstream d-flex flex-column align-items-end'>
+                    <CommonButton
+                      variant='outline'
+                      label='Back to Games'
+                      className='mb-2'
+                      onClick={handleDeselectGame}
+                    />
                     <CommonButton
                       variant='outline'
                       label='End stream'

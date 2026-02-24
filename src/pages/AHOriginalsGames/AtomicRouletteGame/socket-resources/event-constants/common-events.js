@@ -10,6 +10,8 @@ export const AR_ROUND_HOST_PLACED_BETS = `${ATOMIC_ROULETTE}/hostPlacedBets`
 export const AR_CURRENT_HOST_PLACED_BETS = `${ATOMIC_ROULETTE}/hostCurrentPlacedBets`
 export const AR_CURRENT_HOST_STREAM_ENDED = `${ATOMIC_ROULETTE}/streamEnded`
 export const AR_HOST_CURRENT_PLACED_BETS = `${ATOMIC_ROULETTE}/hostCurrentPlacedBets`
+export const AR_GAME_SELECTED = `${ATOMIC_ROULETTE}/gameSelected`
+export const AR_GAME_DESELECTED = `${ATOMIC_ROULETTE}/gameDeselected`
 
 // Live Chat constants
 export const VIEW_LIVE_CHATS = `${LIVE_CHAT}/viewLiveChats`

@@ -1,0 +1,126 @@
+.game-selection-gallery {
+  padding: 24px;
+  width: 100%;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #c0ceff;
+    margin: 0 0 8px;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: #8a9cc5;
+    margin: 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+      max-width: 300px;
+    }
+  }
+
+  &__card {
+    background: #030e1f;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    &--clickable {
+      cursor: pointer;
+
+      &:hover {
+        border-color: #00e0ea;
+        transform: translateY(-4px);
+      }
+    }
+
+    &--coming-soon {
+      opacity: 0.6;
+    }
+  }
+
+  &__card-media {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+  }
+
+  &__card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__card-badge {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(3px);
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: #c0ceff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__card-play-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+
+    .game-selection-gallery__card--clickable:hover & {
+      opacity: 1;
+    }
+  }
+
+  &__card-play-btn {
+    background: #00e0ea;
+    color: #010813;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__card-body {
+    padding: 12px 16px;
+  }
+
+  &__card-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #c0ceff;
+    margin: 0;
+  }
+}
