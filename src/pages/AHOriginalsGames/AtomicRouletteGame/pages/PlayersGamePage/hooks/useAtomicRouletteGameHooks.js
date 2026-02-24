@@ -782,7 +782,7 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
       const clearCurrentHostPlacedBets = atomicRouletteCurrentHostPlacedBets(handleGetCurrentHostsPlacedBets)
       const clearHostEndedStream = atomicRouletteHostStreamEnded(handleHostEndedStream)
       const clearGameSelected = atomicRouletteGameSelected(({ data }) => {
-        if (data?.activeGameId) dispatch(setActiveGameId(data.activeGameId))
+        if (data?.gameId) dispatch(setActiveGameId(data.gameId))
       })
       const clearGameDeselected = atomicRouletteGameDeselected(() => {
         pendingDeselectRef.current = true
