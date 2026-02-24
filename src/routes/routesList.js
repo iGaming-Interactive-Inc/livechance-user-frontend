@@ -486,6 +486,13 @@ const routesList = [
     showFooter: true
   },
   {
+    path: ROUTE_PATHS.GO_LIVE_SETUP,
+    component: HostLobbyPage,
+    isPrivate: true,
+    showHeader: true,
+    showFooter: true
+  },
+  {
     path: ROUTE_PATHS.HOST_DEFAULT_SETTINGS_PAGE,
     component: HostLobbyPage,
     isPrivate: true,

@@ -94,7 +94,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     setShowFairnessHistoryModal,
     addToast,
     isPreviousBetClean,
-    pendingDeselectRef
+    requestDeselect
   } = useAtomicRouletteHooks({ propMeetingId })
 
   // console.log('#### streamer game page')
@@ -155,11 +155,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     dispatch(deselectGame({ meetingId }))
       .unwrap()
       .then(() => {
-        if (betLock) {
-          pendingDeselectRef.current = true
-        } else {
-          dispatch(setActiveGameId(null))
-        }
+        requestDeselect()
       })
       .catch(() => {})
   }

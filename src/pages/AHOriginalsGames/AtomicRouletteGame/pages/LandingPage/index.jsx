@@ -78,7 +78,7 @@ const LandingPage = () => {
         <div className='w-100 go-live'>
           <button
             className='bg-transparent'
-            onClick={() => handleProtectedRoutes(`/casino/game/atomic-roulette/host-stream-lobby/${user?.id}`)}
+            onClick={() => handleProtectedRoutes(`/go-live/${user?.id}`)}
           >
             <img src='/assets/images/live-icon.svg' alt='brand logo' className='me-2' />
             Go Live

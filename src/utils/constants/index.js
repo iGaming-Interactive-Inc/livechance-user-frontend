@@ -169,7 +169,8 @@ const ROUTE_PATHS = {
   PLAYER_DEFAULT_LOBBY_PAGE: '/casino/game/atomic-roulette/join-stream/:streamerId/:streamId', // After user joins any Stream the options to show default setting of streams page
   PLAYER_LOBBY_GAME: '/casino/game/atomic-roulette/player-lobby/:hostId/:streamId/game', // Game Page for players when they join the stream
 
-  HOST_DEFAULT_SETTINGS_PAGE: '/casino/game/atomic-roulette/host-stream-lobby/:hostId', // Page when host want to start streaming
+  GO_LIVE_SETUP: '/go-live/:hostId', // Page when host wants to start streaming (generic, not tied to any game)
+  HOST_DEFAULT_SETTINGS_PAGE: '/casino/game/atomic-roulette/host-stream-lobby/:hostId', // Legacy URL — kept for backward compat
   HOST_LOBBY_GAME: '/casino/game/atomic-roulette/host-lobby/:hostId/:streamId/game' // Game Page for host when they start streaming
 }
 
