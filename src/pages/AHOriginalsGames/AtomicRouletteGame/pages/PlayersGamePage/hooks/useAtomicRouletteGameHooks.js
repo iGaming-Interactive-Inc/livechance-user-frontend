@@ -124,11 +124,8 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
   const isPreviousBetClean = useRef(true)
-  const pendingDeselectRef = useRef(false)
-  const betLockRef = useRef(false)
-  const wheelSpinningRef = useRef(false)
-  const [wheelSpinning, setWheelSpinning] = useState(false)
-  const [deselectPending, setDeselectPending] = useState(false)
+  const isRoundActiveRef = useRef(false)
+  const [isDeselecting, setIsDeselecting] = useState(false)
   const [likeDislike, setLikeDislike] = useState(likedStream)
   const [redirectToLobbyPageTimer, setRedirectToLobbyPageTimer] = useState(10)
   const [numberOfBets, setNumberOfBets] = useState(0)
@@ -737,7 +734,7 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   // Socket Logic Starts Here
   useEffect(() => {
     const handleRoundStarted = ({ data }) => {
-      setWheelSpinning(true) // Mark round as visually active from the start
+      isRoundActiveRef.current = true
       setAtomicRouletteRoundStartedData(data)
     }
 
@@ -785,8 +782,17 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
         if (data?.gameId) dispatch(setActiveGameId(data.gameId))
       })
       const clearGameDeselected = atomicRouletteGameDeselected(() => {
-        pendingDeselectRef.current = true
-        setDeselectPending(true)
+        if (!isRoundActiveRef.current) {
+          // No round running — go to gallery after brief message
+          setIsDeselecting(true)
+          setTimeout(() => {
+            setIsDeselecting(false)
+            dispatch(setActiveGameId(null))
+          }, 2000)
+        } else {
+          // Round in progress — wait for it to finish
+          setIsDeselecting(true)
+        }
       })
 
       return () => {
@@ -805,39 +811,15 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   }, [isLoggedIn])
   // Socket Logic Ends Here
 
-  // Keep refs in sync so socket callbacks read current values
+  // Safety fallback: force deselect after 30s if round-stopped event never arrives
   useEffect(() => {
-    betLockRef.current = betLock
-  }, [betLock])
-
-  useEffect(() => {
-    wheelSpinningRef.current = wheelSpinning
-  }, [wheelSpinning])
-
-  // Deferred deselect: wait for current round to complete (spin + result display)
-  useEffect(() => {
-    if (!deselectPending) return
-    if (betLock || wheelSpinning) return
-
-    // Both betLock and wheelSpinning are false — round has completed
-    const timer = setTimeout(() => {
-      pendingDeselectRef.current = false
-      setDeselectPending(false)
-      dispatch(setActiveGameId(null))
-    }, 500)
-    return () => clearTimeout(timer)
-  }, [deselectPending, betLock, wheelSpinning])
-
-  // Safety fallback: force deselect after 30s if something goes wrong
-  useEffect(() => {
-    if (!deselectPending) return
+    if (!isDeselecting) return
     const safetyTimer = setTimeout(() => {
-      pendingDeselectRef.current = false
-      setDeselectPending(false)
+      setIsDeselecting(false)
       dispatch(setActiveGameId(null))
     }, 30000)
     return () => clearTimeout(safetyTimer)
-  }, [deselectPending])
+  }, [isDeselecting])
 
   useEffect(() => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
@@ -857,7 +839,6 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === true) {
       dispatch(setBetLockTrue())
       if (atomicRouletteRoundWaitingTimerData?.secondTenths === 0 && atomicRouletteRoundWaitingTimerData?.seconds === 0) {
-        setWheelSpinning(true)
         pixiStartRoulette()
       }
       if (atomicRouletteRoundWaitingTimerData?.seconds === 4 &&
@@ -894,30 +875,40 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
 
   useEffect(() => {
     if (atomicRouletteRoundStoppedData) {
+      isRoundActiveRef.current = false
       if (atomicRouletteRoundResultData?.result) {
         const result = atomicRouletteRoundResultData?.result?.winningNumber
         if (result >= 0) {
           setTimeout(() => {
             pixiStopRoulette(result)
           }, 500)
-          // Clear wheel spinning after result display animation completes
-          setTimeout(() => {
-            setWheelSpinning(false)
-          }, 5500) // 500ms pixiStop delay + 5s result display
           setAtomicRouletteRoundWaitingTimerData(null)
           setAtomicRouletteRoundStartedData(null)
           setAtomicRouletteCurrentHostPlacedBetsData(null)
+          // If deselecting, clear game after result display finishes
+          if (isDeselecting) {
+            setTimeout(() => {
+              setIsDeselecting(false)
+              dispatch(setActiveGameId(null))
+            }, 5500)
+          }
         } else {
-          // Safety: clear spinning even without a valid result
-          setTimeout(() => {
-            setWheelSpinning(false)
-          }, 2000)
+          // No valid result — if deselecting, clear after brief delay
+          if (isDeselecting) {
+            setTimeout(() => {
+              setIsDeselecting(false)
+              dispatch(setActiveGameId(null))
+            }, 2000)
+          }
         }
       } else {
-        // Safety: clear spinning if no result data
-        setTimeout(() => {
-          setWheelSpinning(false)
-        }, 2000)
+        // No result data — if deselecting, clear after brief delay
+        if (isDeselecting) {
+          setTimeout(() => {
+            setIsDeselecting(false)
+            dispatch(setActiveGameId(null))
+          }, 2000)
+        }
       }
       if (autoBet) {
         const removeHostBets = makeBetDetailsMapForHostBetsCompletionEnd(betDetailsMap, atomicRouletteCurrentHostPlacedBetsData?.data)
@@ -1168,7 +1159,8 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
     showProvableFair,
     setShowProvableFair,
     loadPixiDivRef,
-    isPreviousBetClean: isPreviousBetClean.current
+    isPreviousBetClean: isPreviousBetClean.current,
+    isDeselecting
   }
 }
 

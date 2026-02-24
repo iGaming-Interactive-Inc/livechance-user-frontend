@@ -98,7 +98,8 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
     setShowProvableFair,
     lastRoundData,
     loadPixiDivRef,
-    isPreviousBetClean
+    isPreviousBetClean,
+    isDeselecting
   } = useAtomicRouletteGameHooks({ propMeetingId })
 
   const { addToast } = useToast()
@@ -296,6 +297,11 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
           </div>
 
           <div className='parent'>
+            {isDeselecting && (
+              <div className='deselect-banner text-center py-2' style={{ background: '#ff9800', color: '#000', fontWeight: 600, borderRadius: '6px', margin: '0 12px 8px' }}>
+                Last round — returning to game selection after this spin
+              </div>
+            )}
             <div className='roulette-table-bet d-flex gap-3 position-relative '>
               <div className='table-roulette d-flex gap-2 flex-column'>
                 {activeGameId
