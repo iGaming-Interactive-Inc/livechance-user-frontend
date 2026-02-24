@@ -52,7 +52,7 @@ const initialAutoBetConditions = {
 //   onLossEnable: false
 // }
 
-const useAtomicRouletteGameHooks = () => {
+const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   // const timer = new EasyTimer()
 
   const { t } = useTranslation('rouletteGame')
@@ -92,7 +92,7 @@ const useAtomicRouletteGameHooks = () => {
   const selectedWalletReference = useRef(selectedWallet)
 
   const hostId = getHostId(streamProfile?.user?.id)
-  const meetingId = getLiveStreamingId(streamProfile?.stream?.meetingId)
+  const meetingId = propMeetingId || getLiveStreamingId(streamProfile?.stream?.meetingId)
 
   // const linkForUsers = `casino/game/atomic-roulette/join-stream/${hostId}/${meetingId}`
 
@@ -1049,11 +1049,13 @@ const useAtomicRouletteGameHooks = () => {
   }, [playerWins])
 
   // This useEffect is to redirect the user to lobby page if there is no meetingId or hostId in url params
+  // Skip when rendered inline at /@username (propMeetingId means we're inside UserProfilePage)
   useEffect(() => {
+    if (propMeetingId) return
     if (!meetingId || !hostId) {
       history.push(ROUTE_PATHS.LOBBY_STREAMS_LIST)
     }
-  }, [meetingId, hostId])
+  }, [meetingId, hostId, propMeetingId])
 
   // useEffect(() => {
   //   if (getNumberOfFreeSpins() > 4) {

@@ -25,11 +25,11 @@ import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import LobbyWinsTable from './components/LobbyWinsTable'
 import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 
-const StreamerGamePage = () => {
+const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const dispatch = useDispatch()
   const { streamId: urlMeetingId } = useParams()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
-  const meetingId = urlMeetingId || streamProfile?.stream?.meetingId
+  const meetingId = propMeetingId || urlMeetingId || streamProfile?.stream?.meetingId
   const {
     localVideoRef,
     mirrorVal,
@@ -38,7 +38,7 @@ const StreamerGamePage = () => {
     mute,
     handleMute,
     handleToggleVideo
-  } = useLiveStreamingHook()
+  } = useLiveStreamingHook({ propMeetingId })
 
   const {
     user,
@@ -95,7 +95,7 @@ const StreamerGamePage = () => {
     addToast,
     isPreviousBetClean,
     pendingDeselectRef
-  } = useAtomicRouletteHooks()
+  } = useAtomicRouletteHooks({ propMeetingId })
 
   // console.log('#### streamer game page')
 

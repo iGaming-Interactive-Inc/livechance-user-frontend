@@ -33,7 +33,7 @@ import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices
 
 // import { getDefaultBetDetailsForStreamer } from '../../../utils/sessionStorage'
 
-const useAtomicRouletteHooks = () => {
+const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
   const dispatch = useDispatch()
   const location = useLocation()
   const history = useHistory()
@@ -86,7 +86,7 @@ const useAtomicRouletteHooks = () => {
     shallowEqual
   )
 
-  const meetingId = getLiveStreamingId(streamProfile?.stream?.meetingId)
+  const meetingId = propMeetingId || getLiveStreamingId(streamProfile?.stream?.meetingId)
 
   const displayResult = recentRoundResults.slice(-3).reverse()
   const showOlderWins = recentRoundResults.length > 3 ? recentRoundResults.slice(-9, -3).reverse() : []
