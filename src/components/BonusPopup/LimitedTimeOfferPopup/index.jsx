@@ -13,7 +13,7 @@ const LimitedTimeOfferPopup = ({ onCancel = () => {}, onPurchaseSuccess = () => 
   const [selectedPkg, setSelectedPkg] = useState(null)
 
   // Use first purchase bonus package (same source) or first available package
-  const targetPkg = packages.find(pkg => pkg?.moreDetails?.firstPurchaseBonusPackage) || packages[0]
+  const targetPkg = packages.find(pkg => pkg?.moreDetails?.limitedTimeOffer) || packages[0]
 
   const handlePurchasePage = () => {
     if (targetPkg) {
