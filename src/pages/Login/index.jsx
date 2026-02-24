@@ -54,7 +54,7 @@ const Login = ({ showLoginPopUp, handleLogInPopClose, handleSwitchToRegister }) 
 
     if (targetPath) {
       // Replace the current /login entry with the intended target
-      if (targetPath.includes('/casino/game/atomic-roulette/join-stream')) {
+      if (targetPath.includes('/casino/game/atomic-roulette/join-stream') || targetPath.startsWith('/@')) {
         history.replace(targetPath, state?.from?.state || {})
       } else {
         history.replace(targetPath)

@@ -82,7 +82,8 @@ const useAtomicRouletteGameHooks = () => {
     betLock, recentRoundResults,
     netProfitLoss,
     // placedBetData, showWin,    myRouletteBetsData,
-    likedStream, atomicRouletteTopWins
+    likedStream, atomicRouletteTopWins,
+    streamProfile
   } = useSelector((state) => state.atomicRouletteGame)
 
   const displayResult = recentRoundResults.slice(-3).reverse()
@@ -90,8 +91,8 @@ const useAtomicRouletteGameHooks = () => {
 
   const selectedWalletReference = useRef(selectedWallet)
 
-  const hostId = getHostId()
-  const meetingId = getLiveStreamingId()
+  const hostId = getHostId(streamProfile?.user?.id)
+  const meetingId = getLiveStreamingId(streamProfile?.stream?.meetingId)
 
   // const linkForUsers = `casino/game/atomic-roulette/join-stream/${hostId}/${meetingId}`
 
@@ -123,6 +124,8 @@ const useAtomicRouletteGameHooks = () => {
   const [showFairnessModal, setShowFairnessModal] = useState(false)
   const [muted, setMuted] = useState(false)
   const isPreviousBetClean = useRef(true)
+  const pendingDeselectRef = useRef(false)
+  const betLockRef = useRef(false)
   const [likeDislike, setLikeDislike] = useState(likedStream)
   const [redirectToLobbyPageTimer, setRedirectToLobbyPageTimer] = useState(10)
   const [numberOfBets, setNumberOfBets] = useState(0)
@@ -778,7 +781,11 @@ const useAtomicRouletteGameHooks = () => {
         if (data?.activeGameId) dispatch(setActiveGameId(data.activeGameId))
       })
       const clearGameDeselected = atomicRouletteGameDeselected(() => {
-        dispatch(setActiveGameId(null))
+        if (betLockRef.current) {
+          pendingDeselectRef.current = true
+        } else {
+          dispatch(setActiveGameId(null))
+        }
       })
 
       return () => {
@@ -796,6 +803,22 @@ const useAtomicRouletteGameHooks = () => {
     }
   }, [isLoggedIn])
   // Socket Logic Ends Here
+
+  // Keep betLockRef in sync so socket callbacks read the current value
+  useEffect(() => {
+    betLockRef.current = betLock
+  }, [betLock])
+
+  // When betLock releases and a deselect was pending, wait for result display then clear
+  useEffect(() => {
+    if (!betLock && pendingDeselectRef.current) {
+      const timer = setTimeout(() => {
+        pendingDeselectRef.current = false
+        dispatch(setActiveGameId(null))
+      }, 5000)
+      return () => clearTimeout(timer)
+    }
+  }, [betLock])
 
   useEffect(() => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === false) {

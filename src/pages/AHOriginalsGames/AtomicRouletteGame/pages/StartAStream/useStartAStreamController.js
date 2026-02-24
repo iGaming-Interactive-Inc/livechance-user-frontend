@@ -278,7 +278,7 @@ const useStartAStreamController = () => {
       dispatch(hostPublishStream(publishStreamParams))
 
       const location = {
-        pathname: `/casino/game/atomic-roulette/host-lobby/${user?.id}/${meetingId}/game`,
+        pathname: `/@${user?.userName}`,
         state: {
           microphoneDevicesVal: audioDeviceList[0]?.deviceName,
           // speakerDeviceVal: speakerDeviceVal?.deviceName || speakerDeviceList[0]?.deviceName,

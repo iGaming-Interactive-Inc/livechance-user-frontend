@@ -5,19 +5,19 @@ const STREAM_GAMES = [
   {
     id: 5,
     name: 'Atomic Roulette',
-    image: '/assets/images/banner/AtomicRouletteBanner.jpg',
+    image: '/assets/images/banner/AtomicRouletteGame.png',
     available: true
   },
   {
     id: null,
-    name: 'Coming Soon',
-    image: '/assets/images/stock-images/livechance-fallback.png',
+    name: 'Baccarat',
+    image: '/assets/images/banner/BaccaratGame.png',
     available: false
   },
   {
     id: null,
-    name: 'Coming Soon',
-    image: '/assets/images/stock-images/livechance-fallback.png',
+    name: 'Blackjack',
+    image: '/assets/images/banner/BlackjackGame.png',
     available: false
   }
 ]

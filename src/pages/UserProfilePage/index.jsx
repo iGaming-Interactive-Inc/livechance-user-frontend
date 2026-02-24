@@ -1,56 +1,38 @@
 import { useEffect, useState } from 'react'
-import { useParams, useHistory } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { getStreamByUsername } from '../AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 import { setActiveGameId, setStreamProfile } from '../AHOriginalsGames/AtomicRouletteGame/redux/slices/atomicRouletteGame.slice'
-import { ROUTE_PATHS } from '../../utils/constants'
+import StreamerGamePage from '../AHOriginalsGames/AtomicRouletteGame/pages/StreamerGamePage'
+import PlayersGamePage from '../AHOriginalsGames/AtomicRouletteGame/pages/PlayersGamePage'
 import './UserProfilePage.scss'
 
 const UserProfilePage = () => {
   const { username } = useParams()
-  const history = useHistory()
   const dispatch = useDispatch()
   const { user: currentUser } = useSelector((state) => state.user)
   const [profileData, setProfileData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [reduxReady, setReduxReady] = useState(false)
 
   useEffect(() => {
     if (!username) return
 
     setLoading(true)
+    setReduxReady(false)
     dispatch(getStreamByUsername(username))
       .unwrap()
       .then((data) => {
         setProfileData(data)
-        setLoading(false)
 
         if (data?.user?.isLive && data?.stream) {
-          // Set activeGameId in Redux so game pages know the state
-          // Wait for both dispatches to settle before navigating
-          Promise.all([
-            dispatch(setActiveGameId(data.stream.activeGameId)),
-            dispatch(setStreamProfile(data))
-          ]).then(() => {
-            const isHost = currentUser?.id === data.user.id
-            const streamId = data.stream.meetingId
-            const hostId = data.user.id
-
-            if (isHost) {
-              history.replace(
-                ROUTE_PATHS.HOST_LOBBY_GAME
-                  .replace(':hostId', hostId)
-                  .replace(':streamId', streamId)
-              )
-            } else {
-              history.replace(
-                ROUTE_PATHS.PLAYER_LOBBY_GAME
-                  .replace(':hostId', hostId)
-                  .replace(':streamId', streamId)
-              )
-            }
-          })
+          dispatch(setActiveGameId(data.stream.activeGameId))
+          dispatch(setStreamProfile(data))
+          setReduxReady(true)
         }
+
+        setLoading(false)
       })
       .catch((err) => {
         setError(err)
@@ -82,6 +64,15 @@ const UserProfilePage = () => {
         </div>
       </section>
     )
+  }
+
+  // If live and Redux is ready, render game page inline
+  if (profileData?.user?.isLive && profileData?.stream && reduxReady) {
+    const isHost = currentUser?.id === profileData.user.id
+    if (isHost) {
+      return <StreamerGamePage />
+    }
+    return <PlayersGamePage />
   }
 
   // If not live, show offline profile card

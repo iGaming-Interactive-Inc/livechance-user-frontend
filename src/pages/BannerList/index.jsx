@@ -37,7 +37,7 @@ const BannerList = () => {
           atomicRouletteRunningRounds?.data?.lobbyListing?.length > 0
             ? (
                 atomicRouletteRunningRounds.data.lobbyListing.map((item, index) => (
-                  <div key={index} className='img-section' onClick={() => history.push(`/casino/game/atomic-roulette/join-stream/${item?.userId}/${item?.meetingId}`, item)}>
+                  <div key={index} className='img-section' onClick={() => history.push(`/@${item?.user?.userName || item?.userId}`, item)}>
                     <img src='assets/images/banner-list.png' alt='List image' />
                     <div className='img-content d-flex flex-column justify-content-between'>
                       <div className='d-flex justify-content-between align-items-center'>

@@ -131,47 +131,6 @@ const PlayersGamePage = (props) => {
     }
   }
 
-  // If no game is selected, show the gallery (view-only for players)
-  if (!activeGameId) {
-    return (
-      <section className='bg-color'>
-        <div className='roulette-wrapper'>
-          <div className='parent player-section'>
-            <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
-              <div className='leftSection position-relative'>
-                <div className='leftSection-bg position-relative'>
-                  <LiveStreamingWindow
-                    playerWins={playerWins}
-                    mp4Setting={mp4Setting}
-                    isMuted={muted}
-                  />
-                </div>
-                <div className='top-section position-absolute'>
-                  <div className='d-flex justify-content-between h-100'>
-                    <div className='d-flex flex-column stream-chat'>
-                      <HostTipModal />
-                      <div className='volume-up-down'>
-                        <button onClick={toggleMute} className='bg-transparent border-0 p-0'>
-                          {muted
-                            ? (<img src='/assets/images/no-sound.svg' alt='unmute' style={{ width: '19px', height: '17px' }} />)
-                            : (<img src='/assets/images/sound.svg' alt='mute' style={{ width: '19px', height: '17px' }} />)}
-                        </button>
-                      </div>
-                      <ChatArea />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className='parent'>
-            <GameSelectionGallery isHost={false} />
-          </div>
-        </div>
-      </section>
-    )
-  }
-
   return (
     <>
       <section className='bg-color'>
@@ -202,42 +161,44 @@ const PlayersGamePage = (props) => {
                       <ChatArea />
                     </div>
 
-                    <div className='d-flex flex-column align-items-end'>
-                      <div className='endstream d-flex flex-column align-items-end'>
-                        <ul className='p-0 m-0 history-detail list-unstyled'>
-                          {displayResult?.map((item, index) => (
-                            <li
-                              key={index}
-                              className={checkRouletteNumberColor(item?.result?.winningNumber)}
-                              onClick={() => {
-                                setShowProvableFair(true)
-                                setSelectedRoundSeeds(item?.result)
-                              }}
-                            >
-                              {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                            </li>
-                          )
-                          )}
-                          {showOlderWins?.map((item, index) => (
-                            <li key={index} className='h-auto history-winning-number in-mobile'>
-                              {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                              <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                    {activeGameId && (
+                      <div className='d-flex flex-column align-items-end'>
+                        <div className='endstream d-flex flex-column align-items-end'>
+                          <ul className='p-0 m-0 history-detail list-unstyled'>
+                            {displayResult?.map((item, index) => (
+                              <li
+                                key={index}
+                                className={checkRouletteNumberColor(item?.result?.winningNumber)}
+                                onClick={() => {
+                                  setShowProvableFair(true)
+                                  setSelectedRoundSeeds(item?.result)
+                                }}
+                              >
+                                {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                              </li>
+                            )
+                            )}
+                            {showOlderWins?.map((item, index) => (
+                              <li key={index} className='h-auto history-winning-number in-mobile'>
+                                {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                                <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
 
-                      <div className='d-flex align-items-end w-100 justify-content-end'>
-                        <p className='next-spin-text m-0'>
-                          Next<br />
-                          Spin
-                        </p>
-                        <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
-                          <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-                          {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
-                        </label>
+                        <div className='d-flex align-items-end w-100 justify-content-end'>
+                          <p className='next-spin-text m-0'>
+                            Next<br />
+                            Spin
+                          </p>
+                          <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
+                            <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                            {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
+                          </label>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -336,46 +297,52 @@ const PlayersGamePage = (props) => {
           <div className='parent'>
             <div className='roulette-table-bet d-flex gap-3 position-relative '>
               <div className='table-roulette d-flex gap-2 flex-column'>
-                <div className='d-flex gap-3 w-100 position-relative'>
+                {activeGameId
+                  ? (
+                    <div className='d-flex gap-3 w-100 position-relative'>
 
-                  {betLock && !getIsThisFirstStream() && (
-                    <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
-                      <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
-                        <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
-                          <div
-                            id='pixi-atomic-roulette-game'
-                            ref={loadPixiDivRef}
-                            className='atomic-roulette-pixi-container ratio ratio-1x1'
-                          />
+                      {betLock && !getIsThisFirstStream() && (
+                        <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
+                          <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
+                            <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
+                              <div
+                                id='pixi-atomic-roulette-game'
+                                ref={loadPixiDivRef}
+                                className='atomic-roulette-pixi-container ratio ratio-1x1'
+                              />
+                            </div>
+                          </div>
                         </div>
+                      )}
+                      <div className='w-100 position-relative'>
+                        <AtomicRouletteTable
+                          rouletteResult={roundResult}
+                          isReadOnly={false}
+                          isGameRunning={isGameRunning}
+                          betAmount={betAmount}
+                          setAmountLock={setAmountLock}
+                          rouletteGameSetting={rouletteGameSetting}
+                          betDetailsMap={betDetailsMap}
+                          setBetDetailsMap={setBetDetailsMap}
+                          selectedChip={selectedChip}
+                          amountLock={amountLock}
+                          setBetDetailsUndoSequence={setBetDetailsUndoSequence}
+                          auth={!!user}
+                          handleClearBets={handleClearBets}
+                          handleUndoLastChip={handleUndoLastChip}
+                          handleRecentRoundBets={handleRecentRoundBets}
+                          betLock={betLock}
+                          timeLeft={timeLeft}
+                          currentWalletBalance={currentWallet?.amount}
+                          isPreviousBetClean={isPreviousBetClean}
+                        />
                       </div>
                     </div>
-                  )}
-                  <div className='w-100 position-relative'>
-                    <AtomicRouletteTable
-                      rouletteResult={roundResult}
-                      isReadOnly={false}
-                      isGameRunning={isGameRunning}
-                      betAmount={betAmount}
-                      setAmountLock={setAmountLock}
-                      rouletteGameSetting={rouletteGameSetting}
-                      betDetailsMap={betDetailsMap}
-                      setBetDetailsMap={setBetDetailsMap}
-                      selectedChip={selectedChip}
-                      amountLock={amountLock}
-                      setBetDetailsUndoSequence={setBetDetailsUndoSequence}
-                      auth={!!user}
-                      handleClearBets={handleClearBets}
-                      handleUndoLastChip={handleUndoLastChip}
-                      handleRecentRoundBets={handleRecentRoundBets}
-                      betLock={betLock}
-                      timeLeft={timeLeft}
-                      currentWalletBalance={currentWallet?.amount}
-                      isPreviousBetClean={isPreviousBetClean}
-                    />
-                  </div>
-                </div>
-                <div className='d-lg-none mt-0 px-3'>
+                    )
+                  : (
+                    <GameSelectionGallery isHost={false} />
+                    )}
+                <div className={`d-lg-none mt-0 px-3${!activeGameId ? ' game-not-selected-disabled' : ''}`}>
                   <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
                     {/* Chips management system */}
                     <div className='bet-section position-relative'>
@@ -589,7 +556,7 @@ const PlayersGamePage = (props) => {
                 </ul>
               </div>
 
-              <div className='d-none d-lg-block roulette-bet-section'>
+              <div className={`d-none d-lg-block roulette-bet-section${!activeGameId ? ' game-not-selected-disabled' : ''}`}>
                 <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
                   {/* Chips management system */}
                   <div className='bet-section'>

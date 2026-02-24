@@ -27,8 +27,9 @@ import StreamerChatSectionAndVideoControl from './components/StreamerChatSection
 
 const StreamerGamePage = () => {
   const dispatch = useDispatch()
-  const { streamId: meetingId } = useParams()
-  const { activeGameId } = useSelector((state) => state.atomicRouletteGame)
+  const { streamId: urlMeetingId } = useParams()
+  const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
+  const meetingId = urlMeetingId || streamProfile?.stream?.meetingId
   const {
     localVideoRef,
     mirrorVal,
@@ -92,7 +93,8 @@ const StreamerGamePage = () => {
     showFairnessHistoryModal,
     setShowFairnessHistoryModal,
     addToast,
-    isPreviousBetClean
+    isPreviousBetClean,
+    pendingDeselectRef
   } = useAtomicRouletteHooks()
 
   // console.log('#### streamer game page')
@@ -147,77 +149,13 @@ const StreamerGamePage = () => {
     dispatch(deselectGame({ meetingId }))
       .unwrap()
       .then(() => {
-        dispatch(setActiveGameId(null))
+        if (betLock) {
+          pendingDeselectRef.current = true
+        } else {
+          dispatch(setActiveGameId(null))
+        }
       })
       .catch(() => {})
-  }
-
-  // If no game is selected, show the game gallery with video + chat
-  if (!activeGameId) {
-    return (
-      <section className='bg-color'>
-        <div className='roulette-wrapper'>
-          <div className='parent streamer-section'>
-            <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
-              <div className='leftSection position-relative'>
-                <div className='leftSection-bg-streamer-side position-relative'>
-                  <div
-                    controls
-                    ref={localVideoRef}
-                    autoPlay playsInline muted
-                    className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''} h-100 w-100 object-fit-cover`}
-                  />
-                  {!showVideo &&
-                    <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
-                      <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
-                    </div>}
-                </div>
-                <div className='top-section position-absolute'>
-                  <div className='d-flex justify-content-between w-100 h-100'>
-                    <StreamerChatSectionAndVideoControl
-                      mute={mute}
-                      handleMute={handleMute}
-                      showVideo={showVideo}
-                      handleToggleVideo={handleToggleVideo}
-                    />
-                    <div className='endstream d-flex flex-column align-items-end'>
-                      <CommonButton
-                        variant='outline'
-                        label='End stream'
-                        className='mb-3'
-                        onClick={() => handleStopStreaming()}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className='parent'>
-            <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} />
-          </div>
-        </div>
-
-        {atomicRouletteHostStreamEndedData &&
-          <CommonPopup
-            modalCloseHandler={() => {
-              setTimeout(() => {
-                setAtomicRouletteHostStreamEndedData(!atomicRouletteHostStreamEndedData)
-                history.push(ROUTE_PATHS.CREATE_LIVE_ROOM)
-              }, 2000)
-            }}
-            id='stream-end-modal'
-            modalBodyClasses='p-0'
-            modalDialogClass='stream-end-dialog justify-content-center'
-            modalContentClass='stream-end-modal-content'
-          >
-            <StreamEndModal
-              closeEndStreamPopup={() => handleStopStreaming()}
-              showStreamEndPopup={atomicRouletteHostStreamEndedData}
-            />
-          </CommonPopup>}
-      </section>
-    )
   }
 
   return (
@@ -252,12 +190,14 @@ const StreamerGamePage = () => {
                     handleToggleVideo={handleToggleVideo}
                   />
                   <div className='endstream d-flex flex-column align-items-end'>
-                    <CommonButton
-                      variant='outline'
-                      label='Back to Games'
-                      className='mb-2'
-                      onClick={handleDeselectGame}
-                    />
+                    {activeGameId && (
+                      <CommonButton
+                        variant='outline'
+                        label='Back to Games'
+                        className='mb-2'
+                        onClick={handleDeselectGame}
+                      />
+                    )}
                     <CommonButton
                       variant='outline'
                       label='End stream'
@@ -266,36 +206,40 @@ const StreamerGamePage = () => {
                         handleStopStreaming()
                       }}
                     />
-                    <ul className='p-0 m-0 history-detail list-unstyled flex-1'>
-                      {displayResult?.map((item, index) => (
-                        <li
-                          key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)} onClick={() => {
-                            setShowFairnessModal(true)
-                            setSelectedRoundSeeds(item?.result)
-                          }}
-                        >
-                          {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                        </li>
-                      )
-                      )}
-                      {showOlderWins?.map((item, index) => (
-                        <li key={index} className='h-auto justify-content-end history-winning-number in-mobile'>
-                          {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                          <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
-                        </li>
-                      ))}
-                    </ul>
+                    {activeGameId && (
+                      <>
+                        <ul className='p-0 m-0 history-detail list-unstyled flex-1'>
+                          {displayResult?.map((item, index) => (
+                            <li
+                              key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)} onClick={() => {
+                                setShowFairnessModal(true)
+                                setSelectedRoundSeeds(item?.result)
+                              }}
+                            >
+                              {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                            </li>
+                          )
+                          )}
+                          {showOlderWins?.map((item, index) => (
+                            <li key={index} className='h-auto justify-content-end history-winning-number in-mobile'>
+                              {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                              <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
+                            </li>
+                          ))}
+                        </ul>
 
-                    <div className='d-flex align-items-center w-100 justify-content-end'>
-                      <p className='next-spin-text m-0'>
-                        Next<br />
-                        Spin
-                      </p>
-                      <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
-                        <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-                        {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
-                      </label>
-                    </div>
+                        <div className='d-flex align-items-center w-100 justify-content-end'>
+                          <p className='next-spin-text m-0'>
+                            Next<br />
+                            Spin
+                          </p>
+                          <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
+                            <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                            {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
+                          </label>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -345,68 +289,73 @@ const StreamerGamePage = () => {
         <div className='parent'>
           <div className='roulette-table-bet d-flex gap-3 position-relative '>
             <div className='table-roulette d-flex gap-3 flex-column'>
-              <div className='d-flex gap-3 w-100 position-relative roulette-bet-table-wrapper'>
-                {betLock && (
-                  <div
-                    className={`
-                      position-absolute d-flex align-items-center w-100 
-                      justify-content-center mx-auto atomic-roulette-game-bg 
-                      ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}
-                      `}
-                  >
-                    <div
-                      className='
-                      align-items-center h-100 mx-0 gx-0
-                      gx-lg-0 w-100 d-flex justify-content-center
-                      mx-auto'
-                    >
+              {activeGameId
+                ? (
+                  <div className='d-flex gap-3 w-100 position-relative roulette-bet-table-wrapper'>
+                    {betLock && (
                       <div
                         className={`
-                        ${betLock && !getIsThisFirstStream()
-                          ? 'roulette-show w-100 d-lg-grid'
-                          : 'd-none'} 
-                          col-auto col-lg-12 col-xl-auto 
-                          order-lg-1 order-xl-2 text-center 
-                          align-self-center  mx-auto
+                          position-absolute d-flex align-items-center w-100
+                          justify-content-center mx-auto atomic-roulette-game-bg
+                          ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}
                           `}
                       >
                         <div
-                          id='pixi-atomic-roulette-game' ref={loadPixiDivRef}
-                          className='atomic-roulette-pixi-container ratio ratio-1x1'
-                        />
+                          className='
+                          align-items-center h-100 mx-0 gx-0
+                          gx-lg-0 w-100 d-flex justify-content-center
+                          mx-auto'
+                        >
+                          <div
+                            className={`
+                            ${betLock && !getIsThisFirstStream()
+                              ? 'roulette-show w-100 d-lg-grid'
+                              : 'd-none'}
+                              col-auto col-lg-12 col-xl-auto
+                              order-lg-1 order-xl-2 text-center
+                              align-self-center  mx-auto
+                              `}
+                          >
+                            <div
+                              id='pixi-atomic-roulette-game' ref={loadPixiDivRef}
+                              className='atomic-roulette-pixi-container ratio ratio-1x1'
+                            />
+                          </div>
+                        </div>
                       </div>
+                    )}
+                    <div className='w-100 position-relative'>
+                      <AtomicRouletteTable
+                        isReadOnly={false}
+                        isGameRunning={isGameRunning}
+                        betAmount={betAmount}
+                        setAmountLock={setAmountLock}
+                        rouletteGameSetting={rouletteGameSetting}
+                        betDetailsMap={betDetailsMap}
+                        setBetDetailsMap={setBetDetailsMap}
+                        selectedChip={selectedChip}
+                        amountLock={amountLock}
+                        setBetDetailsUndoSequence={setBetDetailsUndoSequence}
+                        auth={!!user}
+                        handleClearBets={handleClearBets}
+                        handleUndoLastChip={handleUndoLastChip}
+                        handleRecentRoundBets={handleRecentRoundBets}
+                        rouletteResult={roundResult}
+                        betLock={betLock}
+                        timeLeft={timeLeft}
+                        currentWalletBalance={currentWallet?.amount}
+                        isCreatorMode={isCreatorModeEnabled}
+                        creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
+                        isPreviousBetClean={isPreviousBetClean?.current}
+                      />
                     </div>
                   </div>
-                )}
-                <div className='w-100 position-relative'>
-                  <AtomicRouletteTable
-                    isReadOnly={false}
-                    isGameRunning={isGameRunning}
-                    betAmount={betAmount}
-                    setAmountLock={setAmountLock}
-                    rouletteGameSetting={rouletteGameSetting}
-                    betDetailsMap={betDetailsMap}
-                    setBetDetailsMap={setBetDetailsMap}
-                    selectedChip={selectedChip}
-                    amountLock={amountLock}
-                    setBetDetailsUndoSequence={setBetDetailsUndoSequence}
-                    auth={!!user}
-                    handleClearBets={handleClearBets}
-                    handleUndoLastChip={handleUndoLastChip}
-                    handleRecentRoundBets={handleRecentRoundBets}
-                    rouletteResult={roundResult}
-                    betLock={betLock}
-                    timeLeft={timeLeft}
-                    currentWalletBalance={currentWallet?.amount}
-                    isCreatorMode={isCreatorModeEnabled}
-                    creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
-                    isPreviousBetClean={isPreviousBetClean?.current}
-                  />
-                </div>
+                  )
+                : (
+                  <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} />
+                  )}
 
-              </div>
-
-              <div className='d-lg-none px-3'>
+              <div className={`d-lg-none px-3 ${!activeGameId ? 'game-not-selected-disabled' : ''}`}>
                 <div className='d-flex gap-3 table-bet-section'>
                   <div className='bet-section position-relative'>
                     {betLock &&
@@ -536,7 +485,7 @@ const StreamerGamePage = () => {
               <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
             </div>
 
-            <div className='d-none d-lg-block roulette-bet-section px-3'>
+            <div className={`d-none d-lg-block roulette-bet-section px-3 ${!activeGameId ? 'game-not-selected-disabled' : ''}`}>
               <div className='d-flex gap-3 table-bet-section'>
                 <div className='bet-section'>
                   <HostBet

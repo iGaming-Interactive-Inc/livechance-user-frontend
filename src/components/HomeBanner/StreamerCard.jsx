@@ -21,15 +21,17 @@ const StreamerCard = ({ data }) => {
   const streamName = data.gameName || 'Atomic Roulette'
   const numberOfUsersJoined = data?.moreDetails?.numberOfUsersJoined
 
+  const profileUrl = `/@${data.user?.userName || data.userId}`
+
   const handleCardClick = (e) => {
     if (isMobile) {
       if (!isHovered) {
         handleMouseEnter()
       } else {
-        history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)
+        history.push(profileUrl, data)
       }
     } else {
-      history.push(`/casino/game/atomic-roulette/join-stream/${data.userId}/${data.meetingId}`, data)
+      history.push(profileUrl, data)
     }
   }
 

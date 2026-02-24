@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import { useToast } from '../../../../../../../components/CustomAddToast'
 import { ChipsIcon, ClosedIcn } from '../../../../../../../icons'
@@ -12,10 +12,10 @@ const HostTipModal = () => {
   const [tipAmount, setTipAmount] = useState(1)
   const [tipSuccessMsg, setTipSuccessMsg] = useState(false)
   const [showTipModal, setShowTipModal] = useState(false)
-  // const { selectedWallet } = useSelector((state) => state.user)
+  const { streamProfile } = useSelector((state) => state.atomicRouletteGame)
 
-  const hostId = getHostId()
-  const liveStreamId = getLiveStreamingId()
+  const hostId = getHostId(streamProfile?.user?.id)
+  const liveStreamId = getLiveStreamingId(streamProfile?.stream?.meetingId)
 
   const handleSendTip = () => {
     if (tipAmount > 0) {
