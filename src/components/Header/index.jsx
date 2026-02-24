@@ -52,6 +52,7 @@ import MyProfile from '../MyProfile'
 import Statistics from '../Statistics'
 import WelcomeBonusPopup from '../BonusPopup/WelcomeBonusPopup'
 import FirstPurchaseBonusPopup from '../BonusPopup/FirstPurchaseBonusPopup'
+import LimitedTimeOfferPopup from '../BonusPopup/LimitedTimeOfferPopup'
 import { loadSweepPackages } from '../../redux-store/redux/thunk/purchase/purchase'
 
 const Loader = lazy(() => import('../Loader'))
@@ -73,6 +74,7 @@ const Header = (props) => {
   const [bonusPopup, setBonusPopup] = useState(false)
   const [showWelcomeBonusPopup, setShowWelcomeBonusPopup] = useState(false)
   const [showFirstPurchaseBonusPopup, setShowFirstPurchaseBonusPopup] = useState(false)
+  const [showLimitedTimeOfferPopup, setShowLimitedTimeOfferPopup] = useState(false)
 
   const { addToast } = useToast()
   const history = useHistory()
@@ -250,11 +252,17 @@ const Header = (props) => {
       if (showFirstPurchaseBonusPopup) {
         setShowFirstPurchaseBonusPopup(false)
       }
+      if (showLimitedTimeOfferPopup) {
+        setShowLimitedTimeOfferPopup(false)
+      }
       // If purchase already done, redirect if pending
       handleJoinStreamRedirect()
     }
     if (pathname !== ROUTE_PATHS.home && showFirstPurchaseBonusPopup) {
       setShowFirstPurchaseBonusPopup(false)
+    }
+    if (pathname !== ROUTE_PATHS.home && showLimitedTimeOfferPopup) {
+      setShowLimitedTimeOfferPopup(false)
     }
   }, [pathname, token, showWelcomeBonusPopup, user?.isPurchasePackageDone, fetchingUserInfo])
 
@@ -562,9 +570,8 @@ const Header = (props) => {
         showFirstPurchaseBonusPopup && (
           <FirstPurchaseBonusPopup
             onCancel={() => {
-            // Close only when clicking outside
               setShowFirstPurchaseBonusPopup(false)
-              handleJoinStreamRedirect()
+              setShowLimitedTimeOfferPopup(true)
             }}
             onPurchaseSuccess={() => {
               setShowFirstPurchaseBonusPopup(false)
@@ -574,6 +581,22 @@ const Header = (props) => {
             }}
             onPurchaseFailure={() => {
               setShowFirstPurchaseBonusPopup(false)
+              handleJoinStreamRedirect()
+            }}
+          />
+        )
+      }
+      {
+        showLimitedTimeOfferPopup && (
+          <LimitedTimeOfferPopup
+            onCancel={() => {
+              setShowLimitedTimeOfferPopup(false)
+              handleJoinStreamRedirect()
+            }}
+            onPurchaseSuccess={() => {
+              setShowLimitedTimeOfferPopup(false)
+              setFirstBonusPurchasedFlag()
+              dispatch(fetchUserInformation())
               handleJoinStreamRedirect()
             }}
           />

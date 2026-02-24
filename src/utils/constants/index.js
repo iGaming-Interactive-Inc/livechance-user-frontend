@@ -627,7 +627,7 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
     settings: {
       slidesToShow: 4.6,
       slidesToScroll: 4,
-      rows: 2
+      rows: 1
     }
   },
   {
@@ -635,7 +635,7 @@ export const GAME_SLIDER_RESPONSIVE_BREAKPOINTS = [
     settings: {
       slidesToShow: 3.8,
       slidesToScroll: 3,
-      rows: 1
+      rows: 2
     }
   },
   {

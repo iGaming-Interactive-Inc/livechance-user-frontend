@@ -62,6 +62,14 @@ const FirstPurchaseBonusPopup = ({ onCancel = () => {}, onPurchaseSuccess = () =
       closeOnOutsideClick
       classes='first-purchase-bonus-popup-wrapper'
     >
+      <button
+        type='button'
+        className='bonus-popup-close-btn'
+        onClick={onCancel}
+        aria-label='Close'
+      >
+        &times;
+      </button>
       <div className='first-purchase-graphic-mobile d-block d-md-none'>
         <div className='bonus-background'>
           <img src='/assets/images/background/firstPurchaseGraphicMobile.png' className='first-purchase-graphic' alt='bonus backgruond' />

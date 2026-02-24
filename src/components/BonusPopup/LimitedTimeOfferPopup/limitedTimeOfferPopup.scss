@@ -1,0 +1,332 @@
+
+.limited-time-offer-popup-wrapper {
+
+  .modal-dialog {
+    max-width: unset;
+    margin: 1.75rem auto;
+    .modal-content {
+      width: 673px;
+      height: 439px;
+      margin: 0 auto;
+      .esc-btn {
+        display: none;
+      }
+
+      .bonus-popup-close-btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.25);
+        }
+      }
+
+      .limited-time-offer-popup {
+        padding: unset;
+
+        .bonus-container {
+          display: flex;
+          width: 673px;
+          height: 439px;
+          padding: 40px;
+          align-items: flex-start;
+          gap: 12px;
+
+
+          .limited-time-card-left-section {
+            display: flex;
+            width: 319px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+            flex: 1 0 0;
+            justify-content: space-between;
+            height: 100%;
+
+            .bonus-card-left-top-section {
+              width: 100%;
+              .top-section-content {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+
+
+                .bonus-header {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-start;
+                  gap: 16px;
+                  align-self: stretch;
+
+                  .bonus-title {
+                    color: #00E0EA;
+                    font-size: 40px;
+                    font-style: normal;
+                    font-weight: 900;
+                    line-height: 120%;
+                    letter-spacing: 4px;
+                    text-transform: uppercase;
+                  }
+
+                  .bonus-subtitle {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 12px;
+
+                    .old-price {
+                      color: #C0CEFF;
+                      text-align: center;
+                      font-family: Montserrat;
+                      font-size: 24px;
+                      font-style: normal;
+                      font-weight: 500;
+                      line-height: 21px;
+                      text-decoration-line: line-through;
+                    }
+
+                    .discounted-price {
+                      color: #FFF;
+                      text-align: center;
+                      font-family: Montserrat;
+                      font-size: 24px;
+                      font-style: normal;
+                      font-weight: 800;
+                      line-height: 21px;
+                    }
+                  }
+                }
+
+                .bonus-values {
+                  display: flex;
+                  width: 100%;
+
+                  .bonus-item {
+                    flex: 1;
+                    display: flex;
+                    width: 160px;
+                    padding: 10px;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 4px;
+
+                    border: 1px solid #336B6D;
+                    background: rgba(0, 224, 234, 0.05);
+
+                    .bonus-free {
+                      font-size: 16px;
+                      font-weight: 700;
+                      color: #26F0B6;
+                      font-family: Montserrat, sans-serif;
+                    }
+
+                    .bonus-value {
+                      font-size: 16px;
+                      font-weight: 700;
+                      color: #c0ceff;
+                      font-family: Montserrat, sans-serif;
+                    }
+
+                    .bonus-icon {
+                      width: 24px;
+                      height: 24px;
+                      position: relative;
+
+                      .clue-chip-32x, .live-cash-32x{
+                        height: 24px;
+                        width: 24px;
+                        scale: 1.5;
+                        object-fit: contain;
+                      }
+                    }
+
+                    &.blue-chip {
+                      border-radius: 8px 0 0 8px;;
+                    }
+
+                    &.live-cash {
+                      border-radius: 0 8px 8px 0;
+                    }
+                  }
+                }
+              }
+            }
+
+          }
+
+          .limited-time-card-right-section {
+            position: relative;
+            .bonus-background {
+              position: relative;
+              .limited-time-graphic{
+                position: relative;
+                top: -106px;
+              }
+            }
+          }
+        }
+
+        .bonus-button {
+          width: 323px;
+          height: 40px;
+          background: #00e0ea;
+          box-shadow: 0 6px 4px rgba(0, 0, 0, 0.25);
+          border-radius: 8px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 16px;
+          font-weight: 700;
+          color: black;
+          font-family: Montserrat, sans-serif;
+          cursor: pointer;
+        }
+      }
+
+    }
+  }
+
+  @media (max-width: 767px) {
+
+    .modal-dialog {
+      margin: unset;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .modal-content {
+        width: 100%;
+        background-color: unset;
+        border: unset;
+        height: 299px;
+
+        .limited-time-offer-popup {
+          max-width: 450px;
+          position: relative;
+          width: 100%;
+          margin: 0 auto;
+
+          .limited-time-graphic-mobile {
+            position: absolute;
+            right: 0;
+            top: -62px;
+
+            @media (max-width: 396px) {
+              top: -52px;
+
+              .limited-time-graphic {
+                width: 180px;
+              }
+            }
+
+            @media (max-width: 396px) {
+              top: -31px;
+
+              .limited-time-graphic {
+                width: 160px;
+              }
+            }
+          }
+
+          .bonus-container {
+            margin: 0 8px;
+            width: calc(100% - 16px);
+            border-radius: 12px;
+            border: 1px solid rgba(217, 238, 253, 0.15);
+            background: #010813;
+            box-shadow: 15px 4px 113.4px 0 rgba(55, 202, 255, 0.15);
+            display: flex;
+            height: 299px;
+            padding: 28px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+
+            .limited-time-card-left-section {
+              width: 100%;
+
+              .bonus-card-left-top-section {
+                display: flex;
+                width: 200px;
+
+                .top-section-content {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-start;
+                  gap: 14px;
+
+                  .bonus-header {
+                    gap: 14px;
+
+                    .bonus-title {
+                      color: #00E0EA;
+                      font-size: 28px;
+                      font-style: normal;
+                      font-weight: 900;
+                      line-height: 120%;
+                      letter-spacing: 2.8px;
+                      text-transform: uppercase;
+                    }
+
+                    .bonus-subtitle {
+                      display: flex;
+                      justify-content: center;
+                      align-items: center;
+                      gap: 12px;
+
+                      .old-price {
+                        color: #C0CEFF;
+                        text-align: center;
+                        font-family: Montserrat;
+                        font-size: 18px;
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 21px;
+                        text-decoration-line: line-through;
+                      }
+
+                      .discounted-price {
+                        color: #FFF;
+                        text-align: center;
+                        font-family: Montserrat;
+                        font-size: 18px;
+                        font-style: normal;
+                        font-weight: 800;
+                        line-height: 21px;
+                      }
+                    }
+                  }
+                }
+              }
+              .bonus-button {
+                width: 100%;
+              }
+            }
+          }
+
+          .limited-time-card {
+            width: 100%;
+            padding: 12px 0;
+          }
+        }
+      }
+    }
+  }
+}
