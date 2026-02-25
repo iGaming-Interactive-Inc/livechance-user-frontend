@@ -116,7 +116,7 @@ const ROUTE_PATHS = {
   // DICE_GAME: '/casino/game/dice-game',
   // DICE_GAME_DEMO: '/dice-game/demo',
   // MINE_GAME: '/mine-game',
-  VERIFY_EMAIL: '/verify/:userId/:verificationToken',
+  VERIFY_EMAIL: '/verify/:userId/:verificationToken/:userName',
   RESET_PASSWORD: '/reset-password/:userId/:resetToken',
   ABOUT: '/about',
   SITE_INFO: '/site-info/:pageName',

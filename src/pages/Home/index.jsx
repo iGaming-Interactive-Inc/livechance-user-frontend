@@ -15,6 +15,8 @@ import HomeFilterSection from './HomeFilterSection'
 import HomeTabContentSection from './HomeTabContentSection'
 import BetaBanner from './BetaBanner'
 import { setShowLoginPopup } from '../../redux-store/redux-slices/gameSetting'
+import { checkFraudVerification } from '../../utils/radar-functions/radarGeoFencing'
+import { setRegionRestricted } from '../../redux-store/redux-slices/Users/user'
 
 function Home (props) {
   const { child: Child } = props
@@ -23,7 +25,7 @@ function Home (props) {
   const dispatch = useDispatch()
   const history = useHistory()
   const { pathname } = useLocation()
-  const { userId, verificationToken } = useParams()
+  const { userId, verificationToken, userName } = useParams()
   const isLoggedIn = useSelector(state => Boolean(state?.user?.user?.id))
 
   const [selectedFilter, setSelectedFilter] = useState(GameFilter[4].id)
@@ -39,15 +41,28 @@ function Home (props) {
   }, [])
 
   useEffect(() => {
-    if (pathname.split('/')[1] === 'verify' && userId && verificationToken) {
-      try {
-        const param = { id: Number(userId), token: verificationToken }
-        dispatch(verifyEmail({ param, addToast, history }))
-        history.push(ROUTE_PATHS.HOME)
-      } catch (e) {
-        addToast({ message: e.message, appearance: 'error' })
+    const verify = async () => {
+      if (pathname.startsWith('/verify') && userId && verificationToken) {
+        try {
+          const param = { id: Number(userId), token: verificationToken }
+
+          await dispatch(verifyEmail({ param, addToast, history }))
+
+          const isAllowed = await checkFraudVerification(userName)
+
+          if (!isAllowed?.passed) {
+            dispatch(setRegionRestricted(true))
+            return
+          }
+
+          history.push(ROUTE_PATHS.HOME)
+        } catch (e) {
+          addToast({ message: e.message, appearance: 'error' })
+        }
       }
     }
+
+    verify()
   }, [pathname])
 
   useEffect(() => {
