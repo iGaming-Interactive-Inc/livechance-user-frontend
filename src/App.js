@@ -1,14 +1,58 @@
 import { Suspense, useEffect } from 'react'
 import { Provider, useSelector, useDispatch } from 'react-redux'
 import 'react-responsive-carousel/lib/styles/carousel.min.css'
-import { CustomToastWrapper } from './components/CustomAddToast'
+import { CustomToastWrapper, useToast } from './components/CustomAddToast'
 import ErrorBoundary from './components/ErrorBoundary'
 import Loader from './components/Loader'
 import RegionBlockOverlay from './components/RegionBlockOverlay/RegionBlockOverlay'
 import store from './redux-store/store'
 import Routes from './routes'
-import { checkIfLocationInGeoFence } from './utils/radar-functions/radarGeoFencing'
+import { checkIfLocationInGeoFence, checkLocationPermission, requestLocationPermission } from './utils/radar-functions/radarGeoFencing'
 import { setRegionRestricted } from './redux-store/redux-slices/Users/user'
+
+/**
+ * Checks browser geolocation permission on mount.
+ * If denied, shows a warning toast. If prompt, requests access
+ * and shows the toast when the user denies it.
+ * Must be rendered inside <CustomToastWrapper>.
+ */
+const LocationPermissionGuard = () => {
+  const { addToast } = useToast()
+
+  useEffect(() => {
+    ;(async () => {
+      try {
+        const state = await checkLocationPermission()
+
+        if (state === 'denied') {
+          addToast({
+            message: 'Location Access Required',
+            SubMessage: 'Please enable location permissions in your browser settings for the best experience.',
+            appearance: 'warning',
+            autoDismiss: false
+          })
+          return
+        }
+
+        if (state === 'prompt') {
+          const granted = await requestLocationPermission()
+          if (!granted) {
+            addToast({
+              message: 'Location Access Required',
+              SubMessage: 'Please enable location permissions in your browser settings for the best experience.',
+              appearance: 'warning',
+              autoDismiss: false
+            })
+          }
+        }
+      } catch (err) {
+        console.error('Location permission guard error:', err)
+      }
+    })()
+  }, [])
+
+  return null
+}
 
 /**
  * The top-level component for the application.
@@ -140,6 +184,7 @@ const AppContent = () => {
 
   return (
     <CustomToastWrapper autoDismiss delay={4000}>
+      <LocationPermissionGuard />
       <Suspense fallback={<Loader />}>
         {/* {!isAuthenticated && showModal
           ? (
