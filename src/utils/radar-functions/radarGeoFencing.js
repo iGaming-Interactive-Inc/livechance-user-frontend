@@ -1,6 +1,46 @@
 import Radar from 'radar-sdk-js'
 import 'radar-sdk-js/dist/radar.css'
 
+/**
+ * Check browser geolocation permission status.
+ * Returns 'granted', 'denied', or 'prompt'.
+ */
+export async function checkLocationPermission () {
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      const result = await navigator.permissions.query({ name: 'geolocation' })
+      return result.state // 'granted' | 'denied' | 'prompt'
+    }
+    // Permissions API not supported – treat as unknown
+    return 'prompt'
+  } catch (err) {
+    console.error('❌ Permission check failed:', err)
+    return 'prompt'
+  }
+}
+
+/**
+ * Request browser geolocation access.
+ * Resolves to true if user grants permission, false otherwise.
+ */
+export function requestLocationPermission () {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) {
+      resolve(false)
+      return
+    }
+    navigator.geolocation.getCurrentPosition(
+      () => resolve(true),
+      (err) => {
+        console.log('✌️err --->', err)
+        // err.code === 1 means PERMISSION_DENIED
+        resolve(false)
+      },
+      { timeout: 10000 }
+    )
+  })
+}
+
 // Country-only check using Radar SDK (client-side only)
 export async function checkIfLocationInGeoFence () {
   const publishableKey = process.env.REACT_APP_RADAR_PUBLISHABLE_KEY
