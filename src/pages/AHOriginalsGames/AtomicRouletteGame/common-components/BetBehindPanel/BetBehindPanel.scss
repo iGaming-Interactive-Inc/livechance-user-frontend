@@ -1,0 +1,139 @@
+.bet-behind-panel {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  padding: 16px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  &__viewers {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__amount-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__label {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  &__input-group {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  &__input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 14px;
+    outline: none;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+    }
+  }
+
+  &__currency {
+    padding: 8px 12px;
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__toggle {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &--in {
+      background: #22c55e;
+      color: #fff;
+
+      &:hover {
+        background: #16a34a;
+      }
+    }
+
+    &--out {
+      background: #e14664;
+      color: #fff;
+
+      &:hover {
+        background: #c13a56;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__error {
+    color: #f59e0b;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  &__status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__round-status {
+    font-size: 13px;
+    color: #9ca3af;
+
+    &--win {
+      color: #22c55e;
+      font-weight: 600;
+    }
+  }
+
+  &__personal {
+    font-size: 14px;
+    font-weight: 600;
+
+    &--won {
+      color: #22c55e;
+    }
+
+    &--lost {
+      color: #e14664;
+    }
+  }
+}

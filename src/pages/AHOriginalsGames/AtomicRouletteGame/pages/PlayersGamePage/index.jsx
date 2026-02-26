@@ -15,6 +15,8 @@ import { CommonButton } from '../../../../../components/CustomButton'
 // import CustomSelect from '../../../../../components/CustomSelect'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import GameSelectionGallery from '../../common-components/GameSelectionGallery'
+import BetBehindPanel from '../../common-components/BetBehindPanel'
+import BetBehindEventFeed from '../../common-components/BetBehindEventFeed'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 // import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
@@ -106,7 +108,9 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
   const { addToast } = useToast()
   const [showReportModal, setShowReportModal] = useState(false)
   const dispatch = useDispatch()
-  const { activeGameId } = useSelector((state) => state.atomicRouletteGame)
+  const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
+  const { casinoGame: activeCasinoGame } = useSelector((state) => state.betBehind)
+  const streamerId = streamProfile?.stream?.userId
 
   const handleVerifyFairness = async () => {
     try {
@@ -320,51 +324,61 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
           <div className='parent'>
             <div className='roulette-table-bet d-flex gap-3 position-relative '>
               <div className='table-roulette d-flex gap-2 flex-column'>
-                {activeGameId
+                {activeCasinoGame
                   ? (
-                    <div className='d-flex gap-3 w-100 position-relative'>
+                    <>
+                      <div className='w-100 position-relative' style={{ aspectRatio: '16/9', background: '#000', borderRadius: '8px', overflow: 'hidden' }}>
+                        <BetBehindEventFeed />
+                        {/* Screen share video is auto-subscribed via Zego roomStreamUpdate in the LiveStreamingWindow */}
+                      </div>
+                      <BetBehindPanel meetingId={propMeetingId} streamerId={streamerId} />
+                    </>
+                    )
+                  : activeGameId
+                    ? (
+                      <div className='d-flex gap-3 w-100 position-relative'>
 
-                      {betLock && !getIsThisFirstStream() && (
-                        <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
-                          <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
-                            <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
-                              <div
-                                id='pixi-atomic-roulette-game'
-                                ref={loadPixiDivRef}
-                                className='atomic-roulette-pixi-container ratio ratio-1x1'
-                              />
+                        {betLock && !getIsThisFirstStream() && (
+                          <div className={`position-absolute d-flex align-items-center w-100 justify-content-center mx-auto atomic-roulette-game-bg ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}`}>
+                            <div className='align-items-center h-100 mx-0 gx-0 gx-lg-0 w-100 d-flex justify-content-center mx-auto'>
+                              <div className={`${betLock ? 'roulette-show w-100 d-lg-grid' : 'd-none'} col-auto col-lg-12 col-xl-auto order-lg-1 order-xl-2 text-center align-self-center  mx-auto`}>
+                                <div
+                                  id='pixi-atomic-roulette-game'
+                                  ref={loadPixiDivRef}
+                                  className='atomic-roulette-pixi-container ratio ratio-1x1'
+                                />
+                              </div>
                             </div>
                           </div>
+                        )}
+                        <div className='w-100 position-relative'>
+                          <AtomicRouletteTable
+                            rouletteResult={roundResult}
+                            isReadOnly={false}
+                            isGameRunning={isGameRunning}
+                            betAmount={betAmount}
+                            setAmountLock={setAmountLock}
+                            rouletteGameSetting={rouletteGameSetting}
+                            betDetailsMap={betDetailsMap}
+                            setBetDetailsMap={setBetDetailsMap}
+                            selectedChip={selectedChip}
+                            amountLock={amountLock}
+                            setBetDetailsUndoSequence={setBetDetailsUndoSequence}
+                            auth={!!user}
+                            handleClearBets={handleClearBets}
+                            handleUndoLastChip={handleUndoLastChip}
+                            handleRecentRoundBets={handleRecentRoundBets}
+                            betLock={betLock}
+                            timeLeft={timeLeft}
+                            currentWalletBalance={currentWallet?.amount}
+                            isPreviousBetClean={isPreviousBetClean}
+                          />
                         </div>
-                      )}
-                      <div className='w-100 position-relative'>
-                        <AtomicRouletteTable
-                          rouletteResult={roundResult}
-                          isReadOnly={false}
-                          isGameRunning={isGameRunning}
-                          betAmount={betAmount}
-                          setAmountLock={setAmountLock}
-                          rouletteGameSetting={rouletteGameSetting}
-                          betDetailsMap={betDetailsMap}
-                          setBetDetailsMap={setBetDetailsMap}
-                          selectedChip={selectedChip}
-                          amountLock={amountLock}
-                          setBetDetailsUndoSequence={setBetDetailsUndoSequence}
-                          auth={!!user}
-                          handleClearBets={handleClearBets}
-                          handleUndoLastChip={handleUndoLastChip}
-                          handleRecentRoundBets={handleRecentRoundBets}
-                          betLock={betLock}
-                          timeLeft={timeLeft}
-                          currentWalletBalance={currentWallet?.amount}
-                          isPreviousBetClean={isPreviousBetClean}
-                        />
                       </div>
-                    </div>
-                    )
-                  : (
-                    <GameSelectionGallery isHost={false} />
-                    )}
+                      )
+                    : (
+                      <GameSelectionGallery isHost={false} />
+                      )}
                 <div className={`d-lg-none mt-0 px-3${!activeGameId ? ' game-not-selected-disabled' : ''}`}>
                   <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
                     {/* Chips management system */}

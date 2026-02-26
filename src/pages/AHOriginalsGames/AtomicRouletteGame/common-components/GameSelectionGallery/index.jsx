@@ -5,20 +5,25 @@ const STREAM_GAMES = [
   {
     id: 5,
     name: 'Atomic Roulette',
+    type: 'ah-original',
     image: '/assets/images/banner/AtomicRouletteGame.png',
     available: true
   },
   {
-    id: null,
+    gameCode: 'baccarat',
     name: 'Baccarat',
+    type: 'tequity',
+    provider: 'tequity',
     image: '/assets/images/banner/BaccaratGame.png',
-    available: false
+    available: true
   },
   {
-    id: null,
+    gameCode: 'blackjack',
     name: 'Blackjack',
+    type: 'tequity',
+    provider: 'tequity',
     image: '/assets/images/banner/BlackjackGame.png',
-    available: false
+    available: true
   }
 ]
 
@@ -27,7 +32,11 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId }) => {
 
   const handleGameClick = (game) => {
     if (!isHost || !game.available || !onSelectGame) return
-    onSelectGame(game.id, meetingId)
+    if (game.type === 'tequity') {
+      onSelectGame({ type: 'tequity', gameCode: game.gameCode, provider: game.provider }, meetingId)
+    } else {
+      onSelectGame({ type: 'ah-original', gameId: game.id }, meetingId)
+    }
   }
 
   return (
