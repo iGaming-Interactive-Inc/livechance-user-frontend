@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { pixiResetRoulette } from '../../../../../GamePixiLogic/AtomicRoulette/scripts/bridge'
-import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, createUserReportService, deselectGameService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getStreamByUsernameService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, selectGameService, sendHostTipService, updateLiveStreamDetailsService } from '../../services/atomicRouletteGame.service'
+import { addStreamPosterService, checkIfUserLikedStreamService, closeLiveStreamOfHostService, createUserReportService, deselectGameService, getAtomicRouletteDefaultGameDetailsForPlayerService, getAtomicRouletteDefaultGameDetailsService, getAtomicRouletteLastRoundsDetailsService, getAtomicRouletteLobbyListingService, getLiveStreamingListingService, getRoundTopWinsService, getStreamByUsernameService, getStreamStateByMeetingIdService, getUserTopBetsService, getZegoCloudTokenService, hostPlaceBetAtomicRouletteGameService, hostPublishStreamService, likeDislikeStreamService, placeBetAtomicRouletteGameService, saveAtomicRouletteDefaultGameDetailsForPlayerService, saveAtomicRouletteDefaultGameDetailsService, selectGameService, sendHostTipService, updateLiveStreamDetailsService } from '../../services/atomicRouletteGame.service'
 import { setSelectedWallet, setUserData } from '../../../../../redux-store/redux-slices/Users/user'
 import { setCurrentSelectedCurrency, setZegoCloudToken } from '../../../../../utils/common-services/cookie.services'
 import { delay } from '../../../../../utils/helper'
@@ -348,3 +348,15 @@ export const getStreamByUsername = createAsyncThunk('host/stream-by-username', a
     return thunkApi.rejectWithValue(error?.[0]?.description || error?.message)
   }
 })
+
+export const getStreamStateByMeetingId = createAsyncThunk(
+  'host/stream-state-by-meeting-id',
+  async (meetingId, thunkApi) => {
+    try {
+      const res = await getStreamStateByMeetingIdService(meetingId)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error?.[0]?.description || error?.message)
+    }
+  }
+)

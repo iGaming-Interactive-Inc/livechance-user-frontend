@@ -22,7 +22,9 @@ import {
   resetGameRoundState
 } from '../../../redux/slices/atomicRouletteGame.slice'
 import {
+  getAtomicRouletteLastRoundsDetails,
   getRoundTopWins,
+  getStreamStateByMeetingId,
   getUserTopBets,
   hostPlacedBetAtomicRouletteGame
 } from '../../../redux/thunk/atomicRouletteGame'
@@ -91,6 +93,31 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
   )
 
   const meetingId = propMeetingId || getLiveStreamingId(streamProfile?.stream?.meetingId)
+
+  const [isHydrating, setIsHydrating] = useState(!streamProfile)
+
+  useEffect(() => {
+    if (streamProfile) {
+      setIsHydrating(false)
+      return
+    }
+    const hydrationMeetingId = propMeetingId || urlMeetingId || getLiveStreamingId()
+    if (!hydrationMeetingId) {
+      setIsHydrating(false)
+      return
+    }
+    dispatch(getStreamStateByMeetingId(hydrationMeetingId))
+      .unwrap()
+      .then((data) => {
+        if (data?.stream?.activeGameId) {
+          dispatch(getAtomicRouletteLastRoundsDetails({ meetingId: hydrationMeetingId }))
+        }
+        setIsHydrating(false)
+      })
+      .catch(() => {
+        setIsHydrating(false)
+      })
+  }, [])
 
   const displayResult = recentRoundResults.slice(-3).reverse()
   const showOlderWins = recentRoundResults.length > 3 ? recentRoundResults.slice(-9, -3).reverse() : []
@@ -886,7 +913,8 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
     setShowFairnessHistoryModal,
     addToast,
     isPreviousBetClean,
-    isDeselecting
+    isDeselecting,
+    isHydrating
   }
 }
 
