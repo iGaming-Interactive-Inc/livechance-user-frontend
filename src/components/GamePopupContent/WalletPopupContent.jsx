@@ -40,7 +40,7 @@ const WalletPopupContent = ({ setWalletPopup }) => {
     setShowPurchaseModal(true)
   }
 
-  const filteredPackages = packages.filter(pkg => !pkg?.moreDetails?.firstPurchaseBonusPackage)
+  const filteredPackages = packages.filter(pkg => !pkg?.moreDetails?.firstPurchaseBonusPackage && !pkg?.moreDetails?.limitedTimeOffer)
 
   const handlePlayForFree = useCallback((e) => {
     e.preventDefault()
