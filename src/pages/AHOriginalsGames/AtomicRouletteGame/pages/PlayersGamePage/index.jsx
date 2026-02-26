@@ -148,6 +148,11 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                     propMeetingId={propMeetingId}
                   />
                 </div>
+                {isDeselecting && (
+                  <div className='deselect-banner'>
+                    Last round — returning to game selection after this spin
+                  </div>
+                )}
                 <div className='top-section position-absolute'>
                   <div className='d-flex justify-content-between h-100'>
                     <div className='d-flex flex-column stream-chat'>
@@ -163,7 +168,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                       <ChatArea propMeetingId={propMeetingId} />
                     </div>
 
-                    {activeGameId && (
+                    {activeGameId && !isDeselecting && (
                       <div className='d-flex flex-column align-items-end'>
                         <div className='endstream d-flex flex-column align-items-end'>
                           <ul className='p-0 m-0 history-detail list-unstyled'>
@@ -297,11 +302,6 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
           </div>
 
           <div className='parent'>
-            {isDeselecting && (
-              <div className='deselect-banner text-center py-2' style={{ background: '#ff9800', color: '#000', fontWeight: 600, borderRadius: '6px', margin: '0 12px 8px' }}>
-                Last round — returning to game selection after this spin
-              </div>
-            )}
             <div className='roulette-table-bet d-flex gap-3 position-relative '>
               <div className='table-roulette d-flex gap-2 flex-column'>
                 {activeGameId

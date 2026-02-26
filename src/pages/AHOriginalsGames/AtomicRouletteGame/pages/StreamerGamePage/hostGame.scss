@@ -1172,6 +1172,18 @@ video {
   }
 }
 
+.deselect-banner {
+  background: #0C171E;
+  color: #D9EEFD;
+  border: 1px solid #00E0EA;
+  border-radius: 6px;
+  padding: 8px 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
 .game-not-selected-disabled {
   opacity: 0.4;
   pointer-events: none;

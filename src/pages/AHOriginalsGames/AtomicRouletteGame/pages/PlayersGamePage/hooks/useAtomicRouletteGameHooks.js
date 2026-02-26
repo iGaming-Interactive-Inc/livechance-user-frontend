@@ -26,7 +26,7 @@ import {
   // getDefaultBetDetailsForPlayers,  setDefaultBetDetailsForPlayers
 } from '../../../utils/sessionStorage'
 
-import { resetNetProfitLoss, resetRouletteRoundDetails, setActiveGameId, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
+import { resetNetProfitLoss, resetRouletteRoundDetails, resetGameRoundState, setActiveGameId, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
 import { checkIfUserLikedStream, getRoundTopWins, getUserTopBets, likeDislikeStream, placedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import { setNewSeed } from '../../../../../../redux-store/redux-slices/gameSetting'
 
@@ -79,6 +79,7 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   const { selectedWallet, user } = useSelector((state) => state.user)
   const { systemGameData, clientSeed, gameWiseSounds } = useSelector((state) => state.gameSetting)
   const {
+    activeGameId,
     betLock, recentRoundResults,
     netProfitLoss,
     // placedBetData, showWin,    myRouletteBetsData,
@@ -125,6 +126,7 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   const [muted, setMuted] = useState(false)
   const isPreviousBetClean = useRef(true)
   const isRoundActiveRef = useRef(false)
+  const pendingTimersRef = useRef([])
   const [isDeselecting, setIsDeselecting] = useState(false)
   const [likeDislike, setLikeDislike] = useState(likedStream)
   const [redirectToLobbyPageTimer, setRedirectToLobbyPageTimer] = useState(10)
@@ -821,6 +823,41 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
     return () => clearTimeout(safetyTimer)
   }, [isDeselecting])
 
+  // When game is deselected, reset all game state for a clean re-entry
+  useEffect(() => {
+    if (activeGameId) return
+
+    // Redux cleanup — reset round-specific state, preserving streamProfile etc.
+    dispatch(resetGameRoundState())
+
+    // Cancel any pending win-popup timers
+    pendingTimersRef.current.forEach(clearTimeout)
+    pendingTimersRef.current = []
+
+    // Local state cleanup
+    setBetDetailsMap(initialStateBetDetailsMap)
+    setBetDetails([])
+    setBetAmount('0.00')
+    setAutoBet(false)
+    setAutoBetPlaced(false)
+    setAutoBetCounter(0)
+    setAmountLock(false)
+    setRoundResult(null)
+    setPlayerWins({ win: false, winningAmount: 0 })
+    setHostWins({ win: false, winningAmount: 0 })
+    setSelectedChip(1)
+    setRecentRoundBets({ betDetails: [], betDetailsMap: {} })
+    setNumberOfBets(0)
+    setAtomicRouletteRoundStartedData(null)
+    setAtomicRouletteRoundWaitingTimerData(null)
+    setAtomicRouletteRoundResultData(null)
+    setAtomicRouletteRoundStoppedData(null)
+    setAtomicRoulettePlacedBetsData(null)
+    setAtomicRouletteHostsPlacedBetsData(null)
+    setAtomicRouletteCurrentHostPlacedBetsData(null)
+    isRoundActiveRef.current = false
+  }, [activeGameId])
+
   useEffect(() => {
     if (atomicRouletteRoundWaitingTimerData?.betHold === false) {
       if (getNumberOfFreeSpins() > 0) {
@@ -952,31 +989,35 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
         })
       }
       if (roundResult?.winningAmount) {
-        setTimeout(() => {
+        const t1 = setTimeout(() => {
           setPlayerWins({
             win: roundResult?.winningAmount > 0,
             winningAmount: roundResult?.winningAmount,
             winningNumber: roundResult?.winningNumber
           })
         }, 2000)
+        pendingTimersRef.current.push(t1)
 
-        setTimeout(() => {
+        const t2 = setTimeout(() => {
           setPlayerWins({
             win: false,
             winningAmount: 0,
             winningNumber: 0
           })
         }, 4000)
+        pendingTimersRef.current.push(t2)
         if (roundResult?.winningNumber || roundResult?.winningNumber === 0) {
           const winningNumber = roundResult?.winningNumber
           const key = `STRAIGHT_${winningNumber === 37 ? '00' : winningNumber}`
-          setTimeout(() => { handleShowWinningNumber(key) }, 1000)
-          setTimeout(() => {
+          const t3 = setTimeout(() => { handleShowWinningNumber(key) }, 1000)
+          pendingTimersRef.current.push(t3)
+          const t4 = setTimeout(() => {
             handleRemoveWinningNumber(key)
             setAtomicRouletteHostsPlacedBetsData(null)
             setAtomicRouletteRoundResultData(null)
             setRoundResult(null)
           }, 4000)
+          pendingTimersRef.current.push(t4)
         }
       } else {
         // This code here is responsible for displaying the winning number on the roulette board
@@ -1004,18 +1045,20 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
     if (atomicRouletteHostsPlacedBetsData?.bets && atomicRouletteHostsPlacedBetsData?.bets.length > 0) {
       const hostResult = atomicRouletteHostsPlacedBetsData?.bets.find(item => item.actioneeId === hostId)
       if (hostResult?.winningAmount) {
-        setTimeout(() => {
+        const t5 = setTimeout(() => {
           setHostWins({
             win: hostResult?.winningAmount > 0,
             winningAmount: hostResult?.winningAmount
           })
         }, 4000)
-        setTimeout(() => {
+        pendingTimersRef.current.push(t5)
+        const t6 = setTimeout(() => {
           setHostWins({
             win: false,
             winningAmount: 0
           })
         }, 6000)
+        pendingTimersRef.current.push(t6)
       }
     }
   }, [atomicRouletteHostsPlacedBetsData])

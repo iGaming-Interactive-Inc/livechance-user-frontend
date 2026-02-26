@@ -52,6 +52,7 @@ const {
     setCurrentRouletteRound,
     setAtomicRouletteRoundResults,
     resetRouletteRoundDetails,
+    resetGameRoundState,
     setLikedStream,
     setCreatorMode,
     setCreatorModeCurrentRoundId,
@@ -156,6 +157,21 @@ const {
         creatorModeState: DEFAULT_CREATOR_MODE_STATE,
         activeGameId: null,
         streamProfile: null
+      }
+    },
+    resetGameRoundState: (state, action) => {
+      return {
+        ...state,
+        placedBetData: null,
+        betLock: true,
+        betLoading: false,
+        showWin: false,
+        recentWinning: null,
+        netProfitLoss: 0,
+        currentRouletteRound: [],
+        recentRoundResults: [],
+        atomicRouletteRunningRounds: [],
+        hostAllRoundDetails: null
       }
     },
     setLikedStream: (state, action) => {
@@ -388,6 +404,7 @@ export {
   appendMyBetsRoulette,
   resetNetProfitLoss,
   resetRouletteRoundDetails,
+  resetGameRoundState,
   setAtomicRouletteRoundResults,
   setBetLockFalse,
   setBetLockTrue,
