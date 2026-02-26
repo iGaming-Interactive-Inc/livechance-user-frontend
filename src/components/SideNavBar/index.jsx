@@ -481,7 +481,13 @@ const SideNavbar = ({ isToggled, toggleClass, sideMobileMenuOpen, setMobileSideM
                   title='Live Support'
                   onClick={(e) => {
                     e.preventDefault()
-                    openLiveSupportChat()
+                    // On mobile, the LiveChat widget doesn't maximize properly –
+                    // open the chat URL directly in a new tab instead.
+                    if (window.innerWidth <= 1024) {
+                      window.open('https://www.livechat.com/chat-with/18707370/', '_blank', 'noopener,noreferrer')
+                    } else {
+                      openLiveSupportChat()
+                    }
                     closeMobileMenu()
                   }}
                 >

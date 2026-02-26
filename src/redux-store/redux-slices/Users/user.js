@@ -54,7 +54,8 @@ const {
   initialState,
   reducers: {
     resetUserStates: (state, action) => ({
-      ...initialState
+      ...initialState,
+      isRegionRestricted: state.isRegionRestricted
     }),
     setUserData: (state, action) => ({
       ...state,

@@ -48,14 +48,12 @@ export async function checkIfLocationInGeoFence () {
     .split(',')
     .map(s => s.trim().toUpperCase())
     .filter(Boolean)
-  console.log('Allowed countries:', allowedCountries)
   try {
     if (publishableKey) {
       Radar.initialize(publishableKey)
       const result = await Radar.ipGeocode()
       const countryCode = result?.address?.countryCode || null
       if (countryCode) {
-        console.log('✌️allowedCountries.includes(countryCode.toUpperCase()) --->', allowedCountries.includes(countryCode.toUpperCase()))
         return allowedCountries.includes(countryCode.toUpperCase())
       }
     }
