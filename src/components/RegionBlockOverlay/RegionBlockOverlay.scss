@@ -4,20 +4,19 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #010813; // var(--mainColor)
+  background-color: #010813;
   z-index: 10000;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   align-items: center;
-  padding: calc(env(safe-area-inset-top, 0px) + 1.25rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  padding: calc(env(safe-area-inset-top, 0px) + 2rem) 2rem calc(env(safe-area-inset-bottom, 0px) + 2rem);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   font-family: 'Montserrat', sans-serif;
   box-sizing: border-box;
 
-  @media (max-width: 992px) {
-    padding: calc(env(safe-area-inset-top, 0px) + 0.75rem) 0.75rem calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  @media (max-width: 768px) {
+    padding: calc(env(safe-area-inset-top, 0px) + 1rem) 1rem calc(env(safe-area-inset-bottom, 0px) + 1rem);
   }
 
   .region-block-content {
@@ -29,111 +28,185 @@
     animation: fadeIn 0.3s ease-out;
   }
 
+  /* ── Logo ── */
   .logo-section {
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.75rem;
+
     .logo-img {
-      height: 40px;
+      height: 48px;
       width: auto;
+
+      @media (max-width: 768px) {
+        height: 36px;
+      }
     }
   }
 
-  .restricted-title {
-    font-size: 24px;
-    font-weight: 500;
-    color: var(--white);
-    margin-bottom: 4rem;
+  /* ── Location Message Box ── */
+  .location-message-box {
+    background-color: #07252F;
+    border: 1px solid #26F0B6;
+    border-radius: 20px;
+    padding: 1.25rem 2.5rem;
     text-align: center;
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+    width: 100%;
+
+    @media (max-width: 768px) {
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      margin-bottom: 1.75rem;
+    }
+
+    p {
+      color: #e0e6f0;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+
+      @media (max-width: 768px) {
+        font-size: 14px;
+      }
+
+      strong {
+        color: #ffffff;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* ── Map + States Section ── */
+  .map-states-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 3rem;
+    width: 100%;
 
     @media (max-width: 992px) {
-      font-size: 18px;
-      margin-bottom: 1.5rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
     }
   }
 
-  .map-section {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin-bottom: 2rem;
+  /* ── Map ── */
+  .map-container {
+    flex: 0 0 50%;
+    max-width: 50%;
 
-    .map-placeholder {
+    @media (max-width: 992px) {
+      flex: 0 0 auto;
+      max-width: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .map-img {
+      width: 100%;
+      height: auto;
+      display: block;
+
+      @media (max-width: 992px) {
+        max-width: 500px;
+      }
+    }
+  }
+
+  /* ── States Lists ── */
+  .states-container {
+    flex: 1;
+    min-width: 0;
+
+    @media (max-width: 992px) {
       width: 100%;
       max-width: 600px;
+    }
+  }
+  
 
-      .map-img {
-        width: 100%;
-        height: auto;
-        opacity: 0.9;
-      }
+  .states-group {
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 768px) {
+      margin-bottom: 1.25rem;
     }
   }
 
-  .cta-card {
-    background-color: #07152c;
-    border-radius: 12px;
-    padding: 1.25rem;
+  .states-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    border: 1px solid #00E0EA;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+    background-color: #00E0EA;
+    text-transform: uppercase;
+    color: #010813;
+    
+    @media (max-width: 768px) {
+      font-size: 11px;
+      padding: 3px 8px;
+    }
+  }
+  .excluded-states-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    /* border: 1px solid #00E0EA; */
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+    background-color: #253747;
+    text-transform: uppercase;
+    color: #94A5B5;
+
+    @media (max-width: 768px) {
+      font-size: 11px;
+      padding: 3px 8px;
+    }
+  }
+
+  .states-list {
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+    font-family: Montserrat;
+
+    @media (max-width: 768px) {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  }
+
+  /* ── Footer ── */
+  .footer-links {
+    margin-top: 5rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1rem;
-    max-width: 600px;
-    width: 100%;
+    gap: 6px;
 
-      .cta-content {
-        h3 {
-          font-size: 18px;
-          font-weight: 700;
-          color: var(--white);
-          margin: 0 0 4px 0;
-        }
-        p {
-          font-size: 12px;
-          color: var(--white);
-          margin: 0;
-        }
-      }
-
-      .cta-button {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background-color: var(--secondaryButtonColor);
-        color: #020922;
-        padding: 8px 16px;
-        border-radius: 12px;
-        font-size: 14px;
-        font-weight: 700;
-        text-decoration: none;
-        width: fit-content;
-        transition: opacity 0.2s;
-
-        &:hover {
-          opacity: 0.9;
-        }
-
-        .button-icon {
-          width: 20px;
-          height: 20px;
-          path {
-            fill: #020922;
-          }
-        }
-      }
+    @media (max-width: 992px) {
+      align-items: center;
+      margin-top: 1.5rem;
     }
 
-  .footer-links {
-    margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-
     .mistake-text {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 500;
-      color: #e8edff;
+      color: #e0e6f0;
       margin: 0;
+
+      @media (max-width: 768px) {
+        font-size: 13px;
+      }
     }
 
     .links {
@@ -142,21 +215,25 @@
       gap: 8px;
 
       .footer-link {
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
-        color: var(--secondaryButtonColor);
+        color: #00E0EA;
         text-decoration: none;
-        opacity: 0.9;
+        transition: opacity 0.2s;
 
         &:hover {
-          opacity: 1;
+          opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+          font-size: 13px;
         }
       }
 
       .divider {
-        width: 1px;
-        height: 12px;
-        background-color: rgba(255, 255, 255, 0.5);
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 14px;
+        user-select: none;
       }
     }
   }

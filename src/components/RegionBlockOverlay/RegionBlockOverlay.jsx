@@ -1,14 +1,25 @@
 import React, { useEffect, useState } from 'react'
 import './RegionBlockOverlay.scss'
-import { RedirectIcon } from '../../icons'
 import TermsOfServiceModal from '../LegalPopups/TermsOfServiceModal'
-import PrivacyPolicyModal from '../LegalPopups/PrivacyPolicyModal'
-import RulesModal from '../LegalPopups/RulesModal'
+
+const INCLUDED_STATES = [
+  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'Colorado', 'Delaware',
+  'District of Columbia', 'Florida', 'Illinois', 'Indiana', 'Kansas',
+  'Kentucky', 'Maine', 'Massachusetts', 'Minnesota', 'Missouri',
+  'New Hampshire', 'New Mexico', 'North Carolina', 'Oklahoma', 'Oregon',
+  'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota',
+  'Texas', 'Utah', 'Virginia', 'West Virginia', 'Wisconsin', 'Wyoming'
+]
+
+const EXCLUDED_STATES = [
+  'Connecticut', 'Georgia', 'Hawaii', 'Idaho', 'Iowa', 'Louisiana',
+  'Maryland', 'Michigan', 'Mississippi', 'Montana', 'Nebraska', 'Nevada',
+  'New Jersey', 'New York', 'North Dakota', 'Ohio', 'Tennessee',
+  'Vermont', 'Washington', 'California'
+]
 
 const RegionBlockOverlay = () => {
   const [showTos, setShowTos] = useState(false)
-  const [showPrivacy, setShowPrivacy] = useState(false)
-  const [showRules, setShowRules] = useState(false)
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -21,47 +32,62 @@ const RegionBlockOverlay = () => {
   return (
     <div className='region-block-overlay'>
       <div className='region-block-content'>
+        {/* Logo */}
         <div className='logo-section'>
           <img src='/assets/images/logo/logo.svg' alt='LiveChance' className='logo-img' />
         </div>
 
-        <h1 className='restricted-title'>LiveChance is not currently available in your region.</h1>
+        {/* Location Message Box */}
+        <div className='location-message-box'>
+          <p>
+            Please make sure your <strong>browser location is on</strong>
+            <br />
+            and you are located in one of our Included states
+          </p>
+        </div>
 
-        <div className='map-section'>
-          <div className='map-placeholder'>
+        {/* Map + States Section */}
+        <div className='map-states-section'>
+          <div className='map-container'>
             <img src='/assets/images/common/us-map.svg' alt='US Map' className='map-img' />
           </div>
-        </div>
 
-        <div className='cta-card'>
-          <div className='cta-content'>
-            <h3>Still want to stream and play?</h3>
-            <p>Visit LiveChance for live-streamed skill games</p>
-          </div>
-          <a href='https://livechance.us' target='_blank' rel='noreferrer' className='cta-button'>
-            <RedirectIcon className='button-icon' href='https://livechance.us/' />
-            Go to LiveChance.us
-          </a>
-        </div>
+          <div className='states-container'>
+            {/* Included States */}
+            <div className='states-group'>
+              <span className='states-badge'>INCLUDED STATES</span>
+              <p className='states-list'>{INCLUDED_STATES.join(', ')}</p>
+            </div>
 
-        <div className='footer-links'>
-          <p className='mistake-text'>Think we made a mistake?</p>
-          <div className='links'>
-            <a href='#tos' className='footer-link' onClick={(e) => { e.preventDefault(); setShowTos(true) }}>Terms & Conditions</a>
-            <span className='divider' />
-            <a href='#privacy' className='footer-link' onClick={(e) => { e.preventDefault(); setShowPrivacy(true) }}>Privacy Policy</a>
-            <span className='divider' />
-            <a href='#rules' className='footer-link' onClick={(e) => { e.preventDefault(); setShowRules(true) }}>Official Rules</a>
-            <span className='divider' />
-            <a href='mailto:support@livechance.com' className='footer-link'>support@livechance.com</a>
+            {/* Excluded States */}
+            <div className='states-group'>
+              <span className='excluded-states-badge'>EXCLUDED STATES</span>
+              <p className='states-list'>{EXCLUDED_STATES.join(', ')}</p>
+            </div>
+
+            {/* Footer */}
+            <div className='footer-links'>
+              <p className='mistake-text'>Think we made a mistake?</p>
+              <div className='links'>
+                <a
+                  href='#tos'
+                  className='footer-link'
+                  onClick={(e) => { e.preventDefault(); setShowTos(true) }}
+                >
+                  Terms &amp; Conditions
+                </a>
+                <span className='divider'>|</span>
+                <a href='mailto:support@livechance.com' className='footer-link'>
+                  support@livechance.com
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Legal Modals */}
+      {/* Legal Modal */}
       <TermsOfServiceModal show={showTos} onClose={() => setShowTos(false)} />
-      <PrivacyPolicyModal show={showPrivacy} onClose={() => setShowPrivacy(false)} />
-      <RulesModal show={showRules} onClose={() => setShowRules(false)} />
     </div>
   )
 }
