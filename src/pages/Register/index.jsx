@@ -43,7 +43,7 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
       .min(8, `${t('signUp.errors.password.pattern')}`)
       .max(16, `${t('signUp.errors.password.pattern')}`)
       .matches(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/,
         t('signUp.errors.password.pattern')
       ),
     referrerCode: yup
