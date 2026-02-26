@@ -20,7 +20,7 @@ const ResetPasswordContent = ({ handleResetPasswordSubmit, history, id, loading 
       .min(8, `${t('resetPassword.newPassword.errors.pattern')}`)
       .max(16, `${t('resetPassword.newPassword.errors.pattern')}`)
       .matches(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/,
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
         t('resetPassword.newPassword.errors.pattern')
       ),
     confirmPassword: yup
