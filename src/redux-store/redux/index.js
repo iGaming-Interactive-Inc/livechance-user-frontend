@@ -17,6 +17,7 @@ import bonus from '../redux-slices/bonus.slice'
 import announcement from '../redux-slices/announcement.slice'
 import chat from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/slices/chat.slice'
 import atomicRouletteGame from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/slices/atomicRouletteGame.slice'
+import betBehind from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/slices/betBehind.slice'
 import breezeCash from '../redux-slices/BreezeCash/breezeCash.slice'
 import purchase from '../redux-slices/purchase.slice'
 
@@ -36,6 +37,7 @@ const rootReducer = combineReducers({
   strategy,
   sumsub,
   atomicRouletteGame,
+  betBehind,
   chat,
   bonus,
   announcement,

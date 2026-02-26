@@ -50,6 +50,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const [microphoneDevicesVal, setMicrophoneDevicesVal] = useState(null)
   const [cameraDevicesVal, setCameraDevicesVal] = useState('')
   const [publishedStream, setPublishedStream] = useState(null)
+  const [screenStream, setScreenStream] = useState(null)
 
   const enumDevices = async () => {
     const deviceInfo = await zg.enumDevices()
@@ -323,6 +324,31 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     return () => unblock()
   }, [history, zg])
 
+  // Screen share for bet-behind casino games
+  const startScreenShare = useCallback(async () => {
+    if (!zg || screenStream) return
+    try {
+      const stream = await zg.createZegoStream({ screen: { video: true, audio: false } })
+      const screenStreamId = roomID + '_screen'
+      zg.startPublishingStream(screenStreamId, stream, { videoCodec })
+      setScreenStream(stream)
+    } catch (err) {
+      console.error('Screen share failed:', err)
+    }
+  }, [zg, screenStream, roomID, videoCodec])
+
+  const stopScreenShare = useCallback(async () => {
+    if (!zg || !screenStream) return
+    try {
+      const screenStreamId = roomID + '_screen'
+      zg.stopPublishingStream(screenStreamId)
+      screenStream.getTracks?.()?.forEach(track => track.stop())
+      setScreenStream(null)
+    } catch (err) {
+      console.error('Stop screen share failed:', err)
+    }
+  }, [zg, screenStream, roomID])
+
   return {
     localVideoRef,
     mirrorVal,
@@ -331,7 +357,9 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     mute,
     showVideo,
     handleMute,
-    handleToggleVideo
+    handleToggleVideo,
+    startScreenShare,
+    stopScreenShare
   }
 }
 

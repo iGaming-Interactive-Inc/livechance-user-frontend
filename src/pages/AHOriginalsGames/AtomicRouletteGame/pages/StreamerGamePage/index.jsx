@@ -15,10 +15,12 @@ import { ROUTE_PATHS } from '../../../../../utils/constants'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import GameSelectionGallery from '../../common-components/GameSelectionGallery'
+import BetBehindStreamerPanel from '../../common-components/BetBehindStreamerPanel'
 import HostBet from '../../common-components/HostBet'
 import { useUtcTime } from '../../game-helper/useUtcTime'
 import { setActiveGameId } from '../../redux/slices/atomicRouletteGame.slice'
 import { selectGame, deselectGame } from '../../redux/thunk/atomicRouletteGame'
+import { betBehindSelectGame } from '../../redux/thunk/betBehind'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
 import { getIsThisFirstStream } from '../../utils/sessionStorage'
@@ -29,6 +31,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const dispatch = useDispatch()
   const { streamId: urlMeetingId } = useParams()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
+  const { casinoGame: activeCasinoGame } = useSelector((state) => state.betBehind)
   const meetingId = propMeetingId || urlMeetingId || streamProfile?.stream?.meetingId
   const {
     localVideoRef,
@@ -37,7 +40,9 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     showVideo,
     mute,
     handleMute,
-    handleToggleVideo
+    handleToggleVideo,
+    startScreenShare,
+    stopScreenShare
   } = useLiveStreamingHook({ propMeetingId })
 
   const {
@@ -137,23 +142,35 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     if (currentWallet) setCurrentSelectedCurrencyType(currentWallet?.currencyId === '1' ? 'Note' : 'Chips')
   }, [currentWallet, currentWallet?.currencyId])
 
-  const handleSelectGame = (gameId, mtgId) => {
+  const handleSelectGame = (gameInfo, mtgId) => {
     const resolvedMeetingId = mtgId || meetingId
     if (!resolvedMeetingId) {
       console.warn('[StreamerGamePage] meetingId is undefined — cannot select game')
       return
     }
-    dispatch(selectGame({ gameId, meetingId: resolvedMeetingId }))
-      .unwrap()
-      .then((res) => {
-        dispatch(setActiveGameId(res?.gameId))
-      })
-      .catch((err) => {
-        // If backend says game is already active, sync the frontend to match
-        if (typeof err === 'string' && err.includes('already active')) {
-          dispatch(setActiveGameId(gameId))
-        }
-      })
+
+    if (gameInfo.type === 'tequity') {
+      // Casino game via bet-behind
+      dispatch(betBehindSelectGame({
+        meetingId: resolvedMeetingId,
+        gameCode: gameInfo.gameCode,
+        provider: gameInfo.provider,
+        currency: currentWallet?.currencyId === '1' ? 'sc' : 'gc'
+      }))
+    } else {
+      // Atomic Roulette (original flow)
+      const gameId = gameInfo.gameId
+      dispatch(selectGame({ gameId, meetingId: resolvedMeetingId }))
+        .unwrap()
+        .then((res) => {
+          dispatch(setActiveGameId(res?.gameId))
+        })
+        .catch((err) => {
+          if (typeof err === 'string' && err.includes('already active')) {
+            dispatch(setActiveGameId(gameId))
+          }
+        })
+    }
   }
 
   const handleDeselectGame = () => {
@@ -317,71 +334,79 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
         <div className='parent'>
           <div className='roulette-table-bet d-flex gap-3 position-relative '>
             <div className='table-roulette d-flex gap-3 flex-column'>
-              {activeGameId
+              {activeCasinoGame
                 ? (
-                  <div className='d-flex gap-3 w-100 position-relative roulette-bet-table-wrapper'>
-                    {betLock && (
-                      <div
-                        className={`
-                          position-absolute d-flex align-items-center w-100
-                          justify-content-center mx-auto atomic-roulette-game-bg
-                          ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}
-                          `}
-                      >
+                  <BetBehindStreamerPanel
+                    meetingId={meetingId}
+                    startScreenShare={startScreenShare}
+                    stopScreenShare={stopScreenShare}
+                  />
+                  )
+                : activeGameId
+                  ? (
+                    <div className='d-flex gap-3 w-100 position-relative roulette-bet-table-wrapper'>
+                      {betLock && (
                         <div
-                          className='
-                          align-items-center h-100 mx-0 gx-0
-                          gx-lg-0 w-100 d-flex justify-content-center
-                          mx-auto'
+                          className={`
+                            position-absolute d-flex align-items-center w-100
+                            justify-content-center mx-auto atomic-roulette-game-bg
+                            ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}
+                            `}
                         >
                           <div
-                            className={`
-                            ${betLock && !getIsThisFirstStream()
-                              ? 'roulette-show w-100 d-lg-grid'
-                              : 'd-none'}
-                              col-auto col-lg-12 col-xl-auto
-                              order-lg-1 order-xl-2 text-center
-                              align-self-center  mx-auto
-                              `}
+                            className='
+                            align-items-center h-100 mx-0 gx-0
+                            gx-lg-0 w-100 d-flex justify-content-center
+                            mx-auto'
                           >
                             <div
-                              id='pixi-atomic-roulette-game' ref={loadPixiDivRef}
-                              className='atomic-roulette-pixi-container ratio ratio-1x1'
-                            />
+                              className={`
+                              ${betLock && !getIsThisFirstStream()
+                                ? 'roulette-show w-100 d-lg-grid'
+                                : 'd-none'}
+                                col-auto col-lg-12 col-xl-auto
+                                order-lg-1 order-xl-2 text-center
+                                align-self-center  mx-auto
+                                `}
+                            >
+                              <div
+                                id='pixi-atomic-roulette-game' ref={loadPixiDivRef}
+                                className='atomic-roulette-pixi-container ratio ratio-1x1'
+                              />
+                            </div>
                           </div>
                         </div>
+                      )}
+                      <div className='w-100 position-relative'>
+                        <AtomicRouletteTable
+                          isReadOnly={false}
+                          isGameRunning={isGameRunning}
+                          betAmount={betAmount}
+                          setAmountLock={setAmountLock}
+                          rouletteGameSetting={rouletteGameSetting}
+                          betDetailsMap={betDetailsMap}
+                          setBetDetailsMap={setBetDetailsMap}
+                          selectedChip={selectedChip}
+                          amountLock={amountLock}
+                          setBetDetailsUndoSequence={setBetDetailsUndoSequence}
+                          auth={!!user}
+                          handleClearBets={handleClearBets}
+                          handleUndoLastChip={handleUndoLastChip}
+                          handleRecentRoundBets={handleRecentRoundBets}
+                          rouletteResult={roundResult}
+                          betLock={betLock}
+                          timeLeft={timeLeft}
+                          currentWalletBalance={currentWallet?.amount}
+                          isCreatorMode={isCreatorModeEnabled}
+                          creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
+                          isPreviousBetClean={isPreviousBetClean?.current}
+                        />
                       </div>
-                    )}
-                    <div className='w-100 position-relative'>
-                      <AtomicRouletteTable
-                        isReadOnly={false}
-                        isGameRunning={isGameRunning}
-                        betAmount={betAmount}
-                        setAmountLock={setAmountLock}
-                        rouletteGameSetting={rouletteGameSetting}
-                        betDetailsMap={betDetailsMap}
-                        setBetDetailsMap={setBetDetailsMap}
-                        selectedChip={selectedChip}
-                        amountLock={amountLock}
-                        setBetDetailsUndoSequence={setBetDetailsUndoSequence}
-                        auth={!!user}
-                        handleClearBets={handleClearBets}
-                        handleUndoLastChip={handleUndoLastChip}
-                        handleRecentRoundBets={handleRecentRoundBets}
-                        rouletteResult={roundResult}
-                        betLock={betLock}
-                        timeLeft={timeLeft}
-                        currentWalletBalance={currentWallet?.amount}
-                        isCreatorMode={isCreatorModeEnabled}
-                        creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
-                        isPreviousBetClean={isPreviousBetClean?.current}
-                      />
                     </div>
-                  </div>
-                  )
-                : (
-                  <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} />
-                  )}
+                    )
+                  : (
+                    <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} />
+                    )}
 
               <div className={`d-lg-none px-3 ${!activeGameId ? 'game-not-selected-disabled' : ''}`}>
                 <div className='d-flex gap-3 table-bet-section'>

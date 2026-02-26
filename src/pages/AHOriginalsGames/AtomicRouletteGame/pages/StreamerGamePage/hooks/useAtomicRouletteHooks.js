@@ -30,6 +30,7 @@ import {
 } from '../../../redux/thunk/atomicRouletteGame'
 import { setNewSeed } from '../../../../../../redux-store/redux-slices/gameSetting'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
+import useBetBehindSocketNameSpace from '../../../socket-resources/useBetBehindSocketNameSpace'
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { getNumberOfFreeSpins, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
@@ -218,6 +219,10 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
     atomicRouletteHostPlacedBets, atomicRouletteHostStreamEnded,
     atomicRouletteGameSelected, atomicRouletteGameDeselected
   } = atomicRouletteSocketNameSpace({ meetingId: meetingId })
+
+  // Connect streamer to bet-behind socket for viewer count + round events
+  const betBehindState = useSelector((state) => state.betBehind)
+  useBetBehindSocketNameSpace({ meetingId, enabled: !!betBehindState?.casinoGame })
 
   const handleBetAmountChange = (e) => {
     if (setBetAmountError?.length) {

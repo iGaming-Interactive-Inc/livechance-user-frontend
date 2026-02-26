@@ -38,6 +38,8 @@ import { useToast } from '../../../../../../components/CustomAddToast'
 import useAsyncState from '../../../../../../Hooks/useAsyncState'
 import { useUtcTime } from '../../../game-helper/useUtcTime'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
+import useBetBehindSocketNameSpace from '../../../socket-resources/useBetBehindSocketNameSpace'
+import { betBehindGetSession } from '../../../redux/thunk/betBehind'
 import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
 
 const initialAutoBetConditions = {
@@ -227,6 +229,18 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
     atomicRouletteCurrentHostPlacedBets, atomicRouletteHostStreamEnded,
     atomicRouletteGameSelected, atomicRouletteGameDeselected
   } = atomicRouletteSocketNameSpace({ meetingId: meetingId })
+
+  // Connect to bet-behind socket when casino game is active
+  const betBehindState = useSelector((state) => state.betBehind)
+  useBetBehindSocketNameSpace({ meetingId, enabled: !!betBehindState?.casinoGame })
+
+  // Hydrate bet-behind session when viewer joins a stream with active casino game
+  useEffect(() => {
+    if (betBehindState?.casinoGame && meetingId) {
+      dispatch(betBehindGetSession({ meetingId }))
+    }
+  }, [betBehindState?.casinoGame, meetingId, dispatch])
+
   const { setVolume } = soundManagerHook()
 
   // const loadPixiDiv = document.getElementById('pixi-atomic-roulette-game')
