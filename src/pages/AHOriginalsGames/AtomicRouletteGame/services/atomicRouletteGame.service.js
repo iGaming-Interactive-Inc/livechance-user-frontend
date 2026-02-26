@@ -159,3 +159,9 @@ export const getStreamByUsernameService = (username) => {
     server: microServices.USER_URL
   })
 }
+
+export const getStreamStateByMeetingIdService = (meetingId) => {
+  return axiosInstanceService(METHOD_TYPES.get, `user-host/stream-state/${meetingId}`, {}, {
+    server: microServices.USER_URL
+  })
+}

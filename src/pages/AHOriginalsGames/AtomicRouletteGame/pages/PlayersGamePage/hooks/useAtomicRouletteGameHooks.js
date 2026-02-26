@@ -27,7 +27,7 @@ import {
 } from '../../../utils/sessionStorage'
 
 import { resetNetProfitLoss, resetRouletteRoundDetails, resetGameRoundState, setActiveGameId, setAtomicRouletteRoundResults, setBetLockFalse, setBetLockTrue, setCurrentRouletteRound, setLikedStream } from '../../../redux/slices/atomicRouletteGame.slice'
-import { checkIfUserLikedStream, getRoundTopWins, getUserTopBets, likeDislikeStream, placedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
+import { checkIfUserLikedStream, getAtomicRouletteLastRoundsDetails, getRoundTopWins, getStreamStateByMeetingId, getUserTopBets, likeDislikeStream, placedBetAtomicRouletteGame } from '../../../redux/thunk/atomicRouletteGame'
 import { setNewSeed } from '../../../../../../redux-store/redux-slices/gameSetting'
 
 import { app } from '../../../../../../GamePixiLogic/AtomicRoulette/scripts/appPixi'
@@ -94,6 +94,31 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
 
   const hostId = getHostId(streamProfile?.user?.id)
   const meetingId = propMeetingId || getLiveStreamingId(streamProfile?.stream?.meetingId)
+
+  const [isHydrating, setIsHydrating] = useState(!streamProfile)
+
+  useEffect(() => {
+    if (streamProfile) {
+      setIsHydrating(false)
+      return
+    }
+    const hydrationMeetingId = propMeetingId || getLiveStreamingId()
+    if (!hydrationMeetingId) {
+      setIsHydrating(false)
+      return
+    }
+    dispatch(getStreamStateByMeetingId(hydrationMeetingId))
+      .unwrap()
+      .then((data) => {
+        if (data?.stream?.activeGameId) {
+          dispatch(getAtomicRouletteLastRoundsDetails({ meetingId: hydrationMeetingId }))
+        }
+        setIsHydrating(false)
+      })
+      .catch(() => {
+        setIsHydrating(false)
+      })
+  }, [])
 
   // const linkForUsers = `casino/game/atomic-roulette/join-stream/${hostId}/${meetingId}`
 
@@ -1203,7 +1228,8 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
     setShowProvableFair,
     loadPixiDivRef,
     isPreviousBetClean: isPreviousBetClean.current,
-    isDeselecting
+    isDeselecting,
+    isHydrating
   }
 }
 
