@@ -161,11 +161,6 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                     propMeetingId={propMeetingId}
                   />
                 </div>
-                {isDeselecting && (
-                  <div className='deselect-banner'>
-                    Last round — returning to game selection after this spin
-                  </div>
-                )}
                 <div className='top-section position-absolute'>
                   <div className='d-flex justify-content-between h-100'>
                     <div className='d-flex flex-column stream-chat'>
@@ -181,6 +176,44 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                       <ChatArea propMeetingId={propMeetingId} />
                     </div>
 
+                    {activeGameId && !isDeselecting && (
+                      <div className='d-flex flex-column align-items-end'>
+                        <div className='endstream d-flex flex-column align-items-end'>
+                          <ul className='p-0 m-0 history-detail list-unstyled'>
+                            {displayResult?.map((item, index) => (
+                              <li
+                                key={index}
+                                className={checkRouletteNumberColor(item?.result?.winningNumber)}
+                                onClick={() => {
+                                  setShowProvableFair(true)
+                                  setSelectedRoundSeeds(item?.result)
+                                }}
+                              >
+                                {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                              </li>
+                            )
+                            )}
+                            {showOlderWins?.map((item, index) => (
+                              <li key={index} className='h-auto history-winning-number in-mobile'>
+                                {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                                <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className='d-flex align-items-end w-100 justify-content-end'>
+                          <p className='next-spin-text m-0'>
+                            Next<br />
+                            Spin
+                          </p>
+                          <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
+                            <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                            {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
+                          </label>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -276,36 +309,10 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
 
           </div>
 
-          {activeGameId && !isDeselecting && (
-            <div className='parent last-round-bar d-flex align-items-center justify-content-between'>
-              <ul className='p-0 m-0 history-detail history-detail-horizontal list-unstyled d-flex align-items-center'>
-                {displayResult?.map((item, index) => (
-                  <li
-                    key={index}
-                    className={checkRouletteNumberColor(item?.result?.winningNumber)}
-                    onClick={() => {
-                      setShowProvableFair(true)
-                      setSelectedRoundSeeds(item?.result)
-                    }}
-                  >
-                    {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                  </li>
-                ))}
-                {showOlderWins?.map((item, index) => (
-                  <li key={index} className='h-auto history-winning-number'>
-                    {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                    <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
-                  </li>
-                ))}
-              </ul>
-              <div className='d-flex align-items-center'>
-                <p className='next-spin-text m-0'>
-                  Next Spin
-                </p>
-                <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
-                  <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-                  {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
-                </label>
+          {isDeselecting && (
+            <div className='parent'>
+              <div className='deselect-banner'>
+                Last round — returning to game selection after this spin
               </div>
             </div>
           )}

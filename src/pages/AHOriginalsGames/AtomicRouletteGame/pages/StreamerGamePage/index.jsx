@@ -200,11 +200,6 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     </div>
                 }
               </div>
-              {isDeselecting && (
-                <div className='deselect-banner'>
-                  Last round — returning to game selection after this spin
-                </div>
-              )}
               <div className='top-section position-absolute'>
                 <div className='d-flex justify-content-between w-100 h-100'>
                   <StreamerChatSectionAndVideoControl
@@ -231,6 +226,40 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                         handleStopStreaming()
                       }}
                     />
+                    {activeGameId && (
+                      <>
+                        <ul className='p-0 m-0 history-detail list-unstyled flex-1'>
+                          {displayResult?.map((item, index) => (
+                            <li
+                              key={index} className={checkRouletteNumberColor(item?.result?.winningNumber)} onClick={() => {
+                                setShowFairnessModal(true)
+                                setSelectedRoundSeeds(item?.result)
+                              }}
+                            >
+                              {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                            </li>
+                          )
+                          )}
+                          {showOlderWins?.map((item, index) => (
+                            <li key={index} className='h-auto justify-content-end history-winning-number in-mobile'>
+                              {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
+                              <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className='d-flex align-items-center w-100 justify-content-end'>
+                          <p className='next-spin-text m-0'>
+                            Next<br />
+                            Spin
+                          </p>
+                          <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
+                            <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                            {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
+                          </label>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -277,36 +306,10 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
 
         </div>
 
-        {activeGameId && (
-          <div className='parent last-round-bar d-flex align-items-center justify-content-between'>
-            <ul className='p-0 m-0 history-detail history-detail-horizontal list-unstyled d-flex align-items-center'>
-              {displayResult?.map((item, index) => (
-                <li
-                  key={index}
-                  className={checkRouletteNumberColor(item?.result?.winningNumber)}
-                  onClick={() => {
-                    setShowFairnessModal(true)
-                    setSelectedRoundSeeds(item?.result)
-                  }}
-                >
-                  {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                </li>
-              ))}
-              {showOlderWins?.map((item, index) => (
-                <li key={index} className='h-auto history-winning-number'>
-                  {item?.result?.winningNumber === 37 ? '00' : item?.result?.winningNumber}
-                  <span className={`circle ${checkRouletteNumberColor(item?.result?.winningNumber)}`} />
-                </li>
-              ))}
-            </ul>
-            <div className='d-flex align-items-center'>
-              <p className='next-spin-text m-0'>
-                Next Spin
-              </p>
-              <label className='time' style={{ color: timeLeft <= 5 ? '#E14664' : '' }}>
-                <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-                {`: ${timeLeft < 10 ? '0' + timeLeft : timeLeft} s`}
-              </label>
+        {isDeselecting && (
+          <div className='parent'>
+            <div className='deselect-banner'>
+              Last round — returning to game selection after this spin
             </div>
           </div>
         )}
