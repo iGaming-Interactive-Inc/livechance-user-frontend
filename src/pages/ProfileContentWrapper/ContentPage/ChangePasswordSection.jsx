@@ -80,7 +80,7 @@ const ChangePasswordSection = () => {
                             message: t('profile.errors.changePasswordOld.required')
                           },
                           pattern: {
-                            value: /^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])/,
+                            value: /^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[!@#\\$%\\^&\\*])/,
                             message: t('profile.errors.changePasswordOld.pattern')
                           },
                           minLength: {
@@ -124,7 +124,7 @@ const ChangePasswordSection = () => {
                             message: t('profile.errors.changePasswordNew.required')
                           },
                           pattern: {
-                            value: /^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])/,
+                            value: /^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[!@#\\$%\\^&\\*])/,
                             message: t('profile.errors.changePasswordNew.pattern')
                           },
                           minLength: {

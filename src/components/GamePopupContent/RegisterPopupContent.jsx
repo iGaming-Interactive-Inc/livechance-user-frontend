@@ -78,7 +78,7 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     const validate = {
       minLength: checkPasswordField?.length >= 8,
       hasNumber: /\d/.test(checkPasswordField),
-      hasSpecialChar: /[^A-Za-z0-9\s]/.test(checkPasswordField),
+      hasSpecialChar: /[!@#$%^&*(),.?":{}|<>]/.test(checkPasswordField),
       hasUppercase: /[A-Z]/.test(checkPasswordField)
     }
 
