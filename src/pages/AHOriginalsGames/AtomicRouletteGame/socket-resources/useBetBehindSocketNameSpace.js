@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useDispatch } from 'react-redux'
 import { Manager } from 'socket.io-client'
 import { BET_BEHIND } from '../../../../socket-resources/namespaces/index'
+import { getAuthToken } from '../../../../utils/common-services/cookie.services'
 import {
   setRoundStarted,
   setRoundResolved,
@@ -34,10 +35,15 @@ const useBetBehindSocketNameSpace = ({ meetingId, enabled = false }) => {
       return
     }
 
+    const authToken = getAuthToken()
     const socket = new Manager(`${process.env.REACT_APP_BACKEND_URL_WS}`, {
       reconnectionDelayMax: 10000,
       query: { meetingId }
-    }).socket(`${BET_BEHIND}`)
+    }).socket(`${BET_BEHIND}`, {
+      auth: {
+        authorization: `Bearer ${authToken}`
+      }
+    })
 
     socketRef.current = socket
 
