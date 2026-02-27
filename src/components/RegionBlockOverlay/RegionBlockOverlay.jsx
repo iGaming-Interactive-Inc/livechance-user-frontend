@@ -40,9 +40,9 @@ const RegionBlockOverlay = () => {
         {/* Location Message Box */}
         <div className='location-message-box'>
           <p>
-            Please make sure your <strong>browser location is on</strong>
+            Please make sure your <strong>browser location if</strong>
             <br />
-            and you are located in one of our Included states
+            you are located in one of our Included states.
           </p>
         </div>
 
