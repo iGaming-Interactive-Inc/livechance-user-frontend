@@ -7,11 +7,12 @@ import { getZegoCloudToken } from '../../../../../../utils/common-services/cooki
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { fetchZegoCloudToken } from '../../../redux/thunk/atomicRouletteGame'
 
-const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
+const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRef: externalScreenShareRef } = {}) => {
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
   const { user } = useSelector(state => state?.user)
   const { streamProfile } = useSelector(state => state?.atomicRouletteGame)
+  const activeCasinoGame = useSelector(state => state?.betBehind?.casinoGame)
 
   const userID = user?.id
   const userName = user?.userName
@@ -21,9 +22,11 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
   const dispatch = useDispatch()
 
   const remoteVideoRef = useRef(null)
+  const internalScreenShareRef = useRef(null)
+  const screenShareVideoRef = externalScreenShareRef || internalScreenShareRef
+  const pendingScreenStreamRef = useRef(null)
 
   const [zg, setZg] = useState(null)
-  // const [remoteStream, setRemoteStream] = useState(null)
   const [isLogin, setIsLogin] = useState(false)
   const [playStreamStatus, setPlayStreamStatus] = useState(false)
   const [version, setVersion] = useState(0.00)
@@ -37,6 +40,58 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
     }
   }, [])
 
+  // Auto-click resume button if Zego dialog appears
+  const setupAutoResumeWatcher = () => {
+    const observer = new MutationObserver((mutations) => {
+      const resumeButton = document.querySelector('.zg_autoplay_wrapper button')
+      if (resumeButton && resumeButton.textContent.includes('Resume')) {
+        console.log('Auto-clicking Zego resume button')
+        resumeButton.click()
+        observer.disconnect()
+      }
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    setTimeout(() => observer.disconnect(), 5000)
+  }
+
+  // Playing Live Stream Code — supports both main camera and screen share
+  const startPlayingStream = async (targetStreamID, targetRef = remoteVideoRef) => {
+    try {
+      const remoteStream = await window.zg.startPlayingStream(targetStreamID)
+      const remoteView = window.zg.createRemoteStreamView(remoteStream)
+
+      setupAutoResumeWatcher()
+
+      try {
+        await remoteView.play(targetRef.current, {
+          enableAutoplayDialog: false,
+          muted: false
+        })
+      } catch (playError) {
+        console.log('First play attempt failed, retrying muted:', playError)
+        await remoteView.play(targetRef.current, {
+          enableAutoplayDialog: false,
+          muted: true
+        })
+        setTimeout(() => {
+          window.zg.mutePlayStreamAudio(targetStreamID, false)
+        }, 500)
+      }
+
+      return true
+    } catch (err) {
+      console.log('Play stream error:', err)
+      return false
+    }
+  }
+
+  const handleStartPlayingStream = async () => {
+    const stream = await startPlayingStream(streamID)
+    if (stream) {
+      setPlayStreamStatus(stream)
+    }
+  }
+
   // Initializing all the necessary variables
   const initEvent = () => {
     window.zg.on('playerStateUpdate', (result) => {
@@ -47,21 +102,41 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
       }
     })
     window.zg.on('remoteCameraStatusUpdate', (streamID, status) => {
-      console.log(`📷 Camera ${status} for stream ${streamID}`)
+      console.log(`Camera ${status} for stream ${streamID}`)
       if (status === 'OPEN') {
         handleStartPlayingStream()
       } else if (status === 'CLOSE') {
         window.zg.stopPlayingStream(streamID)
       }
     })
-    window.zg.on('roomStreamUpdate', async (streamID, updateType, streamList, extendedData) => {
+    window.zg.on('roomStreamUpdate', async (roomID, updateType, streamList, extendedData) => {
       if (updateType === 'ADD') {
-        // Handle new streams being added
         setShowStreamEndPopup(false)
+        // Subscribe to each new stream
+        for (const streamInfo of streamList) {
+          if (streamInfo.streamID.endsWith('_screen')) {
+            // Screen share stream — play into dedicated container
+            if (screenShareVideoRef.current) {
+              await startPlayingStream(streamInfo.streamID, screenShareVideoRef)
+              pendingScreenStreamRef.current = null
+            } else {
+              // Container not rendered yet (activeCasinoGame not set in Redux)
+              // Store for later — useEffect will pick it up when the div renders
+              pendingScreenStreamRef.current = streamInfo.streamID
+            }
+          } else {
+            // Main camera stream re-added (e.g. reconnect)
+            await startPlayingStream(streamInfo.streamID, remoteVideoRef)
+          }
+        }
       } else if (updateType === 'DELETE') {
-        // Handle streams being deleted
-        setShowStreamEndPopup(true)
-        window.zg.stopPlayingStream(streamID)
+        for (const streamInfo of streamList) {
+          window.zg.stopPlayingStream(streamInfo.streamID)
+          // Only show end popup when main stream is deleted, not screen share
+          if (!streamInfo.streamID.endsWith('_screen')) {
+            setShowStreamEndPopup(true)
+          }
+        }
       }
     })
     window.zg.on('roomStateUpdate', (streamID, state, errorCode, extendedData) => {
@@ -71,8 +146,8 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
         setConnectStatus('DISCONNECTED')
       }
       if (errorCode) {
-        console.log('📷extendedData --->', extendedData)
-        console.log('❌errorCode --->', errorCode)
+        console.log('extendedData --->', extendedData)
+        console.log('errorCode --->', errorCode)
       }
     })
   }
@@ -86,7 +161,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
       await loginRoom(streamID, userID, userName, token)
       setIsLogin(true)
     } catch (err) {
-      console.log('❌err --->', err)
+      console.log('Login error:', err)
       setIsLogin(false)
     }
   }
@@ -99,68 +174,9 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
       logoutRoom(streamID)
       setIsLogin(false)
     } catch (err) {
-      console.log('❌err --->', err)
+      console.log('Logout error:', err)
     }
   }
-
-  // Auto-click resume button if Zego dialog appears
-  const setupAutoResumeWatcher = () => {
-    const observer = new MutationObserver((mutations) => {
-      const resumeButton = document.querySelector('.zg_autoplay_wrapper button')
-      if (resumeButton && resumeButton.textContent.includes('Resume')) {
-        console.log('Auto-clicking Zego resume button')
-        resumeButton.click()
-        observer.disconnect()
-      }
-    })
-    observer.observe(document.body, { childList: true, subtree: true })
-    // Stop watching after 5 seconds
-    setTimeout(() => observer.disconnect(), 5000)
-  }
-
-  // Playing Live Stream Code
-  const startPlayingStream = async (streamID, options = {}) => {
-    try {
-      const remoteStream = await window.zg.startPlayingStream(streamID, options)
-      const remoteView = window.zg.createRemoteStreamView(remoteStream)
-
-      // Start watching for autoplay dialog
-      setupAutoResumeWatcher()
-
-      // Try to play with autoplay dialog disabled
-      try {
-        await remoteView.play(remoteVideoRef.current, {
-          enableAutoplayDialog: false,
-          muted: false
-        })
-      } catch (playError) {
-        console.log('First play attempt failed, retrying muted:', playError)
-        // Fallback: play muted if unmuted fails
-        await remoteView.play(remoteVideoRef.current, {
-          enableAutoplayDialog: false,
-          muted: true
-        })
-        // Try to unmute after a short delay
-        setTimeout(() => {
-          window.zg.mutePlayStreamAudio(streamID, false)
-        }, 500)
-      }
-
-      return true
-    } catch (err) {
-      console.log('❌err --->', err)
-      return false
-    }
-  }
-
-  const handleStartPlayingStream = async () => {
-    const stream = await startPlayingStream(streamID)
-    if (stream) {
-      setPlayStreamStatus(stream)
-    }
-  }
-
-  // This will set up the environment with the zego cloud server
 
   const createZegoExpressEngineOption = () => {
     const zg = new ZegoExpressEngine(appID, server)
@@ -206,10 +222,28 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId } = {}) => {
     }
   }, [])
 
+  // Play pending screen share stream when the bet-behind container renders
+  // This handles the race condition: Zego roomStreamUpdate fires before
+  // activeCasinoGame is set in Redux, so screenShareVideoRef.current was null
+  useEffect(() => {
+    if (!activeCasinoGame || !pendingScreenStreamRef.current) return
+
+    // Small delay to let React render the <div ref={screenShareVideoRef}> after state change
+    const timer = setTimeout(() => {
+      if (screenShareVideoRef.current && pendingScreenStreamRef.current) {
+        startPlayingStream(pendingScreenStreamRef.current, screenShareVideoRef)
+        pendingScreenStreamRef.current = null
+      }
+    }, 500)
+
+    return () => clearTimeout(timer)
+  }, [activeCasinoGame])
+
   return {
     version,
     remoteVideoRef,
-    mirrorVal
+    mirrorVal,
+    screenShareVideoRef
   }
 }
 

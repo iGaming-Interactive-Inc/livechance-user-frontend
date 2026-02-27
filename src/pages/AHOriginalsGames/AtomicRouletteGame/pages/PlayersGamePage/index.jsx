@@ -3,7 +3,7 @@ import 'slick-carousel/slick/slick.css'
 import '../StreamerGamePage/hostGame.scss'
 import './playerGame.scss'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import '../../common-components/HostBet/HostBet.scss'
 import ChatArea from './components/ChatArea'
@@ -107,6 +107,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
 
   const { addToast } = useToast()
   const [showReportModal, setShowReportModal] = useState(false)
+  const screenShareVideoRef = useRef(null)
   const dispatch = useDispatch()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
   const { casinoGame: activeCasinoGame } = useSelector((state) => state.betBehind)
@@ -163,6 +164,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                     mp4Setting={mp4Setting}
                     isMuted={muted}
                     propMeetingId={propMeetingId}
+                    screenShareVideoRef={screenShareVideoRef}
                   />
                 </div>
                 <div className='top-section position-absolute'>
@@ -328,8 +330,8 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                   ? (
                     <>
                       <div className='w-100 position-relative' style={{ aspectRatio: '16/9', background: '#000', borderRadius: '8px', overflow: 'hidden' }}>
+                        <div ref={screenShareVideoRef} style={{ width: '100%', height: '100%' }} />
                         <BetBehindEventFeed />
-                        {/* Screen share video is auto-subscribed via Zego roomStreamUpdate in the LiveStreamingWindow */}
                       </div>
                       <BetBehindPanel meetingId={propMeetingId} streamerId={streamerId} />
                     </>

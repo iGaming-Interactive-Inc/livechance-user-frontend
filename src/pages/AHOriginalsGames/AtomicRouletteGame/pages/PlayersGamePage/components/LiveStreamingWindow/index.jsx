@@ -3,9 +3,9 @@ import { useEffect, useRef } from 'react'
 import useLiveStreamingWindowHook from '../../hooks/useLiveStreamingWindowHook'
 import './liveStreamingWindow.scss'
 
-const LiveStreamingWindow = ({ mp4Setting, playerWins, isMuted, propMeetingId }) => {
+const LiveStreamingWindow = ({ mp4Setting, playerWins, isMuted, propMeetingId, screenShareVideoRef }) => {
   const videoRef = useRef(null)
-  const { version, remoteVideoRef, mirrorVal } = useLiveStreamingWindowHook({ isMuted, propMeetingId })
+  const { version, remoteVideoRef, mirrorVal } = useLiveStreamingWindowHook({ isMuted, propMeetingId, screenShareVideoRef })
   const mp4StreamUrl = mp4Setting?.mp4url
   const cloudFrontUrl = process.env.REACT_APP_CLOUD_FRONT_URL
 

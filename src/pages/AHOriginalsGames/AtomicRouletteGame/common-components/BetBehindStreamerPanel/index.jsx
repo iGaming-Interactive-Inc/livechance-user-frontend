@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { betBehindDeselectGame } from '../../redux/thunk/betBehind'
@@ -6,34 +5,20 @@ import './BetBehindStreamerPanel.scss'
 
 /**
  * Streamer-side panel for bet-behind casino games.
- * Renders the Tequity game iframe + screen share toggle + viewer count + end game button.
+ * Renders the Tequity game iframe + viewer count + end game button.
+ * Screen sharing is handled automatically by useLiveStreamingHook
+ * when a casino game is active — no manual share button needed.
  *
  * @param {Object} props
  * @param {string} props.meetingId - The live stream meeting ID
- * @param {Function} props.startScreenShare - Starts Zego screen share
- * @param {Function} props.stopScreenShare - Stops Zego screen share
+ * @param {Object} props.iframeRef - React ref to attach to the game iframe (used for CropTarget)
  */
-const BetBehindStreamerPanel = ({ meetingId, startScreenShare, stopScreenShare }) => {
+const BetBehindStreamerPanel = ({ meetingId, iframeRef }) => {
   const { t } = useTranslation('atomicRoulette')
   const dispatch = useDispatch()
   const { launchData, activeViewerCount, casinoGame } = useSelector((state) => state.betBehind)
-  const [isSharing, setIsSharing] = useState(false)
-
-  const handleToggleScreenShare = async () => {
-    if (isSharing) {
-      await stopScreenShare?.()
-      setIsSharing(false)
-    } else {
-      await startScreenShare?.()
-      setIsSharing(true)
-    }
-  }
 
   const handleEndGame = () => {
-    if (isSharing) {
-      stopScreenShare?.()
-      setIsSharing(false)
-    }
     dispatch(betBehindDeselectGame({ meetingId }))
   }
 
@@ -50,12 +35,6 @@ const BetBehindStreamerPanel = ({ meetingId, startScreenShare, stopScreenShare }
         </div>
         <div className='bet-behind-streamer-panel__controls'>
           <button
-            className={`bet-behind-streamer-panel__btn ${isSharing ? 'bet-behind-streamer-panel__btn--active' : ''}`}
-            onClick={handleToggleScreenShare}
-          >
-            {isSharing ? t('Stop Sharing') : t('Share Screen')}
-          </button>
-          <button
             className='bet-behind-streamer-panel__btn bet-behind-streamer-panel__btn--danger'
             onClick={handleEndGame}
           >
@@ -68,6 +47,7 @@ const BetBehindStreamerPanel = ({ meetingId, startScreenShare, stopScreenShare }
         {launchData?.launchUrl
           ? (
             <iframe
+              ref={iframeRef}
               src={launchData.launchUrl}
               title={launchData.gameName || 'Casino Game'}
               className='bet-behind-streamer-panel__iframe'

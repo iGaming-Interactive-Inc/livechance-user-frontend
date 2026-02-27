@@ -27,11 +27,17 @@ const STREAM_GAMES = [
   }
 ]
 
-const GameSelectionGallery = ({ isHost, onSelectGame, meetingId }) => {
+const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnabled = false }) => {
   const { t } = useTranslation('atomicRoulette')
 
+  const isGameClickable = (game) => {
+    if (!game.available) return false
+    if (game.type === 'tequity' && !screenShareEnabled) return false
+    return true
+  }
+
   const handleGameClick = (game) => {
-    if (!isHost || !game.available || !onSelectGame) return
+    if (!isHost || !isGameClickable(game) || !onSelectGame) return
     if (game.type === 'tequity') {
       onSelectGame({ type: 'tequity', gameCode: game.gameCode, provider: game.provider }, meetingId)
     } else {
@@ -53,43 +59,55 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId }) => {
       </div>
 
       <div className='game-selection-gallery__grid'>
-        {STREAM_GAMES.map((game, index) => (
-          <div
-            key={index}
-            className={`game-selection-gallery__card ${game.available ? 'game-selection-gallery__card--available' : 'game-selection-gallery__card--coming-soon'} ${isHost && game.available ? 'game-selection-gallery__card--clickable' : ''}`}
-            onClick={() => handleGameClick(game)}
-            role={isHost && game.available ? 'button' : undefined}
-            tabIndex={isHost && game.available ? 0 : undefined}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && isHost && game.available) handleGameClick(game)
-            }}
-          >
-            <div className='game-selection-gallery__card-media'>
-              <img
-                src={game.image}
-                alt={game.name}
-                className='game-selection-gallery__card-img'
-              />
-              {!game.available && (
-                <div className='game-selection-gallery__card-overlay'>
-                  <span className='game-selection-gallery__card-badge'>
-                    {t('Coming Soon')}
-                  </span>
-                </div>
-              )}
-              {game.available && isHost && (
-                <div className='game-selection-gallery__card-play-overlay'>
-                  <span className='game-selection-gallery__card-play-btn'>
-                    {t('Play Now')}
-                  </span>
-                </div>
-              )}
+        {STREAM_GAMES.map((game, index) => {
+          const clickable = isGameClickable(game)
+          const needsScreenShare = game.available && game.type === 'tequity' && !screenShareEnabled
+          return (
+            <div
+              key={index}
+              className={`game-selection-gallery__card ${game.available ? 'game-selection-gallery__card--available' : 'game-selection-gallery__card--coming-soon'} ${isHost && clickable ? 'game-selection-gallery__card--clickable' : ''}`}
+              onClick={() => handleGameClick(game)}
+              role={isHost && clickable ? 'button' : undefined}
+              tabIndex={isHost && clickable ? 0 : undefined}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && isHost && clickable) handleGameClick(game)
+              }}
+              style={needsScreenShare && isHost ? { opacity: 0.6 } : undefined}
+            >
+              <div className='game-selection-gallery__card-media'>
+                <img
+                  src={game.image}
+                  alt={game.name}
+                  className='game-selection-gallery__card-img'
+                />
+                {!game.available && (
+                  <div className='game-selection-gallery__card-overlay'>
+                    <span className='game-selection-gallery__card-badge'>
+                      {t('Coming Soon')}
+                    </span>
+                  </div>
+                )}
+                {needsScreenShare && isHost && (
+                  <div className='game-selection-gallery__card-overlay'>
+                    <span className='game-selection-gallery__card-badge' style={{ background: 'rgba(255, 152, 0, 0.85)' }}>
+                      {t('Screen Share Required')}
+                    </span>
+                  </div>
+                )}
+                {clickable && isHost && (
+                  <div className='game-selection-gallery__card-play-overlay'>
+                    <span className='game-selection-gallery__card-play-btn'>
+                      {t('Play Now')}
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div className='game-selection-gallery__card-body'>
+                <h3 className='game-selection-gallery__card-name'>{t(game.name)}</h3>
+              </div>
             </div>
-            <div className='game-selection-gallery__card-body'>
-              <h3 className='game-selection-gallery__card-name'>{t(game.name)}</h3>
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   )
