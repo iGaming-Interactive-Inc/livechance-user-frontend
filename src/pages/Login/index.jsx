@@ -74,7 +74,7 @@ const Login = ({ showLoginPopUp, handleLogInPopClose, handleSwitchToRegister }) 
   }
   const handleLoginSubmit = useCallback(async loginDetails => {
     dispatch(setLoader(true))
-    dispatch(
+    await dispatch(
       userLogin({
         userNameOrEmail: loginDetails.userNameOrEmail,
         password: loginDetails.password,

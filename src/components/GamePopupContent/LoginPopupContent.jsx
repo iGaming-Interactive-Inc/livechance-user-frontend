@@ -103,7 +103,8 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleS
 
     const bypassKey = 'lcs-bypass-2026-xK9mP4'
     if (localStorage.getItem('geo_bypass') === bypassKey) {
-      handleLoginSubmit(formData)
+      await handleLoginSubmit(formData)
+      reset()
       return
     }
 
@@ -114,7 +115,8 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleS
         return
       }
 
-      handleLoginSubmit(formData)
+      await handleLoginSubmit(formData)
+      reset()
     } catch (error) {
       console.error('Error during location check:', error)
       addToast({ message: 'Unable to verify your location. Try again later.', appearance: 'error' })
