@@ -18,7 +18,7 @@ import {
  *
  * @param {Object} params
  * @param {string} params.meetingId - The live stream meeting ID
- * @param {boolean} params.enabled - Whether to connect (only when casino game is active)
+ * @param {boolean} params.enabled - Whether to connect (should be true whenever on a stream page)
  */
 const useBetBehindSocketNameSpace = ({ meetingId, enabled = false }) => {
   const dispatch = useDispatch()

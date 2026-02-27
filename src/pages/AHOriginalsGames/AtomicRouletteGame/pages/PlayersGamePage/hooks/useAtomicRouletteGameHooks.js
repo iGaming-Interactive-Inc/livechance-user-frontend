@@ -230,9 +230,11 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
     atomicRouletteGameSelected, atomicRouletteGameDeselected
   } = atomicRouletteSocketNameSpace({ meetingId: meetingId })
 
-  // Connect to bet-behind socket when casino game is active
+  // Connect to bet-behind socket whenever on a stream page — must be connected
+  // BEFORE a casino game is selected, otherwise the /bet-behind/gameSelected
+  // event is missed and the viewer never discovers the game
   const betBehindState = useSelector((state) => state.betBehind)
-  useBetBehindSocketNameSpace({ meetingId, enabled: !!betBehindState?.casinoGame })
+  useBetBehindSocketNameSpace({ meetingId, enabled: !!meetingId })
 
   // Hydrate bet-behind session when viewer joins a stream with active casino game
   useEffect(() => {

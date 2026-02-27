@@ -23,7 +23,7 @@ import { selectGame, deselectGame } from '../../redux/thunk/atomicRouletteGame'
 import { betBehindSelectGame } from '../../redux/thunk/betBehind'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
-import { getIsThisFirstStream } from '../../utils/sessionStorage'
+import { getDefaultBetDetailsForStreamer, getIsThisFirstStream } from '../../utils/sessionStorage'
 import LobbyWinsTable from './components/LobbyWinsTable'
 import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 
@@ -41,8 +41,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     mute,
     handleMute,
     handleToggleVideo,
-    startScreenShare,
-    stopScreenShare
+    iframeRef
   } = useLiveStreamingHook({ propMeetingId })
 
   const {
@@ -338,8 +337,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                 ? (
                   <BetBehindStreamerPanel
                     meetingId={meetingId}
-                    startScreenShare={startScreenShare}
-                    stopScreenShare={stopScreenShare}
+                    iframeRef={iframeRef}
                   />
                   )
                 : activeGameId
@@ -405,7 +403,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     </div>
                     )
                   : (
-                    <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} />
+                    <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} screenShareEnabled={!!getDefaultBetDetailsForStreamer()?.screenShareEnabled} />
                     )}
 
               <div className={`d-lg-none px-3 ${!activeGameId ? 'game-not-selected-disabled' : ''}`}>

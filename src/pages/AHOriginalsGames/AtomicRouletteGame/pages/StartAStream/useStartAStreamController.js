@@ -58,6 +58,39 @@ const useStartAStreamController = () => {
   // const [saveSetupForNextTime, setSaveSetupForNextTime] = useState(false)
   const [agreement, setAgreement] = useState(false)
 
+  // Screen share for bet-behind casino games
+  const [screenShareEnabled, setScreenShareEnabled] = useState(false)
+  const [screenShareError, setScreenShareError] = useState('')
+
+  const handleToggleScreenShare = async () => {
+    if (screenShareEnabled) {
+      if (window.__screenShareStream) {
+        window.__screenShareStream.getTracks().forEach(t => t.stop())
+        window.__screenShareStream = null
+      }
+      setScreenShareEnabled(false)
+      return
+    }
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { displaySurface: 'browser' },
+        preferCurrentTab: true,
+        selfBrowserSurface: 'include'
+      })
+      window.__screenShareStream = stream
+      stream.getVideoTracks()[0].onended = () => {
+        window.__screenShareStream = null
+        setScreenShareEnabled(false)
+      }
+      setScreenShareEnabled(true)
+      setScreenShareError('')
+    } catch (err) {
+      console.error('Screen share permission denied:', err)
+      setScreenShareError('Screen share denied')
+      setScreenShareEnabled(false)
+    }
+  }
+
   // const [defaultBetError, setDefaultBetError] = useState('')
   // const [defaultBetAmountError, setDefaultBetAmountError] = useState('')
   const [lobbyNameError, setLobbyNameError] = useState('')
@@ -223,7 +256,8 @@ const useStartAStreamController = () => {
       cameraOn: cameraOn,
       agreement: agreement,
       userId: user?.id,
-      defaultEntryFees: defaultEntryFees
+      defaultEntryFees: defaultEntryFees,
+      screenShareEnabled: screenShareEnabled
     }
     setDefaultBetDetailsForStreamer(defaultSettings)
     dispatch(saveAtomicRouletteDefaultGameDetails(defaultSettings))
@@ -440,7 +474,10 @@ const useStartAStreamController = () => {
     openApprovedKycPopup,
     handleCloseApprovedKYCPopup,
     handleSetCreatorMode,
-    isCreatorModeEnabled
+    isCreatorModeEnabled,
+    screenShareEnabled,
+    handleToggleScreenShare,
+    screenShareError
   }
 }
 
