@@ -239,7 +239,7 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   // so late-joining viewers discover a game the streamer already selected
   useEffect(() => {
     if (meetingId) {
-      dispatch(betBehindGetSession({ meetingId }))
+      dispatch(betBehindGetSession(meetingId))
     }
   }, [meetingId, dispatch])
 
