@@ -64,9 +64,14 @@ const RegisterPopupContent = ({ handleRegisterSubmit, loading, handleRedirectToT
     setShowPassword((prev) => !prev)
   }, [showPassword, setShowPassword])
 
-  const handleRegister = (formData) => {
+  const handleRegister = async (formData) => {
     const data = { ...formData }
-    handleRegisterSubmit(data, reset, { setError, setOpenPromo })
+    try {
+      await handleRegisterSubmit(data, reset, { setError, setOpenPromo })
+      reset()
+    } catch (e) {
+      // Form is not reset on error so the user doesn't lose input
+    }
   }
 
   useEffect(() => {
