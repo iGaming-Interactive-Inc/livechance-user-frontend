@@ -254,6 +254,11 @@ video {
   border: 1px solid rgba(232, 237, 255, 0.05);
   padding: .25rem;
   border-radius: .3125rem;
+  overflow: hidden;
+
+  @media screen and (max-width: 400px) {
+    gap: .5rem !important;
+  }
 
   .tab-btn {
     background-color: #030E1F;
@@ -266,6 +271,13 @@ video {
     font-size: .875rem;
     text-align: center;
     width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+
+    @media screen and (max-width: 400px) {
+      padding: .3125rem .75rem;
+      font-size: .75rem;
+    }
 
     &.active {
       background-color: rgba(0, 224, 234, 0.1);
@@ -997,6 +1009,7 @@ video {
       background-color: #010813;
       border-radius: 8px;
       padding: 1rem;
+      overflow: hidden;
 
       @media screen and (max-width: 991.98px) {
         margin-bottom: 10px;
