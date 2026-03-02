@@ -73,24 +73,19 @@ const Register = ({ setShowPopup, showsignUpPopup, handlesignUpPopClose, handleS
     if (affiliateCode) {
       userDetails.affiliatedBy = affiliateCode
     }
-    try {
-      const { setError, setOpenPromo } = ctx
-      dispatch(setLoader(true))
-      dispatch(
-        userSignUp({
-          userDetails,
-          addToast,
-          setShowPopup,
-          reset,
-          history,
-          setError,
-          setOpenPromo
-        })
-      )
-    } catch (e) {
-      console.log('❌error --->', e)
-      addToast({ message: e.message, appearance: 'error' })
-    }
+    const { setError, setOpenPromo } = ctx
+    dispatch(setLoader(true))
+    await dispatch(
+      userSignUp({
+        userDetails,
+        addToast,
+        setShowPopup,
+        reset,
+        history,
+        setError,
+        setOpenPromo
+      })
+    ).unwrap()
   }, [affiliateCode, addToast])
 
   const handleRedirectToTnC = useCallback(() => {

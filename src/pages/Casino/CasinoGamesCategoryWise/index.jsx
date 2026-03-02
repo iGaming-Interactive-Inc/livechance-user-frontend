@@ -53,7 +53,7 @@ const CasinoGamesCategoryWise = () => {
     if (gameCategory === 'slots') {
       payload.gameCategory = gameCategory
     } else if (gameCategory === 'game-show') {
-      payload.gameCategory = 'live_dealers'
+      payload.gameCategory = 'live_games'
     } else if (gameCategory === 'baccarat') {
       payload.name = 'baccarat'
     } else if (gameCategory === 'blackjack-category') {
