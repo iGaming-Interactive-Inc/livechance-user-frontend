@@ -41,7 +41,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     mute,
     handleMute,
     handleToggleVideo,
-    iframeRef
+    gameSectionRef
   } = useLiveStreamingHook({ propMeetingId })
 
   const {
@@ -181,6 +181,8 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     // for BOTH streamer and viewer simultaneously — no local state manipulation here
   }
 
+  const isAlternateLayout = !activeGameId || !!activeCasinoGame
+
   if (isHydrating) {
     return (
       <section className='bg-color'>
@@ -193,6 +195,209 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     )
   }
 
+  /* ---------- Shared sub-renders ---------- */
+  const renderHostBetProps = {
+    isGameRunning,
+    betLock,
+    rouletteGameSetting,
+    setSelectedChip,
+    selectedChip,
+    betAmount,
+    betDetails,
+    handleHalfBetAmount,
+    disableHalf,
+    handleDoubleBetAmount,
+    handleTripleBetAmount: handleTripleBetAmount,
+    disableDouble,
+    disableTriple,
+    handleBetAmountChange,
+    autoBet,
+    setAutoBet,
+    numberOfBets,
+    setNumberOfBets,
+    isCreatorMode: isCreatorModeEnabled,
+    creatorModeSelectedCurrency: currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null
+  }
+
+  const renderLeaderboardHeader = () => (
+    <div className='d-flex justify-content-between align-items-center'>
+      <h3 className='mb-3'>
+        <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+        Lobby Wins
+      </h3>
+      <div className='currency-tab'>
+        <ul className='d-flex justify-content-center list-unstyled'>
+          <li
+            className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
+            onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
+          >
+            <span className='icon-bg'>
+              <ChipsIcon />
+            </span>
+          </li>
+          <li
+            className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
+            onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
+          >
+            <span className='icon-bg2'>
+              <NoteIcon />
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  )
+
+  const renderLobbyLink = () => (
+    <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
+      <div className='lobby-link-wrapper'>
+        <div>
+          <p className='content'>
+            Lobby link
+          </p>
+          <div className='copy-section'>
+            <p className='p-0 m-0 text-ellipses'>{linkForUsers}</p>
+            <span>
+              <img
+                src='/assets/images/copy-icon.svg'
+                alt='copy-icon'
+                onClick={handleCopyCode}
+              />
+            </span>
+          </div>
+        </div>
+        <div className='fairness-button-wrapper'>
+          <button className='fairness fairness-btn' onClick={() => setShowFairnessHistoryModal(true)}>
+            <img src='/assets/images/fairness.svg' alt='fairness' />
+            Fairness
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+
+  if (isAlternateLayout) {
+    return (
+      <section className='bg-color bg-color--flat'>
+        <div className='roulette-wrapper'>
+          <div className='parent streamer-section alt-layout'>
+            {/* === LEFT COLUMN: Game + Betting === */}
+            <div className='alt-left-column'>
+              <div ref={gameSectionRef} className='alt-game-section'>
+                {activeCasinoGame
+                  ? (
+                    <BetBehindStreamerPanel meetingId={meetingId} />
+                    )
+                  : (
+                    <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} screenShareEnabled={!!getDefaultBetDetailsForStreamer()?.screenShareEnabled} />
+                    )}
+              </div>
+              <div className='alt-bottom-betting'>
+                {renderLobbyLink()}
+              </div>
+            </div>
+
+            {/* === RIGHT COLUMN: Webcam + Leaderboard === */}
+            <div className='alt-right-column'>
+              <div className='alt-webcam-section'>
+                <div className='leftSection position-relative'>
+                  <div className='leftSection-bg-streamer-side position-relative'>
+                    <div
+                      controls
+                      ref={localVideoRef}
+                      autoPlay playsInline muted
+                      className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''} h-100 w-100 object-fit-cover`}
+                    />
+                    {!showVideo && (
+                      <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
+                        <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
+                      </div>
+                    )}
+                  </div>
+                  <div className='top-section position-absolute'>
+                    <div className='d-flex justify-content-between w-100 h-100'>
+                      <StreamerChatSectionAndVideoControl
+                        mute={mute}
+                        handleMute={handleMute}
+                        showVideo={showVideo}
+                        handleToggleVideo={handleToggleVideo}
+                        propMeetingId={meetingId}
+                      />
+                      <div className='endstream d-flex flex-column align-items-end'>
+                        <CommonButton
+                          variant='outline'
+                          label='End stream'
+                          className='mb-3'
+                          onClick={() => { handleStopStreaming() }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className='alt-bottom-leaderboard'>
+                {renderLeaderboardHeader()}
+                <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
+              </div>
+            </div>
+          </div>
+
+          {atomicRouletteHostStreamEndedData &&
+            <CommonPopup
+              modalCloseHandler={() => {
+                setTimeout(() => {
+                  setAtomicRouletteHostStreamEndedData(!atomicRouletteHostStreamEndedData)
+                  history.push(ROUTE_PATHS.CREATE_LIVE_ROOM)
+                }, 2000)
+              }}
+              id='stream-end-modal'
+              modalBodyClasses='p-0'
+              modalDialogClass='stream-end-dialog justify-content-center'
+              modalContentClass='stream-end-modal-content'
+            >
+              <StreamEndModal
+                closeEndStreamPopup={() => {
+                  handleStopStreaming()
+                }}
+                showStreamEndPopup={atomicRouletteHostStreamEndedData}
+              />
+            </CommonPopup>}
+
+          {showFairnessHistoryModal && (
+            <ProvableFairSection
+              onClose={() => {
+                setShowFairnessHistoryModal(false)
+              }}
+              serverSeed={lastRoundData?.serverSeedHash || ''}
+              roundSeed={lastRoundData?.roundHash || ''}
+              roundSignature={lastRoundData?.roundSignature || ''}
+              nextSeed={lastRoundData?.nextServerSeedHash || ''}
+              lastBetNumber={lastRoundData?.winningNumber || ''}
+              result={provableFairResult}
+              onClickVerify={handleVerifyFairness}
+              isHistorySection
+            />
+          )}
+
+          {showFairnessModal && (
+            <ProvableFairSection
+              onClose={() => {
+                setShowFairnessModal(false)
+                setProvableFairResult()
+              }}
+              serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
+              roundSeed={selectedRoundSeeds?.roundHash || ''}
+              result={provableFairResult}
+              onClickVerify={handleVerifyFairness}
+            />)}
+        </div>
+      </section>
+    )
+  }
+
+  /* ============================================
+     Atomic Roulette Layout (original, unchanged)
+     ============================================ */
   return (
     <section className='bg-color'>
       <div className='roulette-wrapper'>
@@ -285,35 +490,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
             <div className='rightSection d-none d-lg-block'>
               <div className='right-section-content'>
                 <div className='right-bottom-section'>
-
-                  <div className='d-flex justify-content-between align-items-center'>
-                    <h3 className='mb-3'>
-                      <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
-                      Lobby Wins
-                    </h3>
-
-                    <div className='currency-tab'>
-                      <ul className='d-flex justify-content-center list-unstyled'>
-                        <li
-                          className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
-                          onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
-                        >
-                          <span className='icon-bg'>
-                            <ChipsIcon />
-                          </span>
-                        </li>
-                        <li
-                          className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
-                          onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
-                        >
-                          <span className='icon-bg2'>
-                            <NoteIcon />
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
+                  {renderLeaderboardHeader()}
                   <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
                 </div>
               </div>
@@ -333,234 +510,87 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
         <div className='parent'>
           <div className='roulette-table-bet d-flex gap-3 position-relative '>
             <div className='table-roulette d-flex gap-3 flex-column'>
-              {activeCasinoGame
-                ? (
-                  <BetBehindStreamerPanel
-                    meetingId={meetingId}
-                    iframeRef={iframeRef}
-                  />
-                  )
-                : activeGameId
-                  ? (
-                    <div className='d-flex gap-3 w-100 position-relative roulette-bet-table-wrapper'>
-                      {betLock && (
+              <div className='d-flex gap-3 w-100 position-relative roulette-bet-table-wrapper'>
+                {betLock && (
+                  <div
+                    className={`
+                      position-absolute d-flex align-items-center w-100
+                      justify-content-center mx-auto atomic-roulette-game-bg
+                      ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}
+                      `}
+                  >
+                    <div
+                      className='
+                      align-items-center h-100 mx-0 gx-0
+                      gx-lg-0 w-100 d-flex justify-content-center
+                      mx-auto'
+                    >
+                      <div
+                        className={`
+                        ${betLock && !getIsThisFirstStream()
+                          ? 'roulette-show w-100 d-lg-grid'
+                          : 'd-none'}
+                          col-auto col-lg-12 col-xl-auto
+                          order-lg-1 order-xl-2 text-center
+                          align-self-center  mx-auto
+                          `}
+                      >
                         <div
-                          className={`
-                            position-absolute d-flex align-items-center w-100
-                            justify-content-center mx-auto atomic-roulette-game-bg
-                            ${betLock ? 'show-mobile-roulette' : 'show-mobile-roulette-delay'}
-                            `}
-                        >
-                          <div
-                            className='
-                            align-items-center h-100 mx-0 gx-0
-                            gx-lg-0 w-100 d-flex justify-content-center
-                            mx-auto'
-                          >
-                            <div
-                              className={`
-                              ${betLock && !getIsThisFirstStream()
-                                ? 'roulette-show w-100 d-lg-grid'
-                                : 'd-none'}
-                                col-auto col-lg-12 col-xl-auto
-                                order-lg-1 order-xl-2 text-center
-                                align-self-center  mx-auto
-                                `}
-                            >
-                              <div
-                                id='pixi-atomic-roulette-game' ref={loadPixiDivRef}
-                                className='atomic-roulette-pixi-container ratio ratio-1x1'
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                      <div className='w-100 position-relative'>
-                        <AtomicRouletteTable
-                          isReadOnly={false}
-                          isGameRunning={isGameRunning}
-                          betAmount={betAmount}
-                          setAmountLock={setAmountLock}
-                          rouletteGameSetting={rouletteGameSetting}
-                          betDetailsMap={betDetailsMap}
-                          setBetDetailsMap={setBetDetailsMap}
-                          selectedChip={selectedChip}
-                          amountLock={amountLock}
-                          setBetDetailsUndoSequence={setBetDetailsUndoSequence}
-                          auth={!!user}
-                          handleClearBets={handleClearBets}
-                          handleUndoLastChip={handleUndoLastChip}
-                          handleRecentRoundBets={handleRecentRoundBets}
-                          rouletteResult={roundResult}
-                          betLock={betLock}
-                          timeLeft={timeLeft}
-                          currentWalletBalance={currentWallet?.amount}
-                          isCreatorMode={isCreatorModeEnabled}
-                          creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
-                          isPreviousBetClean={isPreviousBetClean?.current}
+                          id='pixi-atomic-roulette-game' ref={loadPixiDivRef}
+                          className='atomic-roulette-pixi-container ratio ratio-1x1'
                         />
                       </div>
                     </div>
-                    )
-                  : (
-                    <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} screenShareEnabled={!!getDefaultBetDetailsForStreamer()?.screenShareEnabled} />
-                    )}
+                  </div>
+                )}
+                <div className='w-100 position-relative'>
+                  <AtomicRouletteTable
+                    isReadOnly={false}
+                    isGameRunning={isGameRunning}
+                    betAmount={betAmount}
+                    setAmountLock={setAmountLock}
+                    rouletteGameSetting={rouletteGameSetting}
+                    betDetailsMap={betDetailsMap}
+                    setBetDetailsMap={setBetDetailsMap}
+                    selectedChip={selectedChip}
+                    amountLock={amountLock}
+                    setBetDetailsUndoSequence={setBetDetailsUndoSequence}
+                    auth={!!user}
+                    handleClearBets={handleClearBets}
+                    handleUndoLastChip={handleUndoLastChip}
+                    handleRecentRoundBets={handleRecentRoundBets}
+                    rouletteResult={roundResult}
+                    betLock={betLock}
+                    timeLeft={timeLeft}
+                    currentWalletBalance={currentWallet?.amount}
+                    isCreatorMode={isCreatorModeEnabled}
+                    creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
+                    isPreviousBetClean={isPreviousBetClean?.current}
+                  />
+                </div>
+              </div>
 
               <div className={`d-lg-none px-3 ${!activeGameId ? 'game-not-selected-disabled' : ''}`}>
                 <div className='d-flex gap-3 table-bet-section'>
                   <div className='bet-section position-relative'>
                     {betLock &&
                       <div className='overlay-state position-absolute d-flex flex-column justify-content-center align-items-center' />}
-                    <HostBet
-                      isGameRunning={isGameRunning}
-                      betLock={betLock}
-                      rouletteGameSetting={rouletteGameSetting}
-                      setSelectedChip={setSelectedChip}
-                      selectedChip={selectedChip}
-                      betAmount={betAmount}
-                      betDetails={betDetails}
-                      handleHalfBetAmount={handleHalfBetAmount}
-                      disableHalf={disableHalf}
-                      handleDoubleBetAmount={handleDoubleBetAmount}
-                      handleTripleBetAmount={handleTripleBetAmount}
-                      disableDouble={disableDouble}
-                      disableTriple={disableTriple}
-                      handleBetAmountChange={handleBetAmountChange}
-                      autoBet={autoBet}
-                      setAutoBet={setAutoBet}
-                      numberOfBets={numberOfBets}
-                      setNumberOfBets={setNumberOfBets}
-                      isCreatorMode={isCreatorModeEnabled}
-                      creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
-                    />
+                    <HostBet {...renderHostBetProps} />
                   </div>
                 </div>
               </div>
-              <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
-                {/* <div>
-                  <p className='content'>
-                    Game Setting
-                  </p>
-                  <div className='d-flex align-items-center gap-5 mb-3'>
-                    <label>
-                      Default Bet
-                    </label>
-                    <div className='default-select'>
-                      <CustomSelect
-                        placeholder='Select Default Bet'
-                        options={DEFAULT_BETS_OPTIONS}
-                        value={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
-                        defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
-                        onChange={(e) => {
-                          setCurrentDefaultBet(e)
-                        }}
-                        disabled={betLock}
-                      />
-                    </div>
-                  </div>
-
-                  <div className='d-flex align-items-center gap-5'>
-                    <label>
-                      Default Amount
-                    </label>
-                    <div className='default-select'>
-                      <CustomSelect
-                        options={DEFAULT_BETS_AMOUNT_OPTIONS}
-                        placeholder='Select Default Bet amount'
-                        defaultIcon='true'
-                        value={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
-                        defaultValue={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
-                        onChange={(e) => {
-                          setCurrentDefaultBetAmount(e)
-                        }}
-                        disabled={betLock}
-                      />
-                    </div>
-                  </div>
-                </div> */}
-
-                <div className='lobby-link-wrapper'>
-                  <div>
-                    <p className='content'>
-                      Lobby link
-                    </p>
-                    <div className='copy-section'>
-                      <p className='p-0 m-0 text-ellipses'>{linkForUsers}</p>
-                      <span>
-                        <img
-                          src='/assets/images/copy-icon.svg'
-                          alt='copy-icon'
-                          onClick={handleCopyCode}
-                        />
-                      </span>
-                    </div>
-                  </div>
-                  <div className='fairness-button-wrapper'>
-                    <button className='fairness fairness-btn' onClick={() => setShowFairnessHistoryModal(true)}>
-                      <img src='/assets/images/fairness.svg' alt='fairness' />
-                      Fairness
-                    </button>
-                  </div>
-                </div>
-              </div>
+              {renderLobbyLink()}
             </div>
 
             <div className='right-section-mobile d-lg-none'>
-              <div className='d-flex justify-content-between align-items-center'>
-
-                <h3 className='mb-3'>
-                  <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
-                  Lobby Wins
-                </h3>
-                <div className='currency-tab'>
-                  <ul className='d-flex justify-content-center list-unstyled'>
-                    <li
-                      className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
-                      onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
-                    >
-                      <span className='icon-bg'>
-                        <ChipsIcon />
-                      </span>
-                    </li>
-                    <li
-                      className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
-                      onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
-                    >
-                      <span className='icon-bg2'>
-                        <NoteIcon />
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+              {renderLeaderboardHeader()}
               <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
             </div>
 
             <div className={`d-none d-lg-block roulette-bet-section px-3 ${!activeGameId ? 'game-not-selected-disabled' : ''}`}>
               <div className='d-flex gap-3 table-bet-section'>
                 <div className='bet-section'>
-                  <HostBet
-                    isGameRunning={isGameRunning}
-                    betLock={betLock}
-                    rouletteGameSetting={rouletteGameSetting}
-                    setSelectedChip={setSelectedChip}
-                    selectedChip={selectedChip}
-                    betAmount={betAmount}
-                    betDetails={betDetails}
-                    handleHalfBetAmount={handleHalfBetAmount}
-                    disableHalf={disableHalf}
-                    handleDoubleBetAmount={handleDoubleBetAmount}
-                    handleTripleBetAmount={handleTripleBetAmount}
-                    disableDouble={disableDouble}
-                    disableTriple={disableTriple}
-                    handleBetAmountChange={handleBetAmountChange}
-                    autoBet={autoBet}
-                    setAutoBet={setAutoBet}
-                    numberOfBets={numberOfBets}
-                    setNumberOfBets={setNumberOfBets}
-                    isCreatorMode={isCreatorModeEnabled}
-                    creatorModeSelectedCurrency={currentWallet?.currencyId ? Number(currentWallet?.currencyId) : null}
-                  />
+                  <HostBet {...renderHostBetProps} />
                 </div>
               </div>
             </div>
@@ -617,7 +647,6 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
           />)}
       </div>
     </section>
-
   )
 }
 
