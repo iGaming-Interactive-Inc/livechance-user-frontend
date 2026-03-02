@@ -12,12 +12,14 @@ import useAtomicRouletteGameHooks from './hooks/useAtomicRouletteGameHooks'
 
 import CommonModal from '../../../../../components/CommonModal'
 import { CommonButton } from '../../../../../components/CustomButton'
+// import CustomSelect from '../../../../../components/CustomSelect'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import GameSelectionGallery from '../../common-components/GameSelectionGallery'
 import BetBehindPanel from '../../common-components/BetBehindPanel'
 import BetBehindEventFeed from '../../common-components/BetBehindEventFeed'
 import HostBet from '../../common-components/HostBet'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
+// import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS } from '../../utils/constants'
 import { useToast } from '../../../../../components/CustomAddToast'
 import { ChipsIcon, ChipWithGlowIcon, LiveCashWithGlowIcon, NoteIcon } from '../../../../../icons'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
@@ -55,10 +57,15 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
     activeTab,
     setActiveTab,
     displayResult,
+    // currentDefaultBet,
+    // currentDefaultBetAmount,
+    // setCurrentDefaultBet,
+    // setCurrentDefaultBetAmount,
     linkForUsers,
     handleCopyCode,
     autoBet,
     setAutoBet,
+    // timeLeft,
     toggleMute,
     handleLikeDislike,
     likeDislike,
@@ -69,6 +76,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
     showFairnessModal,
     setShowFairnessModal,
     redirectToLobbyPageTimer,
+    // atomicRouletteTopWins,
     playerWins,
     mp4Setting,
     numberOfBets,
@@ -81,6 +89,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
     currentSelectedCurrencyType,
     setCurrentSelectedCurrencyType,
     filteredData,
+    // shouldShowWheel,
     kickedOut,
     handleKickedToGamesLobbyPage,
     provableFairResult,
@@ -101,11 +110,8 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
   const screenShareVideoRef = useRef(null)
   const dispatch = useDispatch()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
-  const { casinoGame: activeCasinoGame, screenShareActive } = useSelector((state) => state.betBehind)
+  const { casinoGame: activeCasinoGame } = useSelector((state) => state.betBehind)
   const streamerId = streamProfile?.stream?.userId
-
-  // Tequity layout is the DEFAULT — only revert to old layout when Atomic Roulette is active
-  const isTequityLayout = !activeGameId
 
   const handleVerifyFairness = async () => {
     try {
@@ -143,314 +149,6 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
       </section>
     )
   }
-
-  // --- Shared UI pieces ---
-
-  const lobbyWinsHeader = (
-    <div className='d-flex justify-content-between align-items-center'>
-      <h3 className='mb-3'>
-        <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
-        Lobby Wins
-      </h3>
-      <div className='currency-tab'>
-        <ul className='d-flex justify-content-center list-unstyled'>
-          <li
-            className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
-            onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
-          >
-            <span className='icon-bg'>
-              <ChipsIcon />
-            </span>
-          </li>
-          <li
-            className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
-            onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
-          >
-            <span className='icon-bg2'>
-              <NoteIcon />
-            </span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  )
-
-  const lobbyWinsTabs = (
-    <div className='d-flex justify-content-center gap-3 tabs-container'>
-      {['Me', 'Wins', 'Totals'].map((tab) => (
-        <button
-          key={tab}
-          className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
-          onClick={() => setActiveTab(tab)}
-        >
-          {tab}
-        </button>
-      ))}
-    </div>
-  )
-
-  const lobbyWinsList = (
-    <ul className='list-unstyled p-0 mb-0'>
-      {filteredData?.length
-        ? (
-            filteredData?.map((bet) => {
-              return (
-                <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
-                  <span id='winning-username'>
-                    {bet?.user?.userName}
-                  </span>
-                  <span className={`${currentSelectedCurrencyType === 'Chips' ? 'blue-chip-icon' : 'green-chip-icon'}`}>
-                    {currentSelectedCurrencyType === 'Chips'
-                      ? <ChipWithGlowIcon style={{ width: '1.5rem', minWidth: '1.5rem', height: '1.5rem', minHeight: '1.5rem' }} />
-                      : <LiveCashWithGlowIcon style={{ width: '1.5rem', minWidth: '1.5rem', height: '1.5rem', minHeight: '1.5rem' }} />}
-                    {activeTab === 'Totals'
-                      ? bet?.user?.totalWinningAmount
-                      : bet?.winningAmount}
-                  </span>
-                </li>
-              )
-            }))
-        : (
-          <li className='d-flex justify-content-between w-100 align-items-center mb-2'>
-            <span />
-          </li>
-          )}
-    </ul>
-  )
-
-  const actionButtons = (
-    <div className='function-btn'>
-      <ul className='list-unstyled d-flex text-light gap-1'>
-        <li className='d-flex gap-3' key='like'>
-          <button
-            className={`${likeDislike === true && likeDislike !== null ? 'active' : ''} like `}
-            onClick={() => handleLikeDislike(likeDislike === true ? null : true)}
-          >
-            <img src='/assets/images/like.svg' alt='like' />
-            Like
-          </button>
-        </li>
-        <li className='d-flex gap-3' key='dislike'>
-          <button
-            className={`${likeDislike === false && likeDislike !== null ? 'active' : ''} dislike`}
-            onClick={() => handleLikeDislike(likeDislike === false ? null : false)}
-          >
-            <img src='/assets/images/dislike.svg' alt='dislike' />
-            Dislike
-          </button>
-        </li>
-        <li className='d-flex gap-3' key='report'>
-          <button className='report' onClick={() => setShowReportModal(true)}>
-            <img src='/assets/images/report.svg' alt='report' />
-            Report
-          </button>
-        </li>
-        <li className='d-flex gap-3' key='fairness'>
-          <button className='fairness' onClick={() => setShowFairnessModal(true)}>
-            <img src='/assets/images/fairness.svg' alt='fairness' />
-            Fairness
-          </button>
-        </li>
-      </ul>
-    </div>
-  )
-
-  // --- Shared modals ---
-
-  const modals = (
-    <>
-      {kickedOut && (
-        <CommonModal
-          show={kickedOut}
-          onClose={() => handleKickedToGamesLobbyPage(false)}
-          title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
-          footer
-        >
-          <div className='modal-content-body'>
-            <span className='heading'>Host left ?</span>
-            <h3>Live stream has ended.</h3>
-            <p className='context'>Redirecting to lobby list in:</p>
-            <div>
-              <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-              <span className='time'>{`${redirectToLobbyPageTimer} Sec`}</span>
-            </div>
-          </div>
-          <CommonButton label='Back to lobby list' variant='outline' onClick={() => handleKickedToGamesLobbyPage()} />
-        </CommonModal>
-      )}
-
-      {atomicRouletteHostEndedStreamData && (
-        <CommonModal
-          show={atomicRouletteHostEndedStreamData}
-          onClose={() => setAtomicRouletteHostEndedStreamData(false)}
-          title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
-          footer
-        >
-          <div className='modal-content-body'>
-            <span className='heading'>Host left ?</span>
-            <h3>Live stream has ended.</h3>
-            <p className='context'>Redirecting to lobby list in:</p>
-            <div>
-              <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
-              <span className='time'>{`${redirectToLobbyPageTimer} Sec`}</span>
-            </div>
-          </div>
-          <CommonButton label='Back to lobby list' variant='outline' onClick={() => handleGoToGamesLobbyPage()} />
-        </CommonModal>
-      )}
-
-      {showFairnessModal && (
-        <ProvableFairSection
-          onClose={() => setShowFairnessModal(false)}
-          serverSeed={lastRoundData?.serverSeedHash || ''}
-          roundSeed={lastRoundData?.roundHash || ''}
-          roundSignature={lastRoundData?.roundSignature || ''}
-          nextSeed={lastRoundData?.nextServerSeedHash || ''}
-          lastBetNumber={lastRoundData?.winningNumber || ''}
-          result={provableFairResult}
-          onClickVerify={handleVerifyFairness}
-          isHistorySection
-        />
-      )}
-
-      {showReportModal && (
-        <ReportModal
-          show={showReportModal}
-          onClose={() => setShowReportModal(false)}
-          onSubmit={handleSubmitReport}
-        />
-      )}
-
-      {showProvableFair && (
-        <ProvableFairSection
-          onClose={() => {
-            setShowProvableFair(false)
-            setProvableFairResult()
-          }}
-          serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
-          roundSeed={selectedRoundSeeds?.roundHash || ''}
-          result={provableFairResult}
-          onClickVerify={handleVerifyFairness}
-        />
-      )}
-    </>
-  )
-
-  // --- TEQUITY LAYOUT (viewer) ---
-
-  if (isTequityLayout) {
-    return (
-      <>
-        <section className='bg-color'>
-          <div className='roulette-wrapper'>
-            {/* TOP ROW: Screen share stream (left) + Webcam & Leaderboard (right) */}
-            <div className='parent player-section player-section--tequity'>
-              <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
-                {/* LEFT: Screen share video or placeholder */}
-                <div className='leftSection position-relative'>
-                  <div className={`leftSection-bg position-relative ${hostWins?.win ? 'border-glow' : ''}`}>
-                    {screenShareActive
-                      ? (
-                        <>
-                          <div ref={screenShareVideoRef} style={{ width: '100%', height: '100%' }} />
-                          <BetBehindEventFeed />
-                        </>
-                        )
-                      : (
-                        <div className='d-flex align-items-center justify-content-center h-100' style={{ color: '#8a9cc5', fontSize: '18px', fontWeight: 500 }}>
-                          Host is selecting a game...
-                        </div>
-                        )}
-                  </div>
-                  <div className='top-section position-absolute'>
-                    <div className='d-flex justify-content-between h-100'>
-                      <div className='d-flex flex-column stream-chat'>
-                        <HostTipModal />
-                        <div className='volume-up-down'>
-                          <button onClick={toggleMute} className='bg-transparent border-0 p-0'>
-                            {muted
-                              ? (<img src='/assets/images/no-sound.svg' alt='unmute' style={{ width: '19px', height: '17px' }} />)
-                              : (<img src='/assets/images/sound.svg' alt='mute' style={{ width: '19px', height: '17px' }} />)}
-                          </button>
-                        </div>
-                        <ChatArea propMeetingId={propMeetingId} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* RIGHT: Webcam (~1/3) + Leaderboard (~2/3) */}
-                <div className='rightSection--tequity-viewer d-none d-lg-flex'>
-                  <div className='rightSection__webcam'>
-                    <div className='rightSection__webcam-video'>
-                      <LiveStreamingWindow
-                        playerWins={playerWins}
-                        mp4Setting={mp4Setting}
-                        isMuted={muted}
-                        propMeetingId={propMeetingId}
-                        screenShareVideoRef={screenShareVideoRef}
-                      />
-                    </div>
-                  </div>
-                  <div className='rightSection__leaderboard'>
-                    <div className='right-bottom-section'>
-                      {lobbyWinsHeader}
-                      {lobbyWinsTabs}
-                      {lobbyWinsList}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* BOTTOM ROW: BetBehindPanel (left) + Extended leaderboard (right) */}
-            <div className='parent'>
-              <div className='roulette-table-bet roulette-table-bet--tequity d-flex gap-3 position-relative'>
-                <div className='table-roulette d-flex gap-2 flex-column'>
-                  <BetBehindPanel meetingId={propMeetingId} streamerId={streamerId} />
-
-                  <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
-                    <div>
-                      <div>
-                        <p className='content'>Lobby link</p>
-                        <div className='copy-section'>
-                          <p className='p-0 m-0 text-ellipses'>{linkForUsers}</p>
-                          <span>
-                            <img src='/assets/images/copy-icon.svg' alt='copy-icon' onClick={handleCopyCode} />
-                          </span>
-                        </div>
-                      </div>
-                      {actionButtons}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right side: extended leaderboard (NO HostBet in Tequity mode) */}
-                <div className='d-none d-lg-block roulette-bet-section roulette-bet-section--tequity'>
-                  <div className='right-bottom-section'>
-                    {lobbyWinsHeader}
-                    {lobbyWinsTabs}
-                    {lobbyWinsList}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile: leaderboard */}
-            <div className='rightSection right-section-mobile d-lg-none px-3'>
-              {lobbyWinsHeader}
-              {lobbyWinsTabs}
-              {lobbyWinsList}
-            </div>
-
-            {modals}
-          </div>
-        </section>
-      </>
-    )
-  }
-
-  // --- ATOMIC ROULETTE LAYOUT (existing, unchanged) ---
 
   return (
     <>
@@ -528,9 +226,90 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
 
               {/* Winnings Section */}
               <div className='player-right-section d-none d-lg-block'>
-                {lobbyWinsHeader}
-                {lobbyWinsTabs}
-                {lobbyWinsList}
+                <div className='d-flex justify-content-between align-items-center'>
+                  <h3 className='mb-3'>
+                    <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+                    Lobby Wins
+                  </h3>
+
+                  <div className='currency-tab'>
+                    <ul className='d-flex justify-content-center list-unstyled'>
+                      <li
+                        key={1}
+                        className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
+                        onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
+                      >
+                        <span className='icon-bg'>
+                          <ChipsIcon />
+                        </span>
+                      </li>
+                      <li
+                        key={2}
+                        className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
+                        onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
+                      >
+                        <span className='icon-bg2'>
+                          <NoteIcon />
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className='d-flex justify-content-center gap-3 tabs-container'>
+                  {['Me', 'Wins', 'Totals'].map((tab) => (
+                    <button
+                      key={tab}
+                      className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
+                      onClick={() => setActiveTab(tab)}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+
+                <ul className=' list-unstyled p-0 mb-0'>
+                  {filteredData?.length
+                    ? (
+                        filteredData?.map((bet) => {
+                          return (
+                            <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
+                              <span
+                                id='winning-username'
+                              >
+                                {bet?.user?.userName}
+                              </span>
+                              <span className={`${currentSelectedCurrencyType === 'Chips' ? 'blue-chip-icon' : 'green-chip-icon'}`}>
+                                {currentSelectedCurrencyType === 'Chips'
+                                  ? <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                                  : <LiveCashWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />}
+                                {activeTab === 'Totals'
+                                  ? bet?.user?.totalWinningAmount
+                                  : bet?.winningAmount}
+                              </span>
+                            </li>
+                          )
+                        }))
+                    : (
+                      <li className='d-flex justify-content-between w-100 align-items-center mb-2'>
+                        <span />
+                      </li>
+                      )}
+                </ul>
               </div>
             </div>
 
@@ -632,6 +411,48 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                   </div>
                 </div>
                 <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
+                  {/* <div>
+                    <p className='content'>
+                      Game Setting
+                    </p>
+                    <div className='d-flex align-items-center gap-3 gap-lg-5 mb-3'>
+                      <label>
+                        Default Bet
+                      </label>
+                      <div className='default-select'>
+                        <CustomSelect
+                          options={DEFAULT_BETS_OPTIONS}
+                          placeholder='Select Default Bet'
+                          value={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
+                          defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
+                          onChange={(e) => {
+                            setCurrentDefaultBet(e)
+                          }}
+                          disabled={betLock}
+                        />
+                      </div>
+                    </div>
+
+                    <div className='d-flex align-items-center gap-3 gap-lg-5'>
+                      <label>
+                        Default Amount
+                      </label>
+                      <div className='default-select'>
+                        <CustomSelect
+                          placeholder='Select Default Bet amount'
+                          defaultIcon='true'
+                          options={DEFAULT_BETS_AMOUNT_OPTIONS}
+                          value={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
+                          defaultValue={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
+                          onChange={(e) => {
+                            setCurrentDefaultBetAmount(e)
+                          }}
+                          disabled={betLock}
+                        />
+                      </div>
+                    </div>
+                  </div> */}
+
                   <div>
                     <div>
                       <p className='content'>
@@ -648,15 +469,130 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                         </span>
                       </div>
                     </div>
-                    {actionButtons}
+
+                    <div className='function-btn'>
+                      <ul className=' list-unstyled d-flex text-light gap-1'>
+                        <li className='d-flex gap-3' key='like'>
+                          <button
+                            className={`${likeDislike === true && likeDislike !== null ? 'active' : ''} like `}
+                            onClick={() => handleLikeDislike(likeDislike === true ? null : true)}
+                          >
+                            <img src='/assets/images/like.svg' alt='like' />
+                            Like
+                          </button>
+                        </li>
+
+                        <li className='d-flex gap-3' key='dislike'>
+                          <button
+                            className={`${likeDislike === false && likeDislike !== null ? 'active' : ''}  dislike`}
+                            onClick={() => handleLikeDislike(likeDislike === false ? null : false)}
+                          >
+                            <img src='/assets/images/dislike.svg' alt='dislike' />
+                            Dislike
+                          </button>
+
+                        </li>
+
+                        <li className='d-flex gap-3' key='report'>
+                          <button className='report' onClick={() => setShowReportModal(true)}>
+                            <img src='/assets/images/report.svg' alt='report' />
+                            Report
+                          </button>
+                        </li>
+                        <li className='d-flex gap-3' key='fairness'>
+                          <button className='fairness' onClick={() => setShowFairnessModal(true)}>
+                            <img src='/assets/images/fairness.svg' alt='fairness' />
+                            Fairness
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div className='rightSection right-section-mobile d-lg-none px-3'>
-                {lobbyWinsHeader}
-                {lobbyWinsTabs}
-                {lobbyWinsList}
+                <div className='d-flex justify-content-between align-items-center'>
+
+                  <h3 className='mb-3'>
+                    <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+                    Lobby Wins
+                  </h3>
+                  <div className='currency-tab'>
+                    <ul className='d-flex justify-content-center list-unstyled'>
+                      <li
+                        key='currency-chips'
+                        className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
+                        onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
+                      >
+                        <span className='icon-bg'>
+                          <ChipsIcon />
+                        </span>
+                      </li>
+                      <li
+                        key='currency-note'
+                        className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
+                        onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
+                      >
+                        <span className='icon-bg2'>
+                          <NoteIcon />
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div className='d-flex justify-content-center gap-3 tabs-container'>
+                  {['Me', 'Wins', 'Totals'].map((tab) => (
+                    <button
+                      key={tab}
+                      className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
+                      onClick={() => setActiveTab(tab)}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+
+                <ul className=' list-unstyled p-0 mb-0'>
+                  {filteredData?.length
+                    ? (
+                        filteredData?.map((bet) => {
+                          return (
+                            <li key={bet?.id} className='d-flex justify-content-between w-100 align-items-center mb-2'>
+                              <span>
+                                {bet?.user?.userName}
+                              </span>
+                              <span>
+                                {currentSelectedCurrencyType === 'Chips'
+                                  ? <ChipWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />
+                                  : <LiveCashWithGlowIcon
+                                      style={{
+                                        width: '1.5rem',
+                                        minWidth: '1.5rem',
+                                        height: '1.5rem',
+                                        minHeight: '1.5rem'
+                                      }}
+                                    />}
+                                {activeTab === 'Totals'
+                                  ? bet?.user?.totalWinningAmount
+                                  : bet?.winningAmount}
+                              </span>
+                            </li>
+                          )
+                        }))
+                    : (
+                      <li className='d-flex justify-content-between w-100 align-items-center mb-2' key='fallback'>
+                        <span />
+                      </li>
+                      )}
+                </ul>
               </div>
 
               <div className={`d-none d-lg-block roulette-bet-section${!activeGameId ? ' game-not-selected-disabled' : ''}`}>
@@ -688,11 +624,127 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
               </div>
             </div>
 
-            {modals}
+            {/* Kicked out of  stream modal */}
+            {kickedOut && (
+              <CommonModal
+                show={kickedOut}
+                onClose={() => handleKickedToGamesLobbyPage(false)}
+                title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
+                footer
+              >
+                <div className='modal-content-body'>
+                  <span className='heading'>
+                    Host left ?
+                  </span>
+                  <h3>
+                    Live stream has ended.
+                  </h3>
+                  <p className='context'>
+                    Redirecting to lobby list in:
+                  </p>
+                  <div>
+                    <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                    <span className='time'>
+                      {`${redirectToLobbyPageTimer} Sec`}
+                    </span>
+                  </div>
+                </div>
+                {/* <CommonButton
+                  label='Play more (random lobby)'
+                  variant='primary'
+                  className='mb-3 mt-3 w-100 border-0'
+                  onClick={() => handleKickedToGamesLobbyPage()}
+                /> */}
+
+                <CommonButton
+                  label='Back to lobby list'
+                  variant='outline'
+                  onClick={() => handleKickedToGamesLobbyPage()}
+                />
+              </CommonModal>
+            )}
+            {/* End stream modal */}
+            {atomicRouletteHostEndedStreamData && (
+
+              <CommonModal
+                show={atomicRouletteHostEndedStreamData}
+                onClose={() => setAtomicRouletteHostEndedStreamData(false)}
+                title={<img src='/assets/images/logo/logo.svg' alt='logo' />}
+                footer
+              >
+                <div className='modal-content-body'>
+                  <span className='heading'>
+                    Host left ?
+                  </span>
+                  <h3>
+                    Live stream has ended.
+                  </h3>
+                  <p className='context'>
+                    Redirecting to lobby list in:
+                  </p>
+                  <div>
+                    <img src='/assets/images/glow-roulette.svg' alt='glow-roulette' />
+                    <span className='time'>
+                      {`${redirectToLobbyPageTimer} Sec`}
+                    </span>
+                  </div>
+                </div>
+                {/* <CommonButton
+                  label='Play more (random lobby)'
+                  variant='primary'
+                  className='mb-3 mt-3 w-100 border-0'
+                  onClick={() => handleGoToGamesLobbyPage()}
+                /> */}
+
+                <CommonButton
+                  label='Back to lobby list'
+                  variant='outline'
+                  onClick={() => handleGoToGamesLobbyPage()}
+                />
+              </CommonModal>
+            )}
+
+            {/* Fairness Modal */}
+            {showFairnessModal && (
+              <ProvableFairSection
+                onClose={() => {
+                  setShowFairnessModal(false)
+                }}
+                serverSeed={lastRoundData?.serverSeedHash || ''}
+                roundSeed={lastRoundData?.roundHash || ''}
+                roundSignature={lastRoundData?.roundSignature || ''}
+                nextSeed={lastRoundData?.nextServerSeedHash || ''}
+                lastBetNumber={lastRoundData?.winningNumber || ''}
+                result={provableFairResult}
+                onClickVerify={handleVerifyFairness}
+                isHistorySection
+              />
+            )}
+
+            {showReportModal && (
+              <ReportModal
+                show={showReportModal}
+                onClose={() => setShowReportModal(false)}
+                onSubmit={handleSubmitReport}
+              />
+            )}
+
+            {showProvableFair &&
+              <ProvableFairSection
+                onClose={() => {
+                  setShowProvableFair(false)
+                  setProvableFairResult()
+                }}
+                serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
+                roundSeed={selectedRoundSeeds?.roundHash || ''}
+                result={provableFairResult}
+                onClickVerify={handleVerifyFairness}
+              />}
           </div>
         </div>
       </section>
     </>
+
   )
 }
 

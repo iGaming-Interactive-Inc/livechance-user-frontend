@@ -7,18 +7,12 @@ import { getZegoCloudToken } from '../../../../../../utils/common-services/cooki
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { fetchZegoCloudToken } from '../../../redux/thunk/atomicRouletteGame'
 
-const useLiveStreamingWindowHook = ({
-  isMuted,
-  propMeetingId,
-  screenShareVideoRef: externalScreenShareRef,
-  tequityWebcamRef: externalTequityWebcamRef
-} = {}) => {
+const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRef: externalScreenShareRef } = {}) => {
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
   const { user } = useSelector(state => state?.user)
   const { streamProfile } = useSelector(state => state?.atomicRouletteGame)
   const activeCasinoGame = useSelector(state => state?.betBehind?.casinoGame)
-  const screenShareActive = useSelector(state => state?.betBehind?.screenShareActive)
 
   const userID = user?.id
   const userName = user?.userName
@@ -29,9 +23,7 @@ const useLiveStreamingWindowHook = ({
 
   const remoteVideoRef = useRef(null)
   const internalScreenShareRef = useRef(null)
-  const internalTequityWebcamRef = useRef(null)
   const screenShareVideoRef = externalScreenShareRef || internalScreenShareRef
-  const tequityWebcamRef = externalTequityWebcamRef || internalTequityWebcamRef
   const pendingScreenStreamRef = useRef(null)
 
   const [zg, setZg] = useState(null)
@@ -133,7 +125,7 @@ const useLiveStreamingWindowHook = ({
               pendingScreenStreamRef.current = streamInfo.streamID
             }
           } else {
-            // Main camera stream — in Tequity mode goes to small webcam panel
+            // Main camera stream re-added (e.g. reconnect)
             await startPlayingStream(streamInfo.streamID, remoteVideoRef)
           }
         }
@@ -234,7 +226,7 @@ const useLiveStreamingWindowHook = ({
   // This handles the race condition: Zego roomStreamUpdate fires before
   // activeCasinoGame is set in Redux, so screenShareVideoRef.current was null
   useEffect(() => {
-    if ((!activeCasinoGame && !screenShareActive) || !pendingScreenStreamRef.current) return
+    if (!activeCasinoGame || !pendingScreenStreamRef.current) return
 
     // Small delay to let React render the <div ref={screenShareVideoRef}> after state change
     const timer = setTimeout(() => {
@@ -245,14 +237,13 @@ const useLiveStreamingWindowHook = ({
     }, 500)
 
     return () => clearTimeout(timer)
-  }, [activeCasinoGame, screenShareActive])
+  }, [activeCasinoGame])
 
   return {
     version,
     remoteVideoRef,
     mirrorVal,
-    screenShareVideoRef,
-    tequityWebcamRef
+    screenShareVideoRef
   }
 }
 

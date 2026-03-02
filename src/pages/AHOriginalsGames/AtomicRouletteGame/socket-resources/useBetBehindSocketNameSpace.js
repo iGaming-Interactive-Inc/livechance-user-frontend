@@ -9,7 +9,6 @@ import {
   setViewerCount,
   setCasinoGame,
   clearCasinoGame,
-  setScreenShareActive,
   setInsufficientFunds
 } from '../redux/slices/betBehind.slice'
 
@@ -87,31 +86,13 @@ const useBetBehindSocketNameSpace = ({ meetingId, enabled = false }) => {
       dispatch(setInsufficientFunds())
     })
 
-    // Screen share state broadcast (streamer → viewers)
-    socket.on('/bet-behind/screenShareUpdate', (payload) => {
-      dispatch(setScreenShareActive(!!payload?.data?.isActive))
-    })
-
     return () => {
       socket.disconnect()
       socketRef.current = null
     }
   }, [meetingId, enabled, dispatch])
 
-  /**
-   * Emit screen share state to all viewers via the bet-behind namespace.
-   * Called by the streamer when starting/stopping screen share.
-   * The backend relays this to the room via `/bet-behind/screenShareUpdate`.
-   */
-  const emitScreenShareUpdate = (isActive) => {
-    if (socketRef.current) {
-      socketRef.current.emit('/bet-behind/screenShareUpdate', {
-        data: { meetingId, isActive }
-      })
-    }
-  }
-
-  return { socketRef, emitScreenShareUpdate }
+  return socketRef
 }
 
 export default useBetBehindSocketNameSpace
