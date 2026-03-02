@@ -88,7 +88,10 @@ const StartAStream = () => {
     openApprovedKycPopup,
     handleCloseApprovedKYCPopup,
     handleSetCreatorMode,
-    isCreatorModeEnabled
+    isCreatorModeEnabled,
+    screenShareEnabled,
+    handleToggleScreenShare,
+    screenShareError
   } = useStartAStreamController()
 
   return (
@@ -142,8 +145,38 @@ const StartAStream = () => {
                               : <img src='/assets/images/no-video.svg' alt='cameraOn' onClick={() => { setCameraOn(true) }} />
                           }
                         </li>
+                        <li>
+                          <span
+                            onClick={handleToggleScreenShare}
+                            title={screenShareEnabled ? 'Stop screen share' : 'Enable screen share'}
+                            style={{
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              width: '24px',
+                              height: '24px',
+                              borderRadius: '4px',
+                              background: screenShareEnabled ? 'rgba(76, 175, 80, 0.3)' : 'transparent',
+                              border: screenShareEnabled ? '1px solid #4CAF50' : '1px solid transparent'
+                            }}
+                          >
+                            <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke={screenShareEnabled ? '#4CAF50' : '#fff'} strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'>
+                              <rect x='2' y='3' width='20' height='14' rx='2' ry='2' />
+                              <line x1='8' y1='21' x2='16' y2='21' />
+                              <line x1='12' y1='17' x2='12' y2='21' />
+                            </svg>
+                          </span>
+                        </li>
                       </ul>
                     </div>
+
+                    {screenShareError && <span className='error-message text-danger fs-large'>{screenShareError}</span>}
+                    {!screenShareEnabled && (
+                      <p className='text-muted mb-0 mt-1' style={{ fontSize: '0.7rem' }}>
+                        Enable screen sharing to play Baccarat &amp; Blackjack
+                      </p>
+                    )}
 
                     <div className='d-flex align-items-center w-100 justify-content-end'>
                       <p className='next-spin-text m-0'>

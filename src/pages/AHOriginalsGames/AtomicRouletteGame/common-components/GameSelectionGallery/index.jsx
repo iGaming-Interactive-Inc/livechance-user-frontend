@@ -139,14 +139,7 @@ const STREAM_GAMES = [
   }
 ]
 
-const GameSelectionGallery = ({
-  isHost,
-  onSelectGame,
-  meetingId,
-  screenShareEnabled = false,
-  onStartScreenShare,
-  onStopScreenShare
-}) => {
+const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnabled = false }) => {
   const { t } = useTranslation('atomicRoulette')
 
   const isGameClickable = (game) => {
@@ -176,30 +169,6 @@ const GameSelectionGallery = ({
           </p>
         )}
       </div>
-
-      {isHost && (onStartScreenShare || onStopScreenShare) && (
-        <div className='game-selection-gallery__screen-share'>
-          {screenShareEnabled
-            ? (
-              <button
-                className='game-selection-gallery__screen-share-btn game-selection-gallery__screen-share-btn--active'
-                onClick={onStopScreenShare}
-              >
-                <img src='/assets/images/screen-share-active.svg' alt='' className='game-selection-gallery__screen-share-icon' onError={(e) => { e.target.style.display = 'none' }} />
-                {t('Screen Sharing Active')}
-              </button>
-              )
-            : (
-              <button
-                className='game-selection-gallery__screen-share-btn'
-                onClick={onStartScreenShare}
-              >
-                <img src='/assets/images/screen-share.svg' alt='' className='game-selection-gallery__screen-share-icon' onError={(e) => { e.target.style.display = 'none' }} />
-                {t('Start Screen Share')}
-              </button>
-              )}
-        </div>
-      )}
 
       <div className='game-selection-gallery__grid'>
         {STREAM_GAMES.map((game, index) => {

@@ -5,16 +5,16 @@ import { useHistory, useLocation } from 'react-router-dom'
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
 import { getZegoCloudToken } from '../../../../../../utils/common-services/cookie.services'
+// import { getIsHideVideo, getIsMuted } from '../../../../../utils/common-services/sessionstorage.service'
 import { useToast } from '../../../../../../components/CustomAddToast'
 import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteGame.slice'
-import { setScreenShareActive } from '../../../redux/slices/betBehind.slice'
 import { hostStopPublishStream, updateStreamDetails } from '../../../redux/thunk/atomicRouletteGame'
 import { getHostStreamId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 import { removeAllChatsData } from '../../../redux/slices/chat.slice'
 import { ROUTE_PATHS } from '../../../../../../utils/constants'
 
-const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => {
+const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const { addToast } = useToast()
   const location = useLocation()
   const history = useHistory()
@@ -29,7 +29,7 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
   const token = getZegoCloudToken()
   const { user } = useSelector((state) => state.user)
   const { streamProfile } = useSelector((state) => state.atomicRouletteGame)
-  const screenShareActive = useSelector((state) => state.betBehind?.screenShareActive)
+  const activeCasinoGame = useSelector((state) => state.betBehind?.casinoGame)
 
   const localVideoRef = useRef(null)
   const mirrorVal = 'true'
@@ -37,6 +37,8 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
   const userID = user?.id
   const userName = user?.userName
   const roomID = propMeetingId || getHostStreamId(streamProfile?.stream?.meetingId)
+  // const isMuted = getIsMuted()
+  // const isHideVideo = getIsHideVideo()
   const streamData = getDefaultBetDetailsForStreamer()
 
   const [zg, setZg] = useState(null)
@@ -50,7 +52,6 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
   const [cameraDevicesVal, setCameraDevicesVal] = useState('')
   const [publishedStream, setPublishedStream] = useState(null)
   const iframeRef = useRef(null)
-  const gameFrameRef = useRef(null)
   const screenStreamRef = useRef(null)
 
   const enumDevices = async () => {
@@ -167,70 +168,6 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
     return stream
   }
 
-  // --- Screen share: start/stop callbacks for the gallery button ---
-
-  const handleStartScreenShare = useCallback(async () => {
-    if (!zg || !isLogin) return
-
-    try {
-      // Use getDisplayMedia to capture the current tab
-      const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: { displaySurface: 'browser' },
-        audio: false,
-        preferCurrentTab: true
-      })
-
-      window.__screenShareStream = stream
-
-      // Crop to the game frame container (once — all content changes inside are captured)
-      const videoTrack = stream.getVideoTracks()[0]
-      if (videoTrack && typeof window.CropTarget !== 'undefined' && gameFrameRef.current) {
-        try {
-          const cropTarget = await window.CropTarget.fromElement(gameFrameRef.current)
-          await videoTrack.cropTo(cropTarget)
-        } catch (err) {
-          console.warn('CropTarget not supported, sharing full tab:', err)
-        }
-      }
-
-      // Publish via Zego
-      const screenZegoStream = await zg.createZegoStream({
-        custom: { video: { source: stream } }
-      })
-      const screenStreamId = roomID + '_screen'
-      zg.startPublishingStream(screenStreamId, screenZegoStream, { videoCodec })
-      screenStreamRef.current = screenZegoStream
-
-      dispatch(setScreenShareActive(true))
-      emitScreenShareUpdate?.(true)
-
-      // Detect browser "Stop Sharing" button
-      videoTrack.onended = () => {
-        handleStopScreenShare()
-      }
-    } catch (err) {
-      // User cancelled the screen share picker
-      console.log('Screen share cancelled or failed:', err)
-    }
-  }, [zg, isLogin, roomID, videoCodec, dispatch, emitScreenShareUpdate])
-
-  const handleStopScreenShare = useCallback(() => {
-    // Stop Zego screen share stream
-    if (screenStreamRef.current) {
-      try { zg?.stopPublishingStream(roomID + '_screen') } catch (e) {}
-      screenStreamRef.current = null
-    }
-
-    // Stop the browser media stream
-    if (window.__screenShareStream) {
-      window.__screenShareStream.getTracks().forEach(t => t.stop())
-      window.__screenShareStream = null
-    }
-
-    dispatch(setScreenShareActive(false))
-    emitScreenShareUpdate?.(false)
-  }, [zg, roomID, dispatch, emitScreenShareUpdate])
-
   const handleStopStreaming = async () => {
     try {
       if (isStreamingStoppedRef.current) return
@@ -239,7 +176,12 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
       dispatch(hostStopPublishStream({ meetingId: roomID }))
 
       // Stop screen share stream if active
-      handleStopScreenShare()
+      try { zg.stopPublishingStream(roomID + '_screen') } catch (e) {}
+      screenStreamRef.current = null
+      if (window.__screenShareStream) {
+        window.__screenShareStream.getTracks().forEach(t => t.stop())
+        window.__screenShareStream = null
+      }
 
       const stopPublishingStream = zg.stopPublishingStream(roomID)
       await zg.logoutRoom(roomID)
@@ -267,9 +209,12 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
   const handleEndStreamingWhenRerouting = async () => {
     if (isStreamingStoppedRef.current) return
     isStreamingStoppedRef.current = true
-
-    handleStopScreenShare()
-
+    try { zg.stopPublishingStream(roomID + '_screen') } catch (e) {}
+    screenStreamRef.current = null
+    if (window.__screenShareStream) {
+      window.__screenShareStream.getTracks().forEach(t => t.stop())
+      window.__screenShareStream = null
+    }
     const stopPublishingStream = zg.stopPublishingStream(roomID)
     await zg.logoutRoom(roomID)
     await zg.destroyEngine()
@@ -314,6 +259,7 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
     createZegoExpressEngineOption()
     return () => {
       dispatch(resetRouletteRoundDetails())
+      // dispatch(hostStopPublishStream({ meetingId: roomID }))
     }
   }, [])
 
@@ -343,6 +289,18 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
       handleStartPublishingStream()
     }
   }, [isLogin])
+
+  // useEffect(() => {
+  //   const handleBeforeUnload = () => {
+  //     handleStopStreaming()
+  //   }
+
+  //   window.addEventListener('beforeunload', handleBeforeUnload)
+
+  //   return () => {
+  //     window.removeEventListener('beforeunload', handleBeforeUnload)
+  //   }
+  // }, [])
 
   useEffect(async () => {
     if (publishedStream) {
@@ -382,43 +340,61 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
     return () => unblock()
   }, [history, zg])
 
-  // Pick up pre-started screen share from StartAStream page
+  // Auto-publish screen share when casino game is active
   useEffect(() => {
     if (!zg || !isLogin) return
 
-    const preStartedStream = window.__screenShareStream
-    if (preStartedStream && preStartedStream.active && !screenShareActive) {
-      // A screen share was started on the StartAStream page — adopt it
-      const adoptScreenShare = async () => {
-        const videoTrack = preStartedStream.getVideoTracks()[0]
-        if (videoTrack && typeof window.CropTarget !== 'undefined' && gameFrameRef.current) {
-          try {
-            const cropTarget = await window.CropTarget.fromElement(gameFrameRef.current)
-            await videoTrack.cropTo(cropTarget)
-          } catch (err) {
-            console.warn('CropTarget re-apply failed:', err)
-          }
-        }
-
-        const screenZegoStream = await zg.createZegoStream({
-          custom: { video: { source: preStartedStream } }
-        })
+    if (!activeCasinoGame) {
+      // Stop screen share if it was running
+      if (screenStreamRef.current) {
         const screenStreamId = roomID + '_screen'
-        zg.startPublishingStream(screenStreamId, screenZegoStream, { videoCodec })
-        screenStreamRef.current = screenZegoStream
+        try { zg.stopPublishingStream(screenStreamId) } catch (e) {}
+        screenStreamRef.current = null
+      }
+      return
+    }
 
-        dispatch(setScreenShareActive(true))
+    const publishScreenShare = async () => {
+      // Stop any existing screen share stream first (handles game switching)
+      if (screenStreamRef.current) {
+        const oldStreamId = roomID + '_screen'
+        try { zg.stopPublishingStream(oldStreamId) } catch (e) {}
+        screenStreamRef.current = null
+      }
 
-        videoTrack.onended = () => {
-          handleStopScreenShare()
+      const tabStream = window.__screenShareStream
+      if (!tabStream || !tabStream.active) {
+        console.warn('No active screen share stream available')
+        return
+      }
+
+      // Reset and re-apply crop via CropTarget API (Chrome 104+)
+      const videoTrack = tabStream.getVideoTracks()[0]
+      if (videoTrack && typeof window.CropTarget !== 'undefined') {
+        try {
+          await videoTrack.cropTo(null)
+          if (iframeRef.current) {
+            const cropTarget = await window.CropTarget.fromElement(iframeRef.current)
+            await videoTrack.cropTo(cropTarget)
+          }
+        } catch (err) {
+          console.warn('CropTarget not supported, sharing full tab:', err)
         }
       }
 
-      // Small delay to let gameFrameRef render
-      const timer = setTimeout(adoptScreenShare, 500)
-      return () => clearTimeout(timer)
+      // Publish via Zego custom video source
+      const screenZegoStream = await zg.createZegoStream({
+        custom: { video: { source: tabStream } }
+      })
+      const screenStreamId = roomID + '_screen'
+      zg.startPublishingStream(screenStreamId, screenZegoStream, { videoCodec })
+      screenStreamRef.current = screenZegoStream
     }
-  }, [zg, isLogin])
+
+    // Small delay to let iframe render first (needed for CropTarget)
+    const timer = setTimeout(publishScreenShare, 1000)
+    return () => clearTimeout(timer)
+  }, [zg, isLogin, activeCasinoGame, roomID, videoCodec])
 
   return {
     localVideoRef,
@@ -428,10 +404,7 @@ const useLiveStreamingHook = ({ propMeetingId, emitScreenShareUpdate } = {}) => 
     showVideo,
     handleMute,
     handleToggleVideo,
-    iframeRef,
-    gameFrameRef,
-    handleStartScreenShare,
-    handleStopScreenShare
+    iframeRef
   }
 }
 

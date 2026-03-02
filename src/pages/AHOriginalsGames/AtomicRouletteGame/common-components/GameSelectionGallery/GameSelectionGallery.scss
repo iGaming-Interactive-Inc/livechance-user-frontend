@@ -20,47 +20,6 @@
     margin: 0;
   }
 
-  &__screen-share {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
-  }
-
-  &__screen-share-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 24px;
-    border-radius: 8px;
-    border: 1px solid rgba(0, 224, 234, 0.5);
-    background: rgba(0, 224, 234, 0.1);
-    color: #c0ceff;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: rgba(0, 224, 234, 0.2);
-      border-color: #00e0ea;
-    }
-
-    &--active {
-      background: rgba(34, 197, 94, 0.15);
-      border-color: rgba(34, 197, 94, 0.6);
-      color: #22c55e;
-
-      &:hover {
-        background: rgba(34, 197, 94, 0.25);
-      }
-    }
-  }
-
-  &__screen-share-icon {
-    width: 18px;
-    height: 18px;
-  }
-
   &__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -164,34 +123,5 @@
     font-weight: 500;
     color: #c0ceff;
     margin: 0;
-  }
-
-  // Compact mode when rendered inside GameFrameContainer
-  .game-frame-container & {
-    padding: 16px;
-
-    .game-selection-gallery__header {
-      margin-bottom: 16px;
-    }
-
-    .game-selection-gallery__title {
-      font-size: 18px;
-    }
-
-    .game-selection-gallery__grid {
-      gap: 12px;
-    }
-
-    .game-selection-gallery__card-media {
-      height: 160px;
-    }
-
-    .game-selection-gallery__card-body {
-      padding: 8px 12px;
-    }
-
-    .game-selection-gallery__card-name {
-      font-size: 13px;
-    }
   }
 }
