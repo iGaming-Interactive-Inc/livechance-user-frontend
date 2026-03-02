@@ -1173,6 +1173,100 @@ video {
   }
 }
 
+// --- Tequity layout modifiers (streamer) ---
+
+.streamer-section--tequity {
+  .leftSection {
+    // In Tequity mode the game frame replaces the webcam as the main area
+    .top-section {
+      // Chat overlay still floats on top of the game frame
+      pointer-events: none;
+
+      > * {
+        pointer-events: auto;
+      }
+    }
+  }
+}
+
+.rightSection--tequity {
+  flex-direction: column;
+  width: 418px;
+  gap: 0.5rem;
+
+  @media screen and (max-width: 991.98px) {
+    width: 100%;
+  }
+
+  .rightSection__webcam {
+    flex: 0 0 auto;
+    height: 33.33%;
+    min-height: 140px;
+
+    &-video {
+      background: #010813;
+      background: linear-gradient(180deg, rgba(2, 9, 34, 1) 0%, rgba(87, 199, 133, 0) 50%, rgba(2, 9, 34, 1) 100%);
+      border-radius: 0.5rem;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+  }
+
+  .rightSection__leaderboard {
+    flex: 1 1 0;
+    overflow-y: auto;
+    min-height: 0;
+
+    .right-bottom-section {
+      border-radius: 8px;
+      padding: 1rem;
+      background-color: #010813;
+      height: 100%;
+    }
+  }
+}
+
+.roulette-table-bet--tequity {
+  @media screen and (max-width: 1375px) {
+    flex-direction: column;
+  }
+
+  .roulette-bet-section--tequity {
+    width: 26.125rem;
+
+    @media screen and (max-width: 1375px) {
+      width: 100%;
+    }
+
+    .right-bottom-section {
+      border-radius: 8px;
+      padding: 1rem;
+      background-color: #010813;
+    }
+  }
+}
+
+// Mobile Tequity: stack vertically
+@media screen and (max-width: 991.98px) {
+  .streamer-section--tequity {
+    .game-frame-container {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  .rightSection--tequity {
+    display: none !important;
+  }
+}
+
+// --- End Tequity modifiers ---
+
 .deselect-banner {
   background: #0C171E;
   color: #D9EEFD;

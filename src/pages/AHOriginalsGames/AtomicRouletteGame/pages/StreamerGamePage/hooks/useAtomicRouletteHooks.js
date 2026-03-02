@@ -222,7 +222,7 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
 
   // Connect streamer to bet-behind socket for viewer count + round events.
   // Must be connected before game selection so events aren't missed.
-  useBetBehindSocketNameSpace({ meetingId, enabled: !!meetingId })
+  const { emitScreenShareUpdate } = useBetBehindSocketNameSpace({ meetingId, enabled: !!meetingId })
 
   const handleBetAmountChange = (e) => {
     if (setBetAmountError?.length) {
@@ -919,7 +919,8 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
     addToast,
     isPreviousBetClean,
     isDeselecting,
-    isHydrating
+    isHydrating,
+    emitScreenShareUpdate
   }
 }
 

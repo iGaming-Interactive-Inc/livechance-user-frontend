@@ -150,6 +150,70 @@
   }
 }
 
+// --- Tequity layout modifiers (viewer) ---
+
+.player-section--tequity {
+  .leftSection {
+    .top-section {
+      pointer-events: none;
+
+      > * {
+        pointer-events: auto;
+      }
+    }
+  }
+}
+
+.rightSection--tequity-viewer {
+  flex-direction: column;
+  width: 418px;
+  gap: 0.5rem;
+
+  @media screen and (max-width: 991.98px) {
+    width: 100%;
+  }
+
+  .rightSection__webcam {
+    flex: 0 0 auto;
+    height: 33.33%;
+    min-height: 140px;
+
+    &-video {
+      background: #010813;
+      border-radius: 0.5rem;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+
+      #view-stream {
+        border-radius: 0.5rem;
+      }
+    }
+  }
+
+  .rightSection__leaderboard {
+    flex: 1 1 0;
+    overflow-y: auto;
+    min-height: 0;
+
+    .right-bottom-section {
+      border-radius: 8px;
+      padding: 1rem;
+      background-color: #010813;
+      height: 100%;
+    }
+  }
+}
+
+// Mobile Tequity: stack vertically, hide right column (shown below as mobile section)
+@media screen and (max-width: 991.98px) {
+  .rightSection--tequity-viewer {
+    display: none !important;
+  }
+}
+
+// --- End Tequity modifiers ---
+
 .zg_autoplay_wrapper {
  background: #002543 !important;
 }

@@ -15,7 +15,8 @@ import { ROUTE_PATHS } from '../../../../../utils/constants'
 import ProvableFairSection from '../../../../ProfileContentWrapper/ContentPage/ProvableFairSection'
 import AtomicRouletteTable from '../../common-components/AtomicRouletteTable'
 import GameSelectionGallery from '../../common-components/GameSelectionGallery'
-import BetBehindStreamerPanel from '../../common-components/BetBehindStreamerPanel'
+import GameFrameContainer from '../../common-components/GameFrameContainer'
+import BetBehindStreamerPanel, { BetBehindGameIframe, BetBehindStreamerControls } from '../../common-components/BetBehindStreamerPanel'
 import HostBet from '../../common-components/HostBet'
 import { useUtcTime } from '../../game-helper/useUtcTime'
 import { setActiveGameId } from '../../redux/slices/atomicRouletteGame.slice'
@@ -31,19 +32,10 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const dispatch = useDispatch()
   const { streamId: urlMeetingId } = useParams()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
-  const { casinoGame: activeCasinoGame } = useSelector((state) => state.betBehind)
+  const { casinoGame: activeCasinoGame, screenShareActive } = useSelector((state) => state.betBehind)
   const meetingId = propMeetingId || urlMeetingId || streamProfile?.stream?.meetingId
-  const {
-    localVideoRef,
-    mirrorVal,
-    handleStopStreaming,
-    showVideo,
-    mute,
-    handleMute,
-    handleToggleVideo,
-    iframeRef
-  } = useLiveStreamingHook({ propMeetingId })
 
+  // useAtomicRouletteHooks must be called before useLiveStreamingHook so emitScreenShareUpdate is available
   const {
     user,
     betAmount,
@@ -74,10 +66,6 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     setAtomicRouletteHostStreamEndedData,
     linkForUsers,
     handleCopyCode,
-    // currentDefaultBet,
-    // currentDefaultBetAmount,
-    // setCurrentDefaultBet,
-    // setCurrentDefaultBetAmount,
     autoBet,
     setAutoBet,
     numberOfBets,
@@ -99,10 +87,23 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     addToast,
     isPreviousBetClean,
     isDeselecting,
-    isHydrating
+    isHydrating,
+    emitScreenShareUpdate
   } = useAtomicRouletteHooks({ propMeetingId })
 
-  // console.log('#### streamer game page')
+  const {
+    localVideoRef,
+    mirrorVal,
+    handleStopStreaming,
+    showVideo,
+    mute,
+    handleMute,
+    handleToggleVideo,
+    iframeRef,
+    gameFrameRef,
+    handleStartScreenShare,
+    handleStopScreenShare
+  } = useLiveStreamingHook({ propMeetingId, emitScreenShareUpdate })
 
   const history = useHistory()
 
@@ -157,7 +158,11 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
         currency: currentWallet?.currencyId === '1' ? 'sc' : 'gc'
       }))
     } else {
-      // Atomic Roulette (original flow)
+      // Atomic Roulette (original flow) — stop screen share if active,
+      // because AR uses the old webcam-main layout
+      if (screenShareActive) {
+        handleStopScreenShare()
+      }
       const gameId = gameInfo.gameId
       dispatch(selectGame({ gameId, meetingId: resolvedMeetingId }))
         .unwrap()
@@ -181,6 +186,9 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     // for BOTH streamer and viewer simultaneously — no local state manipulation here
   }
 
+  // Tequity layout is the DEFAULT — only revert to old layout when Atomic Roulette is active
+  const isTequityLayout = !activeGameId
+
   if (isHydrating) {
     return (
       <section className='bg-color'>
@@ -192,6 +200,214 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
       </section>
     )
   }
+
+  // --- Shared UI pieces ---
+
+  const lobbyWinsHeader = (
+    <div className='d-flex justify-content-between align-items-center'>
+      <h3 className='mb-3'>
+        <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
+        Lobby Wins
+      </h3>
+      <div className='currency-tab'>
+        <ul className='d-flex justify-content-center list-unstyled'>
+          <li
+            className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
+            onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
+          >
+            <span className='icon-bg'>
+              <ChipsIcon />
+            </span>
+          </li>
+          <li
+            className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
+            onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
+          >
+            <span className='icon-bg2'>
+              <NoteIcon />
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  )
+
+  // --- TEQUITY LAYOUT ---
+
+  if (isTequityLayout) {
+    return (
+      <section className='bg-color'>
+        <div className='roulette-wrapper'>
+          {/* TOP ROW: Game Frame (left) + Webcam & Leaderboard (right) */}
+          <div className='parent streamer-section streamer-section--tequity'>
+            <div className='d-flex gap-3 position-relative flex-column flex-lg-row'>
+              {/* LEFT: Game Frame Container (crop target) */}
+              <div className='leftSection position-relative'>
+                <GameFrameContainer gameFrameRef={gameFrameRef} scrollable={!activeCasinoGame}>
+                  {activeCasinoGame
+                    ? <BetBehindGameIframe iframeRef={iframeRef} />
+                    : (
+                      <GameSelectionGallery
+                        isHost
+                        onSelectGame={handleSelectGame}
+                        meetingId={meetingId}
+                        screenShareEnabled={screenShareActive}
+                        onStartScreenShare={handleStartScreenShare}
+                        onStopScreenShare={handleStopScreenShare}
+                      />
+                      )}
+                </GameFrameContainer>
+
+                {/* Chat overlay on top of game frame */}
+                <div className='top-section position-absolute'>
+                  <div className='d-flex justify-content-between w-100 h-100'>
+                    <StreamerChatSectionAndVideoControl
+                      mute={mute}
+                      handleMute={handleMute}
+                      showVideo={showVideo}
+                      handleToggleVideo={handleToggleVideo}
+                      propMeetingId={meetingId}
+                    />
+                    <div className='endstream d-flex flex-column align-items-end'>
+                      <CommonButton
+                        variant='outline'
+                        label='End stream'
+                        className='mb-3'
+                        onClick={() => {
+                          handleStopStreaming()
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT: Webcam (~1/3) + Leaderboard (~2/3) */}
+              <div className='rightSection rightSection--tequity d-none d-lg-flex'>
+                <div className='rightSection__webcam'>
+                  <div className={`rightSection__webcam-video ${hostWins?.win ? 'border-glow' : ''}`}>
+                    <div
+                      controls
+                      ref={localVideoRef}
+                      autoPlay playsInline muted
+                      className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''} h-100 w-100 object-fit-cover`}
+                    />
+                    {!showVideo && (
+                      <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
+                        <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '30%' }} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className='rightSection__leaderboard'>
+                  <div className='right-bottom-section'>
+                    {lobbyWinsHeader}
+                    <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* BOTTOM ROW: Controls (left) + Leaderboard extended (right) */}
+          <div className='parent'>
+            <div className='roulette-table-bet roulette-table-bet--tequity d-flex gap-3 position-relative'>
+              <div className='table-roulette d-flex gap-3 flex-column'>
+                {activeCasinoGame && (
+                  <BetBehindStreamerControls meetingId={meetingId} />
+                )}
+
+                <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
+                  <div className='lobby-link-wrapper'>
+                    <div>
+                      <p className='content'>Lobby link</p>
+                      <div className='copy-section'>
+                        <p className='p-0 m-0 text-ellipses'>{linkForUsers}</p>
+                        <span>
+                          <img src='/assets/images/copy-icon.svg' alt='copy-icon' onClick={handleCopyCode} />
+                        </span>
+                      </div>
+                    </div>
+                    <div className='fairness-button-wrapper'>
+                      <button className='fairness fairness-btn' onClick={() => setShowFairnessHistoryModal(true)}>
+                        <img src='/assets/images/fairness.svg' alt='fairness' />
+                        Fairness
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right side: extended leaderboard (NO HostBet in Tequity mode) */}
+              <div className='d-none d-lg-block roulette-bet-section roulette-bet-section--tequity'>
+                <div className='right-bottom-section'>
+                  {lobbyWinsHeader}
+                  <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile: leaderboard */}
+          <div className='right-section-mobile d-lg-none'>
+            {lobbyWinsHeader}
+            <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
+          </div>
+
+          {/* Modals */}
+          {atomicRouletteHostStreamEndedData &&
+            <CommonPopup
+              modalCloseHandler={() => {
+                setTimeout(() => {
+                  setAtomicRouletteHostStreamEndedData(!atomicRouletteHostStreamEndedData)
+                  history.push(ROUTE_PATHS.CREATE_LIVE_ROOM)
+                }, 2000)
+              }}
+              id='stream-end-modal'
+              modalBodyClasses='p-0'
+              modalDialogClass='stream-end-dialog justify-content-center'
+              modalContentClass='stream-end-modal-content'
+            >
+              <StreamEndModal
+                closeEndStreamPopup={() => {
+                  handleStopStreaming()
+                }}
+                showStreamEndPopup={atomicRouletteHostStreamEndedData}
+              />
+            </CommonPopup>}
+
+          {showFairnessHistoryModal && (
+            <ProvableFairSection
+              onClose={() => setShowFairnessHistoryModal(false)}
+              serverSeed={lastRoundData?.serverSeedHash || ''}
+              roundSeed={lastRoundData?.roundHash || ''}
+              roundSignature={lastRoundData?.roundSignature || ''}
+              nextSeed={lastRoundData?.nextServerSeedHash || ''}
+              lastBetNumber={lastRoundData?.winningNumber || ''}
+              result={provableFairResult}
+              onClickVerify={handleVerifyFairness}
+              isHistorySection
+            />
+          )}
+
+          {showFairnessModal && (
+            <ProvableFairSection
+              onClose={() => {
+                setShowFairnessModal(false)
+                setProvableFairResult()
+              }}
+              serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
+              roundSeed={selectedRoundSeeds?.roundHash || ''}
+              result={provableFairResult}
+              onClickVerify={handleVerifyFairness}
+            />
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  // --- ATOMIC ROULETTE LAYOUT (existing, unchanged) ---
 
   return (
     <section className='bg-color'>
@@ -285,35 +501,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
             <div className='rightSection d-none d-lg-block'>
               <div className='right-section-content'>
                 <div className='right-bottom-section'>
-
-                  <div className='d-flex justify-content-between align-items-center'>
-                    <h3 className='mb-3'>
-                      <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
-                      Lobby Wins
-                    </h3>
-
-                    <div className='currency-tab'>
-                      <ul className='d-flex justify-content-center list-unstyled'>
-                        <li
-                          className={`currency-item ${currentSelectedCurrencyType === 'Chips' ? 'active' : ''}`}
-                          onClick={() => setCurrentSelectedCurrencyType('Chips')} data-active
-                        >
-                          <span className='icon-bg'>
-                            <ChipsIcon />
-                          </span>
-                        </li>
-                        <li
-                          className={`currency-item ${currentSelectedCurrencyType === 'Note' ? 'active' : ''}`}
-                          onClick={() => setCurrentSelectedCurrencyType('Note')} data-active
-                        >
-                          <span className='icon-bg2'>
-                            <NoteIcon />
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
+                  {lobbyWinsHeader}
                   <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
                 </div>
               </div>
@@ -403,7 +591,14 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     </div>
                     )
                   : (
-                    <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} screenShareEnabled={!!getDefaultBetDetailsForStreamer()?.screenShareEnabled} />
+                    <GameSelectionGallery
+                      isHost
+                      onSelectGame={handleSelectGame}
+                      meetingId={meetingId}
+                      screenShareEnabled={!!getDefaultBetDetailsForStreamer()?.screenShareEnabled}
+                      onStartScreenShare={handleStartScreenShare}
+                      onStopScreenShare={handleStopScreenShare}
+                    />
                     )}
 
               <div className={`d-lg-none px-3 ${!activeGameId ? 'game-not-selected-disabled' : ''}`}>
@@ -437,48 +632,6 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                 </div>
               </div>
               <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
-                {/* <div>
-                  <p className='content'>
-                    Game Setting
-                  </p>
-                  <div className='d-flex align-items-center gap-5 mb-3'>
-                    <label>
-                      Default Bet
-                    </label>
-                    <div className='default-select'>
-                      <CustomSelect
-                        placeholder='Select Default Bet'
-                        options={DEFAULT_BETS_OPTIONS}
-                        value={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
-                        defaultValue={DEFAULT_BETS_OPTIONS.find(obj => obj.label === currentDefaultBet?.label)}
-                        onChange={(e) => {
-                          setCurrentDefaultBet(e)
-                        }}
-                        disabled={betLock}
-                      />
-                    </div>
-                  </div>
-
-                  <div className='d-flex align-items-center gap-5'>
-                    <label>
-                      Default Amount
-                    </label>
-                    <div className='default-select'>
-                      <CustomSelect
-                        options={DEFAULT_BETS_AMOUNT_OPTIONS}
-                        placeholder='Select Default Bet amount'
-                        defaultIcon='true'
-                        value={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
-                        defaultValue={DEFAULT_BETS_AMOUNT_OPTIONS.find(obj => obj.label === currentDefaultBetAmount?.label)}
-                        onChange={(e) => {
-                          setCurrentDefaultBetAmount(e)
-                        }}
-                        disabled={betLock}
-                      />
-                    </div>
-                  </div>
-                </div> */}
-
                 <div className='lobby-link-wrapper'>
                   <div>
                     <p className='content'>
@@ -507,7 +660,6 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
 
             <div className='right-section-mobile d-lg-none'>
               <div className='d-flex justify-content-between align-items-center'>
-
                 <h3 className='mb-3'>
                   <img src='/assets/images/live-wins.svg' alt='live-wins' className='me-2' />
                   Lobby Wins
