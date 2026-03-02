@@ -355,18 +355,28 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     }
 
     const publishScreenShare = async () => {
+      // Stop any existing screen share stream first (handles game switching)
+      if (screenStreamRef.current) {
+        const oldStreamId = roomID + '_screen'
+        try { zg.stopPublishingStream(oldStreamId) } catch (e) {}
+        screenStreamRef.current = null
+      }
+
       const tabStream = window.__screenShareStream
       if (!tabStream || !tabStream.active) {
         console.warn('No active screen share stream available')
         return
       }
 
-      // Try to crop to iframe element via CropTarget API (Chrome 104+)
-      if (iframeRef.current && typeof window.CropTarget !== 'undefined') {
+      // Reset and re-apply crop via CropTarget API (Chrome 104+)
+      const videoTrack = tabStream.getVideoTracks()[0]
+      if (videoTrack && typeof window.CropTarget !== 'undefined') {
         try {
-          const cropTarget = await window.CropTarget.fromElement(iframeRef.current)
-          const videoTrack = tabStream.getVideoTracks()[0]
-          await videoTrack.cropTo(cropTarget)
+          await videoTrack.cropTo(null)
+          if (iframeRef.current) {
+            const cropTarget = await window.CropTarget.fromElement(iframeRef.current)
+            await videoTrack.cropTo(cropTarget)
+          }
         } catch (err) {
           console.warn('CropTarget not supported, sharing full tab:', err)
         }

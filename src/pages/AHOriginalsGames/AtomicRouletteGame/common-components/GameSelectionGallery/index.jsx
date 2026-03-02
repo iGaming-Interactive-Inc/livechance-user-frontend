@@ -24,6 +24,118 @@ const STREAM_GAMES = [
     provider: 'tequity',
     image: '/assets/images/banner/BlackjackGame.png',
     available: true
+  },
+  {
+    gameCode: 'roulette',
+    name: 'Roulette',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/RouletteGame.png',
+    available: true
+  },
+  {
+    gameCode: 'crash',
+    name: 'Crash',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/CrashGame.png',
+    available: true
+  },
+  {
+    gameCode: 'dice',
+    name: 'Dice',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/DiceGame.png',
+    available: true
+  },
+  {
+    gameCode: 'mines',
+    name: 'Mines',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/MinesGame.png',
+    available: true
+  },
+  {
+    gameCode: 'plinko',
+    name: 'Plinko',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/PlinkoGame.png',
+    available: true
+  },
+  {
+    gameCode: 'limbo',
+    name: 'Limbo',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/LimboGame.png',
+    available: true
+  },
+  {
+    gameCode: 'keno',
+    name: 'Keno',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/KenoGame.png',
+    available: true
+  },
+  {
+    gameCode: 'wheel',
+    name: 'Wheel',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/WheelGame.png',
+    available: true
+  },
+  {
+    gameCode: 'diamonds',
+    name: 'Diamonds',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/DiamondsGame.png',
+    available: true
+  },
+  {
+    gameCode: 'hilo',
+    name: 'Hi-Lo',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/HiLoGame.png',
+    available: true
+  },
+  {
+    gameCode: 'videopoker',
+    name: 'Video Poker',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/PokerGame.png',
+    available: true
+  },
+  {
+    gameCode: 'dragonstower',
+    name: 'Dragons Tower',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/DiceGame.png',
+    available: false
+  },
+  {
+    gameCode: 'crosstheroad',
+    name: 'Cross the Road',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/DiceGame.png',
+    available: false
+  },
+  {
+    gameCode: 'slider',
+    name: 'Slider',
+    type: 'tequity',
+    provider: 'tequity',
+    image: '/assets/images/banner/DiceGame.png',
+    available: false
   }
 ]
 

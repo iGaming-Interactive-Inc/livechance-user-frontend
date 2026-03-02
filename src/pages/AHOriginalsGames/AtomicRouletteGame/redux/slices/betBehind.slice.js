@@ -136,6 +136,11 @@ const betBehindSlice = createSlice({
       state.launchData = null
       state.loading = false
     })
+    builder.addCase(betBehindDeselectGame.pending, (state) => { state.loading = true })
+    builder.addCase(betBehindDeselectGame.rejected, (state, action) => {
+      state.loading = false
+      state.error = action.payload
+    })
   }
 })
 
