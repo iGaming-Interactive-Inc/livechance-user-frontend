@@ -12,8 +12,6 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
   const { user } = useSelector(state => state?.user)
   const { streamProfile } = useSelector(state => state?.atomicRouletteGame)
-  const activeCasinoGame = useSelector(state => state?.betBehind?.casinoGame)
-
   const userID = user?.id
   const userName = user?.userName
   const token = getZegoCloudToken()
@@ -24,7 +22,6 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const remoteVideoRef = useRef(null)
   const internalScreenShareRef = useRef(null)
   const screenShareVideoRef = externalScreenShareRef || internalScreenShareRef
-  const pendingScreenStreamRef = useRef(null)
 
   const [zg, setZg] = useState(null)
   const [isLogin, setIsLogin] = useState(false)
@@ -115,15 +112,17 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
         // Subscribe to each new stream
         for (const streamInfo of streamList) {
           if (streamInfo.streamID.endsWith('_screen')) {
-            // Screen share stream — play into dedicated container
-            if (screenShareVideoRef.current) {
-              await startPlayingStream(streamInfo.streamID, screenShareVideoRef)
-              pendingScreenStreamRef.current = null
-            } else {
-              // Container not rendered yet (activeCasinoGame not set in Redux)
-              // Store for later — useEffect will pick it up when the div renders
-              pendingScreenStreamRef.current = streamInfo.streamID
+            // Screen share stream — play into dedicated container.
+            // The container is always rendered in alternate layout, but may
+            // not be ready during hydration, so retry if needed.
+            const playScreenStream = (attempts = 0) => {
+              if (screenShareVideoRef.current) {
+                startPlayingStream(streamInfo.streamID, screenShareVideoRef)
+              } else if (attempts < 10) {
+                setTimeout(() => playScreenStream(attempts + 1), 500)
+              }
             }
+            playScreenStream()
           } else {
             // Main camera stream re-added (e.g. reconnect)
             await startPlayingStream(streamInfo.streamID, remoteVideoRef)
@@ -221,23 +220,6 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
       handleLogout()
     }
   }, [])
-
-  // Play pending screen share stream when the bet-behind container renders
-  // This handles the race condition: Zego roomStreamUpdate fires before
-  // activeCasinoGame is set in Redux, so screenShareVideoRef.current was null
-  useEffect(() => {
-    if (!activeCasinoGame || !pendingScreenStreamRef.current) return
-
-    // Small delay to let React render the <div ref={screenShareVideoRef}> after state change
-    const timer = setTimeout(() => {
-      if (screenShareVideoRef.current && pendingScreenStreamRef.current) {
-        startPlayingStream(pendingScreenStreamRef.current, screenShareVideoRef)
-        pendingScreenStreamRef.current = null
-      }
-    }, 500)
-
-    return () => clearTimeout(timer)
-  }, [activeCasinoGame])
 
   return {
     version,

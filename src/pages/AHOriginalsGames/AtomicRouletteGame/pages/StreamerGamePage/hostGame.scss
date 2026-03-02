@@ -1235,3 +1235,228 @@ input[type="range"]::-moz-range-thumb {
 input[type="range"]::-moz-range-track {
   background: #00E0EA;
 }
+
+/* ============================================
+   Alternate Layout (Selection Menu + Tequity)
+   Game left, Webcam right (top row)
+   Betting left, Leaderboard right (bottom row)
+   ============================================ */
+
+.bg-color--flat {
+  background: #010813 !important;
+}
+
+.alt-layout {
+  display: flex;
+  gap: 0.75rem;
+  flex-direction: column;
+
+  @media screen and (min-width: 992px) {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .alt-left-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    @media screen and (min-width: 992px) {
+      width: calc(100% - 26.125rem);
+    }
+  }
+
+  .alt-right-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    @media screen and (min-width: 992px) {
+      width: 418px;
+    }
+  }
+
+  .alt-game-section {
+    background: #010813;
+    border-radius: 0.5rem;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    @media screen and (max-width: 576px) {
+      border-radius: 0;
+    }
+
+    // BetBehindStreamerPanel: fill remaining space after its header
+    .bet-behind-streamer-panel {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .bet-behind-streamer-panel__iframe-container {
+      flex: 1;
+      aspect-ratio: unset;
+    }
+
+    // GameSelectionGallery: scroll within the fixed 16:9 container
+    .game-selection-gallery {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+    }
+  }
+
+  .alt-webcam-section {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 0.5rem;
+
+    @media screen and (max-width: 576px) {
+      border-radius: 0;
+    }
+  }
+
+  .alt-screen-share {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+
+    &__video {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .alt-bottom-betting {
+    .lobby-link-wrapper {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+
+      @media screen and (max-width: 767px) {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .fairness-btn {
+        background-color: #020922;
+        border-radius: 0.3125rem;
+        font-weight: 400;
+        font-size: 0.75rem;
+        line-height: 1.25rem;
+        letter-spacing: 0;
+        vertical-align: middle;
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.625rem 0.8125rem;
+        border: 0;
+        color: rgba(192, 206, 255, 0.7);
+      }
+    }
+  }
+
+  .alt-bottom-leaderboard {
+    background-color: #010813;
+    border-radius: 8px;
+    padding: 1rem;
+
+    @media screen and (max-width: 576px) {
+      margin-left: 16px;
+      margin-right: 16px;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 21px;
+      color: #D9EEFD;
+    }
+
+    ul li span {
+      font-weight: 500;
+      letter-spacing: 0;
+      vertical-align: middle;
+      color: #D9EEFD;
+
+      &:nth-child(2) {
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 21px;
+        text-align: center;
+      }
+    }
+
+    .currency-tab {
+      ul {
+        overflow: hidden;
+        cursor: pointer;
+
+        li {
+          border: 1px solid rgba(0, 224, 234, 0.25);
+          border-radius: 8px;
+          padding: 0rem 1.125rem;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          &.active {
+            background-color: rgba(0, 224, 234, 0.25);
+
+            span.icon-bg {
+              position: relative;
+              &:after {
+                content: "";
+                position: absolute;
+                height: 16px;
+                width: 16px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-color: #00B7C4;
+                filter: blur(5px);
+                border-radius: 100%;
+                left: 0;
+                right: 0;
+                transform: translateY(-50%);
+                top: 50%;
+              }
+            }
+          }
+
+          &:not(:last-child) {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+          }
+
+          &:not(:first-child) {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            border-left: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+// High-specificity override for alt-layout webcam.
+// .alt-webcam-section has aspect-ratio: 16/9, so everything inside fills it.
+// Original .leftSection-bg has height: 32rem (4-class specificity) — override with 6 classes.
+.bg-color .parent.alt-layout .alt-webcam-section {
+  .leftSection {
+    width: 100%;
+    height: 100%;
+  }
+
+  .leftSection .leftSection-bg-streamer-side,
+  .leftSection .leftSection-bg {
+    height: 100%;
+  }
+}
