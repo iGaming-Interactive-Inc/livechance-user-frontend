@@ -17,6 +17,7 @@ const initialState = {
   activeViewerCount: 0,
   casinoGame: null, // { gameCode, provider, isScreenSharing }
   launchData: null, // from selectGame response (contains launchUrl for iframe)
+  screenShareActive: false, // true when streamer is sharing their screen (drives Tequity layout)
   loading: false,
   error: null
 }
@@ -58,6 +59,10 @@ const betBehindSlice = createSlice({
       state.isOptedIn = false
       state.currentRound = null
       state.activeViewerCount = 0
+      state.screenShareActive = false
+    },
+    setScreenShareActive: (state, action) => {
+      state.screenShareActive = !!action.payload
     },
     setInsufficientFunds: (state) => {
       // Could trigger a UI notification — handled by the component
@@ -150,6 +155,7 @@ export const {
   setViewerCount,
   setCasinoGame,
   clearCasinoGame,
+  setScreenShareActive,
   setInsufficientFunds,
   clearError,
   resetBetBehind

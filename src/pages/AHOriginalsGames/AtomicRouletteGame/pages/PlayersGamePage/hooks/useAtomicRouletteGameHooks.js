@@ -232,8 +232,10 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
 
   // Connect to bet-behind socket whenever on a stream page — must be connected
   // BEFORE a casino game is selected, otherwise the /bet-behind/gameSelected
-  // event is missed and the viewer never discovers the game
+  // event is missed and the viewer never discovers the game.
+  // Also listens for screenShareUpdate events from the streamer.
   useBetBehindSocketNameSpace({ meetingId, enabled: !!meetingId })
+  // (viewer doesn't need emitScreenShareUpdate — that's streamer-only)
 
   // Hydrate bet-behind session on mount — fetches current casinoGame from DB
   // so late-joining viewers discover a game the streamer already selected
