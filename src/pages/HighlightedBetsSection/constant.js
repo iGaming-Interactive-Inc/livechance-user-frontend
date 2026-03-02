@@ -17,4 +17,4 @@ export const HighlightedBetsTabs = [
   // },
 ]
 
-export const NumberOfRecordList = [0, 10, 20, 30, 40]
+export const NumberOfRecordList = [10, 20, 50, 100, 200]
