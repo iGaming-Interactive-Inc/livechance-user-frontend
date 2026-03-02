@@ -16,9 +16,10 @@ import './BetBehindStreamerPanel.scss'
 const BetBehindStreamerPanel = ({ meetingId, iframeRef }) => {
   const { t } = useTranslation('atomicRoulette')
   const dispatch = useDispatch()
-  const { launchData, activeViewerCount, casinoGame } = useSelector((state) => state.betBehind)
+  const { launchData, activeViewerCount, casinoGame, loading, error } = useSelector((state) => state.betBehind)
 
   const handleEndGame = () => {
+    if (loading) return
     dispatch(betBehindDeselectGame({ meetingId }))
   }
 
@@ -34,11 +35,13 @@ const BetBehindStreamerPanel = ({ meetingId, iframeRef }) => {
           </span>
         </div>
         <div className='bet-behind-streamer-panel__controls'>
+          {error && <span className='bet-behind-streamer-panel__error'>{t('Bets still in play — wait for round to settle')}</span>}
           <button
             className='bet-behind-streamer-panel__btn bet-behind-streamer-panel__btn--danger'
             onClick={handleEndGame}
+            disabled={loading}
           >
-            {t('End Game')}
+            {loading ? t('Ending...') : t('End Game')}
           </button>
         </div>
       </div>
