@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import '../../common-components/HostBet/HostBet.scss'
 import ChatArea from './components/ChatArea'
 import LiveStreamingWindow from './components/LiveStreamingWindow'
+import AudioVisualizer from './components/LiveStreamingWindow/AudioVisualizer'
 import useAtomicRouletteGameHooks from './hooks/useAtomicRouletteGameHooks'
 
 import CommonModal from '../../../../../components/CommonModal'
@@ -107,6 +108,8 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
   const { addToast } = useToast()
   const [showReportModal, setShowReportModal] = useState(false)
   const [screenShareActive, setScreenShareActive] = useState(false)
+  const [hostCameraOn, setHostCameraOn] = useState(true)
+  const remoteStreamRef = useRef(null)
   const screenShareVideoRef = useRef(null)
   const dispatch = useDispatch()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
@@ -333,9 +336,9 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 </div>
               </div>
 
-              {/* === RIGHT COLUMN: Webcam + Leaderboard === */}
+              {/* === RIGHT COLUMN: Webcam + Chat === */}
               <div className='alt-right-column'>
-                <div className='alt-webcam-section'>
+                <div className={`alt-webcam-section ${hostCameraOn ? '' : 'alt-webcam-section--hidden'}`}>
                   <div className='leftSection position-relative'>
                     <div className='leftSection-bg position-relative'>
                       <LiveStreamingWindow
@@ -345,28 +348,40 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                         propMeetingId={propMeetingId}
                         screenShareVideoRef={screenShareVideoRef}
                         onScreenShareStatusChange={setScreenShareActive}
+                        onCameraStatusChange={setHostCameraOn}
+                        externalStreamRef={remoteStreamRef}
                       />
                     </div>
-                    <div className='top-section position-absolute'>
-                      <div className='d-flex justify-content-between h-100'>
-                        <div className='d-flex flex-column stream-chat'>
-                          <HostTipModal />
-                          <div className='volume-up-down'>
-                            <button onClick={toggleMute} className='bg-transparent border-0 p-0'>
-                              {muted
-                                ? (<img src='/assets/images/no-sound.svg' alt='unmute' style={{ width: '19px', height: '17px' }} />)
-                                : (<img src='/assets/images/sound.svg' alt='mute' style={{ width: '19px', height: '17px' }} />)}
-                            </button>
+                    {hostCameraOn && (
+                      <div className='top-section position-absolute'>
+                        <div className='d-flex justify-content-between h-100'>
+                          <div className='d-flex flex-column'>
+                            <HostTipModal />
+                            <div className='volume-up-down'>
+                              <button onClick={toggleMute} className='bg-transparent border-0 p-0'>
+                                {muted
+                                  ? (<img src='/assets/images/no-sound.svg' alt='unmute' style={{ width: '19px', height: '17px' }} />)
+                                  : (<img src='/assets/images/sound.svg' alt='mute' style={{ width: '19px', height: '17px' }} />)}
+                              </button>
+                            </div>
                           </div>
-                          <ChatArea propMeetingId={propMeetingId} />
                         </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
-                <div className='alt-bottom-leaderboard'>
-                  {renderLeaderboardHeader()}
-                  {renderLeaderboardList()}
+                {!hostCameraOn && (
+                  <div className='alt-audio-bar'>
+                    <AudioVisualizer streamRef={remoteStreamRef} />
+                    <button onClick={toggleMute} className='alt-audio-bar__mute-btn'>
+                      {muted
+                        ? (<img src='/assets/images/no-sound.svg' alt='unmute' />)
+                        : (<img src='/assets/images/sound.svg' alt='mute' />)}
+                    </button>
+                  </div>
+                )}
+                <div className='alt-bottom-chat'>
+                  <ChatArea propMeetingId={propMeetingId} />
                 </div>
               </div>
             </div>

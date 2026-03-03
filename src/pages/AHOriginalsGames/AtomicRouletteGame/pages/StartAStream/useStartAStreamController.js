@@ -4,9 +4,8 @@ import { useHistory, useLocation } from 'react-router-dom'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
-import { useToast } from '../../../../../components/CustomAddToast'
 import { useUtcTime } from '../../game-helper/useUtcTime'
-import { addStreamPoster, fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
+import { fetchZegoCloudToken, getAtomicRouletteDefaultGameDetails, getAtomicRouletteLastRoundsDetails, hostPublishStream, saveAtomicRouletteDefaultGameDetails } from '../../redux/thunk/atomicRouletteGame'
 import { DEFAULT_BETS_AMOUNT_OPTIONS, DEFAULT_BETS_OPTIONS, generateStreamId } from '../../utils/constants'
 import { setDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../utils/sessionStorage'
 import { setApprovedKycPopup, setHostKycPopup, setPendingKycPopup, setRejectedKycPopup } from '../../../../../redux-store/redux-slices/sumsub.slice'
@@ -18,7 +17,6 @@ const useStartAStreamController = () => {
   const history = useHistory()
   const dispatch = useDispatch()
   const meetingId = generateStreamId()
-  const { addToast } = useToast()
   const { openHostKycPopup, openPendingKycPopup, openRejectedKycPopup, openApprovedKycPopup } = useSelector((state) => state.sumsub)
 
   const { user } = useSelector((state) => state.user)
@@ -40,7 +38,7 @@ const useStartAStreamController = () => {
   // const [activeTab, setActiveTab] = useState('public')
   const [ratingTab, setRatingTab] = useState('G')
   const [lobbyName, setLobbyName] = useState('')
-  const [lobbyDescription, setLobbyDescription] = useState('')
+  const [lobbyDescription] = useState('')
   const [lobbyPassword, setLobbyPassword] = useState('')
   const [defaultBet, setDefaultBet] = useState({ id: '1', value: 'COLOR', label: 'Black', betNumber: 2, betDetail: '9_2' })
   const [defaultBetAmount, setDefaultBetAmount] = useState({ id: '1', value: '1', label: '1' })
@@ -62,7 +60,6 @@ const useStartAStreamController = () => {
   // const [defaultBetAmountError, setDefaultBetAmountError] = useState('')
   const [lobbyNameError, setLobbyNameError] = useState('')
   // const [lobbyPasswordError, setLobbyPasswordError] = useState('')
-  const [lobbyDescriptionError, setLobbyDescriptionError] = useState('')
   const [defaultEntryFeesError, setDefaultEntryFeesError] = useState('')
   // const [setupNextError, setSetupNextError] = useState('')
   const [agreementError, setAgreementError] = useState('')
@@ -72,9 +69,6 @@ const useStartAStreamController = () => {
   const [audioDeviceList, setAudioDeviceList] = useState([])
   const [videoDeviceList, setVideoDeviceList] = useState([])
   const [version, setVersion] = useState(0.00)
-  const [image, setImage] = useState(null)
-  const [preview, setPreview] = useState(null)
-  const [fileError, setFileError] = useState(null)
 
   const videoConstraints = {
     width: 1280,
@@ -108,46 +102,6 @@ const useStartAStreamController = () => {
     ...(defaultEntryFees && { entryFees: defaultEntryFees?.value }),
     ratingId: ratingTab,
     isCreatorMode: isCreatorModeEnabled
-  }
-
-  // This will validate the image file
-  const fileValidation = (e) => {
-    const file = e.target.files[0]
-    console.log('file======', file)
-    if (!file) return
-
-    const allowedExtensions = /(\.jpg|\.jpeg|\.png|\.gif|\.webp)$/i
-    if (!allowedExtensions.exec(file.name)) {
-      setFileError('Only image file format allowed.')
-      return
-    }
-
-    // Set image and preview
-    setImage(file)
-    setPreview(URL.createObjectURL(file))
-    setFileError(null)
-  }
-  const handlePosterUpload = () => {
-    if (!image || !(image instanceof File)) {
-      console.warn('No valid file to upload')
-      setFileError('Please select an image first')
-      return
-    }
-
-    const formData = new FormData()
-    formData.append('imageFile', image)
-
-    // Add any additional required fields
-    formData.append('userId', user?.id)
-    formData.append('meetingId', meetingId)
-
-    console.log('Uploading file:', image.name)
-    dispatch(addStreamPoster(formData))
-  }
-
-  const handleRemovePoster = () => {
-    setImage(null)
-    setPreview(null)
   }
 
   const enumDevices = async () => {
@@ -243,15 +197,6 @@ const useStartAStreamController = () => {
     // if (activeTab === 'private' && !lobbyPassword) {
     //   setLobbyPasswordError('Please select a lobby password')
     // }
-    if (!lobbyDescription) {
-      setLobbyDescriptionError('Please select a lobby description')
-    }
-    // if (!hostName) {
-    //   setHostNameError('Please select a host name')
-    // }
-    // if (!image) {
-    //   setFileError('Please select a image')
-    // }
     if (!agreement) {
       setAgreementError('Please select a checkbox')
     }
@@ -259,7 +204,7 @@ const useStartAStreamController = () => {
     if (!defaultEntryFees) {
       setDefaultEntryFeesError('Please select entry fees')
     }
-    if (lobbyName && lobbyDescription && agreement && defaultEntryFees) {
+    if (lobbyName && agreement && defaultEntryFees) {
       // if (activeTab === 'private') {
       //   if (lobbyPassword) {
       //     isValid = true
@@ -337,12 +282,6 @@ const useStartAStreamController = () => {
   }, [zg])
 
   useEffect(() => {
-    if (fileError) {
-      addToast({ message: 'Please upload a image file ', appearance: 'error' })
-    }
-  }, [fileError])
-
-  useEffect(() => {
     createZegoExpressEngineOption()
     dispatch(fetchZegoCloudToken())
     setTimeout(() => {
@@ -365,7 +304,6 @@ const useStartAStreamController = () => {
   useEffect(() => {
     if (defaultBetDetailsOfStreamer) {
       setLobbyName(defaultBetDetailsOfStreamer?.lobbyName)
-      setLobbyDescription(defaultBetDetailsOfStreamer?.lobbyDescription)
       setLobbyPassword(defaultBetDetailsOfStreamer?.lobbyPassword)
       setDefaultBet(DEFAULT_BETS_OPTIONS.find(opt => opt.betDetail === defaultBetDetailsOfStreamer?.betDetails))
       setDefaultBetAmount(DEFAULT_BETS_AMOUNT_OPTIONS.find(opt => opt.value === defaultBetDetailsOfStreamer?.defaultBetAmount?.value))
@@ -389,7 +327,6 @@ const useStartAStreamController = () => {
     setRatingTab,
     setLobbyName,
     // setLobbyPassword,
-    setLobbyDescription,
     // setSaveSetupForNextTime,
     setAgreement,
     micOn,
@@ -397,10 +334,6 @@ const useStartAStreamController = () => {
     cameraOn,
     setCameraOn,
     handlePublishStream,
-    preview,
-    image,
-    handleRemovePoster,
-    fileValidation,
     // defaultBetError,
     // setDefaultBetError,
     // defaultBetAmountError,
@@ -409,12 +342,8 @@ const useStartAStreamController = () => {
     setLobbyNameError,
     // lobbyPasswordError,
     // setLobbyPasswordError,
-    lobbyDescriptionError,
-    setLobbyDescriptionError,
     lobbyName,
-    lobbyDescription,
     // lobbyPassword,
-    fileError,
     // setupNextError,
     // setSetupNextError,
     agreementError,
@@ -423,7 +352,6 @@ const useStartAStreamController = () => {
     setDefaultEntryFees,
     defaultEntryFeesError,
     setDefaultEntryFeesError,
-    handlePosterUpload,
     videoConstraints,
     timeLeft,
     tableData,
