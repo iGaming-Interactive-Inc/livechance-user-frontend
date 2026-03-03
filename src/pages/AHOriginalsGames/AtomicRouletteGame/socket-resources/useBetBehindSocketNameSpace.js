@@ -6,6 +6,7 @@ import { getAuthToken } from '../../../../utils/common-services/cookie.services'
 import {
   setRoundStarted,
   setRoundResolved,
+  setRoundRefunded,
   setViewerCount,
   setCasinoGame,
   clearCasinoGame,
@@ -63,6 +64,10 @@ const useBetBehindSocketNameSpace = ({ meetingId, enabled = false }) => {
 
     socket.on('/bet-behind/roundResolved', (payload) => {
       dispatch(setRoundResolved(payload?.data))
+    })
+
+    socket.on('/bet-behind/roundRefunded', (payload) => {
+      dispatch(setRoundRefunded(payload?.data))
     })
 
     // Viewer count events
