@@ -1,9 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { betBehindOptIn, betBehindOptOut, betBehindUpdateBetAmount } from '../../redux/thunk/betBehind'
 import { clearError } from '../../redux/slices/betBehind.slice'
 import './BetBehindPanel.scss'
+
+const ROUND_OPTIONS = [
+  { label: '∞', value: null },
+  { label: '5', value: 5 },
+  { label: '10', value: 10 },
+  { label: '25', value: 25 }
+]
 
 const BetBehindPanel = ({ meetingId, streamerId }) => {
   const { t } = useTranslation('atomicRoulette')
@@ -11,9 +18,31 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
   const { isOptedIn, betAmount, currentRound, activeViewerCount, loading, error } = useSelector((state) => state.betBehind)
   const { selectedWallet, user } = useSelector((state) => state.user)
   const [inputAmount, setInputAmount] = useState(betAmount || 1)
+  const [roundLimit, setRoundLimit] = useState(null) // null = infinite
+  const [roundsRemaining, setRoundsRemaining] = useState(null)
+  const prevRoundRef = useRef(null)
+
+  // Decrement rounds when a bet is placed (round starts)
+  useEffect(() => {
+    if (!isOptedIn || !currentRound || currentRound.status !== 'pending') return
+    if (prevRoundRef.current === currentRound.roundId) return
+    prevRoundRef.current = currentRound.roundId
+    if (roundsRemaining === null) return // infinite mode
+    setRoundsRemaining(prev => prev - 1)
+  }, [currentRound?.roundId, currentRound?.status])
+
+  // After the final round resolves, opt out (so they still get their result)
+  useEffect(() => {
+    if (!isOptedIn || roundsRemaining !== 0) return
+    if (!currentRound || currentRound.status !== 'resolved') return
+    setRoundsRemaining(null)
+    dispatch(betBehindOptOut({ meetingId }))
+  }, [currentRound?.status, roundsRemaining])
 
   const handleOptIn = () => {
     dispatch(clearError())
+    setRoundsRemaining(roundLimit)
+    prevRoundRef.current = null
     dispatch(betBehindOptIn({
       streamerId,
       meetingId,
@@ -23,6 +52,7 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
   }
 
   const handleOptOut = () => {
+    setRoundsRemaining(null)
     dispatch(betBehindOptOut({ meetingId }))
   }
 
@@ -80,6 +110,27 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
               {selectedWallet?.currencyId === '1' ? 'SC' : 'GC'}
             </span>
           </div>
+        </div>
+
+        <div className='bet-behind-panel__rounds-row'>
+          <label className='bet-behind-panel__label'>{t('Rounds')}</label>
+          <div className='bet-behind-panel__rounds-options'>
+            {ROUND_OPTIONS.map((opt) => (
+              <button
+                key={opt.label}
+                className={`bet-behind-panel__rounds-btn ${roundLimit === opt.value ? 'bet-behind-panel__rounds-btn--active' : ''}`}
+                onClick={() => setRoundLimit(opt.value)}
+                disabled={isOptedIn}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+          {isOptedIn && roundsRemaining !== null && (
+            <span className='bet-behind-panel__rounds-remaining'>
+              {roundsRemaining} {t('left')}
+            </span>
+          )}
         </div>
 
         <button
