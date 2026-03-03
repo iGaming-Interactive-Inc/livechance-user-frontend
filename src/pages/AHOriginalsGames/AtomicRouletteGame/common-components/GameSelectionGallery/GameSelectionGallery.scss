@@ -49,6 +49,10 @@
     &--coming-soon {
       opacity: 0.6;
     }
+
+    &--needs-share {
+      opacity: 0.6;
+    }
   }
 
   &__card-media {
@@ -81,6 +85,10 @@
     color: #c0ceff;
     font-size: 14px;
     font-weight: 500;
+
+    &--warning {
+      background: rgba(255, 152, 0, 0.85);
+    }
   }
 
   &__card-play-overlay {

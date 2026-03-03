@@ -51,6 +51,34 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const [publishedStream, setPublishedStream] = useState(null)
   const gameSectionRef = useRef(null)
   const screenStreamRef = useRef(null)
+  const [screenShareEnabled, setScreenShareEnabled] = useState(false)
+
+  const handleToggleScreenShare = useCallback(async () => {
+    if (screenShareEnabled) {
+      if (window.__screenShareStream) {
+        window.__screenShareStream.getTracks().forEach(t => t.stop())
+        window.__screenShareStream = null
+      }
+      setScreenShareEnabled(false)
+      return
+    }
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { displaySurface: 'browser' },
+        preferCurrentTab: true,
+        selfBrowserSurface: 'include'
+      })
+      window.__screenShareStream = stream
+      stream.getVideoTracks()[0].onended = () => {
+        window.__screenShareStream = null
+        setScreenShareEnabled(false)
+      }
+      setScreenShareEnabled(true)
+    } catch (err) {
+      console.error('Screen share permission denied:', err)
+      setScreenShareEnabled(false)
+    }
+  }, [screenShareEnabled])
 
   const enumDevices = async () => {
     const deviceInfo = await zg.enumDevices()
@@ -348,7 +376,22 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     const isAlternateLayout = !activeGameId || !!activeCasinoGame
 
     if (!isAlternateLayout) {
-      // Entering AR mode — stop screen share if it was running
+      // Entering AR mode — stop publishing and kill the screen share entirely
+      if (screenStreamRef.current) {
+        const screenStreamId = roomID + '_screen'
+        try { zg.stopPublishingStream(screenStreamId) } catch (e) {}
+        screenStreamRef.current = null
+      }
+      if (window.__screenShareStream) {
+        window.__screenShareStream.getTracks().forEach(t => t.stop())
+        window.__screenShareStream = null
+      }
+      setScreenShareEnabled(false)
+      return
+    }
+
+    // Stop publishing if screen share was disabled by the user
+    if (!screenShareEnabled) {
       if (screenStreamRef.current) {
         const screenStreamId = roomID + '_screen'
         try { zg.stopPublishingStream(screenStreamId) } catch (e) {}
@@ -407,7 +450,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
       cancelled = true
       clearTimeout(timer)
     }
-  }, [zg, isLogin, activeGameId, activeCasinoGame, roomID, videoCodec])
+  }, [zg, isLogin, activeGameId, activeCasinoGame, roomID, videoCodec, screenShareEnabled])
 
   return {
     localVideoRef,
@@ -417,7 +460,9 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     showVideo,
     handleMute,
     handleToggleVideo,
-    gameSectionRef
+    gameSectionRef,
+    screenShareEnabled,
+    handleToggleScreenShare
   }
 }
 
