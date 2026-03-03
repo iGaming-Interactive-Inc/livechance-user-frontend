@@ -6,14 +6,13 @@ import './joinStream.scss'
 import TimeSpin from '../../common-components/CustomTimeSpin'
 
 import { formatStreamStartTime, getTotalStreamDuration } from '../../utils/common-functions'
-import { DEFAULT_ENTRY_FEES_OPTIONS, STREAM_RATINGS } from '../../utils/constants'
+import { DEFAULT_ENTRY_FEES_OPTIONS } from '../../utils/constants'
 import useStartAStreamController from './useStartAStreamController'
 
 import CommonPopup from '../../../../../components/CommonPopup'
 import { CommonButton } from '../../../../../components/CustomButton'
 // import { CommonInput } from '../../../../../components/CustomInput'
 import CustomSelect from '../../../../../components/CustomSelect'
-import RadioTabs from '../../../../../components/RadioTabs'
 import { ChipWithGlowIcon, DownIcon, LiveCashWithGlowIcon, UpIcon } from '../../../../../icons'
 import PlayerGuide from '../../common-components/PlayerGuide'
 import KycVerification from '../../../../KycVerification'
@@ -37,7 +36,6 @@ const StartAStream = () => {
     setRatingTab,
     setLobbyName,
     // setLobbyPassword,
-    setLobbyDescription,
     // setSaveSetupForNextTime,
     setAgreement,
     micOn,
@@ -45,10 +43,6 @@ const StartAStream = () => {
     cameraOn,
     setCameraOn,
     handlePublishStream,
-    preview,
-    image,
-    handleRemovePoster,
-    fileValidation,
     // defaultBetError,
     // setDefaultBetError,
     // defaultBetAmountError,
@@ -57,12 +51,8 @@ const StartAStream = () => {
     setLobbyNameError,
     // lobbyPasswordError,
     // setLobbyPasswordError,
-    lobbyDescriptionError,
-    setLobbyDescriptionError,
     lobbyName,
-    lobbyDescription,
     // lobbyPassword,
-    fileError,
     // setupNextError,
     // setSetupNextError,
     agreementError,
@@ -71,7 +61,6 @@ const StartAStream = () => {
     setDefaultEntryFees,
     defaultEntryFeesError,
     setDefaultEntryFeesError,
-    handlePosterUpload,
     videoConstraints,
     timeLeft,
     tableData,
@@ -356,24 +345,6 @@ const StartAStream = () => {
                         {lobbyNameError && <span className='error-message text-danger fs-large'>{lobbyNameError}</span>}
                       </div>
 
-                      <div className='position-relative'>
-                        <textarea
-                          className='text-area'
-                          placeholder='Lobby description'
-                          value={lobbyDescription}
-                          onChange={(e) => {
-                            if (e.target.value.length <= 60) {
-                              setLobbyDescription(e.target.value)
-                              setLobbyDescriptionError('')
-                            }
-                          }}
-                          maxLength={60}
-                        />
-                        <p className='char-count'>
-                          {`CHAR COUNT: ${lobbyDescription.length}/60`}
-                        </p>
-                        {lobbyDescriptionError && <span className='error-message text-danger fs-large'>{lobbyDescriptionError}</span>}
-                      </div>
                     </section>
                     {/* } */}
 
@@ -427,40 +398,20 @@ const StartAStream = () => {
                 </div>
 
                 <div className='rating-option'>
-                  <h3>
-                    Choose rating
-                  </h3>
-
-                  <div className='rating-info'>
-                    <p className='d-flex gap-3'>
-                      <img src='/assets/images/rating-info.svg' alt='Stream Poster' />
-                      <span>
-                        Improperly rating your lives may get you banned as stated in the Hosting Rules/Regulations.
-                      </span>
+                  <div className='nsfw-toggle'>
+                    <label className='nsfw-toggle__label'>
+                      <span className='nsfw-toggle__text'>NSFW</span>
+                      <div
+                        className={`nsfw-toggle__switch ${ratingTab === 'X' ? 'nsfw-toggle__switch--active' : ''}`}
+                        onClick={() => setRatingTab(ratingTab === 'X' ? 'G' : 'X')}
+                      >
+                        <span className='nsfw-toggle__knob' />
+                      </div>
+                    </label>
+                    <p className='nsfw-toggle__hint'>
+                      {ratingTab === 'X' ? 'This stream contains explicit content.' : 'Safe for all audiences.'}
                     </p>
                   </div>
-                  <div className='rating-tabs'>
-                    <RadioTabs options={STREAM_RATINGS} selectedValue={ratingTab} onChange={setRatingTab} ratingValue />
-                    <div className=''>
-                      {ratingTab === 'G'}
-                      {ratingTab === 'R'}
-                      {ratingTab === '∞'}
-                    </div>
-                  </div>
-
-                  <p className='g-audiences'>
-                    {ratingTab === 'g' &&
-                      <span>G -Safe for all audiences.</span>}
-
-                    {ratingTab === 'r' &&
-                      <span>
-                        R - Proceed with caution. User discretion is advised
-                      </span>}
-                    {ratingTab === 'x' &&
-                      <span>
-                        Explicit content.
-                      </span>}
-                  </p>
                 </div>
               </div>
 
@@ -481,58 +432,6 @@ const StartAStream = () => {
                   />
                   {defaultEntryFeesError && <span className='error-message text-danger fs-large'>{defaultEntryFeesError}</span>}
                 </div>
-              </div>
-
-              <div>
-                <h3>
-                  Thumbnail picture
-                </h3>
-
-                <div className='profile-picture'>
-                  <div>
-                    <img src='/assets/images/user-icon.svg' alt='' />
-                  </div>
-                  <div>
-                    <div className='file-upload'>
-                      {!preview &&
-                        <input
-                          type='file'
-                          accept='image/*'
-                          id='asset-upload-file'
-                          onChange={fileValidation}
-                        />}
-                      {preview && (
-                        <div style={{ marginTop: 10 }}>
-                          <img src={preview} alt='Preview' width='200' />
-                        </div>
-                      )}
-                      {
-                        !image &&
-                          <button>
-                            Upload
-                          </button>
-                      }
-                      {
-                        image &&
-                          <>
-                            <button type='button' onClick={handlePosterUpload}>
-                              Upload
-                            </button>
-                            <button type='button' onClick={handleRemovePoster}>
-                              Remove
-                            </button>
-                          </>
-                      }
-                    </div>
-                    <p>
-                      Image will displayed as the lobby thumbnail & when the host camera is turned off.
-                    </p>
-                    <p>
-                      720x450px recommended.
-                    </p>
-                  </div>
-                </div>
-                {fileError && <span className='error-message text-danger fs-large'>{fileError}</span>}
               </div>
 
               {/* <div className='check-box'>

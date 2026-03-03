@@ -51,6 +51,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const [microphoneDevicesVal, setMicrophoneDevicesVal] = useState(null)
   const [cameraDevicesVal, setCameraDevicesVal] = useState('')
   const [publishedStream, setPublishedStream] = useState(null)
+  const localAudioStreamRef = useRef(null)
   const gameSectionRef = useRef(null)
   const screenStreamRef = useRef(null)
   const [screenShareEnabled, setScreenShareEnabled] = useState(false)
@@ -128,7 +129,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     return x
   }
 
-  const handleLogin = async () => {
+  const handleLogin = async (attempt = 1) => {
     try {
       const loginInfo = await loginRoom(roomID, userID, userName, token)
       setIsLogin(loginInfo)
@@ -136,8 +137,16 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
       console.log('✌️err --->', err)
       if (err.errorCode === 1102018) {
         addToast({ message: 'Your streaming tokens are expired please login again', appearance: 'error' })
+        setIsLogin(false)
+        return
       }
-      setIsLogin(false)
+      if (attempt < 3) {
+        console.log(`Room login failed, retrying (${attempt}/3)...`)
+        setTimeout(() => handleLogin(attempt + 1), 2000 * attempt)
+      } else {
+        addToast({ message: 'Failed to connect to streaming room. Please try again.', appearance: 'error' })
+        setIsLogin(false)
+      }
     }
   }
 
@@ -147,17 +156,20 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     setZg(zg)
   }
 
-  const checkIfSystemIsFit = async () => {
+  const checkIfSystemIsFit = async (attempt = 1) => {
     if (!zg) {
       console.log('📷zg First connect the engine --->', zg)
     }
     const result = await checkSystemRequirements()
     if (result) {
-      console.log('📷result --->', result)
       setCheckSystemRequireStatus('SUCCESS')
       enumDevices()
+    } else if (attempt < 3) {
+      console.log(`System check failed, retrying (${attempt}/3)...`)
+      setTimeout(() => checkIfSystemIsFit(attempt + 1), 2000 * attempt)
     } else {
       setCheckSystemRequireStatus('ERROR')
+      addToast({ message: 'System requirements check failed. Please check your camera/mic permissions.', appearance: 'error' })
     }
   }
 
@@ -170,6 +182,13 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
         objectFit: 'cover'
       })
       setPublishedStream(localStream)
+      // Grab mic audio directly for the visualizer (independent of Zego internals)
+      try {
+        const micStream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        localAudioStreamRef.current = micStream
+      } catch (e) {
+        // Audio visualizer is non-critical
+      }
       localVideoRef.current.play()
       return true
     } catch (err) {
@@ -191,13 +210,19 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     }
   }, [])
 
-  const handleStartPublishingStream = async () => {
+  const handleStartPublishingStream = async (attempt = 1) => {
     const stream = await startPublishingStream(roomID, {
       camera: {
         video: { input: cameraDevicesVal },
         audio: { input: microphoneDevicesVal }
       }
     })
+    if (!stream && attempt < 3) {
+      console.log(`Stream publish failed, retrying (${attempt}/3)...`)
+      setTimeout(() => handleStartPublishingStream(attempt + 1), 2000 * attempt)
+    } else if (!stream) {
+      addToast({ message: 'Failed to start stream. Please end and try again.', appearance: 'error' })
+    }
     return stream
   }
 
@@ -297,6 +322,11 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     return () => {
       dispatch(resetRouletteRoundDetails())
       // dispatch(hostStopPublishStream({ meetingId: roomID }))
+      // Clean up visualizer mic stream
+      if (localAudioStreamRef.current) {
+        localAudioStreamRef.current.getTracks().forEach(t => t.stop())
+        localAudioStreamRef.current = null
+      }
     }
   }, [])
 
@@ -424,41 +454,48 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     let retries = 0
 
     const publishScreenShare = async () => {
-      if (cancelled || screenStreamRef.current) return
+      try {
+        if (cancelled || screenStreamRef.current) return
 
-      const tabStream = window.__screenShareStream
-      if (!tabStream || !tabStream.active) return
+        const tabStream = window.__screenShareStream
+        if (!tabStream || !tabStream.active) return
 
-      // Wait for the game section div to be rendered (handles hydration timing)
-      if (!gameSectionRef.current) {
-        if (retries < 10) {
-          retries++
-          setTimeout(publishScreenShare, 500)
+        // Wait for the game section div to be rendered (handles hydration timing)
+        if (!gameSectionRef.current) {
+          if (retries < 10) {
+            retries++
+            setTimeout(publishScreenShare, 500)
+          }
+          return
         }
-        return
-      }
 
-      // Apply CropTarget to the game section wrapper (Chrome 104+)
-      const videoTrack = tabStream.getVideoTracks()[0]
-      if (videoTrack && typeof window.CropTarget !== 'undefined') {
-        try {
-          await videoTrack.cropTo(null)
-          const cropTarget = await window.CropTarget.fromElement(gameSectionRef.current)
-          await videoTrack.cropTo(cropTarget)
-        } catch (err) {
-          console.warn('CropTarget not supported, sharing full tab:', err)
+        // Apply CropTarget to the game section wrapper (Chrome 104+)
+        const videoTrack = tabStream.getVideoTracks()[0]
+        if (videoTrack && typeof window.CropTarget !== 'undefined') {
+          try {
+            await videoTrack.cropTo(null)
+            const cropTarget = await window.CropTarget.fromElement(gameSectionRef.current)
+            await videoTrack.cropTo(cropTarget)
+          } catch (err) {
+            console.warn('CropTarget not supported, sharing full tab:', err)
+          }
         }
+
+        if (cancelled) return
+
+        // Stop any lingering screen stream before publishing a new one
+        const screenStreamId = roomID + '_screen'
+        try { zg.stopPublishingStream(screenStreamId) } catch (e) {}
+
+        // Publish via Zego custom video source
+        const screenZegoStream = await zg.createZegoStream({
+          custom: { video: { source: tabStream } }
+        })
+        zg.startPublishingStream(screenStreamId, screenZegoStream, { videoCodec })
+        screenStreamRef.current = screenZegoStream
+      } catch (err) {
+        console.error('Screen share publish failed:', err?.message || err)
       }
-
-      if (cancelled) return
-
-      // Publish via Zego custom video source
-      const screenZegoStream = await zg.createZegoStream({
-        custom: { video: { source: tabStream } }
-      })
-      const screenStreamId = roomID + '_screen'
-      zg.startPublishingStream(screenStreamId, screenZegoStream, { videoCodec })
-      screenStreamRef.current = screenZegoStream
     }
 
     const timer = setTimeout(publishScreenShare, 500)
@@ -470,6 +507,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
 
   return {
     localVideoRef,
+    localAudioStreamRef,
     mirrorVal,
     handleStopStreaming,
     mute,

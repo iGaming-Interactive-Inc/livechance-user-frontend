@@ -20,6 +20,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const dispatch = useDispatch()
 
   const remoteVideoRef = useRef(null)
+  const remoteStreamRef = useRef(null)
   const internalScreenShareRef = useRef(null)
   const screenShareVideoRef = externalScreenShareRef || internalScreenShareRef
 
@@ -29,6 +30,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const [version, setVersion] = useState(0.00)
   const [showStreamEndPopup, setShowStreamEndPopup] = useState(false)
   const [screenShareActive, setScreenShareActive] = useState(false)
+  const [cameraOn, setCameraOn] = useState(true)
   const [, setConnectStatus] = useState('DISCONNECTED')
   const [, setPlayInfoStreamID] = useState('')
 
@@ -56,6 +58,10 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const startPlayingStream = async (targetStreamID, targetRef = remoteVideoRef) => {
     try {
       const remoteStream = await window.zg.startPlayingStream(targetStreamID)
+      // Save main camera stream for audio visualizer
+      if (targetRef === remoteVideoRef) {
+        remoteStreamRef.current = remoteStream
+      }
       const remoteView = window.zg.createRemoteStreamView(remoteStream)
 
       setupAutoResumeWatcher()
@@ -83,10 +89,13 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     }
   }
 
-  const handleStartPlayingStream = async () => {
+  const handleStartPlayingStream = async (attempt = 1) => {
     const stream = await startPlayingStream(streamID)
     if (stream) {
       setPlayStreamStatus(stream)
+    } else if (attempt < 3) {
+      console.log(`Viewer stream play failed, retrying (${attempt}/3)...`)
+      setTimeout(() => handleStartPlayingStream(attempt + 1), 2000 * attempt)
     }
   }
 
@@ -101,11 +110,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     })
     window.zg.on('remoteCameraStatusUpdate', (streamID, status) => {
       console.log(`Camera ${status} for stream ${streamID}`)
-      if (status === 'OPEN') {
-        handleStartPlayingStream()
-      } else if (status === 'CLOSE') {
-        window.zg.stopPlayingStream(streamID)
-      }
+      setCameraOn(status === 'OPEN')
     })
     window.zg.on('roomStreamUpdate', async (roomID, updateType, streamList, extendedData) => {
       if (updateType === 'ADD') {
@@ -158,13 +163,18 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     return window.zg.loginRoom(streamID, token, { userID: userID, userName: userName }, { userUpdate: true })
   }
 
-  const handleLogin = async () => {
+  const handleLogin = async (attempt = 1) => {
     try {
       await loginRoom(streamID, userID, userName, token)
       setIsLogin(true)
     } catch (err) {
       console.log('Login error:', err)
-      setIsLogin(false)
+      if (attempt < 3) {
+        console.log(`Viewer room login failed, retrying (${attempt}/3)...`)
+        setTimeout(() => handleLogin(attempt + 1), 2000 * attempt)
+      } else {
+        setIsLogin(false)
+      }
     }
   }
 
@@ -227,9 +237,11 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   return {
     version,
     remoteVideoRef,
+    remoteStreamRef,
     mirrorVal,
     screenShareVideoRef,
-    screenShareActive
+    screenShareActive,
+    cameraOn
   }
 }
 

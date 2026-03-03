@@ -27,6 +27,7 @@ import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import LobbyWinsTable from './components/LobbyWinsTable'
 import ChatSection from './components/ChatSection'
 import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
+import AudioVisualizer from '../PlayersGamePage/components/LiveStreamingWindow/AudioVisualizer'
 
 const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const dispatch = useDispatch()
@@ -37,6 +38,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const meetingId = propMeetingId || urlMeetingId || streamProfile?.stream?.meetingId
   const {
     localVideoRef,
+    localAudioStreamRef,
     mirrorVal,
     handleStopStreaming,
     showVideo,
@@ -297,6 +299,12 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     )}
               </div>
               <div className='alt-controls-bar'>
+                <button className='alt-controls-bar__btn' onClick={handleMute} title={mute ? 'Mute mic' : 'Unmute mic'}>
+                  <img src={mute ? '/assets/images/mic.svg' : '/assets/images/unmute.svg'} alt='mic' />
+                </button>
+                <button className='alt-controls-bar__btn' onClick={handleToggleVideo} title={showVideo ? 'Hide camera' : 'Show camera'}>
+                  <img src={showVideo ? '/assets/images/camera.svg' : '/assets/images/no-video.svg'} alt='camera' />
+                </button>
                 <button
                   className={`alt-controls-bar__btn ${screenShareEnabled ? 'alt-controls-bar__btn--active' : ''}`}
                   onClick={handleToggleScreenShare}
@@ -309,30 +317,40 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                   </svg>
                   {screenShareEnabled ? 'Sharing' : 'Share Screen'}
                 </button>
-                {activeCasinoGame && (
-                  <>
-                    <span className='alt-controls-bar__game-info'>
-                      {activeCasinoGame.gameCode} — {activeViewerCount} viewer(s)
-                    </span>
+                {activeCasinoGame
+                  ? (
+                    <>
+                      <span className='alt-controls-bar__game-info'>
+                        {activeCasinoGame.gameCode} — {activeViewerCount} viewer(s)
+                      </span>
+                      <button
+                        className={`alt-controls-bar__btn alt-controls-bar__btn--danger ${hasPendingRound ? 'alt-controls-bar__btn--disabled' : ''}`}
+                        onClick={() => !hasPendingRound && dispatch(betBehindDeselectGame({ meetingId }))}
+                        disabled={hasPendingRound}
+                        title={hasPendingRound ? 'Wait for the current round to settle' : 'End Game'}
+                      >
+                        {hasPendingRound ? 'Round in play...' : 'End Game'}
+                      </button>
+                    </>
+                    )
+                  : (
                     <button
-                      className={`alt-controls-bar__btn alt-controls-bar__btn--danger ${hasPendingRound ? 'alt-controls-bar__btn--disabled' : ''}`}
-                      onClick={() => !hasPendingRound && dispatch(betBehindDeselectGame({ meetingId }))}
-                      disabled={hasPendingRound}
-                      title={hasPendingRound ? 'Wait for the current round to settle' : 'End Game'}
+                      className='alt-controls-bar__btn alt-controls-bar__btn--danger'
+                      onClick={() => handleStopStreaming()}
+                      title='End Stream'
                     >
-                      {hasPendingRound ? 'Round in play...' : 'End Game'}
+                      End Stream
                     </button>
-                  </>
-                )}
+                    )}
               </div>
               <div className='alt-bottom-betting'>
                 {renderLobbyLink()}
               </div>
             </div>
 
-            {/* === RIGHT COLUMN: Webcam + Controls + Leaderboard === */}
+            {/* === RIGHT COLUMN: Webcam + Chat === */}
             <div className='alt-right-column'>
-              <div className='alt-webcam-section'>
+              <div className={`alt-webcam-section ${showVideo ? '' : 'alt-webcam-section--hidden'}`}>
                 <div className='leftSection position-relative'>
                   <div className='leftSection-bg-streamer-side position-relative'>
                     <div
@@ -341,38 +359,17 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                       autoPlay playsInline muted
                       className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''} h-100 w-100 object-fit-cover`}
                     />
-                    {!showVideo && (
-                      <div className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'>
-                        <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
-                      </div>
-                    )}
-                  </div>
-                  <div className='top-section position-absolute'>
-                    <div className='d-flex flex-column stream-chat'>
-                      <ChatSection isDelay propMeetingId={meetingId} />
-                    </div>
                   </div>
                 </div>
               </div>
+              {!showVideo && (
+                <div className='alt-audio-bar'>
+                  <AudioVisualizer streamRef={localAudioStreamRef} />
+                </div>
+              )}
 
-              <div className='alt-controls-bar'>
-                <button className='alt-controls-bar__btn' onClick={handleMute} title={mute ? 'Mute mic' : 'Unmute mic'}>
-                  <img src={mute ? '/assets/images/mic.svg' : '/assets/images/unmute.svg'} alt='mic' />
-                </button>
-                <button className='alt-controls-bar__btn' onClick={handleToggleVideo} title={showVideo ? 'Hide camera' : 'Show camera'}>
-                  <img src={showVideo ? '/assets/images/camera.svg' : '/assets/images/no-video.svg'} alt='camera' />
-                </button>
-                <button
-                  className='alt-controls-bar__btn alt-controls-bar__btn--danger'
-                  onClick={() => { handleStopStreaming() }}
-                >
-                  End Stream
-                </button>
-              </div>
-
-              <div className='alt-bottom-leaderboard'>
-                {renderLeaderboardHeader()}
-                <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />
+              <div className='alt-bottom-chat'>
+                <ChatSection isDelay propMeetingId={meetingId} />
               </div>
             </div>
           </div>
@@ -447,14 +444,11 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                   className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''} h-100 w-100 object-fit-cover`}
                 />
 
-                {
-                  !showVideo &&
-                    <div
-                      className='host-user-profile position-absolute w-100 h-100 d-flex align-items-center justify-content-center'
-                    >
-                      <img src='/assets/images/video-back-2.png' alt='video back' style={{ width: '15%' }} />
-                    </div>
-                }
+                {!showVideo && (
+                  <div className='audio-visualizer-overlay position-absolute w-100 h-100'>
+                    <AudioVisualizer streamRef={localAudioStreamRef} />
+                  </div>
+                )}
               </div>
               <div className='top-section position-absolute'>
                 <div className='d-flex justify-content-between w-100 h-100'>
@@ -476,11 +470,12 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     )}
                     <CommonButton
                       variant='outline'
-                      label='End stream'
-                      className='mb-3'
+                      label={hasPendingRound ? 'Round in play...' : 'End stream'}
+                      className={`mb-3 ${hasPendingRound ? 'alt-controls-bar__btn--disabled' : ''}`}
                       onClick={() => {
-                        handleStopStreaming()
+                        if (!hasPendingRound) handleStopStreaming()
                       }}
+                      disabled={hasPendingRound}
                     />
                     {activeGameId && (
                       <>
