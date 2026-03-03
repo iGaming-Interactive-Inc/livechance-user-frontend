@@ -5,14 +5,6 @@ import { betBehindOptIn, betBehindOptOut, betBehindUpdateBetAmount } from '../..
 import { clearError } from '../../redux/slices/betBehind.slice'
 import './BetBehindPanel.scss'
 
-/**
- * Viewer-side bet-behind controls.
- * Shows bet amount input + I'm In / I'm Out toggle + current round status.
- *
- * @param {Object} props
- * @param {string} props.meetingId
- * @param {string|number} props.streamerId
- */
 const BetBehindPanel = ({ meetingId, streamerId }) => {
   const { t } = useTranslation('atomicRoulette')
   const dispatch = useDispatch()
@@ -48,7 +40,7 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
     if (currentRound.status === 'pending') return t('Round in progress...')
     if (currentRound.status === 'resolved') {
       const mult = parseFloat(currentRound.multiplier || 0)
-      if (mult > 0) return `${mult.toFixed(2)}x WIN!`
+      if (mult >= 1) return `${mult.toFixed(2)}x WIN!`
       return t('LOSS')
     }
     return ''
@@ -56,7 +48,6 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
 
   const getPersonalResult = () => {
     if (!currentRound?.results) return null
-    // Find our result from the broadcast
     return currentRound.results?.find?.(r => String(r.userId) === String(user?.id))
   }
 
@@ -104,7 +95,7 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
         )}
 
         <div className='bet-behind-panel__status'>
-          <span className={`bet-behind-panel__round-status ${currentRound?.status === 'resolved' && parseFloat(currentRound?.multiplier) > 0 ? 'bet-behind-panel__round-status--win' : ''}`}>
+          <span className={`bet-behind-panel__round-status ${currentRound?.status === 'resolved' && parseFloat(currentRound?.multiplier) >= 1 ? 'bet-behind-panel__round-status--win' : ''}`}>
             {getRoundStatusText()}
           </span>
           {personalResult && (

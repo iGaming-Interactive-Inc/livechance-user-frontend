@@ -28,6 +28,7 @@ import LobbyWinsTable from './components/LobbyWinsTable'
 import ChatSection from './components/ChatSection'
 import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 import AudioVisualizer from '../PlayersGamePage/components/LiveStreamingWindow/AudioVisualizer'
+import BetBehindEventFeed from '../../common-components/BetBehindEventFeed'
 
 const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const dispatch = useDispatch()
@@ -298,6 +299,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} screenShareEnabled={screenShareEnabled} />
                     )}
               </div>
+              {activeCasinoGame && <BetBehindEventFeed />}
               <div className='alt-controls-bar'>
                 <button className='alt-controls-bar__btn' onClick={handleMute} title={mute ? 'Mute mic' : 'Unmute mic'}>
                   <img src={mute ? '/assets/images/mic.svg' : '/assets/images/unmute.svg'} alt='mic' />
@@ -343,9 +345,6 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     </button>
                     )}
               </div>
-              <div className='alt-bottom-betting'>
-                {renderLobbyLink()}
-              </div>
             </div>
 
             {/* === RIGHT COLUMN: Webcam + Chat === */}
@@ -373,6 +372,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
               </div>
             </div>
           </div>
+          {renderLobbyLink()}
 
           {atomicRouletteHostStreamEndedData &&
             <CommonPopup
