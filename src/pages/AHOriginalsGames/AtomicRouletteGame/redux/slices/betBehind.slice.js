@@ -45,6 +45,18 @@ const betBehindSlice = createSlice({
         ...state.recentRounds
       ].slice(0, 10)
     },
+    setRoundRefunded: (state, action) => {
+      const refunded = action.payload
+      state.currentRound = {
+        ...state.currentRound,
+        ...refunded,
+        status: 'refunded'
+      }
+      state.recentRounds = [
+        { ...state.currentRound, ...refunded, status: 'refunded' },
+        ...state.recentRounds
+      ].slice(0, 10)
+    },
     setViewerCount: (state, action) => {
       state.activeViewerCount = action.payload
     },
@@ -147,6 +159,7 @@ const betBehindSlice = createSlice({
 export const {
   setRoundStarted,
   setRoundResolved,
+  setRoundRefunded,
   setViewerCount,
   setCasinoGame,
   clearCasinoGame,

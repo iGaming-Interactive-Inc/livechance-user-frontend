@@ -30,6 +30,8 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const { user } = useSelector((state) => state.user)
   const { streamProfile, activeGameId } = useSelector((state) => state.atomicRouletteGame)
   const activeCasinoGame = useSelector((state) => state.betBehind?.casinoGame)
+  const currentRound = useSelector((state) => state.betBehind?.currentRound)
+  const hasPendingRoundRef = useRef(false)
 
   const localVideoRef = useRef(null)
   const mirrorVal = 'true'
@@ -52,6 +54,11 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const gameSectionRef = useRef(null)
   const screenStreamRef = useRef(null)
   const [screenShareEnabled, setScreenShareEnabled] = useState(false)
+
+  // Track pending round state via ref for use in closures (history.block, handleStopStreaming)
+  useEffect(() => {
+    hasPendingRoundRef.current = currentRound?.status === 'pending'
+  }, [currentRound])
 
   const handleToggleScreenShare = useCallback(async () => {
     if (screenShareEnabled) {
@@ -196,6 +203,10 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
 
   const handleStopStreaming = async () => {
     try {
+      if (hasPendingRoundRef.current) {
+        addToast({ message: 'Cannot end stream while a round is in play. Wait for it to settle.', appearance: 'warning' })
+        return
+      }
       if (isStreamingStoppedRef.current) return
       isStreamingStoppedRef.current = true
 
@@ -353,6 +364,11 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
 
     const unblock = history.block(async (transition) => {
       console.log('➡️ User tried to navigate to:', transition.pathname)
+
+      if (hasPendingRoundRef.current) {
+        addToast({ message: 'Cannot navigate away while a round is in play.', appearance: 'warning' })
+        return false
+      }
 
       await handleEndStreamingWhenRerouting() // <--- now zg is guaranteed NOT NULL
       history.push({

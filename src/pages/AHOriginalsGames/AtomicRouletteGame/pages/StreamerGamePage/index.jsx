@@ -32,7 +32,8 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const dispatch = useDispatch()
   const { streamId: urlMeetingId } = useParams()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
-  const { casinoGame: activeCasinoGame, activeViewerCount } = useSelector((state) => state.betBehind)
+  const { casinoGame: activeCasinoGame, activeViewerCount, currentRound } = useSelector((state) => state.betBehind)
+  const hasPendingRound = currentRound?.status === 'pending'
   const meetingId = propMeetingId || urlMeetingId || streamProfile?.stream?.meetingId
   const {
     localVideoRef,
@@ -314,10 +315,12 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                       {activeCasinoGame.gameCode} — {activeViewerCount} viewer(s)
                     </span>
                     <button
-                      className='alt-controls-bar__btn alt-controls-bar__btn--danger'
-                      onClick={() => dispatch(betBehindDeselectGame({ meetingId }))}
+                      className={`alt-controls-bar__btn alt-controls-bar__btn--danger ${hasPendingRound ? 'alt-controls-bar__btn--disabled' : ''}`}
+                      onClick={() => !hasPendingRound && dispatch(betBehindDeselectGame({ meetingId }))}
+                      disabled={hasPendingRound}
+                      title={hasPendingRound ? 'Wait for the current round to settle' : 'End Game'}
                     >
-                      End Game
+                      {hasPendingRound ? 'Round in play...' : 'End Game'}
                     </button>
                   </>
                 )}

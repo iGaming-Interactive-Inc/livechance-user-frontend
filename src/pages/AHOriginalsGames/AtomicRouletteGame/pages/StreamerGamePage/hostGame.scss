@@ -1373,6 +1373,15 @@ input[type="range"]::-moz-range-track {
           background: rgba(225, 70, 100, 0.35);
         }
       }
+
+      &--disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+
+        &:hover {
+          background: rgba(225, 70, 100, 0.2);
+        }
+      }
     }
 
     &__game-info {
