@@ -310,12 +310,14 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
 
     if (toggleVideo) {
       await publishedStream?.startCaptureCamera()
+      zg.mutePublishStreamVideo(roomID, false)
     } else {
       await publishedStream?.stopCaptureVideo()
+      zg.mutePublishStreamVideo(roomID, true)
     }
     setShowVideo(toggleVideo)
     zg.updatePublishingStream(publishedStream)
-  }, [publishedStream, showVideo, zg])
+  }, [publishedStream, showVideo, zg, roomID])
 
   useEffect(() => {
     createZegoExpressEngineOption()

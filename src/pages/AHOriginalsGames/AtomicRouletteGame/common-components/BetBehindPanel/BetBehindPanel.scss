@@ -68,6 +68,7 @@
     font-weight: 600;
   }
 
+  // Toggle button
   &__toggle {
     width: 100%;
     padding: 10px;
@@ -79,20 +80,21 @@
     transition: all 0.2s;
 
     &--in {
-      background: #22c55e;
-      color: #fff;
+      background: #00E0EA;
+      color: #010813;
 
       &:hover {
-        background: #16a34a;
+        background: #00c4cd;
       }
     }
 
     &--out {
-      background: #e14664;
-      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      color: #c0ceff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
 
       &:hover {
-        background: #c13a56;
+        background: rgba(255, 255, 255, 0.18);
       }
     }
 
@@ -119,7 +121,7 @@
     color: #9ca3af;
 
     &--win {
-      color: #22c55e;
+      color: #00E0EA;
       font-weight: 600;
     }
   }
@@ -129,7 +131,7 @@
     font-weight: 600;
 
     &--won {
-      color: #22c55e;
+      color: #00E0EA;
     }
 
     &--lost {

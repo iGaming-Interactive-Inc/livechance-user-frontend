@@ -325,15 +325,14 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                         <span>{activeCasinoGame ? 'Waiting for host to share screen...' : 'Waiting for host...'}</span>
                       </div>
                     )}
-                    {activeCasinoGame && <BetBehindEventFeed />}
                   </div>
                 </div>
-                <div className='alt-bottom-betting'>
-                  {activeCasinoGame && (
+                {activeCasinoGame && <BetBehindEventFeed />}
+                {activeCasinoGame && (
+                  <div className='alt-bottom-betting'>
                     <BetBehindPanel meetingId={propMeetingId} streamerId={streamerId} />
-                  )}
-                  {renderActionButtons()}
-                </div>
+                  </div>
+                )}
               </div>
 
               {/* === RIGHT COLUMN: Webcam + Chat === */}
@@ -385,6 +384,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 </div>
               </div>
             </div>
+            {renderActionButtons()}
 
             {kickedOut && (
               <CommonModal

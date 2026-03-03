@@ -147,26 +147,6 @@ const StartAStream = () => {
                   </div>
                 </div>
                 <div className='px-3 w-100'>
-                  <CommonButton
-                    variant='live'
-                    label='Go Live'
-                    className='w-100'
-                    goLive
-                    onClick={() => {
-                      setOpenGoLivePopup(true)
-                    }}
-                  />
-
-                  <div className='check-box' style={{ marginTop: '20px' }}>
-                    <label className='label-container mb-0' htmlFor='agreementId'>
-                      I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Streamer Rules</NavLink>
-
-                      <input type='checkbox' name='agreementOne' id='agreementId' onChange={(e) => { setAgreementError(''); setAgreement(e.target.checked) }} />
-                      <span className='check-mark' />
-                    </label>
-                    {agreementError && <span className='error-message text-danger fs-large'>{agreementError}</span>}
-                  </div>
-
                   <div className='d-none d-lg-block'>
                     <div className='leader-board-section'>
                       <p>
@@ -454,6 +434,26 @@ const StartAStream = () => {
                 </label>
                 {agreementError && <span className='error-message text-danger fs-large'>{agreementError}</span>}
               </div> */}
+
+              <div className='check-box' style={{ marginTop: '20px' }}>
+                <label className='label-container mb-0' htmlFor='agreementId'>
+                  I have read the <NavLink to='#' onClick={() => setOpenRuleRegulationsPopUp(true)}>Streamer Rules</NavLink>
+
+                  <input type='checkbox' name='agreementOne' id='agreementId' onChange={(e) => { setAgreementError(''); setAgreement(e.target.checked) }} />
+                  <span className='check-mark' />
+                </label>
+                {agreementError && <span className='error-message text-danger fs-large'>{agreementError}</span>}
+              </div>
+
+              <CommonButton
+                variant='live'
+                label='Go Live'
+                className='w-100 mt-3'
+                goLive
+                onClick={() => {
+                  setOpenGoLivePopup(true)
+                }}
+              />
             </div>
           </div>
         </div>
