@@ -11,6 +11,7 @@ import {
   clearCasinoGame,
   setInsufficientFunds
 } from '../redux/slices/betBehind.slice'
+import { betBehindGetSession } from '../redux/thunk/betBehind'
 
 /**
  * Socket hook for bet-behind events.
@@ -46,6 +47,11 @@ const useBetBehindSocketNameSpace = ({ meetingId, enabled = false }) => {
     })
 
     socketRef.current = socket
+
+    // Re-sync session state on (re)connect — detects auto-opt-out from disconnect handler
+    socket.on('connect', () => {
+      dispatch(betBehindGetSession(meetingId))
+    })
 
     // Round events
     socket.on('/bet-behind/roundStarted', (payload) => {
