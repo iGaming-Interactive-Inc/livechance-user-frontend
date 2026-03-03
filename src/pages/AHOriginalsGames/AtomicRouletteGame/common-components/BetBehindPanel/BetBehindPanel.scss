@@ -68,6 +68,61 @@
     font-weight: 600;
   }
 
+  // Rounds selector
+  &__rounds-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__rounds-options {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+  }
+
+  &__rounds-btn {
+    flex: 1;
+    padding: 6px 0;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: #8a9cc5;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      color: #c0ceff;
+    }
+
+    &--active {
+      background: rgba(0, 224, 234, 0.15);
+      border-color: #00E0EA;
+      color: #00E0EA;
+
+      &:hover:not(:disabled) {
+        background: rgba(0, 224, 234, 0.2);
+        color: #00E0EA;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__rounds-remaining {
+    font-size: 12px;
+    font-weight: 600;
+    color: #00E0EA;
+    white-space: nowrap;
+  }
+
   // Toggle button
   &__toggle {
     width: 100%;
