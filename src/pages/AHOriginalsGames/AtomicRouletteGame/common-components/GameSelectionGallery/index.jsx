@@ -177,14 +177,13 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
           return (
             <div
               key={index}
-              className={`game-selection-gallery__card ${game.available ? 'game-selection-gallery__card--available' : 'game-selection-gallery__card--coming-soon'} ${isHost && clickable ? 'game-selection-gallery__card--clickable' : ''}`}
+              className={`game-selection-gallery__card ${game.available ? 'game-selection-gallery__card--available' : 'game-selection-gallery__card--coming-soon'} ${isHost && clickable ? 'game-selection-gallery__card--clickable' : ''} ${needsScreenShare && isHost ? 'game-selection-gallery__card--needs-share' : ''}`}
               onClick={() => handleGameClick(game)}
               role={isHost && clickable ? 'button' : undefined}
               tabIndex={isHost && clickable ? 0 : undefined}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && isHost && clickable) handleGameClick(game)
               }}
-              style={needsScreenShare && isHost ? { opacity: 0.6 } : undefined}
             >
               <div className='game-selection-gallery__card-media'>
                 <img
@@ -201,7 +200,7 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
                 )}
                 {needsScreenShare && isHost && (
                   <div className='game-selection-gallery__card-overlay'>
-                    <span className='game-selection-gallery__card-badge' style={{ background: 'rgba(255, 152, 0, 0.85)' }}>
+                    <span className='game-selection-gallery__card-badge game-selection-gallery__card-badge--warning'>
                       {t('Screen Share Required')}
                     </span>
                   </div>

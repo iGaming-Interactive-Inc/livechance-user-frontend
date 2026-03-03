@@ -20,18 +20,19 @@ import HostBet from '../../common-components/HostBet'
 import { useUtcTime } from '../../game-helper/useUtcTime'
 import { setActiveGameId } from '../../redux/slices/atomicRouletteGame.slice'
 import { selectGame, deselectGame } from '../../redux/thunk/atomicRouletteGame'
-import { betBehindSelectGame } from '../../redux/thunk/betBehind'
+import { betBehindSelectGame, betBehindDeselectGame } from '../../redux/thunk/betBehind'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
-import { getDefaultBetDetailsForStreamer, getIsThisFirstStream } from '../../utils/sessionStorage'
+import { getIsThisFirstStream } from '../../utils/sessionStorage'
 import LobbyWinsTable from './components/LobbyWinsTable'
+import ChatSection from './components/ChatSection'
 import StreamerChatSectionAndVideoControl from './components/StreamerChatSectionAndVideoControl'
 
 const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const dispatch = useDispatch()
   const { streamId: urlMeetingId } = useParams()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
-  const { casinoGame: activeCasinoGame } = useSelector((state) => state.betBehind)
+  const { casinoGame: activeCasinoGame, activeViewerCount } = useSelector((state) => state.betBehind)
   const meetingId = propMeetingId || urlMeetingId || streamProfile?.stream?.meetingId
   const {
     localVideoRef,
@@ -41,7 +42,9 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     mute,
     handleMute,
     handleToggleVideo,
-    gameSectionRef
+    gameSectionRef,
+    screenShareEnabled,
+    handleToggleScreenShare
   } = useLiveStreamingHook({ propMeetingId })
 
   const {
@@ -286,18 +289,45 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
               <div ref={gameSectionRef} className='alt-game-section'>
                 {activeCasinoGame
                   ? (
-                    <BetBehindStreamerPanel meetingId={meetingId} />
+                    <BetBehindStreamerPanel />
                     )
                   : (
-                    <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} screenShareEnabled={!!getDefaultBetDetailsForStreamer()?.screenShareEnabled} />
+                    <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} screenShareEnabled={screenShareEnabled} />
                     )}
+              </div>
+              <div className='alt-controls-bar'>
+                <button
+                  className={`alt-controls-bar__btn ${screenShareEnabled ? 'alt-controls-bar__btn--active' : ''}`}
+                  onClick={handleToggleScreenShare}
+                  title={screenShareEnabled ? 'Stop screen share' : 'Share screen'}
+                >
+                  <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'>
+                    <rect x='2' y='3' width='20' height='14' rx='2' ry='2' />
+                    <line x1='8' y1='21' x2='16' y2='21' />
+                    <line x1='12' y1='17' x2='12' y2='21' />
+                  </svg>
+                  {screenShareEnabled ? 'Sharing' : 'Share Screen'}
+                </button>
+                {activeCasinoGame && (
+                  <>
+                    <span className='alt-controls-bar__game-info'>
+                      {activeCasinoGame.gameCode} — {activeViewerCount} viewer(s)
+                    </span>
+                    <button
+                      className='alt-controls-bar__btn alt-controls-bar__btn--danger'
+                      onClick={() => dispatch(betBehindDeselectGame({ meetingId }))}
+                    >
+                      End Game
+                    </button>
+                  </>
+                )}
               </div>
               <div className='alt-bottom-betting'>
                 {renderLobbyLink()}
               </div>
             </div>
 
-            {/* === RIGHT COLUMN: Webcam + Leaderboard === */}
+            {/* === RIGHT COLUMN: Webcam + Controls + Leaderboard === */}
             <div className='alt-right-column'>
               <div className='alt-webcam-section'>
                 <div className='leftSection position-relative'>
@@ -315,26 +345,28 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                     )}
                   </div>
                   <div className='top-section position-absolute'>
-                    <div className='d-flex justify-content-between w-100 h-100'>
-                      <StreamerChatSectionAndVideoControl
-                        mute={mute}
-                        handleMute={handleMute}
-                        showVideo={showVideo}
-                        handleToggleVideo={handleToggleVideo}
-                        propMeetingId={meetingId}
-                      />
-                      <div className='endstream d-flex flex-column align-items-end'>
-                        <CommonButton
-                          variant='outline'
-                          label='End stream'
-                          className='mb-3'
-                          onClick={() => { handleStopStreaming() }}
-                        />
-                      </div>
+                    <div className='d-flex flex-column stream-chat'>
+                      <ChatSection isDelay propMeetingId={meetingId} />
                     </div>
                   </div>
                 </div>
               </div>
+
+              <div className='alt-controls-bar'>
+                <button className='alt-controls-bar__btn' onClick={handleMute} title={mute ? 'Mute mic' : 'Unmute mic'}>
+                  <img src={mute ? '/assets/images/mic.svg' : '/assets/images/unmute.svg'} alt='mic' />
+                </button>
+                <button className='alt-controls-bar__btn' onClick={handleToggleVideo} title={showVideo ? 'Hide camera' : 'Show camera'}>
+                  <img src={showVideo ? '/assets/images/camera.svg' : '/assets/images/no-video.svg'} alt='camera' />
+                </button>
+                <button
+                  className='alt-controls-bar__btn alt-controls-bar__btn--danger'
+                  onClick={() => { handleStopStreaming() }}
+                >
+                  End Stream
+                </button>
+              </div>
+
               <div className='alt-bottom-leaderboard'>
                 {renderLeaderboardHeader()}
                 <LobbyWinsTable currentSelectedCurrencyType={currentSelectedCurrencyType} />

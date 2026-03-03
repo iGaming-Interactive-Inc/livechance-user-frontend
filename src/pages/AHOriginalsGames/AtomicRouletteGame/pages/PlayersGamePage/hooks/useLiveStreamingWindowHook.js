@@ -28,6 +28,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const [playStreamStatus, setPlayStreamStatus] = useState(false)
   const [version, setVersion] = useState(0.00)
   const [showStreamEndPopup, setShowStreamEndPopup] = useState(false)
+  const [screenShareActive, setScreenShareActive] = useState(false)
   const [, setConnectStatus] = useState('DISCONNECTED')
   const [, setPlayInfoStreamID] = useState('')
 
@@ -123,6 +124,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
               }
             }
             playScreenStream()
+            setScreenShareActive(true)
           } else {
             // Main camera stream re-added (e.g. reconnect)
             await startPlayingStream(streamInfo.streamID, remoteVideoRef)
@@ -131,8 +133,9 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
       } else if (updateType === 'DELETE') {
         for (const streamInfo of streamList) {
           window.zg.stopPlayingStream(streamInfo.streamID)
-          // Only show end popup when main stream is deleted, not screen share
-          if (!streamInfo.streamID.endsWith('_screen')) {
+          if (streamInfo.streamID.endsWith('_screen')) {
+            setScreenShareActive(false)
+          } else {
             setShowStreamEndPopup(true)
           }
         }
@@ -225,7 +228,8 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     version,
     remoteVideoRef,
     mirrorVal,
-    screenShareVideoRef
+    screenShareVideoRef,
+    screenShareActive
   }
 }
 

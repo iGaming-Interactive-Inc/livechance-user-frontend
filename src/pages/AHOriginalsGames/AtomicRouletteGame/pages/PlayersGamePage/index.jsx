@@ -106,6 +106,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
 
   const { addToast } = useToast()
   const [showReportModal, setShowReportModal] = useState(false)
+  const [screenShareActive, setScreenShareActive] = useState(false)
   const screenShareVideoRef = useRef(null)
   const dispatch = useDispatch()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
@@ -316,6 +317,11 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 <div className='alt-game-section'>
                   <div className='alt-screen-share w-100 position-relative'>
                     <div ref={screenShareVideoRef} className='alt-screen-share__video' />
+                    {!screenShareActive && (
+                      <div className='alt-screen-share__waiting'>
+                        <span>{activeCasinoGame ? 'Waiting for host to share screen...' : 'Waiting for host...'}</span>
+                      </div>
+                    )}
                     {activeCasinoGame && <BetBehindEventFeed />}
                   </div>
                 </div>
@@ -338,6 +344,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                         isMuted={muted}
                         propMeetingId={propMeetingId}
                         screenShareVideoRef={screenShareVideoRef}
+                        onScreenShareStatusChange={setScreenShareActive}
                       />
                     </div>
                     <div className='top-section position-absolute'>
