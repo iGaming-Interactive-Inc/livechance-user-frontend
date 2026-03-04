@@ -31,7 +31,6 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const [showStreamEndPopup, setShowStreamEndPopup] = useState(false)
   const [screenShareActive, setScreenShareActive] = useState(false)
   const [cameraOn, setCameraOn] = useState(true)
-  const [micOn, setMicOn] = useState(true)
   const [, setConnectStatus] = useState('DISCONNECTED')
   const [, setPlayInfoStreamID] = useState('')
 
@@ -110,20 +109,8 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
       }
     })
     window.zg.on('remoteCameraStatusUpdate', (streamID, status) => {
+      console.log(`Camera ${status} for stream ${streamID}`)
       setCameraOn(status === 'OPEN')
-    })
-    window.zg.on('remoteMicStatusUpdate', (streamID, status) => {
-      setMicOn(status === 'OPEN')
-    })
-    window.zg.on('streamExtraInfoUpdate', (roomID, streamList) => {
-      for (const streamInfo of streamList) {
-        if (streamInfo.streamID.endsWith('_screen')) continue
-        try {
-          const extra = JSON.parse(streamInfo.extraInfo)
-          if (extra.cameraOn !== undefined) setCameraOn(extra.cameraOn)
-          if (extra.micOn !== undefined) setMicOn(extra.micOn)
-        } catch (e) {}
-      }
     })
     window.zg.on('roomStreamUpdate', async (roomID, updateType, streamList, extendedData) => {
       if (updateType === 'ADD') {
@@ -216,13 +203,11 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     handleLogin()
   }
 
-  // Mute playback if either the viewer chose to mute OR the streamer's mic is off
   useEffect(() => {
-    if (window.zg && streamID && playStreamStatus) {
-      const shouldMute = isMuted || !micOn
-      window.zg.mutePlayStreamAudio(streamID, shouldMute).catch(() => {})
+    if (window.zg && streamID && playStreamStatus && isMuted !== undefined) {
+      window.zg.mutePlayStreamAudio(streamID, isMuted).catch(() => {})
     }
-  }, [isMuted, micOn, streamID, playStreamStatus])
+  }, [isMuted, streamID, playStreamStatus])
 
   useEffect(() => {
     createZegoExpressEngineOption()
@@ -256,8 +241,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     mirrorVal,
     screenShareVideoRef,
     screenShareActive,
-    cameraOn,
-    micOn
+    cameraOn
   }
 }
 
