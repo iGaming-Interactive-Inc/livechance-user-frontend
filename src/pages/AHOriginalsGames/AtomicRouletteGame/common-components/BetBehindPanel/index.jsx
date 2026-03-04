@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { betBehindOptIn, betBehindOptOut, betBehindUpdateBetAmount } from '../../redux/thunk/betBehind'
@@ -19,40 +19,19 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
   const { selectedWallet, user } = useSelector((state) => state.user)
   const [inputAmount, setInputAmount] = useState(betAmount || 1)
   const [roundLimit, setRoundLimit] = useState(null) // null = infinite
-  const [roundsRemaining, setRoundsRemaining] = useState(null)
-  const prevRoundRef = useRef(null)
-
-  // Decrement rounds when a bet is placed (round starts)
-  useEffect(() => {
-    if (!isOptedIn || !currentRound || currentRound.status !== 'pending') return
-    if (prevRoundRef.current === currentRound.roundId) return
-    prevRoundRef.current = currentRound.roundId
-    if (roundsRemaining === null) return // infinite mode
-    setRoundsRemaining(prev => prev - 1)
-  }, [currentRound?.roundId, currentRound?.status])
-
-  // After the final round resolves, opt out (so they still get their result)
-  useEffect(() => {
-    if (!isOptedIn || roundsRemaining !== 0) return
-    if (!currentRound || currentRound.status !== 'resolved') return
-    setRoundsRemaining(null)
-    dispatch(betBehindOptOut({ meetingId }))
-  }, [currentRound?.status, roundsRemaining])
 
   const handleOptIn = () => {
     dispatch(clearError())
-    setRoundsRemaining(roundLimit)
-    prevRoundRef.current = null
     dispatch(betBehindOptIn({
       streamerId,
       meetingId,
       betAmount: parseFloat(inputAmount),
-      currencyId: selectedWallet?.currencyId
+      currencyId: selectedWallet?.currencyId,
+      maxRounds: roundLimit
     }))
   }
 
   const handleOptOut = () => {
-    setRoundsRemaining(null)
     dispatch(betBehindOptOut({ meetingId }))
   }
 
@@ -126,9 +105,9 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
               </button>
             ))}
           </div>
-          {isOptedIn && roundsRemaining !== null && (
+          {isOptedIn && roundLimit !== null && (
             <span className='bet-behind-panel__rounds-remaining'>
-              {roundsRemaining} {t('left')}
+              {roundLimit} {t('rounds')}
             </span>
           )}
         </div>

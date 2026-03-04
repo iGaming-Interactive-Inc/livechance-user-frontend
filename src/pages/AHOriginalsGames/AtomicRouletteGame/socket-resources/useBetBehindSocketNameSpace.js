@@ -10,7 +10,8 @@ import {
   setViewerCount,
   setCasinoGame,
   clearCasinoGame,
-  setInsufficientFunds
+  setInsufficientFunds,
+  setAutoOptedOut
 } from '../redux/slices/betBehind.slice'
 import { betBehindGetSession } from '../redux/thunk/betBehind'
 
@@ -95,6 +96,11 @@ const useBetBehindSocketNameSpace = ({ meetingId, enabled = false }) => {
     // Targeted event: insufficient funds for this viewer
     socket.on('/bet-behind/insufficientFunds', () => {
       dispatch(setInsufficientFunds())
+    })
+
+    // Targeted event: auto-opted-out due to round limit reached
+    socket.on('/bet-behind/autoOptedOut', () => {
+      dispatch(setAutoOptedOut())
     })
 
     return () => {
