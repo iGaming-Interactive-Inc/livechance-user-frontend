@@ -116,7 +116,10 @@ const CurrencyDropdown = (props) => {
             </li>
 
           </ul>
-          <button className='plus-icon border-0' data-bs-toggle='modal' data-bs-target='#walletModal'>
+          <button
+            className='plus-icon border-0' data-bs-toggle='modal' data-bs-target='#walletModal'
+            onClick={() => window.dispatchEvent(new CustomEvent('sensitive-overlay-opened'))}
+          >
             <PlusIcon />
           </button>
         </div>

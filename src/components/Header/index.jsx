@@ -368,7 +368,10 @@ const Header = (props) => {
             <WalletSubscription
               handleSelectWallet={handleSelectWallet}
               setShowWalletSetting={setShowWalletSetting}
-              setShowWalletPopup={setShowWalletPopup}
+              setShowWalletPopup={(val) => {
+                setShowWalletPopup(val)
+                if (val) window.dispatchEvent(new CustomEvent('sensitive-overlay-opened'))
+              }}
             />}
           <div className='menu-wrap'>
             <div className='btn-box d-flex gap-4 align-items-center'>

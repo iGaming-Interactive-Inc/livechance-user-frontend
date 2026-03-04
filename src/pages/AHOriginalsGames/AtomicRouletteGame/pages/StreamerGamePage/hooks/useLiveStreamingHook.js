@@ -189,7 +189,6 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
       } catch (e) {
         // Audio visualizer is non-critical
       }
-      localVideoRef.current.play()
       return true
     } catch (err) {
       console.log('❌ error --->', err)
@@ -208,6 +207,19 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload)
     }
+  }, [])
+
+  // Stop screen share when a sensitive overlay (e.g. wallet/payment) opens
+  useEffect(() => {
+    const handleSensitiveOverlay = () => {
+      if (window.__screenShareStream) {
+        window.__screenShareStream.getTracks().forEach(t => t.stop())
+        window.__screenShareStream = null
+      }
+      setScreenShareEnabled(false)
+    }
+    window.addEventListener('sensitive-overlay-opened', handleSensitiveOverlay)
+    return () => window.removeEventListener('sensitive-overlay-opened', handleSensitiveOverlay)
   }, [])
 
   const handleStartPublishingStream = async (attempt = 1) => {
