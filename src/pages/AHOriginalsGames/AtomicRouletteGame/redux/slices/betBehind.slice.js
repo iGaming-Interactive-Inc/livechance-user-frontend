@@ -75,6 +75,10 @@ const betBehindSlice = createSlice({
       // Could trigger a UI notification — handled by the component
       state.error = 'insufficient_funds'
     },
+    setAutoOptedOut: (state) => {
+      state.isOptedIn = false
+      state.error = null
+    },
     clearError: (state) => {
       state.error = null
     },
@@ -164,6 +168,7 @@ export const {
   setCasinoGame,
   clearCasinoGame,
   setInsufficientFunds,
+  setAutoOptedOut,
   clearError,
   resetBetBehind
 } = betBehindSlice.actions
