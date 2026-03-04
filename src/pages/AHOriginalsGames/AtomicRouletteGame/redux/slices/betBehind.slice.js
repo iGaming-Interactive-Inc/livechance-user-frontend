@@ -31,6 +31,16 @@ const betBehindSlice = createSlice({
         ...action.payload,
         status: 'pending'
       }
+      // Increment local rounds counter for display (backend enforces the real limit)
+      if (state.isOptedIn && state.session?.maxRounds) {
+        const played = (state.session.roundsPlayed || 0) + 1
+        if (played <= state.session.maxRounds) {
+          state.session = {
+            ...state.session,
+            roundsPlayed: played
+          }
+        }
+      }
     },
     setRoundResolved: (state, action) => {
       const resolved = action.payload
@@ -72,8 +82,14 @@ const betBehindSlice = createSlice({
       state.activeViewerCount = 0
     },
     setInsufficientFunds: (state) => {
-      // Could trigger a UI notification — handled by the component
       state.error = 'insufficient_funds'
+      // Viewer was skipped — undo the optimistic roundsPlayed increment from setRoundStarted
+      if (state.session?.maxRounds && state.session.roundsPlayed > 0) {
+        state.session = {
+          ...state.session,
+          roundsPlayed: state.session.roundsPlayed - 1
+        }
+      }
     },
     setAutoOptedOut: (state) => {
       state.isOptedIn = false

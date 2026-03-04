@@ -255,7 +255,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     </div>
   )
 
-  const renderLobbyLink = () => (
+  const renderLobbyLink = ({ showFairness = true } = {}) => (
     <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
       <div className='lobby-link-wrapper'>
         <div>
@@ -273,12 +273,14 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
             </span>
           </div>
         </div>
-        <div className='fairness-button-wrapper'>
-          <button className='fairness fairness-btn' onClick={() => setShowFairnessHistoryModal(true)}>
-            <img src='/assets/images/fairness.svg' alt='fairness' />
-            Fairness
-          </button>
-        </div>
+        {showFairness && (
+          <div className='fairness-button-wrapper'>
+            <button className='fairness fairness-btn' onClick={() => setShowFairnessHistoryModal(true)}>
+              <img src='/assets/images/fairness.svg' alt='fairness' />
+              Fairness
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -293,7 +295,22 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
               <div ref={gameSectionRef} className='alt-game-section'>
                 {activeCasinoGame
                   ? (
-                    <BetBehindStreamerPanel />
+                    <>
+                      <BetBehindStreamerPanel />
+                      {!screenShareEnabled && (
+                        <div className='alt-game-section__screen-share-overlay'>
+                          <div className='alt-game-section__screen-share-overlay-content'>
+                            <svg width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'>
+                              <rect x='2' y='3' width='20' height='14' rx='2' ry='2' />
+                              <line x1='8' y1='21' x2='16' y2='21' />
+                              <line x1='12' y1='17' x2='12' y2='21' />
+                            </svg>
+                            <p>Screen share disconnected</p>
+                            <span>Share your screen to continue, or end the game</span>
+                          </div>
+                        </div>
+                      )}
+                    </>
                     )
                   : (
                     <GameSelectionGallery isHost onSelectGame={handleSelectGame} meetingId={meetingId} screenShareEnabled={screenShareEnabled} />
@@ -372,7 +389,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
               </div>
             </div>
           </div>
-          {renderLobbyLink()}
+          {renderLobbyLink({ showFairness: false })}
 
           {atomicRouletteHostStreamEndedData &&
             <CommonPopup
@@ -395,33 +412,6 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
               />
             </CommonPopup>}
 
-          {showFairnessHistoryModal && (
-            <ProvableFairSection
-              onClose={() => {
-                setShowFairnessHistoryModal(false)
-              }}
-              serverSeed={lastRoundData?.serverSeedHash || ''}
-              roundSeed={lastRoundData?.roundHash || ''}
-              roundSignature={lastRoundData?.roundSignature || ''}
-              nextSeed={lastRoundData?.nextServerSeedHash || ''}
-              lastBetNumber={lastRoundData?.winningNumber || ''}
-              result={provableFairResult}
-              onClickVerify={handleVerifyFairness}
-              isHistorySection
-            />
-          )}
-
-          {showFairnessModal && (
-            <ProvableFairSection
-              onClose={() => {
-                setShowFairnessModal(false)
-                setProvableFairResult()
-              }}
-              serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
-              roundSeed={selectedRoundSeeds?.roundHash || ''}
-              result={provableFairResult}
-              onClickVerify={handleVerifyFairness}
-            />)}
         </div>
       </section>
     )

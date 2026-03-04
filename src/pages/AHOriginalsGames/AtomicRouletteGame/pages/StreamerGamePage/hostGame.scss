@@ -743,8 +743,9 @@ video {
         max-height: calc(100% - 70px);
 
         .chat-container {
-          height: 100%;
-          overflow: auto;
+          flex: 1;
+          min-height: 0;
+          overflow-y: auto;
 
           &::-webkit-scrollbar {
             width: 0;
@@ -1273,8 +1274,14 @@ input[type="range"]::-moz-range-track {
     flex-direction: column;
     gap: 0.75rem;
 
+    @media screen and (max-width: 767px) {
+      position: relative;
+      gap: 0;
+    }
+
     @media screen and (min-width: 992px) {
       width: 418px;
+      overflow: hidden;
     }
   }
 
@@ -1285,6 +1292,7 @@ input[type="range"]::-moz-range-track {
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    position: relative;
 
     @media screen and (max-width: 576px) {
       border-radius: 0;
@@ -1310,6 +1318,37 @@ input[type="range"]::-moz-range-track {
       overflow-y: auto;
       min-height: 0;
     }
+
+    &__screen-share-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(1, 8, 19, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    &__screen-share-overlay-content {
+      text-align: center;
+
+      svg {
+        margin-bottom: 12px;
+        color: #00E0EA;
+      }
+
+      p {
+        font-size: 16px;
+        font-weight: 600;
+        color: #D9EEFD;
+        margin: 0 0 4px;
+      }
+
+      span {
+        font-size: 13px;
+        color: #8a9cc5;
+      }
+    }
   }
 
   .alt-webcam-section {
@@ -1330,7 +1369,7 @@ input[type="range"]::-moz-range-track {
   }
 
   .alt-audio-bar {
-    background: #030e1f;
+    background: #010813;
     border-radius: 0.5rem;
     padding: 0.5rem 1rem;
     display: flex;
@@ -1349,6 +1388,12 @@ input[type="range"]::-moz-range-track {
         width: 19px;
         height: 17px;
       }
+    }
+
+    &__muted-label {
+      font-size: 12px;
+      color: #8a9cc5;
+      font-weight: 500;
     }
   }
 
@@ -1561,6 +1606,24 @@ input[type="range"]::-moz-range-track {
     }
   }
 
+  // Mobile: overlay chat on webcam when camera is on (matches AR layout aesthetic)
+  @media screen and (max-width: 767px) {
+    .alt-webcam-section:not(.alt-webcam-section--hidden) ~ .alt-bottom-chat {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: auto;
+      max-height: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      margin: 0;
+      padding: 0.5rem 0.75rem;
+      z-index: 5;
+    }
+  }
+
   .alt-bottom-chat {
     background-color: #010813;
     border: 1px solid rgba(232, 237, 255, 0.05);
@@ -1572,14 +1635,9 @@ input[type="range"]::-moz-range-track {
     overflow: hidden;
 
     @media screen and (min-width: 992px) {
-      flex: 1;
+      height: 0;
+      flex-grow: 1;
       min-height: 0;
-      height: auto;
-    }
-
-    @media screen and (max-width: 576px) {
-      margin-left: 16px;
-      margin-right: 16px;
     }
 
     .chat-section {

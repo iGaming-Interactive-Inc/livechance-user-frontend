@@ -32,8 +32,8 @@ const StartAStream = () => {
     // setDefaultBetAmount,
     // activeTab,
     // setActiveTab,
-    ratingTab,
-    setRatingTab,
+    // ratingTab,
+    // setRatingTab,
     setLobbyName,
     // setLobbyPassword,
     // setSaveSetupForNextTime,
@@ -377,22 +377,6 @@ const StartAStream = () => {
                   </div>
                 </div>
 
-                <div className='rating-option'>
-                  <div className='nsfw-toggle'>
-                    <label className='nsfw-toggle__label'>
-                      <span className='nsfw-toggle__text'>NSFW</span>
-                      <div
-                        className={`nsfw-toggle__switch ${ratingTab === 'X' ? 'nsfw-toggle__switch--active' : ''}`}
-                        onClick={() => setRatingTab(ratingTab === 'X' ? 'G' : 'X')}
-                      >
-                        <span className='nsfw-toggle__knob' />
-                      </div>
-                    </label>
-                    <p className='nsfw-toggle__hint'>
-                      {ratingTab === 'X' ? 'This stream contains explicit content.' : 'Safe for all audiences.'}
-                    </p>
-                  </div>
-                </div>
               </div>
 
               <div className='d-flex justify-content-between align-items-center'>

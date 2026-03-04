@@ -15,7 +15,7 @@ const ROUND_OPTIONS = [
 const BetBehindPanel = ({ meetingId, streamerId }) => {
   const { t } = useTranslation('atomicRoulette')
   const dispatch = useDispatch()
-  const { isOptedIn, betAmount, currentRound, activeViewerCount, loading, error } = useSelector((state) => state.betBehind)
+  const { isOptedIn, betAmount, currentRound, activeViewerCount, loading, error, session } = useSelector((state) => state.betBehind)
   const { selectedWallet, user } = useSelector((state) => state.user)
   const [inputAmount, setInputAmount] = useState(betAmount || 1)
   const [roundLimit, setRoundLimit] = useState(null) // null = infinite
@@ -105,9 +105,9 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
               </button>
             ))}
           </div>
-          {isOptedIn && roundLimit !== null && (
+          {isOptedIn && session?.maxRounds && (
             <span className='bet-behind-panel__rounds-remaining'>
-              {roundLimit} {t('rounds')}
+              {Math.max(0, session.maxRounds - (session.roundsPlayed || 0))} {t('rounds left')}
             </span>
           )}
         </div>

@@ -50,10 +50,8 @@ const ChatSection = ({ isDelay, propMeetingId }) => {
       >
         {currentChats?.map((chat, index) => (
           <div
-            className='d-flex flex-column mb-1' style={{
-              flexGrow: '1',
-              flexBasis: '0'
-            }} key={index}
+            className='d-flex flex-column mb-1'
+            key={index}
           >
             <label className='chat-label'>
               <span className='chat-user'>{chat.user.userName}</span>{` : ${LongTextFormatter(chat.message, 30)}`}

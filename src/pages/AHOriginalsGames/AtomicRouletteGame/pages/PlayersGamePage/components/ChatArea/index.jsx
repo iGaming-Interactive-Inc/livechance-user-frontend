@@ -44,7 +44,7 @@ const ChatArea = ({ propMeetingId }) => {
   }, [currentChats, isUserAtBottom])
 
   return (
-    <div className='chat-section d-flex justify-content-between'>
+    <div className='chat-section'>
       <div
         className='chat-container user-chat'
         ref={scrollContainerRef}
@@ -53,10 +53,6 @@ const ChatArea = ({ propMeetingId }) => {
         {currentChats?.map((chat, index) => (
           <div
             className='d-flex flex-column mb-1'
-            style={{
-              flexGrow: '1',
-              flexBasis: '0'
-            }}
             key={index}
           >
             <label className='chat-label'>
