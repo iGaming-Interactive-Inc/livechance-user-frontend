@@ -33,18 +33,25 @@
   &__card {
     border-radius: 8px;
     overflow: hidden;
-    transition: transform 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.2s ease, border-color 0.2s ease;
 
     &--clickable {
       cursor: pointer;
 
       &:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
+        border-color: rgba(0, 224, 234, 0.3);
       }
     }
 
     &--needs-share {
-      opacity: 0.6;
+      opacity: 0.45;
+      filter: grayscale(0.4);
+
+      &:hover {
+        opacity: 0.55;
+      }
     }
   }
 
@@ -62,30 +69,30 @@
   &__card-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   &__card-badge {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(3px);
-    padding: 8px 16px;
-    border-radius: 8px;
-    color: #c0ceff;
-    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
     font-weight: 500;
+    letter-spacing: 0.02em;
 
     &--warning {
-      background: rgba(255, 152, 0, 0.85);
+      background: rgba(0, 0, 0, 0.7);
+      color: #c0ceff;
+      backdrop-filter: blur(4px);
     }
   }
 
   &__card-play-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 14, 30, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -98,11 +105,11 @@
   }
 
   &__card-play-btn {
-    background: #00e0ea;
+    background: #00E0EA;
     color: #010813;
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-size: 16px;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 14px;
     font-weight: 600;
   }
 }

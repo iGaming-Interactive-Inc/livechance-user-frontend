@@ -297,27 +297,63 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const handleMute = useCallback(async () => {
     const toggleMute = !mute
     if (toggleMute) {
-      await publishedStream?.startCaptureMicrophone()
+      // Previous audio track was permanently stopped — get fresh mic access
+      try {
+        const freshStream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        const freshTrack = freshStream.getAudioTracks()[0]
+        await publishedStream?.replaceTrack(freshTrack)
+      } catch (e) {
+        console.error('Failed to re-acquire mic:', e)
+      }
+      // Restart visualizer stream
+      try {
+        localAudioStreamRef.current = await navigator.mediaDevices.getUserMedia({ audio: true })
+      } catch (e) {}
     } else {
-      await publishedStream?.stopCaptureAudio()
+      // Kill mic at Chrome level — stop every audio track from every source
+      // localVideoRef is a container <div>; Zego creates a <video> inside it
+      const videoEl = localVideoRef.current?.querySelector('video')
+      if (videoEl?.srcObject) {
+        videoEl.srcObject.getAudioTracks().forEach(t => t.stop())
+      }
+      if (localAudioStreamRef.current) {
+        localAudioStreamRef.current.getTracks().forEach(t => t.stop())
+        localAudioStreamRef.current = null
+      }
     }
     setMute(toggleMute)
-    zg.updatePublishingStream(publishedStream)
-  }, [mute, publishedStream, zg])
+
+    try {
+      zg.setStreamExtraInfo(roomID, JSON.stringify({ cameraOn: showVideo, micOn: toggleMute }))
+    } catch (e) {}
+  }, [mute, publishedStream, zg, roomID, showVideo])
 
   const handleToggleVideo = useCallback(async () => {
     const toggleVideo = !showVideo
 
     if (toggleVideo) {
-      await publishedStream?.startCaptureCamera()
-      zg.mutePublishStreamVideo(roomID, false)
+      // Previous video track was permanently stopped — get fresh camera access
+      try {
+        const freshStream = await navigator.mediaDevices.getUserMedia({ video: true })
+        const freshTrack = freshStream.getVideoTracks()[0]
+        await publishedStream?.replaceTrack(freshTrack)
+      } catch (e) {
+        console.error('Failed to re-acquire camera:', e)
+      }
     } else {
-      await publishedStream?.stopCaptureVideo()
-      zg.mutePublishStreamVideo(roomID, true)
+      // Kill camera at Chrome level — stop the video track directly
+      // localVideoRef is a container <div>; Zego creates a <video> inside it
+      const videoEl = localVideoRef.current?.querySelector('video')
+      if (videoEl?.srcObject) {
+        videoEl.srcObject.getVideoTracks().forEach(t => t.stop())
+      }
     }
     setShowVideo(toggleVideo)
-    zg.updatePublishingStream(publishedStream)
-  }, [publishedStream, showVideo, zg, roomID])
+
+    try {
+      zg.setStreamExtraInfo(roomID, JSON.stringify({ cameraOn: toggleVideo, micOn: mute }))
+    } catch (e) {}
+  }, [publishedStream, showVideo, zg, roomID, mute])
 
   useEffect(() => {
     createZegoExpressEngineOption()

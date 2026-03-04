@@ -1,13 +1,17 @@
 import { useEffect, useRef } from 'react'
 import './audioVisualizer.scss'
 
-const BAR_COLOR = '#00E0EA'
-const BAR_COUNT = 32
+const HALF_BARS = 24
+const BAR_COUNT = HALF_BARS * 2
+const BAR_GAP = 2
+const MIN_BAR_HEIGHT = 2
+const BAR_RADIUS = 1.5
 
 const AudioVisualizer = ({ streamRef }) => {
   const canvasRef = useRef(null)
   const animationRef = useRef(null)
   const audioCtxRef = useRef(null)
+  const prevHeightsRef = useRef(new Float32Array(BAR_COUNT))
 
   useEffect(() => {
     const stream = streamRef?.current
@@ -22,8 +26,8 @@ const AudioVisualizer = ({ streamRef }) => {
     audioCtxRef.current = audioCtx
 
     const analyser = audioCtx.createAnalyser()
-    analyser.fftSize = 128
-    analyser.smoothingTimeConstant = 0.8
+    analyser.fftSize = 256
+    analyser.smoothingTimeConstant = 0.82
 
     try {
       const source = audioCtx.createMediaStreamSource(stream)
@@ -35,6 +39,7 @@ const AudioVisualizer = ({ streamRef }) => {
 
     const bufferLength = analyser.frequencyBinCount
     const dataArray = new Uint8Array(bufferLength)
+    const prevHeights = prevHeightsRef.current
 
     const draw = () => {
       const canvas = canvasRef.current
@@ -56,22 +61,53 @@ const AudioVisualizer = ({ streamRef }) => {
       analyser.getByteFrequencyData(dataArray)
       ctx.clearRect(0, 0, width, height)
 
-      const step = Math.max(1, Math.floor(bufferLength / BAR_COUNT))
-      const barWidth = (width / BAR_COUNT) - 1
+      const barWidth = (width - (BAR_COUNT - 1) * BAR_GAP) / BAR_COUNT
       const centerY = height / 2
+      const centerX = width / 2
+      const step = Math.max(1, Math.floor(bufferLength / HALF_BARS))
 
-      for (let i = 0; i < BAR_COUNT; i++) {
+      ctx.shadowColor = 'rgba(0, 224, 234, 0.45)'
+      ctx.shadowBlur = 6
+
+      // Build mirrored values: center = loudest (low freq), edges = quietest (high freq)
+      for (let i = 0; i < HALF_BARS; i++) {
         const dataIdx = i * step
         const value = dataArray[dataIdx] || 0
-        const barHeight = Math.max(2, (value / 255) * (height * 0.85))
-        const x = i * (barWidth + 1)
+        const targetHeight = Math.max(MIN_BAR_HEIGHT, (value / 255) * (height * 0.9))
+        const alpha = 0.4 + (value / 255) * 0.6
 
-        ctx.fillStyle = BAR_COLOR
-        ctx.globalAlpha = 0.6 + (value / 255) * 0.4
-        ctx.fillRect(x, centerY - barHeight / 2, barWidth, barHeight)
+        // Right half: bar index from center going right
+        const rightIdx = HALF_BARS + i
+        prevHeights[rightIdx] += (targetHeight - prevHeights[rightIdx]) * 0.25
+        const rh = prevHeights[rightIdx]
+        const rx = centerX + i * (barWidth + BAR_GAP)
+
+        const rGrad = ctx.createLinearGradient(rx, centerY - rh / 2, rx, centerY + rh / 2)
+        rGrad.addColorStop(0, `rgba(0, 224, 234, ${alpha})`)
+        rGrad.addColorStop(0.5, `rgba(0, 224, 234, ${Math.min(1, alpha + 0.15)})`)
+        rGrad.addColorStop(1, `rgba(0, 224, 234, ${alpha})`)
+        ctx.fillStyle = rGrad
+        ctx.beginPath()
+        ctx.roundRect(rx, centerY - rh / 2, barWidth, rh, BAR_RADIUS)
+        ctx.fill()
+
+        // Left half: mirror of right
+        const leftIdx = HALF_BARS - 1 - i
+        prevHeights[leftIdx] += (targetHeight - prevHeights[leftIdx]) * 0.25
+        const lh = prevHeights[leftIdx]
+        const lx = centerX - (i + 1) * (barWidth + BAR_GAP)
+
+        const lGrad = ctx.createLinearGradient(lx, centerY - lh / 2, lx, centerY + lh / 2)
+        lGrad.addColorStop(0, `rgba(0, 224, 234, ${alpha})`)
+        lGrad.addColorStop(0.5, `rgba(0, 224, 234, ${Math.min(1, alpha + 0.15)})`)
+        lGrad.addColorStop(1, `rgba(0, 224, 234, ${alpha})`)
+        ctx.fillStyle = lGrad
+        ctx.beginPath()
+        ctx.roundRect(lx, centerY - lh / 2, barWidth, lh, BAR_RADIUS)
+        ctx.fill()
       }
-      ctx.globalAlpha = 1
 
+      ctx.shadowBlur = 0
       animationRef.current = requestAnimationFrame(draw)
     }
 
@@ -81,6 +117,7 @@ const AudioVisualizer = ({ streamRef }) => {
       cancelAnimationFrame(animationRef.current)
       audioCtx.close().catch(() => {})
       audioCtxRef.current = null
+      prevHeightsRef.current = new Float32Array(BAR_COUNT)
     }
   }, [streamRef?.current])
 

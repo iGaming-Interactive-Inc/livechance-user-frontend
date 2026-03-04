@@ -250,7 +250,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
     </>
   )
 
-  const renderActionButtons = () => (
+  const renderActionButtons = ({ showFairness = true } = {}) => (
     <div className='game-setting d-flex gap-lg-5 gap-3 flex-column flex-md-row mb-3 justify-content-between px-3'>
       <div>
         <div>
@@ -294,12 +294,14 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 Report
               </button>
             </li>
-            <li className='d-flex gap-3' key='fairness'>
-              <button className='fairness' onClick={() => setShowFairnessModal(true)}>
-                <img src='/assets/images/fairness.svg' alt='fairness' />
-                Fairness
-              </button>
-            </li>
+            {showFairness && (
+              <li className='d-flex gap-3' key='fairness'>
+                <button className='fairness' onClick={() => setShowFairnessModal(true)}>
+                  <img src='/assets/images/fairness.svg' alt='fairness' />
+                  Fairness
+                </button>
+              </li>
+            )}
           </ul>
         </div>
       </div>
@@ -384,7 +386,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 </div>
               </div>
             </div>
-            {renderActionButtons()}
+            {renderActionButtons({ showFairness: false })}
 
             {kickedOut && (
               <CommonModal
@@ -424,30 +426,9 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 <CommonButton label='Back to lobby list' variant='outline' onClick={() => handleGoToGamesLobbyPage()} />
               </CommonModal>
             )}
-            {showFairnessModal && (
-              <ProvableFairSection
-                onClose={() => { setShowFairnessModal(false) }}
-                serverSeed={lastRoundData?.serverSeedHash || ''}
-                roundSeed={lastRoundData?.roundHash || ''}
-                roundSignature={lastRoundData?.roundSignature || ''}
-                nextSeed={lastRoundData?.nextServerSeedHash || ''}
-                lastBetNumber={lastRoundData?.winningNumber || ''}
-                result={provableFairResult}
-                onClickVerify={handleVerifyFairness}
-                isHistorySection
-              />
-            )}
             {showReportModal && (
               <ReportModal show={showReportModal} onClose={() => setShowReportModal(false)} onSubmit={handleSubmitReport} />
             )}
-            {showProvableFair &&
-              <ProvableFairSection
-                onClose={() => { setShowProvableFair(false); setProvableFairResult() }}
-                serverSeed={selectedRoundSeeds?.serverSeedHash || ''}
-                roundSeed={selectedRoundSeeds?.roundHash || ''}
-                result={provableFairResult}
-                onClickVerify={handleVerifyFairness}
-              />}
           </div>
         </section>
       </>
