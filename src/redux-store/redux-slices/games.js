@@ -225,23 +225,53 @@ const {
           loading: false
         }
       })
+      // Infinite scroll: track loading state for allBets tab pagination
+      .addCase(getCustomGameTransactions.pending, (state) => {
+        return { ...state, loading: true }
+      })
+      // Infinite scroll: store fetched/appended bets and stop loading spinner
       .addCase(getCustomGameTransactions.fulfilled, (state, action) => {
         return {
           ...state,
+          loading: false,
           customGameTransactions: action?.payload
         }
       })
+      // Infinite scroll: stop loading spinner on fetch failure
+      .addCase(getCustomGameTransactions.rejected, (state) => {
+        return { ...state, loading: false }
+      })
+      // Infinite scroll: track loading state for myBets tab pagination
+      .addCase(getMyCustomGameTransactions.pending, (state) => {
+        return { ...state, loading: true }
+      })
+      // Infinite scroll: store fetched/appended user bets and stop loading spinner
       .addCase(getMyCustomGameTransactions.fulfilled, (state, action) => {
         return {
           ...state,
+          loading: false,
           myCustomGameTransactions: action?.payload
         }
       })
+      // Infinite scroll: stop loading spinner on fetch failure
+      .addCase(getMyCustomGameTransactions.rejected, (state) => {
+        return { ...state, loading: false }
+      })
+      // Infinite scroll: track loading state for highRoller tab pagination
+      .addCase(getCustomGameHighRollerTransactions.pending, (state) => {
+        return { ...state, loading: true }
+      })
+      // Infinite scroll: store fetched/appended high roller bets and stop loading spinner
       .addCase(getCustomGameHighRollerTransactions.fulfilled, (state, action) => {
         return {
           ...state,
+          loading: false,
           customGameHighRollerTransactions: action?.payload
         }
+      })
+      // Infinite scroll: stop loading spinner on fetch failure
+      .addCase(getCustomGameHighRollerTransactions.rejected, (state) => {
+        return { ...state, loading: false }
       })
       .addCase(getCasinoTransactions.fulfilled, (state, action) => {
         return {
