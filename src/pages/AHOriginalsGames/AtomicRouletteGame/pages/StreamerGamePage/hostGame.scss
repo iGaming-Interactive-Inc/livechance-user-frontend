@@ -329,6 +329,8 @@ video {
 }
 
 .game-setting {
+  margin-top: 0.75rem;
+
   .content {
     font-weight: 600;
     font-size: 0.75rem;
@@ -1487,11 +1489,86 @@ input[type="range"]::-moz-range-track {
       position: absolute;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #8a9cc5;
-      font-size: 15px;
+      gap: 20px;
       pointer-events: none;
+    }
+
+    &__waiting-cards {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    &__waiting-card {
+      width: 56px;
+      height: 72px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      opacity: 0.3;
+      animation: card-pulse 2.5s ease-in-out infinite;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      &--center {
+        width: 64px;
+        height: 82px;
+      }
+
+      @media (max-width: 480px) {
+        width: 44px;
+        height: 58px;
+
+        &--center {
+          width: 50px;
+          height: 66px;
+        }
+      }
+    }
+
+    &__waiting-cursor {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin-top: -20px;
+      animation: cursor-browse 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+      z-index: 2;
+    }
+
+    &__waiting-text {
+      color: var(--color100);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      animation: text-fade 2.5s ease-in-out infinite;
+    }
+
+    @keyframes card-pulse {
+      0%, 100% { opacity: 0.2; transform: scale(0.95); }
+      50% { opacity: 0.6; transform: scale(1); border-color: rgba(0, 224, 234, 0.2); }
+    }
+
+    @keyframes text-fade {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes cursor-browse {
+      0%   { transform: translate(-120px, 0); }
+      20%  { transform: translate(-60px, -5px); }
+      40%  { transform: translate(0px, 0); }
+      55%  { transform: translate(0px, 3px); }  // pause on center card
+      70%  { transform: translate(60px, -5px); }
+      85%  { transform: translate(120px, 0); }
+      100% { transform: translate(-120px, 0); }
     }
   }
 

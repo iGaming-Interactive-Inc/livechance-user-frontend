@@ -38,16 +38,27 @@
     color: #9ca3af;
   }
 
+  &__amount-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   &__input-group {
     display: flex;
     align-items: center;
     background: rgba(255, 255, 255, 0.1);
+    border: 1px solid transparent;
     border-radius: 6px;
     overflow: hidden;
+    flex: 1;
+    min-width: 0;
+    transition: border-color 0.15s;
   }
 
   &__input {
     flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     color: #fff;
@@ -58,6 +69,57 @@
     &::-webkit-inner-spin-button,
     &::-webkit-outer-spin-button {
       -webkit-appearance: none;
+    }
+
+    &--error {
+      color: #e14664;
+    }
+  }
+
+  &__input--error ~ .bet-behind-panel__currency {
+    color: #e14664;
+  }
+
+  .bet-behind-panel__input-group:has(.bet-behind-panel__input--error) {
+    border-color: #e14664;
+  }
+
+  &__step-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: none;
+    background: var(--buttonBg);
+    box-shadow:
+      0 3px 0 #00a8b0,
+      0 5px 8px rgba(0, 0, 0, 0.4);
+    color: var(--mainColor);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    padding: 0;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+
+    &:active:not(:disabled) {
+      box-shadow:
+        0 1px 0 #00a8b0,
+        0 1px 3px rgba(0, 0, 0, 0.4);
+      transform: translateY(2px);
+    }
+
+    &:disabled {
+      opacity: 0.25;
+      cursor: default;
     }
   }
 

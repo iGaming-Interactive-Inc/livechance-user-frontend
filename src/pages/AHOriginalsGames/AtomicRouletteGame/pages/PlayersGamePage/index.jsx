@@ -324,7 +324,31 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                     <div ref={screenShareVideoRef} className='alt-screen-share__video' />
                     {!screenShareActive && (
                       <div className='alt-screen-share__waiting'>
-                        <span>{activeCasinoGame ? 'Waiting for host to share screen...' : 'Waiting for host...'}</span>
+                        <div className='alt-screen-share__waiting-cards'>
+                          <div className='alt-screen-share__waiting-card' style={{ animationDelay: '0s' }}>
+                            <img src='/assets/images/banner/PlinkoGame.png' alt='' />
+                          </div>
+                          <div className='alt-screen-share__waiting-card' style={{ animationDelay: '0.15s' }}>
+                            <img src='/assets/images/banner/MinesGame.png' alt='' />
+                          </div>
+                          <div className='alt-screen-share__waiting-card alt-screen-share__waiting-card--center' style={{ animationDelay: '0.3s' }}>
+                            <img src='/assets/images/banner/AtomicRouletteGame.png' alt='' />
+                          </div>
+                          <div className='alt-screen-share__waiting-card' style={{ animationDelay: '0.45s' }}>
+                            <img src='/assets/images/banner/LimboGame.png' alt='' />
+                          </div>
+                          <div className='alt-screen-share__waiting-card' style={{ animationDelay: '0.6s' }}>
+                            <img src='/assets/images/banner/BlackjackGame.png' alt='' />
+                          </div>
+                        </div>
+                        <div className='alt-screen-share__waiting-cursor'>
+                          <svg width='20' height='20' viewBox='0 0 24 24' fill='none'>
+                            <path d='M5 3l14 8.5L12 14l-2.5 7L5 3z' fill='#fff' stroke='#010813' strokeWidth='1.5' />
+                          </svg>
+                        </div>
+                        <span className='alt-screen-share__waiting-text'>
+                          {activeCasinoGame ? 'Host is setting up the game' : 'Host is picking a game'}
+                        </span>
                       </div>
                     )}
                   </div>
