@@ -11,14 +11,9 @@ import Loader from '../Loader'
 import TermsOfServiceModal from '../LegalPopups/TermsOfServiceModal'
 import PrivacyPolicyModal from '../LegalPopups/PrivacyPolicyModal'
 
-import { useToast } from '../CustomAddToast'
-import { setLoader, setRegionRestricted } from '../../redux-store/redux-slices/Users/user'
-import { useDispatch, useSelector } from 'react-redux'
-import { checkFraudVerification } from '../../utils/radar-functions/radarGeoFencing'
+import { useSelector } from 'react-redux'
 
 const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleSwitchToRegister }) => {
-  const dispatch = useDispatch()
-  const { addToast } = useToast()
   const { t } = useTranslation('home')
 
   const { loading } = useSelector(state => state.user)
@@ -98,33 +93,8 @@ const LoginPopupContent = ({ id, handleLoginSubmit, handleRedirectToTnC, handleS
     }
   }, [setValue])
 
-  const handleLocationCheckBeforeLogin = async (formData) => {
-    dispatch(setLoader(true))
-
-    const bypassKey = 'lcs-bypass-2026-xK9mP4'
-    if (localStorage.getItem('geo_bypass') === bypassKey) {
-      await handleLoginSubmit(formData)
-      reset()
-      return
-    }
-
-    try {
-      const isAllowed = await checkFraudVerification(formData.userNameOrEmail)
-      if (!isAllowed?.passed) {
-        dispatch(setRegionRestricted(true))
-        return
-      }
-
-      await handleLoginSubmit(formData)
-      reset()
-    } catch (error) {
-      console.error('Error during location check:', error)
-      addToast({ message: 'Unable to verify your location. Try again later.', appearance: 'error' })
-    }
-  }
   return (
-    // <form onSubmit={handleSubmit(handleLoginSubmit)}>
-    <form onSubmit={handleSubmit(handleLocationCheckBeforeLogin)}>
+    <form onSubmit={handleSubmit(handleLoginSubmit)}>
       <div className='row justify-content-center' onClick={(e) => e.stopPropagation()}>
         <div className='disabled'>
           <div className='col-sm-12'>
