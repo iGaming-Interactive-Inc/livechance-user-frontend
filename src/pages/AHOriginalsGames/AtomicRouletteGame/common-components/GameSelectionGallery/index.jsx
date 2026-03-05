@@ -38,7 +38,7 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
     // Vegas games (from DB via API)
     const tequityGameCodes = new Set(gameDefaultDetails.map(d => d.name))
     const vegasEntries = (casinoGameList?.rows || [])
-      .filter(g => g.aggregator?.name === 'VegasSoftware' && !tequityGameCodes.has(g.gameCode))
+      .filter(g => g.aggregator?.name === 'Vegas Software' && !tequityGameCodes.has(g.gameCode))
       .map(g => ({
         gameCode: g.gameCode,
         name: g.title || g.gameName || g.gameCode,
