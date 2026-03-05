@@ -5,6 +5,38 @@ import { betBehindOptIn, betBehindOptOut, betBehindUpdateBetAmount } from '../..
 import { clearError } from '../../redux/slices/betBehind.slice'
 import './BetBehindPanel.scss'
 
+const playClick = () => {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)()
+  const t = ctx.currentTime
+
+  // Sharp attack noise burst
+  const bufferSize = ctx.sampleRate * 0.03
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
+  const data = buffer.getChannelData(0)
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 10)
+  }
+  const noise = ctx.createBufferSource()
+  noise.buffer = buffer
+
+  // Bandpass to shape the click
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.frequency.value = 4000
+  filter.Q.value = 2
+
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.25, t)
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.025)
+
+  noise.connect(filter)
+  filter.connect(gain)
+  gain.connect(ctx.destination)
+  noise.start(t)
+  noise.stop(t + 0.03)
+  setTimeout(() => ctx.close(), 80)
+}
+
 const ROUND_OPTIONS = [
   { label: '∞', value: null },
   { label: '5', value: 5 },
@@ -19,6 +51,7 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
   const { selectedWallet, user } = useSelector((state) => state.user)
   const [inputAmount, setInputAmount] = useState(betAmount || 1)
   const [roundLimit, setRoundLimit] = useState(null) // null = infinite
+  const isBelowMin = parseFloat(inputAmount) < 1 || !inputAmount
 
   const handleOptIn = () => {
     dispatch(clearError())
@@ -74,20 +107,46 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
       <div className='bet-behind-panel__body'>
         <div className='bet-behind-panel__amount-row'>
           <label className='bet-behind-panel__label'>{t('Your Bet Amount')}</label>
-          <div className='bet-behind-panel__input-group'>
-            <input
-              type='number'
-              className='bet-behind-panel__input'
-              value={inputAmount}
-              onChange={(e) => setInputAmount(e.target.value)}
-              onBlur={handleUpdateAmount}
-              min={0.01}
-              step={0.01}
+          <div className='bet-behind-panel__amount-controls'>
+            <div className='bet-behind-panel__input-group'>
+              <input
+                type='number'
+                className={`bet-behind-panel__input ${isBelowMin ? 'bet-behind-panel__input--error' : ''}`}
+                value={inputAmount}
+                onChange={(e) => setInputAmount(e.target.value)}
+                onBlur={handleUpdateAmount}
+                min={1}
+                step={0.01}
+                disabled={loading}
+              />
+              <span className='bet-behind-panel__currency'>
+                {selectedWallet?.currencyId === '1' ? 'SC' : 'GC'}
+              </span>
+            </div>
+            <button
+              className='bet-behind-panel__step-btn'
+              onClick={() => {
+                playClick()
+                const next = Math.max(1, parseFloat(inputAmount || 0) - 1)
+                setInputAmount(parseFloat(next.toFixed(2)))
+              }}
+              disabled={loading || parseFloat(inputAmount) <= 1}
+              type='button'
+            >
+              −
+            </button>
+            <button
+              className='bet-behind-panel__step-btn'
+              onClick={() => {
+                playClick()
+                const next = parseFloat(inputAmount || 0) + 1
+                setInputAmount(parseFloat(next.toFixed(2)))
+              }}
               disabled={loading}
-            />
-            <span className='bet-behind-panel__currency'>
-              {selectedWallet?.currencyId === '1' ? 'SC' : 'GC'}
-            </span>
+              type='button'
+            >
+              +
+            </button>
           </div>
         </div>
 
@@ -115,7 +174,7 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
         <button
           className={`bet-behind-panel__toggle ${isOptedIn ? 'bet-behind-panel__toggle--out' : 'bet-behind-panel__toggle--in'}`}
           onClick={isOptedIn ? handleOptOut : handleOptIn}
-          disabled={loading}
+          disabled={loading || (!isOptedIn && isBelowMin)}
         >
           {loading ? t('...') : isOptedIn ? t("I'm Out") : t("I'm In")}
         </button>
