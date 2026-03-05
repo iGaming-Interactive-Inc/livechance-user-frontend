@@ -45,7 +45,7 @@ export const betBehindSelectGame = createAsyncThunk('bet-behind/select-game',
   async (payload, { rejectWithValue }) => {
     try {
       const res = await betBehindSelectGameService(payload)
-      return res
+      return { ...res, provider: payload.provider }
     } catch (error) {
       return rejectWithValue(error?.response?.data || error.message)
     }

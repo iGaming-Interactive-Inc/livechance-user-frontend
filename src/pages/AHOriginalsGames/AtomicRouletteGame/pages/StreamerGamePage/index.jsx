@@ -155,8 +155,8 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
       return
     }
 
-    if (gameInfo.type === 'tequity') {
-      // Casino game via bet-behind
+    if (gameInfo.type === 'tequity' || gameInfo.type === 'vegas') {
+      // Casino game via bet-behind (Tequity originals or Vegas slots)
       dispatch(betBehindSelectGame({
         meetingId: resolvedMeetingId,
         gameCode: gameInfo.gameCode,
