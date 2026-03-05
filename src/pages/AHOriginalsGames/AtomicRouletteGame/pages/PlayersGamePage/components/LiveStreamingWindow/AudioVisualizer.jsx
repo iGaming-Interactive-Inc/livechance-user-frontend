@@ -7,11 +7,17 @@ const BAR_GAP = 2
 const MIN_BAR_HEIGHT = 2
 const BAR_RADIUS = 1.5
 
-const AudioVisualizer = ({ streamRef }) => {
+const AudioVisualizer = ({ streamRef, muted }) => {
   const canvasRef = useRef(null)
   const animationRef = useRef(null)
   const audioCtxRef = useRef(null)
   const prevHeightsRef = useRef(new Float32Array(BAR_COUNT))
+  const mutedRef = useRef(muted)
+
+  // Keep ref in sync so the draw loop reads the latest value without re-creating the effect
+  useEffect(() => {
+    mutedRef.current = muted
+  }, [muted])
 
   useEffect(() => {
     const stream = streamRef?.current
@@ -58,7 +64,10 @@ const AudioVisualizer = ({ streamRef }) => {
       const width = rect.width
       const height = rect.height
 
-      analyser.getByteFrequencyData(dataArray)
+      // Only read audio data when NOT muted
+      if (!mutedRef.current) {
+        analyser.getByteFrequencyData(dataArray)
+      }
       ctx.clearRect(0, 0, width, height)
 
       const barWidth = (width - (BAR_COUNT - 1) * BAR_GAP) / BAR_COUNT
@@ -72,9 +81,10 @@ const AudioVisualizer = ({ streamRef }) => {
       // Build mirrored values: center = loudest (low freq), edges = quietest (high freq)
       for (let i = 0; i < HALF_BARS; i++) {
         const dataIdx = i * step
-        const value = dataArray[dataIdx] || 0
+        // When muted, force value to 0 so bars settle to MIN_BAR_HEIGHT
+        const value = mutedRef.current ? 0 : (dataArray[dataIdx] || 0)
         const targetHeight = Math.max(MIN_BAR_HEIGHT, (value / 255) * (height * 0.9))
-        const alpha = 0.4 + (value / 255) * 0.6
+        const alpha = mutedRef.current ? 0.3 : 0.4 + (value / 255) * 0.6
 
         // Right half: bar index from center going right
         const rightIdx = HALF_BARS + i

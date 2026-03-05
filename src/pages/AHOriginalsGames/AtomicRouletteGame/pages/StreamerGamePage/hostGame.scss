@@ -1622,6 +1622,14 @@ input[type="range"]::-moz-range-track {
       padding: 0.5rem 0.75rem;
       z-index: 5;
     }
+
+    // When camera is OFF, ensure chat is visible (not pushed off-screen)
+    .alt-webcam-section.alt-webcam-section--hidden ~ .alt-bottom-chat {
+      position: static;
+      height: 16rem;
+      min-height: 10rem;
+      border-radius: 0;
+    }
   }
 
   .alt-bottom-chat {
