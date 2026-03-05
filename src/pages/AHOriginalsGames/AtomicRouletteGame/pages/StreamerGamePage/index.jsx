@@ -380,7 +380,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
               </div>
               {!showVideo && (
                 <div className='alt-audio-bar'>
-                  <AudioVisualizer streamRef={localAudioStreamRef} />
+                  <AudioVisualizer streamRef={localAudioStreamRef} muted={!mute} />
                 </div>
               )}
 
@@ -436,7 +436,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
 
                 {!showVideo && (
                   <div className='audio-visualizer-overlay position-absolute w-100 h-100'>
-                    <AudioVisualizer streamRef={localAudioStreamRef} />
+                    <AudioVisualizer streamRef={localAudioStreamRef} muted={!mute} />
                   </div>
                 )}
               </div>
