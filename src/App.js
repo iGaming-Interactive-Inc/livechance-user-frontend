@@ -1,58 +1,14 @@
 import { Suspense, useEffect } from 'react'
 import { Provider, useSelector, useDispatch } from 'react-redux'
 import 'react-responsive-carousel/lib/styles/carousel.min.css'
-import { CustomToastWrapper, useToast } from './components/CustomAddToast'
+import { CustomToastWrapper } from './components/CustomAddToast'
 import ErrorBoundary from './components/ErrorBoundary'
 import Loader from './components/Loader'
 import RegionBlockOverlay from './components/RegionBlockOverlay/RegionBlockOverlay'
 import store from './redux-store/store'
 import Routes from './routes'
-import { checkIfLocationInGeoFence, checkLocationPermission, requestLocationPermission } from './utils/radar-functions/radarGeoFencing'
+import { checkGeofence } from './utils/geofence/reticGeofence'
 import { setRegionRestricted } from './redux-store/redux-slices/Users/user'
-
-/**
- * Checks browser geolocation permission on mount.
- * If denied, shows a warning toast. If prompt, requests access
- * and shows the toast when the user denies it.
- * Must be rendered inside <CustomToastWrapper>.
- */
-const LocationPermissionGuard = () => {
-  const { addToast } = useToast()
-
-  useEffect(() => {
-    ;(async () => {
-      try {
-        const state = await checkLocationPermission()
-
-        if (state === 'denied') {
-          addToast({
-            message: 'Location Access Required',
-            SubMessage: 'Please enable location permissions in your browser settings for the best experience.',
-            appearance: 'warning',
-            autoDismiss: false
-          })
-          return
-        }
-
-        if (state === 'prompt') {
-          const granted = await requestLocationPermission()
-          if (!granted) {
-            addToast({
-              message: 'Location Access Required',
-              SubMessage: 'Please enable location permissions in your browser settings for the best experience.',
-              appearance: 'warning',
-              autoDismiss: false
-            })
-          }
-        }
-      } catch (err) {
-        console.error('Location permission guard error:', err)
-      }
-    })()
-  }, [])
-
-  return null
-}
 
 /**
  * The top-level component for the application.
@@ -90,29 +46,26 @@ const AppContent = () => {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const accessKey = params.get('access')
-    const bypassKey = 'lcs-bypass-2026-xK9mP4'
+    const bypassKey = process.env.REACT_APP_GEO_BYPASS_KEY
 
     if (accessKey && bypassKey && accessKey === bypassKey) {
       localStorage.setItem('geo_bypass', accessKey)
     }
 
     if (bypassKey && localStorage.getItem('geo_bypass') === bypassKey) {
+      console.log('[Geofence] Bypass key found in localStorage, skipping check')
       dispatch(setRegionRestricted(false))
       return
     }
 
-    ;(async () => {
+    (async () => {
       try {
-        const isAllowed = await checkIfLocationInGeoFence()
-        // const isAllowed = true //await checkFraudVerification()
-        // setIsRegionRestricted(!isAllowed?.passed)
+        const isAllowed = await checkGeofence()
+        console.log('[Geofence] Allowed:', isAllowed)
         dispatch(setRegionRestricted(!isAllowed))
-        // console.log('Geofence allowed:', isAllowed?.passed)
-        console.log('Geofence allowed:', !isAllowed)
       } catch (err) {
-        // Treat failures as restricted to be safe
+        console.error('[Geofence] Error:', err)
         dispatch(setRegionRestricted(true))
-        console.log('Geofence allowed:', false)
       }
     })()
   }, [])
@@ -184,7 +137,6 @@ const AppContent = () => {
 
   return (
     <CustomToastWrapper autoDismiss delay={4000}>
-      <LocationPermissionGuard />
       <Suspense fallback={<Loader />}>
         {/* {!isAuthenticated && showModal
           ? (
