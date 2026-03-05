@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 
 import { ChipWithGlowIcon, LiveCashWithGlowIcon, UserIcon } from '../../icons'
 import { GameIconMapping } from '../../utils/gameIcon'
@@ -7,9 +7,46 @@ import { LOADER } from '../../utils/constants'
 import Loader from '../../components/Loader'
 import { useTranslation } from 'react-i18next'
 
-const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
+const BetsTable = ({ selectedTab, currentTab, betsToShow, initialLoading, loadingMore, onLoadMore, hasMore }) => {
   const isMyBet = currentTab === 'myBets'
   const { t } = useTranslation('home')
+  const scrollContainerRef = useRef(null)
+  const debounceTimerRef = useRef(null)
+
+  // Use refs for values accessed inside the scroll handler to avoid re-attaching the listener
+  const stateRef = useRef({ selectedTab, currentTab, loadingMore, hasMore, onLoadMore })
+  useEffect(() => {
+    stateRef.current = { selectedTab, currentTab, loadingMore, hasMore, onLoadMore }
+  })
+
+  // Attach scroll listener once and read latest state from ref
+  useEffect(() => {
+    const container = scrollContainerRef.current?.closest('.card-body')
+    if (!container) return
+
+    const handleScroll = () => {
+      const { selectedTab: tab, currentTab: cur, loadingMore: loading, hasMore: more, onLoadMore: loadMore } = stateRef.current
+      if (tab !== cur || loading || !more) return
+
+      const { scrollTop, scrollHeight, clientHeight } = container
+      if (scrollHeight - scrollTop - clientHeight < 100) {
+        if (debounceTimerRef.current) return
+        debounceTimerRef.current = setTimeout(() => {
+          debounceTimerRef.current = null
+        }, 300)
+        loadMore?.()
+      }
+    }
+
+    container.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      container.removeEventListener('scroll', handleScroll)
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current)
+        debounceTimerRef.current = null
+      }
+    }
+  }, []) // stable — runs once, reads state via ref
 
   return (
     <div
@@ -19,7 +56,7 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
       role='tabpanel'
     >
       <div className='table-wrap'>
-        <div className='table-responsive'>
+        <div className='table-responsive' ref={scrollContainerRef}>
           <table className='table table-striped table-default'>
             <thead>
               <tr>
@@ -43,7 +80,7 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
               </tr>
             </thead>
             <tbody>
-              {betLoading
+              {initialLoading
                 ? (
                   <tr className='text-center'>
                     <td colSpan='6'><Loader component={LOADER.TABLE_CELL} /></td>
@@ -153,6 +190,11 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                     )}
             </tbody>
           </table>
+          {loadingMore && (
+            <div className='text-center py-2'>
+              <Loader component={LOADER.TABLE_CELL} />
+            </div>
+          )}
         </div>
       </div>
     </div>

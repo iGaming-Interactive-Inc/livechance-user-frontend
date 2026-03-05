@@ -10,6 +10,8 @@ import { HighlightedBetsTabs } from '../HighlightedBetsSection/constant'
 import './bets.scss'
 import BetsTable from './BetsTable'
 
+const PAGE_SIZE = 20
+
 const SideBetHistory = () => {
   const dispatch = useDispatch()
   const { t } = useTranslation('home')
@@ -18,18 +20,24 @@ const SideBetHistory = () => {
 
   const [betsToShow, setBetsToShow] = useState(null)
   const [selectedTab, setSelectedTab] = useState('')
+  // Per-tab hasMore tracking so tabs don't interfere with each other
+  const [hasMoreMap, setHasMoreMap] = useState({ myBets: true, allBets: true, highRoller: true })
+  // Local loading flag for pagination (avoids relying on shared Redux loading state)
+  const [loadingMore, setLoadingMore] = useState(false)
   const { customGameTransactions, myCustomGameTransactions, customGameHighRollerTransactions, loading: betLoading } = useSelector(state => state.games)
 
   const { announcements } = useSelector(state => state.announcement)
 
   const topRef = useRef(null)
+  // Ref to prevent duplicate in-flight fetches for the same offset
+  const fetchingRef = useRef(false)
 
-  const handleScroll = () => {
+  const scrollToTop = () => {
     topRef.current?.scrollIntoView({ behavior: 'instant' })
   }
 
   useEffect(() => {
-    handleScroll()
+    scrollToTop()
   }, [announcements])
 
   useEffect(() => {
@@ -43,14 +51,14 @@ const SideBetHistory = () => {
 
   useEffect(() => {
     if (auth && selectedTab === 'myBets') {
-      if (!myCustomGameTransactions?.bets) dispatch(getMyCustomGameTransactions({ limit: 100, offset: 0 }))
+      if (!myCustomGameTransactions?.bets) dispatch(getMyCustomGameTransactions({ limit: PAGE_SIZE, offset: 0 }))
     }
   }, [auth?.id, selectedTab, myCustomGameTransactions?.count])
 
   useEffect(() => {
     if (showSideBetList) {
-      if (selectedTab === 'allBets') dispatch(getCustomGameTransactions({ limit: 100, offset: 0 }))
-      else if (selectedTab === 'highRoller') dispatch(getCustomGameHighRollerTransactions({ limit: 100, offset: 0 }))
+      if (selectedTab === 'allBets') dispatch(getCustomGameTransactions({ limit: PAGE_SIZE, offset: 0 }))
+      else if (selectedTab === 'highRoller') dispatch(getCustomGameHighRollerTransactions({ limit: PAGE_SIZE, offset: 0 }))
     } else if (showNotification) {
       dispatch(
         getAnnouncements({
@@ -79,6 +87,42 @@ const SideBetHistory = () => {
       default: setBetsToShow({ count: 0, bets: [] })
     }
   }, [selectedTab, customGameTransactions, myCustomGameTransactions, customGameHighRollerTransactions])
+
+  const handleLoadMore = useCallback(() => {
+    const hasMore = hasMoreMap[selectedTab]
+    if (loadingMore || !hasMore) return
+    // Prevent duplicate in-flight fetches
+    if (fetchingRef.current) return
+    fetchingRef.current = true
+
+    const currentBets = betsToShow?.bets || []
+    const offset = currentBets.length
+
+    setLoadingMore(true)
+
+    const dispatchMap = {
+      myBets: getMyCustomGameTransactions,
+      allBets: getCustomGameTransactions,
+      highRoller: getCustomGameHighRollerTransactions
+    }
+    const thunk = dispatchMap[selectedTab]
+    if (!thunk) {
+      setLoadingMore(false)
+      fetchingRef.current = false
+      return
+    }
+
+    dispatch(thunk({ limit: PAGE_SIZE, offset }))
+      .then((res) => {
+        if (!res?.payload?.bets?.length || res.payload.bets.length < PAGE_SIZE) {
+          setHasMoreMap(prev => ({ ...prev, [selectedTab]: false }))
+        }
+      })
+      .finally(() => {
+        setLoadingMore(false)
+        fetchingRef.current = false
+      })
+  }, [selectedTab, betsToShow, loadingMore, hasMoreMap])
 
   const handleSideBetListClose = useCallback(() => {
     dispatch(setShowSideBetList(false))
@@ -130,7 +174,16 @@ const SideBetHistory = () => {
 
           <div className='tab-content' id='pills-tabContent'>
             {HighlightedBetsTabs.map(tab => (
-              <BetsTable key={tab.id} selectedTab={selectedTab} currentTab={tab.id} betsToShow={betsToShow?.bets || []} betLoading={betLoading} />
+              <BetsTable
+                key={tab.id}
+                selectedTab={selectedTab}
+                currentTab={tab.id}
+                betsToShow={betsToShow?.bets || []}
+                initialLoading={betLoading && !(betsToShow?.bets?.length)}
+                loadingMore={loadingMore}
+                onLoadMore={handleLoadMore}
+                hasMore={hasMoreMap[tab.id]}
+              />
             ))}
           </div>
         </div>

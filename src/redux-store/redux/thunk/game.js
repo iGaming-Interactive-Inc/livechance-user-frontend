@@ -178,6 +178,11 @@ export const getCustomGameTransactions = createAsyncThunk(
   async (data, thunkApi) => {
     try {
       const res = await getCustomGameTransactionsService(data)
+      // Infinite scroll: when offset > 0, append new bets to existing list instead of replacing
+      if (data?.offset > 0) {
+        const { customGameTransactions } = thunkApi?.getState()?.games
+        return { bets: [...(customGameTransactions?.bets || []), ...(res?.bets || [])] }
+      }
       return res
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)
@@ -190,6 +195,11 @@ export const getCustomGameHighRollerTransactions = createAsyncThunk(
   async (data, thunkApi) => {
     try {
       const res = await getCustomGameHighRollerTransactionsService(data)
+      // Infinite scroll: when offset > 0, append new high roller bets to existing list
+      if (data?.offset > 0) {
+        const { customGameHighRollerTransactions } = thunkApi?.getState()?.games
+        return { bets: [...(customGameHighRollerTransactions?.bets || []), ...(res?.bets || [])] }
+      }
       return res
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)
@@ -202,6 +212,11 @@ export const getMyCustomGameTransactions = createAsyncThunk(
   async (data, thunkApi) => {
     try {
       const res = await getMyCustomGameTransactionsService(data)
+      // Infinite scroll: when offset > 0, append new user bets to existing list
+      if (data?.offset > 0) {
+        const { myCustomGameTransactions } = thunkApi?.getState()?.games
+        return { bets: [...(myCustomGameTransactions?.bets || []), ...(res?.bets || [])] }
+      }
       return res
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)
