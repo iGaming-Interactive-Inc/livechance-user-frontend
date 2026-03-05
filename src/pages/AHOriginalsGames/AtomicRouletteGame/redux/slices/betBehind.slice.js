@@ -151,7 +151,7 @@ const betBehindSlice = createSlice({
       state.launchData = action.payload?.launchData
       state.casinoGame = {
         gameCode: action.payload?.launchData?.gameCode,
-        provider: 'tequity',
+        provider: action.payload?.provider || 'tequity',
         isScreenSharing: false
       }
       state.loading = false

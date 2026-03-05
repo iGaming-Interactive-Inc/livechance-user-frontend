@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { getGameImages } from '../../../../../redux-store/redux/thunk/gameSetting'
+import { getAllCasinoGameFromProvider } from '../../../../../redux-store/redux/thunk/Games/casinoGame'
 import { gameDefaultDetails } from '../../../../../utils/constants'
 import './GameSelectionGallery.scss'
 
@@ -11,12 +12,15 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
   const { t } = useTranslation('atomicRoulette')
   const dispatch = useDispatch()
   const { allGameImages } = useSelector(state => state.gameSetting)
+  const { casinoGameList } = useSelector(state => state.casinoGame)
 
   useEffect(() => {
     if (!allGameImages?.length) dispatch(getGameImages())
+    if (!casinoGameList?.rows?.length) dispatch(getAllCasinoGameFromProvider({ limit: 500, offset: 0 }))
   }, [])
 
   const games = useMemo(() => {
+    // Tequity originals (hardcoded list)
     const tequityEntries = gameDefaultDetails
       .filter((def) => def.name !== 'atomic_roulette')
       .map((def) => {
@@ -31,6 +35,19 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
         }
       })
 
+    // Vegas games (from DB via API)
+    const tequityGameCodes = new Set(gameDefaultDetails.map(d => d.name))
+    const vegasEntries = (casinoGameList?.rows || [])
+      .filter(g => g.aggregator?.name === 'VegasSoftware' && !tequityGameCodes.has(g.gameCode))
+      .map(g => ({
+        gameCode: g.gameCode,
+        name: g.title || g.gameName || g.gameCode,
+        type: 'vegas',
+        provider: 'vegas',
+        image: g.image || FALLBACK_IMAGE,
+        available: true
+      }))
+
     return [
       {
         id: 5,
@@ -39,20 +56,23 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
         image: allGameImages?.find(img => img.name === 'atomic_roulette')?.imageUrl || '/assets/images/banner/AtomicRouletteGame.png',
         available: true
       },
-      ...tequityEntries
+      ...tequityEntries,
+      ...vegasEntries
     ]
-  }, [allGameImages])
+  }, [allGameImages, casinoGameList])
+
+  const isCasinoGame = (game) => game.type === 'tequity' || game.type === 'vegas'
 
   const isGameClickable = (game) => {
     if (!game.available) return false
-    if (game.type === 'tequity' && !screenShareEnabled) return false
+    if (isCasinoGame(game) && !screenShareEnabled) return false
     return true
   }
 
   const handleGameClick = (game) => {
     if (!isHost || !isGameClickable(game) || !onSelectGame) return
-    if (game.type === 'tequity') {
-      onSelectGame({ type: 'tequity', gameCode: game.gameCode, provider: game.provider }, meetingId)
+    if (isCasinoGame(game)) {
+      onSelectGame({ type: game.type, gameCode: game.gameCode, provider: game.provider }, meetingId)
     } else {
       onSelectGame({ type: 'ah-original', gameId: game.id }, meetingId)
     }
@@ -74,7 +94,7 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
       <div className='game-selection-gallery__grid'>
         {games.map((game, index) => {
           const clickable = isGameClickable(game)
-          const needsScreenShare = game.available && game.type === 'tequity' && !screenShareEnabled
+          const needsScreenShare = game.available && isCasinoGame(game) && !screenShareEnabled
           return (
             <div
               key={game.gameCode || game.id || index}
