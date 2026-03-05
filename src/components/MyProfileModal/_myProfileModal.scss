@@ -95,6 +95,29 @@
   }
 }
 
+// UI: align change password popup sizing with design
+#change-password-popup {
+  // UI: keep dialog width consistent with other popups
+  .change-password-dialog {
+    // UI: set desktop width for dialog
+    width: 420px;
+    // UI: ensure dialog stays within viewport
+    max-width: calc(100% - 24px);
+  }
+
+  // UI: add safe padding so content and button don't touch edges
+  .modal-content.purchase-modal-body {
+    // UI: avoid double padding from nested content
+    padding: 0;
+
+    // UI: set modal body padding for visual balance
+    .modal-body {
+      // UI: match popup spacing standards
+      padding: 20px 16px 16px;
+    }
+  }
+}
+
 
 /* Scoped overrides for Redeem Amount popup actions */
 #redeem-amount-popup {
