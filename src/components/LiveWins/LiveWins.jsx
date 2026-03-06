@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { isMobile } from 'react-device-detect'
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from 'react-router-dom'
@@ -9,6 +9,7 @@ import { getLiveWins } from '../../redux-store/redux/thunk/Users/User'
 import useLiveWinsSocketNameSpace from '../../socket-resources/hooks/useLiveWinsSocketNameSpace'
 import { formatWalletAmount, mergeLiveWinsArrayObjectsToOne } from '../../utils/common-functions'
 import { gameDefaultDetails } from '../../utils/constants'
+import LiveWinsSkeleton from '../Skeleton/LiveWinsSkeleton'
 import './livewins.scss'
 
 const LiveWins = () => {
@@ -16,6 +17,7 @@ const LiveWins = () => {
 
   const dispatch = useDispatch()
   const { liveWins } = useSelector((state) => state.user)
+  const [initialLoading, setInitialLoading] = useState(true)
 
   const wins = mergeLiveWinsArrayObjectsToOne(liveWins)
 
@@ -77,6 +79,7 @@ const LiveWins = () => {
     const fetchData = async () => {
       const data = { dateOptions: 'week' }
       await dispatch(getLiveWins(data))
+      setInitialLoading(false)
     }
 
     fetchData()
@@ -87,6 +90,10 @@ const LiveWins = () => {
       clearInterval(intervalId)
     }
   }, [])
+
+  if (initialLoading) {
+    return <LiveWinsSkeleton />
+  }
 
   return (
     <div className='live-wins-wrapper'>

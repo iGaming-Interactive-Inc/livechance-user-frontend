@@ -6,13 +6,14 @@ import { ROUTE_PATHS } from '../../utils/constants'
 import './homebanner.scss'
 import StreamerCard from './StreamerCard'
 import NoStreamsBanner from '../NoStreamsBanner/NoStreamsBanner'
+import StreamsSkeleton from '../Skeleton/StreamsSkeleton'
 
 const HomeBanner = () => {
   const { t } = useTranslation('home')
   const history = useHistory()
 
   const { user } = useSelector((state) => state.user)
-  const { atomicRouletteRunningRounds } = useSelector((state) => state.atomicRouletteGame)
+  const { atomicRouletteRunningRounds, atomicRouletteRunningRoundsLoading } = useSelector((state) => state.atomicRouletteGame)
 
   const handleProtectedRoutes = (currentPath) => {
     if (getAuthToken()) {
@@ -27,6 +28,10 @@ const HomeBanner = () => {
   const lobby = atomicRouletteRunningRounds?.data?.lobbyListing || []
   const special = atomicRouletteRunningRounds?.data?.liveChanceSpecial || []
   const allStreams = [...lobby, ...special]
+
+  if (atomicRouletteRunningRoundsLoading) {
+    return <StreamsSkeleton />
+  }
 
   return (
     <div id='home-page-streamers' className='home-banner-container'>

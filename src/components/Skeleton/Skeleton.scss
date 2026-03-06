@@ -1,5 +1,6 @@
 @import '../../sass/_variables';
 
+// ── Existing skeleton card (kept for backward compat) ──
 .skeleton-card-wrapper {
   display: flex;
   gap: 10px;
@@ -44,5 +45,214 @@
 @keyframes shimmer {
   100% {
     transform: translateX(100%);
+  }
+}
+
+// ── Beat (pulse) skeleton primitives ──
+@keyframes skeleton-beat {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.skeleton-beat {
+  display: inline-block;
+  background-color: rgba(192, 206, 255, 0.08);
+  animation: skeleton-beat 1.5s ease-in-out infinite;
+
+  // Variants
+  &--text {
+    width: 100%;
+    height: 14px;
+    border-radius: 4px;
+  }
+
+  &--circular {
+    border-radius: 50%;
+  }
+
+  &--rectangular {
+    border-radius: 0;
+  }
+
+  &--rounded {
+    border-radius: 8px;
+  }
+}
+
+// ── Live Wins Skeleton ──
+.live-wins-skeleton {
+  background: #030E1F;
+  border-radius: .75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+
+  &__header {
+    width: 80px;
+    height: 20px;
+    margin-bottom: .75rem;
+  }
+
+  &__row {
+    display: flex;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  &__circle {
+    width: 70px;
+    height: 93px;
+    border-radius: 10px;
+
+    @media screen and (max-width: 767.98px) {
+      width: 55px;
+      height: 73px;
+    }
+  }
+
+  &__amount {
+    width: 40px;
+    height: 12px;
+    border-radius: 4px;
+  }
+}
+
+// ── Live Streams Skeleton ──
+.streams-skeleton {
+  padding: 1rem 0;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 0 4px;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__cards {
+    display: flex;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  &__card {
+    flex: 0 0 25%;
+    min-width: 0;
+
+    @media screen and (max-width: 768px) {
+      flex: 0 0 33%;
+    }
+
+    @media screen and (max-width: 480px) {
+      flex: 0 0 49%;
+    }
+  }
+
+  &__card-image {
+    width: 100%;
+    aspect-ratio: 275 / 192;
+    border-radius: 10px 10px 0 0;
+  }
+
+  &__card-info {
+    background: #030e1f;
+    padding: 16px 16px 12px;
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+// ── Bets Table Skeleton ──
+.bets-table-skeleton {
+  &__row {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+
+    &:nth-child(odd) {
+      background-color: #030e1f;
+    }
+
+    &:nth-child(even) {
+      background-color: #010813;
+    }
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &--game {
+      flex: 2;
+    }
+
+    &--user {
+      flex: 1.5;
+    }
+
+    &--amount {
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    &--multiplier {
+      flex: 1;
+      justify-content: center;
+    }
+
+    &--payout {
+      flex: 1;
+      justify-content: flex-end;
+    }
+  }
+}
+
+// ── Game Slider Skeleton ──
+.game-slider-skeleton {
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+  padding: 0 5px;
+
+  &__card {
+    flex-shrink: 0;
+    width: 172.5px;
+
+    @media screen and (max-width: 767.98px) {
+      width: 127.5px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 230px;
+    border-radius: 0.5rem;
+
+    @media screen and (max-width: 767.98px) {
+      height: 170px;
+    }
   }
 }

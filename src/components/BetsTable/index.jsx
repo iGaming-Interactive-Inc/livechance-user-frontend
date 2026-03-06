@@ -2,9 +2,8 @@ import { capitalize } from 'lodash'
 import { useTranslation } from 'react-i18next'
 
 import { ChipWithGlowIcon, LiveCashWithGlowIcon, UserIcon } from '../../icons'
-import { LOADER } from '../../utils/constants'
 import { GameIconMapping } from '../../utils/gameIcon'
-import Loader from '../Loader'
+import BetsTableSkeleton from '../Skeleton/BetsTableSkeleton'
 
 const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
   const { t } = useTranslation('home')
@@ -121,15 +120,21 @@ const BetsTable = ({ selectedTab, currentTab, betsToShow, betLoading }) => {
                       )
                     })
                 : (
-                  <tr className='text-center'>
-                    <td colSpan='6'>
-                      {betLoading
-                        ? (
-                          <Loader component={LOADER.TABLE_CELL} />
-                          )
-                        : t('betsTable.noData')}
-                    </td>
-                  </tr>
+                    betLoading
+                      ? (
+                        <tr>
+                          <td colSpan={isMyBet ? 4 : 5} className='p-0 border-0'>
+                            <BetsTableSkeleton showUserColumn={!isMyBet} />
+                          </td>
+                        </tr>
+                        )
+                      : (
+                        <tr className='text-center'>
+                          <td colSpan='6'>
+                            {t('betsTable.noData')}
+                          </td>
+                        </tr>
+                        )
                   )}
             </tbody>
           </table>

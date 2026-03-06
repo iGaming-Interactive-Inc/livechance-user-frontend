@@ -8,6 +8,7 @@ import { GAME_SLIDER_RESPONSIVE_BREAKPOINTS, gameDefaultDetails, ORIGINAL_GAME_P
 
 import { capitalize } from 'lodash'
 import { FireIcon, LeftIcon, RightIcon } from '../../icons'
+import GameSliderSkeleton from '../../components/Skeleton/GameSliderSkeleton'
 
 const gameSlider = {
   dots: false,
@@ -70,10 +71,20 @@ const HomeSliderSection = ({ allFilter = false }) => {
               </div>)
           }
           {
-            gameDefaultDetailsMappedWithRealData?.length
+            !allGameImages?.length || !gameDefaultDetailsMappedWithRealData?.length
               ? (
+                // Show fallback message when no original games are available
+                  casinoPageGamesList?.rows?.length && !gameDefaultDetailsMappedWithRealData?.length
+                    ? (
+                      <div className='text-center text-white mt-3'>
+                        <h4>No Original Games Available</h4>
+                      </div>
+                      )
+                    : <GameSliderSkeleton />
+                )
+              : (
                 <Slider {...gameSlider}>
-                  {allGameImages?.length > 0 && [...gameDefaultDetailsMappedWithRealData]?.map((gameDetail, i) => {
+                  {[...gameDefaultDetailsMappedWithRealData]?.map((gameDetail, i) => {
                     const game = allGameImages?.filter(item => item.name === gameDetail.name)?.[0]
                     if (game?.name !== 'atomic_roulette' && gameDetail?.route) {
                       return (
@@ -115,11 +126,6 @@ const HomeSliderSection = ({ allFilter = false }) => {
                     return null
                   })}
                 </Slider>
-                )
-              : (
-                <div className='text-center text-white mt-3'>
-                  <h4>No Original Games Available</h4>
-                </div>
                 )
           }
         </div>
