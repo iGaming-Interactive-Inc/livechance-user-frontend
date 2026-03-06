@@ -1028,8 +1028,6 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
           betAmount: roundResult?.betAmount,
           currencyId: roundResult?.currencyId
         })
-        const tClear = setTimeout(() => setRoundResult(null), 4000)
-        pendingTimersRef.current.push(tClear)
       }
       if (roundResult?.winningAmount) {
         const t1 = setTimeout(() => {

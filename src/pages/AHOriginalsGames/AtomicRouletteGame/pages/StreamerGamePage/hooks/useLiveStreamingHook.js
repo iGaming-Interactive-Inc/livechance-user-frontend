@@ -371,16 +371,6 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     }
   }, [isLogin])
 
-  // Re-attach Zego video when layout switches (alt ↔ AR)
-  useEffect(() => {
-    if (publishedStream && localVideoRef.current) {
-      publishedStream.playVideo(localVideoRef.current, {
-        mirror: true,
-        objectFit: 'cover'
-      })
-    }
-  }, [publishedStream, activeGameId, activeCasinoGame])
-
   // useEffect(() => {
   //   const handleBeforeUnload = () => {
   //     handleStopStreaming()
