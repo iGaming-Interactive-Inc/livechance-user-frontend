@@ -35,18 +35,18 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
         }
       })
 
-    // Vegas games (from DB via API)
-    const tequityGameCodes = new Set(gameDefaultDetails.map(d => d.name))
-    const vegasEntries = (casinoGameList?.rows || [])
-      .filter(g => g.aggregator?.name === 'Vegas Software' && !tequityGameCodes.has(g.gameCode))
-      .map(g => ({
-        gameCode: g.gameCode,
-        name: g.title || g.gameName || g.gameCode,
-        type: 'vegas',
-        provider: 'vegas',
-        image: g.image || FALLBACK_IMAGE,
-        available: true
-      }))
+    // TODO: Enable Vegas games when bet-behind integration is stable
+    // const tequityGameCodes = new Set(gameDefaultDetails.map(d => d.name))
+    // const vegasEntries = (casinoGameList?.rows || [])
+    //   .filter(g => g.aggregator?.name === 'Vegas Software' && !tequityGameCodes.has(g.gameCode))
+    //   .map(g => ({
+    //     gameCode: g.gameCode,
+    //     name: g.title || g.gameName || g.gameCode,
+    //     type: 'vegas',
+    //     provider: 'vegas',
+    //     image: g.image || FALLBACK_IMAGE,
+    //     available: true
+    //   }))
 
     return [
       {
@@ -56,8 +56,9 @@ const GameSelectionGallery = ({ isHost, onSelectGame, meetingId, screenShareEnab
         image: allGameImages?.find(img => img.name === 'atomic_roulette')?.imageUrl || '/assets/images/banner/AtomicRouletteGame.png',
         available: true
       },
-      ...tequityEntries,
-      ...vegasEntries
+      ...tequityEntries
+      // TODO: Enable Vegas games when bet-behind integration is stable
+      // ...vegasEntries
     ]
   }, [allGameImages, casinoGameList])
 
