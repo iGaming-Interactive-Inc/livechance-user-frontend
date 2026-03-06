@@ -7,6 +7,7 @@ import { LeftIcon, RightIcon, SlotIcon, SlotsIcon } from '../../icons'
 import { giveNamesInProperFormat } from '../../utils/common-functions'
 import { GAME_SLIDER_RESPONSIVE_BREAKPOINTS } from '../../utils/constants'
 import AllGamesCard from '../../components/GamesCard'
+import GameSliderSkeleton from '../../components/Skeleton/GameSliderSkeleton'
 import { getAuthToken } from '../../utils/common-services/cookie.services'
 
 export const gameSlider = {
@@ -78,6 +79,11 @@ const HomeAllGameSliderSection = ({ pathname }) => {
               </div>
             )
           })}
+        {pathname !== 'Video Slots' && pathname !== 'Game Show' && pathname !== 'Live Baccarat' && !games?.length && (
+          <div style={{ marginTop: '1rem' }}>
+            <GameSliderSkeleton />
+          </div>
+        )}
         {pathname !== 'Video Slots' && pathname !== 'Game Show' && pathname !== 'Live Baccarat' && games?.length > 0 &&
           casinoCategories?.slice(0, 6)?.map((item) => {
             // Filter games for the current category
