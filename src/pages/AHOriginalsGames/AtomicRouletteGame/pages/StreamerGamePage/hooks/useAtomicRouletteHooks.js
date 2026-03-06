@@ -778,6 +778,8 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
             betAmount: hostResult?.betAmount,
             currencyId: hostResult?.currencyId
           })
+          const tClear = setTimeout(() => setRoundResult(null), 4000)
+          pendingTimersRef.current.push(tClear)
         }
         if (hostResult?.winningAmount) {
           const t1 = setTimeout(() => {

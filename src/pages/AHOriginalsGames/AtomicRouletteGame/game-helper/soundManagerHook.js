@@ -70,6 +70,14 @@ export function stopWinSound () {
   winAudio?.stop()
 }
 
+export function stopAllSounds () {
+  startBetAudio?.stop()
+  placeChipAudio?.stop()
+  resultAudio?.stop()
+  wheelSpinAudio?.stop()
+  winAudio?.stop()
+}
+
 const soundManagerHook = () => {
   const dispatch = useDispatch()
   const { gameWiseSounds } = useSelector((state) => state.gameSetting)
@@ -108,7 +116,17 @@ const soundManagerHook = () => {
   useEffect(() => {
     Howler.mute(false)
     return () => {
-      Howler.mute(true)
+      stopAllSounds()
+      startBetAudio?.unload()
+      placeChipAudio?.unload()
+      resultAudio?.unload()
+      wheelSpinAudio?.unload()
+      winAudio?.unload()
+      startBetAudio = null
+      placeChipAudio = null
+      resultAudio = null
+      wheelSpinAudio = null
+      winAudio = null
     }
   }, [])
 
