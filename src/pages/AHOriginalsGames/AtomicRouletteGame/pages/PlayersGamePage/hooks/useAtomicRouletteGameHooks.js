@@ -150,7 +150,7 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   const [isGameRunning, setIsGameRunning] = useState(false)
   // const [hostBoard, setHostBoard] = useState(true)
   const [showFairnessModal, setShowFairnessModal] = useState(false)
-  const [muted, setMuted] = useState(false)
+  const [muted, setMuted] = useState(true)
   const isPreviousBetClean = useRef(true)
   const isRoundActiveRef = useRef(false)
   const pendingTimersRef = useRef([])
