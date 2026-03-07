@@ -87,9 +87,9 @@ const AtomicRouletteTable = ({
   useEffect(() => {
     if (rouletteResult) {
       setResultAnnounced(true)
-
       playWinSound()
-      setTimeout(() => setResultAnnounced(false), 3000)
+      const timer = setTimeout(() => setResultAnnounced(false), 3000)
+      return () => clearTimeout(timer)
     }
   }, [rouletteResult])
 
