@@ -38,7 +38,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const hasPendingRound = currentRound?.status === 'pending'
   const meetingId = propMeetingId || urlMeetingId || streamProfile?.stream?.meetingId
   const {
-    localVideoRef,
+    videoContainerRef,
     localAudioStreamRef,
     mirrorVal,
     handleStopStreaming,
@@ -371,7 +371,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                   <div className='leftSection-bg-streamer-side position-relative'>
                     <div
                       controls
-                      ref={localVideoRef}
+                      ref={videoContainerRef}
                       autoPlay playsInline muted
                       className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''} h-100 w-100 object-fit-cover`}
                     />
@@ -429,7 +429,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
               <div className={`leftSection-bg-streamer-side position-relative ${hostWins?.win ? 'border-glow' : ''}`}>
                 <div
                   controls
-                  ref={localVideoRef}
+                  ref={videoContainerRef}
                   autoPlay playsInline muted
                   className={`${(mirrorVal === 'onlyPreview' || mirrorVal === 'both') ? 'mirror' : ''} h-100 w-100 object-fit-cover`}
                 />
