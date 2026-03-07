@@ -34,6 +34,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const hasPendingRoundRef = useRef(false)
 
   const localVideoRef = useRef(null)
+  const publishedStreamRef = useRef(null)
   const mirrorVal = 'true'
 
   const userID = user?.id
@@ -55,6 +56,17 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const gameSectionRef = useRef(null)
   const screenStreamRef = useRef(null)
   const [screenShareEnabled, setScreenShareEnabled] = useState(false)
+
+  // Re-attach Zego video whenever the container DOM element changes (layout switch)
+  const videoContainerRef = useCallback((node) => {
+    localVideoRef.current = node
+    if (node && publishedStreamRef.current) {
+      publishedStreamRef.current.playVideo(node, {
+        mirror: true,
+        objectFit: 'cover'
+      })
+    }
+  }, [])
 
   // Track pending round state via ref for use in closures (history.block, handleStopStreaming)
   useEffect(() => {
@@ -182,6 +194,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
         objectFit: 'cover'
       })
       setPublishedStream(localStream)
+      publishedStreamRef.current = localStream
       // Grab mic audio directly for the visualizer (independent of Zego internals)
       try {
         const micStream = await navigator.mediaDevices.getUserMedia({ audio: true })
@@ -521,6 +534,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
 
   return {
     localVideoRef,
+    videoContainerRef,
     localAudioStreamRef,
     mirrorVal,
     handleStopStreaming,
