@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
@@ -34,12 +34,18 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const [, setConnectStatus] = useState('DISCONNECTED')
   const [, setPlayInfoStreamID] = useState('')
   const isPlayingRef = useRef(false)
+  const remoteViewRef = useRef(null)
+  const isMutedRef = useRef(isMuted)
 
   useEffect(() => {
     if (!token) {
       dispatch(fetchZegoCloudToken())
     }
   }, [])
+
+  useEffect(() => {
+    isMutedRef.current = isMuted
+  }, [isMuted])
 
   // Auto-click resume button if Zego dialog appears
   const setupAutoResumeWatcher = () => {
@@ -70,6 +76,9 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
         remoteStreamRef.current = remoteStream
       }
       const remoteView = window.zg.createRemoteStreamView(remoteStream)
+      if (targetRef === remoteVideoRef) {
+        remoteViewRef.current = remoteView
+      }
 
       setupAutoResumeWatcher()
 
@@ -85,6 +94,18 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
       return false
     }
   }
+
+  // Callback ref: re-attach the Zego remote view when the DOM container changes
+  // (e.g. layout switch between alternate and AR layout)
+  const videoContainerRef = useCallback((node) => {
+    remoteVideoRef.current = node
+    if (node && remoteViewRef.current) {
+      remoteViewRef.current.play(node, {
+        enableAutoplayDialog: false,
+        muted: isMutedRef.current
+      })
+    }
+  }, [])
 
   const handleStartPlayingStream = async (attempt = 1) => {
     const stream = await startPlayingStream(streamID)
@@ -238,7 +259,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
 
   return {
     version,
-    remoteVideoRef,
+    videoContainerRef,
     remoteStreamRef,
     mirrorVal,
     screenShareVideoRef,
