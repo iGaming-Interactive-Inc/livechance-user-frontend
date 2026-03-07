@@ -293,6 +293,13 @@ const useStartAStreamController = () => {
 
     setIsThisFirstStream(true)
     setNumberOfFreeSpins(0)
+
+    return () => {
+      if (window.zg) {
+        try { window.zg.destroyEngine() } catch (e) {}
+        window.zg = null
+      }
+    }
   }, [])
 
   useEffect(() => {

@@ -323,12 +323,14 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     const toggleMute = !mute
     if (toggleMute) {
       await publishedStream?.startCaptureMicrophone()
+      zg.mutePublishStreamAudio(roomID, false)
     } else {
       await publishedStream?.stopCaptureAudio()
+      zg.mutePublishStreamAudio(roomID, true)
     }
     setMute(toggleMute)
     zg.updatePublishingStream(publishedStream)
-  }, [mute, publishedStream, zg])
+  }, [mute, publishedStream, zg, roomID])
 
   const handleToggleVideo = useCallback(async () => {
     const toggleVideo = !showVideo
