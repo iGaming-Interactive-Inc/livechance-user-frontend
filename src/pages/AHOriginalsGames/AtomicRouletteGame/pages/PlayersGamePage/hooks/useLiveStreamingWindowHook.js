@@ -66,21 +66,12 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
 
       setupAutoResumeWatcher()
 
-      try {
-        await remoteView.play(targetRef.current, {
-          enableAutoplayDialog: false,
-          muted: false
-        })
-      } catch (playError) {
-        console.log('First play attempt failed, retrying muted:', playError)
-        await remoteView.play(targetRef.current, {
-          enableAutoplayDialog: false,
-          muted: true
-        })
-        setTimeout(() => {
-          window.zg.mutePlayStreamAudio(targetStreamID, false)
-        }, 500)
-      }
+      // Always start muted to satisfy browser autoplay policy.
+      // The isMuted effect handles unmuting when the viewer clicks the volume button.
+      await remoteView.play(targetRef.current, {
+        enableAutoplayDialog: false,
+        muted: true
+      })
 
       return true
     } catch (err) {
@@ -206,6 +197,10 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   useEffect(() => {
     if (window.zg && streamID && playStreamStatus && isMuted !== undefined) {
       window.zg.mutePlayStreamAudio(streamID, isMuted).catch(() => {})
+      // Also unmute the underlying <video> element that Zego creates inside the div,
+      // in case the browser's autoplay policy muted it at the element level.
+      const videoEl = remoteVideoRef.current?.querySelector('video')
+      if (videoEl) videoEl.muted = isMuted
     }
   }, [isMuted, streamID, playStreamStatus])
 
