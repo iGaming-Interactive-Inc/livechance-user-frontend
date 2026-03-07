@@ -458,15 +458,6 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
                         onClick={handleDeselectGame}
                       />
                     )}
-                    <CommonButton
-                      variant='outline'
-                      label={hasPendingRound ? 'Round in play...' : 'End stream'}
-                      className={`mb-3 ${hasPendingRound ? 'alt-controls-bar__btn--disabled' : ''}`}
-                      onClick={() => {
-                        if (!hasPendingRound) handleStopStreaming()
-                      }}
-                      disabled={hasPendingRound}
-                    />
                     {activeGameId && (
                       <>
                         <ul className='p-0 m-0 history-detail list-unstyled flex-1'>
