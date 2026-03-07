@@ -33,6 +33,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const [cameraOn, setCameraOn] = useState(true)
   const [, setConnectStatus] = useState('DISCONNECTED')
   const [, setPlayInfoStreamID] = useState('')
+  const isPlayingRef = useRef(false)
 
   useEffect(() => {
     if (!token) {
@@ -56,6 +57,12 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
 
   // Playing Live Stream Code — supports both main camera and screen share
   const startPlayingStream = async (targetStreamID, targetRef = remoteVideoRef) => {
+    // Prevent duplicate plays for the main camera stream (roomStreamUpdate and
+    // handleStartPlayingStream can both fire after login)
+    if (targetRef === remoteVideoRef) {
+      if (isPlayingRef.current) return true
+      isPlayingRef.current = true
+    }
     try {
       const remoteStream = await window.zg.startPlayingStream(targetStreamID)
       // Save main camera stream for audio visualizer
@@ -66,16 +73,15 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
 
       setupAutoResumeWatcher()
 
-      // Always start muted to satisfy browser autoplay policy.
-      // The isMuted effect handles unmuting when the viewer clicks the volume button.
       await remoteView.play(targetRef.current, {
         enableAutoplayDialog: false,
-        muted: true
+        muted: isMuted
       })
 
       return true
     } catch (err) {
       console.log('Play stream error:', err)
+      if (targetRef === remoteVideoRef) isPlayingRef.current = false
       return false
     }
   }
@@ -132,6 +138,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
           if (streamInfo.streamID.endsWith('_screen')) {
             setScreenShareActive(false)
           } else {
+            isPlayingRef.current = false
             setShowStreamEndPopup(true)
           }
         }
