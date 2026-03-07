@@ -1,24 +1,10 @@
 
 import { useEffect, useRef } from 'react'
-import useLiveStreamingWindowHook from '../../hooks/useLiveStreamingWindowHook'
 import AudioVisualizer from './AudioVisualizer'
 import './liveStreamingWindow.scss'
 
-const LiveStreamingWindow = ({ mp4Setting, playerWins, isMuted, propMeetingId, screenShareVideoRef, onScreenShareStatusChange, onCameraStatusChange, externalStreamRef }) => {
+const LiveStreamingWindow = ({ mp4Setting, playerWins, isMuted, videoContainerRef, version, mirrorVal, cameraOn, remoteStreamRef }) => {
   const videoRef = useRef(null)
-  const { version, remoteVideoRef, remoteStreamRef, mirrorVal, screenShareActive, cameraOn } = useLiveStreamingWindowHook({ isMuted, propMeetingId, screenShareVideoRef })
-
-  useEffect(() => {
-    onScreenShareStatusChange?.(screenShareActive)
-  }, [screenShareActive])
-
-  useEffect(() => {
-    onCameraStatusChange?.(cameraOn)
-  }, [cameraOn])
-
-  useEffect(() => {
-    if (externalStreamRef) externalStreamRef.current = remoteStreamRef.current
-  }, [remoteStreamRef.current])
   const mp4StreamUrl = mp4Setting?.mp4url
   const cloudFrontUrl = process.env.REACT_APP_CLOUD_FRONT_URL
 
@@ -92,7 +78,7 @@ const LiveStreamingWindow = ({ mp4Setting, playerWins, isMuted, propMeetingId, s
       {version !== 0 && !mp4Setting?.isMp4 && (
         <>
           <div
-            ref={remoteVideoRef}
+            ref={videoContainerRef}
             id='streaming-div'
             autoPlay
             playsInline

@@ -3,13 +3,14 @@ import 'slick-carousel/slick/slick.css'
 import '../StreamerGamePage/hostGame.scss'
 import './playerGame.scss'
 
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import '../../common-components/HostBet/HostBet.scss'
 import ChatArea from './components/ChatArea'
 import LiveStreamingWindow from './components/LiveStreamingWindow'
 import AudioVisualizer from './components/LiveStreamingWindow/AudioVisualizer'
 import useAtomicRouletteGameHooks from './hooks/useAtomicRouletteGameHooks'
+import useLiveStreamingWindowHook from './hooks/useLiveStreamingWindowHook'
 
 import CommonModal from '../../../../../components/CommonModal'
 import { CommonButton } from '../../../../../components/CustomButton'
@@ -107,10 +108,10 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
 
   const { addToast } = useToast()
   const [showReportModal, setShowReportModal] = useState(false)
-  const [screenShareActive, setScreenShareActive] = useState(false)
-  const [hostCameraOn, setHostCameraOn] = useState(true)
-  const remoteStreamRef = useRef(null)
-  const screenShareVideoRef = useRef(null)
+  const {
+    version, videoContainerRef, remoteStreamRef, mirrorVal,
+    screenShareVideoRef, screenShareActive, cameraOn: hostCameraOn
+  } = useLiveStreamingWindowHook({ isMuted: muted, propMeetingId })
   const dispatch = useDispatch()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
   const { casinoGame: activeCasinoGame } = useSelector((state) => state.betBehind)
@@ -370,11 +371,11 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                         playerWins={playerWins}
                         mp4Setting={mp4Setting}
                         isMuted={muted}
-                        propMeetingId={propMeetingId}
-                        screenShareVideoRef={screenShareVideoRef}
-                        onScreenShareStatusChange={setScreenShareActive}
-                        onCameraStatusChange={setHostCameraOn}
-                        externalStreamRef={remoteStreamRef}
+                        videoContainerRef={videoContainerRef}
+                        version={version}
+                        mirrorVal={mirrorVal}
+                        cameraOn={hostCameraOn}
+                        remoteStreamRef={remoteStreamRef}
                       />
                     </div>
                     {hostCameraOn && (
@@ -474,8 +475,11 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                     playerWins={playerWins}
                     mp4Setting={mp4Setting}
                     isMuted={muted}
-                    propMeetingId={propMeetingId}
-                    screenShareVideoRef={screenShareVideoRef}
+                    videoContainerRef={videoContainerRef}
+                    version={version}
+                    mirrorVal={mirrorVal}
+                    cameraOn={hostCameraOn}
+                    remoteStreamRef={remoteStreamRef}
                   />
                 </div>
                 <div className='top-section position-absolute'>
