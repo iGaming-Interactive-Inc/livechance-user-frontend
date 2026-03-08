@@ -70,7 +70,7 @@ const ChatArea = ({ propMeetingId, maxChars }) => {
           value={message}
           placeholder='Say something'
           onChange={handleMessageChange}
-          maxLength={60}
+          maxLength={240}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               scrollToBottom()
