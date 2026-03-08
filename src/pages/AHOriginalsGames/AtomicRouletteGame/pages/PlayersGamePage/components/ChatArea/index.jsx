@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react'
 import useChatHooks from '../../../../game-helper/useChatHooks'
 import { LongTextFormatter } from '../../../../utils/common-functions'
 
-const ChatArea = ({ propMeetingId }) => {
+const ChatArea = ({ propMeetingId, maxChars }) => {
   const {
     allChats,
     handleSendMessage,
@@ -56,7 +56,7 @@ const ChatArea = ({ propMeetingId }) => {
             key={index}
           >
             <label className='chat-label'>
-              <span className='chat-user'>{chat.user.userName}</span>{` : ${LongTextFormatter(chat.message)}`}
+              <span className='chat-user'>{chat.user.userName}</span>{` : ${LongTextFormatter(chat.message, maxChars)}`}
             </label>
           </div>
         ))}

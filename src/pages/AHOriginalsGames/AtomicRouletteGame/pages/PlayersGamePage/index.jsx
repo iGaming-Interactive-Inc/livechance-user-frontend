@@ -493,7 +493,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                             : (<img src='/assets/images/sound.svg' alt='mute' style={{ width: '19px', height: '17px' }} />)}
                         </button>
                       </div>
-                      <ChatArea propMeetingId={propMeetingId} />
+                      <ChatArea propMeetingId={propMeetingId} maxChars={30} />
                     </div>
 
                     {activeGameId && !isDeselecting && (
