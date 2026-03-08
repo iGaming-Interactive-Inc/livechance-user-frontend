@@ -1485,6 +1485,28 @@ input[type="range"]::-moz-range-track {
       height: 100%;
     }
 
+    &__mute-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+
+      img {
+        width: 19px;
+        height: 17px;
+      }
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+    }
+
     &__waiting {
       position: absolute;
       inset: 0;

@@ -110,7 +110,8 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
   const [showReportModal, setShowReportModal] = useState(false)
   const {
     version, videoContainerRef, remoteStreamRef, mirrorVal,
-    screenShareVideoRef, screenShareActive, cameraOn: hostCameraOn
+    screenShareVideoRef, screenShareActive, screenShareMuted, toggleScreenShareMute,
+    cameraOn: hostCameraOn
   } = useLiveStreamingWindowHook({ isMuted: muted, propMeetingId })
   const dispatch = useDispatch()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
@@ -323,6 +324,13 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 <div className='alt-game-section'>
                   <div className='alt-screen-share w-100 position-relative'>
                     <div ref={screenShareVideoRef} className='alt-screen-share__video' />
+                    {screenShareActive && (
+                      <button onClick={toggleScreenShareMute} className='alt-screen-share__mute-btn'>
+                        {screenShareMuted
+                          ? (<img src='/assets/images/no-sound.svg' alt='unmute' />)
+                          : (<img src='/assets/images/sound.svg' alt='mute' />)}
+                      </button>
+                    )}
                     {!screenShareActive && (
                       <div className='alt-screen-share__waiting'>
                         <div className='alt-screen-share__waiting-cards'>
