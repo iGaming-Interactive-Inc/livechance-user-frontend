@@ -97,16 +97,12 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
 
   return (
     <div className='bet-behind-panel'>
-      <div className='bet-behind-panel__header'>
-        <span className='bet-behind-panel__title'>{t('Bet Behind')}</span>
-        <span className='bet-behind-panel__viewers'>
-          {activeViewerCount} {t('riding')}
-        </span>
-      </div>
-
       <div className='bet-behind-panel__body'>
         <div className='bet-behind-panel__amount-row'>
-          <label className='bet-behind-panel__label'>{t('Your Bet Amount')}</label>
+          <div className='bet-behind-panel__amount-header'>
+            <label className='bet-behind-panel__label'>{t('Your Bet Behind Amount')}</label>
+            <span className='bet-behind-panel__viewers'>{activeViewerCount} {t('riding')}</span>
+          </div>
           <div className='bet-behind-panel__amount-controls'>
             <div className='bet-behind-panel__input-group'>
               <input

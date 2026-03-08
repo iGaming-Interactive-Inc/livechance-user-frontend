@@ -13,6 +13,7 @@ import { getHostStreamId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 import { removeAllChatsData } from '../../../redux/slices/chat.slice'
 import { ROUTE_PATHS } from '../../../../../../utils/constants'
+import { setShowSideNav } from '../../../../../../redux-store/redux-slices/settings'
 
 const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const { addToast } = useToast()
@@ -21,6 +22,10 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const isStreamingStoppedRef = useRef(false)
 
   const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(setShowSideNav(false))
+  }, [])
 
   const currentPath = location.pathname
 
