@@ -3,6 +3,7 @@ import { useParams, useLocation } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { getStreamByUsername } from '../AHOriginalsGames/AtomicRouletteGame/redux/thunk/atomicRouletteGame'
 import { setActiveGameId, setStreamProfile } from '../AHOriginalsGames/AtomicRouletteGame/redux/slices/atomicRouletteGame.slice'
+import { setCasinoGame } from '../AHOriginalsGames/AtomicRouletteGame/redux/slices/betBehind.slice'
 import StreamerGamePage from '../AHOriginalsGames/AtomicRouletteGame/pages/StreamerGamePage'
 import PlayersGamePage from '../AHOriginalsGames/AtomicRouletteGame/pages/PlayersGamePage'
 import './UserProfilePage.scss'
@@ -46,6 +47,12 @@ const UserProfilePage = () => {
           if (data?.user?.isLive && data?.stream) {
             dispatch(setActiveGameId(data.stream.activeGameId))
             dispatch(setStreamProfile(data))
+            if (data.stream.activeCasinoGameCode) {
+              dispatch(setCasinoGame({
+                gameCode: data.stream.activeCasinoGameCode,
+                provider: data.stream.activeCasinoProvider || 'tequity'
+              }))
+            }
             setReduxReady(true)
           }
 

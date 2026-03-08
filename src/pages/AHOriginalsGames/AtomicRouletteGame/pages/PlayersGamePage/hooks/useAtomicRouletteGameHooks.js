@@ -40,6 +40,7 @@ import { useUtcTime } from '../../../game-helper/useUtcTime'
 import atomicRouletteSocketNameSpace from '../../../socket-resources/useAtomicRouletteSocketNameSpace'
 import useBetBehindSocketNameSpace from '../../../socket-resources/useBetBehindSocketNameSpace'
 import { betBehindGetSession } from '../../../redux/thunk/betBehind'
+import { setCasinoGame } from '../../../redux/slices/betBehind.slice'
 import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
 
 const initialAutoBetConditions = {
@@ -101,6 +102,12 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
 
   useEffect(() => {
     if (streamProfile) {
+      if (streamProfile?.stream?.activeCasinoGameCode) {
+        dispatch(setCasinoGame({
+          gameCode: streamProfile.stream.activeCasinoGameCode,
+          provider: streamProfile.stream.activeCasinoProvider || 'tequity'
+        }))
+      }
       setIsHydrating(false)
       return
     }
@@ -114,6 +121,12 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
       .then((data) => {
         if (data?.stream?.activeGameId) {
           dispatch(getAtomicRouletteLastRoundsDetails({ meetingId: hydrationMeetingId }))
+        }
+        if (data?.stream?.activeCasinoGameCode) {
+          dispatch(setCasinoGame({
+            gameCode: data.stream.activeCasinoGameCode,
+            provider: data.stream.activeCasinoProvider || 'tequity'
+          }))
         }
         setIsHydrating(false)
       })
