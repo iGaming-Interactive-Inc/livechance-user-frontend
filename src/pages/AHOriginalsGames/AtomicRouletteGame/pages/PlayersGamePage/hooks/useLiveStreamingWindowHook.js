@@ -252,6 +252,26 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     }
   }, [zg, isLogin, remoteVideoRef, showStreamEndPopup])
 
+  // Fix autoplay block: browser may pause unmuted video on refresh (no gesture).
+  // Poll until the video is playing; retry as muted then restore audio preference.
+  useEffect(() => {
+    if (!isLogin) return
+    const check = setInterval(() => {
+      const videoEl = remoteVideoRef.current?.querySelector('video')
+      if (videoEl && !videoEl.paused) {
+        clearInterval(check)
+        return
+      }
+      if (videoEl && videoEl.paused && videoEl.readyState >= 2) {
+        videoEl.muted = true
+        videoEl.play().then(() => {
+          if (!isMutedRef.current) videoEl.muted = false
+        }).catch(() => {})
+      }
+    }, 300)
+    return () => clearInterval(check)
+  }, [isLogin])
+
   useEffect(() => {
     window.addEventListener('beforeunload', (e) => {
       handleLogout()
