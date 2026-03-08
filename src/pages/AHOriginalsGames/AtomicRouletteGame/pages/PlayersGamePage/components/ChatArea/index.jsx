@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react'
 import useChatHooks from '../../../../game-helper/useChatHooks'
 import { LongTextFormatter } from '../../../../utils/common-functions'
 
-const ChatArea = ({ propMeetingId, maxChars }) => {
+const ChatArea = ({ propMeetingId, maxChars = 200 }) => {
   const {
     allChats,
     handleSendMessage,
@@ -70,7 +70,7 @@ const ChatArea = ({ propMeetingId, maxChars }) => {
           value={message}
           placeholder='Say something'
           onChange={handleMessageChange}
-          maxLength={240}
+          maxLength={200}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               scrollToBottom()

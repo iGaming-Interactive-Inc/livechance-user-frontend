@@ -368,6 +368,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                     <BetBehindPanel meetingId={propMeetingId} streamerId={streamerId} />
                   </div>
                 )}
+                {!activeCasinoGame && renderActionButtons({ showFairness: false })}
               </div>
 
               {/* === RIGHT COLUMN: Webcam + Chat === */}
@@ -419,7 +420,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 </div>
               </div>
             </div>
-            {renderActionButtons({ showFairness: false })}
+            {activeCasinoGame && renderActionButtons({ showFairness: false })}
 
             {kickedOut && (
               <CommonModal
