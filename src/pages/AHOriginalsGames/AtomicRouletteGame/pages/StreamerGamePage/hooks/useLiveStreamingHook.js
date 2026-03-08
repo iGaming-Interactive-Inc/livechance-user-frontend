@@ -177,8 +177,8 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     if (result) {
       setCheckSystemRequireStatus('SUCCESS')
       enumDevices()
-    } else if (attempt < 3) {
-      console.log(`System check failed, retrying (${attempt}/3)...`)
+    } else if (attempt < 5) {
+      console.log(`System check failed, retrying (${attempt}/5)...`)
       setTimeout(() => checkIfSystemIsFit(attempt + 1), 2000 * attempt)
     } else {
       setCheckSystemRequireStatus('ERROR')
@@ -243,8 +243,8 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
         audio: { input: microphoneDevicesVal }
       }
     })
-    if (!stream && attempt < 3) {
-      console.log(`Stream publish failed, retrying (${attempt}/3)...`)
+    if (!stream && attempt < 5) {
+      console.log(`Stream publish failed, retrying (${attempt}/5)...`)
       setTimeout(() => handleStartPublishingStream(attempt + 1), 2000 * attempt)
     } else if (!stream) {
       addToast({ message: 'Failed to start stream. Please end and try again.', appearance: 'error' })
@@ -376,7 +376,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   }, [zg])
 
   useEffect(() => {
-    if (checkSystemRequireStatus && userID && userName && token) {
+    if (checkSystemRequireStatus === 'SUCCESS' && userID && userName && token) {
       handleLogin()
     }
   }, [checkSystemRequireStatus, userID, userName, token])

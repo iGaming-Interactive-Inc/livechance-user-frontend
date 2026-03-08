@@ -42,6 +42,7 @@ import useBetBehindSocketNameSpace from '../../../socket-resources/useBetBehindS
 import { betBehindGetSession } from '../../../redux/thunk/betBehind'
 import { setCasinoGame } from '../../../redux/slices/betBehind.slice'
 import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
+import { setShowSideNav } from '../../../../../../redux-store/redux-slices/settings'
 
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
@@ -66,6 +67,10 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
   const history = useHistory()
+
+  useEffect(() => {
+    dispatch(setShowSideNav(false))
+  }, [])
 
   let disableHalf = true
   let disableDouble = true

@@ -45,7 +45,7 @@ const RouteRenderer = (route, showLandingPage) => {
 }
 
 const Wrapper = ({ showLandingPage }) => {
-  const { showSideBetList, showNotification } = useSelector(state => state?.settings)
+  const { showSideBetList, showNotification, showSideNav } = useSelector(state => state?.settings)
 
   const { liveStatsData } = useSelector(state => state.games)
   const { t } = useTranslation('home')
@@ -68,6 +68,10 @@ const Wrapper = ({ showLandingPage }) => {
 
   const [isToggled, setIsToggled] = useState(true)
   const [sideMobileMenuOpen, setMobileSideMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!showSideNav) setIsToggled(false)
+  }, [showSideNav])
 
   const toggleClass = () => {
     setIsToggled(!isToggled)
