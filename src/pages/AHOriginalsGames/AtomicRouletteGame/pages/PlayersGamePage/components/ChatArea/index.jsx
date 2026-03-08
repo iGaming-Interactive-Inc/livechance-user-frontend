@@ -56,7 +56,7 @@ const ChatArea = ({ propMeetingId }) => {
             key={index}
           >
             <label className='chat-label'>
-              <span className='chat-user'>{chat.user.userName}</span>{` : ${LongTextFormatter(chat.message, 30)}`}
+              <span className='chat-user'>{chat.user.userName}</span>{` : ${LongTextFormatter(chat.message)}`}
             </label>
           </div>
         ))}
