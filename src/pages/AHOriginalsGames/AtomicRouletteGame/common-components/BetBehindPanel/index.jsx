@@ -113,7 +113,7 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
                 onBlur={handleUpdateAmount}
                 min={1}
                 step={0.01}
-                disabled={loading}
+                disabled={loading || isOptedIn}
               />
               <span className='bet-behind-panel__currency'>
                 {selectedWallet?.currencyId === '1' ? 'SC' : 'GC'}
@@ -126,7 +126,7 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
                 const next = Math.max(1, parseFloat(inputAmount || 0) - 1)
                 setInputAmount(parseFloat(next.toFixed(2)))
               }}
-              disabled={loading || parseFloat(inputAmount) <= 1}
+              disabled={loading || isOptedIn || parseFloat(inputAmount) <= 1}
               type='button'
             >
               −
@@ -138,7 +138,7 @@ const BetBehindPanel = ({ meetingId, streamerId }) => {
                 const next = parseFloat(inputAmount || 0) + 1
                 setInputAmount(parseFloat(next.toFixed(2)))
               }}
-              disabled={loading}
+              disabled={loading || isOptedIn}
               type='button'
             >
               +
