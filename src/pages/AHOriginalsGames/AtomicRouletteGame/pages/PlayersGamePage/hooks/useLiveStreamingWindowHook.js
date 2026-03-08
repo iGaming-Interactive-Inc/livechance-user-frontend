@@ -30,6 +30,8 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
   const [version, setVersion] = useState(0.00)
   const [showStreamEndPopup, setShowStreamEndPopup] = useState(false)
   const [screenShareActive, setScreenShareActive] = useState(false)
+  const [screenShareMuted, setScreenShareMuted] = useState(false)
+  const screenShareStreamIdRef = useRef(null)
   const [cameraOn, setCameraOn] = useState(true)
   const [, setConnectStatus] = useState('DISCONNECTED')
   const [, setPlayInfoStreamID] = useState('')
@@ -147,6 +149,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
               }
             }
             playScreenStream()
+            screenShareStreamIdRef.current = streamInfo.streamID
             setScreenShareActive(true)
           } else {
             // Main camera stream re-added (e.g. reconnect)
@@ -157,6 +160,7 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
         for (const streamInfo of streamList) {
           window.zg.stopPlayingStream(streamInfo.streamID)
           if (streamInfo.streamID.endsWith('_screen')) {
+            screenShareStreamIdRef.current = null
             setScreenShareActive(false)
           } else {
             isPlayingRef.current = false
@@ -257,6 +261,15 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     }
   }, [])
 
+  const toggleScreenShareMute = () => {
+    const id = screenShareStreamIdRef.current
+    if (id && window.zg) {
+      const next = !screenShareMuted
+      window.zg.mutePlayStreamAudio(id, next).catch(() => {})
+      setScreenShareMuted(next)
+    }
+  }
+
   return {
     version,
     videoContainerRef,
@@ -264,6 +277,8 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
     mirrorVal,
     screenShareVideoRef,
     screenShareActive,
+    screenShareMuted,
+    toggleScreenShareMute,
     cameraOn
   }
 }

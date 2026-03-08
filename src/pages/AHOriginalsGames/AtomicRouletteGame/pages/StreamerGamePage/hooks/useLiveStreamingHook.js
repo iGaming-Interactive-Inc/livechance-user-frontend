@@ -85,6 +85,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     try {
       const stream = await navigator.mediaDevices.getDisplayMedia({
         video: { displaySurface: 'browser' },
+        audio: true,
         preferCurrentTab: true,
         selfBrowserSurface: 'include'
       })
@@ -518,7 +519,7 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
 
         // Publish via Zego custom video source
         const screenZegoStream = await zg.createZegoStream({
-          custom: { video: { source: tabStream } }
+          custom: { video: { source: tabStream }, audio: { source: tabStream } }
         })
         zg.startPublishingStream(screenStreamId, screenZegoStream, { videoCodec })
         screenStreamRef.current = screenZegoStream
