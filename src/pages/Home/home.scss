@@ -990,17 +990,11 @@
 .original-games-category {
   .casino-container {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    width: fit-content;
-    gap: 0;
-
-    @media screen and (max-width: 1279.80px) {
-      grid-template-columns: repeat(5, 1fr);
-    }
-
-    @media screen and (max-width: 991.80px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
+    // Use auto-fill so columns adapt to actual container width, not viewport width
+    // This ensures the grid responds correctly whether the sidebar is open or closed
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    width: 100%;
+    gap: 2px;
 
     @media screen and (max-width: 767.80px) {
       grid-template-columns: repeat(3, 1fr);
@@ -1042,8 +1036,9 @@
       margin: 0 auto;
       border-radius: 0.5rem;
       object-fit: cover;
-      width: auto;
-      height: 230px;
+      // Responsive sizing so cards fill available space with sidebar open or closed
+      width: 100%;
+      height: auto;
       cursor: pointer;
       aspect-ratio: 3 / 4;
       padding: 0 4px;

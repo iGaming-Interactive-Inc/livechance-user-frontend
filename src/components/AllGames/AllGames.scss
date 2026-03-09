@@ -36,6 +36,18 @@ $large: 1024px;
             }
         }
         @media screen and (min-width: $large) {
+            // 4 columns: sidebar appears at 1025px, keep 4 until 1200px
+            grid-template-columns: repeat(4, 1fr);
+        }
+        @media screen and (min-width: 1200px) {
+            // 5 columns: enough room with sidebar
+            grid-template-columns: repeat(5, 1fr);
+        }
+        @media screen and (min-width: 1280px) {
+            // 6 columns: account for sidebar on mid-size desktops
+            grid-template-columns: repeat(6, 1fr);
+        }
+        @media screen and (min-width: 1400px) {
             grid-template-columns: repeat(8, 1fr);
         }
     }

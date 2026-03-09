@@ -34,16 +34,11 @@
 
   .card-group {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    width: fit-content;
-
-    @media screen and (max-width: 1279.80px) {
-      grid-template-columns: repeat(5, 1fr);
-    }
-
-    @media screen and (max-width: 991.80px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
+    // Use auto-fill so columns adapt to actual container width, not viewport width
+    // This ensures the grid responds correctly whether the sidebar is open or closed
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    width: 100%;
+    gap: 2px;
 
     @media screen and (max-width: 767.80px) {
       grid-template-columns: repeat(3, 1fr);
@@ -55,16 +50,11 @@
 
     .casino-card {
       img {
-        height: 160px;
+        // Use responsive sizing instead of fixed height so cards fill available space
+        height: auto;
         object-fit: contain;
-        width: auto;
+        width: 100%;
         aspect-ratio: 3/4;
-
-        @media screen and (max-width: 767.80px) {
-          height: auto !important;
-          width: 100% !important;
-          padding: 0;
-        }
       }
     }
 
