@@ -75,6 +75,10 @@
 
 .page-container {
   width: calc(100% - 13.375rem);
+  // Prevent content from overflowing into the sidebar area
+  overflow-x: hidden;
+  // Required for flex children to respect width constraints and not grow beyond bounds
+  min-width: 0;
 
   &.sidebar-close {
     width: calc(100% - 4.5rem);
