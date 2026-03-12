@@ -64,6 +64,7 @@ export const placedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette-gam
     }
   }
 )
+
 export const hostPlacedBetAtomicRouletteGame = createAsyncThunk('atomic-roulette-game/host-place-bet',
   async ({ payload, onBallStoppedAfterSpin, addToast, generateRandomClientSeed, isAutoBet }, thunkApi) => {
     try {

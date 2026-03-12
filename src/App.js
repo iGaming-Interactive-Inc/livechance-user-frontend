@@ -52,6 +52,12 @@ const AppContent = () => {
       localStorage.setItem('geo_bypass', accessKey)
     }
 
+    // Skip geofencing for embed routes — partner site handles jurisdiction
+    if (window.location.pathname.startsWith('/embed/')) {
+      dispatch(setRegionRestricted(false))
+      return
+    }
+
     if (bypassKey && localStorage.getItem('geo_bypass') === bypassKey) {
       console.log('[Geofence] Bypass key found in localStorage, skipping check')
       dispatch(setRegionRestricted(false))

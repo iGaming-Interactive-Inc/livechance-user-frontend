@@ -42,7 +42,8 @@ const useAtomicRouletteHooks = ({ propMeetingId } = {}) => {
   const location = useLocation()
   const history = useHistory()
   const { addToast } = useToast()
-  const isLoggedIn = !!getAuthToken()
+  const { isGuestMode } = useSelector((state) => state?.embed)
+  const isLoggedIn = !!getAuthToken() || isGuestMode
   const { setVolume } = soundManagerHook()
   const { t } = useTranslation('rouletteGames')
 

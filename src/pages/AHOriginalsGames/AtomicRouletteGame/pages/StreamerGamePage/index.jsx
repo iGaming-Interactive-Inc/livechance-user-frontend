@@ -20,6 +20,7 @@ import HostBet from '../../common-components/HostBet'
 import { useUtcTime } from '../../game-helper/useUtcTime'
 import { setActiveGameId } from '../../redux/slices/atomicRouletteGame.slice'
 import { selectGame, deselectGame } from '../../redux/thunk/atomicRouletteGame'
+import { guestSelectGame } from '../../../../../embed/redux/embed.thunks'
 import { betBehindSelectGame, betBehindDeselectGame } from '../../redux/thunk/betBehind'
 import { checkFairnessService } from '../../services/atomicRouletteGame.service'
 import { checkRouletteNumberColor } from '../../utils/common-functions'
@@ -35,6 +36,7 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
   const { streamId: urlMeetingId } = useParams()
   const { activeGameId, streamProfile } = useSelector((state) => state.atomicRouletteGame)
   const { casinoGame: activeCasinoGame, activeViewerCount, currentRound } = useSelector((state) => state.betBehind)
+  const { isGuestMode } = useSelector((state) => state?.embed)
   const hasPendingRound = currentRound?.status === 'pending'
   const meetingId = propMeetingId || urlMeetingId || streamProfile?.stream?.meetingId
   const {
@@ -166,7 +168,10 @@ const StreamerGamePage = ({ meetingId: propMeetingId }) => {
     } else {
       // Atomic Roulette (original flow)
       const gameId = gameInfo.gameId
-      dispatch(selectGame({ gameId, meetingId: resolvedMeetingId }))
+      const selectThunk = isGuestMode
+        ? guestSelectGame({ gameId, meetingId: resolvedMeetingId })
+        : selectGame({ gameId, meetingId: resolvedMeetingId })
+      dispatch(selectThunk)
         .unwrap()
         .then((res) => {
           dispatch(setActiveGameId(res?.gameId))

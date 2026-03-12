@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/tmp/wallet_auth_summary.md:*)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

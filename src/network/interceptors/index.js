@@ -38,7 +38,12 @@ export const errorHandler = (error) => {
   if (error.response.status === 401) {
     // Snackbar UnAuthed
     openErrorToaster(store.dispatch, getTranslation(ErrorMessage.unAuthorized))
-    signOut()
+
+    // In embed mode, skip signOut to avoid breaking iframe state
+    const isEmbedMode = store.getState()?.embed?.isEmbedMode
+    if (!isEmbedMode) {
+      signOut()
+    }
 
     // store.dispatch(stopLoader(error.response.config.loader))
     return Promise.reject(error.response.data.errors)

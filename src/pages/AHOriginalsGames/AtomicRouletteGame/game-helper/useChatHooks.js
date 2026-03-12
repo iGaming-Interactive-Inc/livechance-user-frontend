@@ -13,6 +13,8 @@ const useChatHooks = ({ isDelay, propMeetingId } = {}) => {
   const liveStreamId = getLiveStreamingId(propMeetingId)
 
   const isLoggedIn = getAuthToken()
+  const { isGuestMode, guestId } = useSelector(state => state?.embed)
+  const canView = isLoggedIn || isGuestMode
 
   const dispatch = useDispatch()
   const { allChats: chatsByMeetingId } = useSelector((state) => state.chat)
@@ -34,21 +36,10 @@ const useChatHooks = ({ isDelay, propMeetingId } = {}) => {
   const handleSendMessage = (e) => {
     if (MAX_MESSAGE_CHARACTERS_LIMIT >= message?.trim().length && message?.trim().length > 0) {
       sendChatMessage({
-        userId: user?.id, // passing userId so that we can directly know who sent the message from socket response
+        userId: user?.id || guestId,
         message: message,
         meetingId: liveStreamId
       })
-
-      // Previosly we r calling api after every send message which is making transaction slow
-      // Now we are using sockets to send message in real time
-      // So commenting below dispatch
-
-      // dispatch(
-      //   sendChat({
-      //     message: message,
-      //     meetingId: liveStreamId
-      //   })
-      // )
 
       setMessage('')
     }
@@ -66,28 +57,32 @@ const useChatHooks = ({ isDelay, propMeetingId } = {}) => {
   }, [isNewMessage])
 
   useEffect(() => {
-    if (isLoggedIn) {
-      if (isDelay) {
-        setTimeout(() => {
+    if (canView) {
+      // Only fetch chat history if logged in (requires auth)
+      if (isLoggedIn) {
+        if (isDelay) {
+          setTimeout(() => {
+            dispatch(
+              getAllChats({
+                meetingId: liveStreamId
+              })
+            )
+          }, 2000)
+        } else {
           dispatch(
             getAllChats({
               meetingId: liveStreamId
             })
           )
-        }, 2000)
-      } else {
-        dispatch(
-          getAllChats({
-            meetingId: liveStreamId
-          })
-        )
+        }
       }
+      // Subscribe to live chat updates for both logged-in and guest users
       const cleanUpListener = listenChatsUpdateEvent(handleLiveChatsData)
       return () => {
         cleanUpListener()
       }
     }
-  }, [liveStreamId, isDelay])
+  }, [liveStreamId, isDelay, canView])
 
   return {
     allChats,

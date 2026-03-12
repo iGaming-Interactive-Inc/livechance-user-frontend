@@ -3,7 +3,7 @@ import 'slick-carousel/slick/slick.css'
 import '../StreamerGamePage/hostGame.scss'
 import './playerGame.scss'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import '../../common-components/HostBet/HostBet.scss'
 import ChatArea from './components/ChatArea'
@@ -107,6 +107,9 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
   } = useAtomicRouletteGameHooks({ propMeetingId })
 
   const { addToast } = useToast()
+  const { isGuestMode, guestWalletBalance } = useSelector(state => state?.embed)
+  const guestBettingEnabled = isGuestMode && guestWalletBalance !== null
+  const showBettingUI = useMemo(() => !isGuestMode || guestBettingEnabled, [isGuestMode, guestBettingEnabled])
   const [showReportModal, setShowReportModal] = useState(false)
   const {
     version, videoContainerRef, remoteStreamRef, mirrorVal,
@@ -270,42 +273,44 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
             </span>
           </div>
         </div>
-        <div className='function-btn'>
-          <ul className=' list-unstyled d-flex text-light gap-1'>
-            <li className='d-flex gap-3' key='like'>
-              <button
-                className={`${likeDislike === true && likeDislike !== null ? 'active' : ''} like `}
-                onClick={() => handleLikeDislike(likeDislike === true ? null : true)}
-              >
-                <img src='/assets/images/like.svg' alt='like' />
-                Like
-              </button>
-            </li>
-            <li className='d-flex gap-3' key='dislike'>
-              <button
-                className={`${likeDislike === false && likeDislike !== null ? 'active' : ''}  dislike`}
-                onClick={() => handleLikeDislike(likeDislike === false ? null : false)}
-              >
-                <img src='/assets/images/dislike.svg' alt='dislike' />
-                Dislike
-              </button>
-            </li>
-            <li className='d-flex gap-3' key='report'>
-              <button className='report' onClick={() => setShowReportModal(true)}>
-                <img src='/assets/images/report.svg' alt='report' />
-                Report
-              </button>
-            </li>
-            {showFairness && (
-              <li className='d-flex gap-3' key='fairness'>
-                <button className='fairness' onClick={() => setShowFairnessModal(true)}>
-                  <img src='/assets/images/fairness.svg' alt='fairness' />
-                  Fairness
+        {!isGuestMode && (
+          <div className='function-btn'>
+            <ul className=' list-unstyled d-flex text-light gap-1'>
+              <li className='d-flex gap-3' key='like'>
+                <button
+                  className={`${likeDislike === true && likeDislike !== null ? 'active' : ''} like `}
+                  onClick={() => handleLikeDislike(likeDislike === true ? null : true)}
+                >
+                  <img src='/assets/images/like.svg' alt='like' />
+                  Like
                 </button>
               </li>
-            )}
-          </ul>
-        </div>
+              <li className='d-flex gap-3' key='dislike'>
+                <button
+                  className={`${likeDislike === false && likeDislike !== null ? 'active' : ''}  dislike`}
+                  onClick={() => handleLikeDislike(likeDislike === false ? null : false)}
+                >
+                  <img src='/assets/images/dislike.svg' alt='dislike' />
+                  Dislike
+                </button>
+              </li>
+              <li className='d-flex gap-3' key='report'>
+                <button className='report' onClick={() => setShowReportModal(true)}>
+                  <img src='/assets/images/report.svg' alt='report' />
+                  Report
+                </button>
+              </li>
+              {showFairness && (
+                <li className='d-flex gap-3' key='fairness'>
+                  <button className='fairness' onClick={() => setShowFairnessModal(true)}>
+                    <img src='/assets/images/fairness.svg' alt='fairness' />
+                    Fairness
+                  </button>
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -391,7 +396,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                       <div className='top-section position-absolute'>
                         <div className='d-flex justify-content-between h-100'>
                           <div className='d-flex flex-column'>
-                            <HostTipModal />
+                            {!isGuestMode && <HostTipModal />}
                             <div className='volume-up-down'>
                               <button onClick={toggleMute} className='bg-transparent border-0 p-0'>
                                 {muted
@@ -494,7 +499,7 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 <div className='top-section position-absolute'>
                   <div className='d-flex justify-content-between h-100'>
                     <div className='d-flex flex-column stream-chat'>
-                      <HostTipModal />
+                      {!isGuestMode && <HostTipModal />}
                       <div className='volume-up-down'>
                         <button onClick={toggleMute} className='bg-transparent border-0 p-0'>
                           {muted
@@ -585,27 +590,34 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                       selectedChip={selectedChip}
                       amountLock={amountLock}
                       setBetDetailsUndoSequence={setBetDetailsUndoSequence}
-                      auth={!!user}
+                      auth={!!user || guestBettingEnabled}
                       handleClearBets={handleClearBets}
                       handleUndoLastChip={handleUndoLastChip}
                       handleRecentRoundBets={handleRecentRoundBets}
                       betLock={betLock}
                       timeLeft={timeLeft}
-                      currentWalletBalance={currentWallet?.amount}
+                      currentWalletBalance={guestBettingEnabled ? guestWalletBalance : currentWallet?.amount}
                       isPreviousBetClean={isPreviousBetClean}
                     />
                   </div>
                 </div>
 
-                <div className={`d-lg-none mt-0 px-3${!activeGameId ? ' game-not-selected-disabled' : ''}`}>
-                  <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
-                    <div className='bet-section position-relative'>
-                      {betLock &&
-                        <div className='overlay-state position-absolute d-flex flex-column justify-content-center align-items-center' />}
-                      <HostBet {...renderHostBetProps} />
+                {showBettingUI && (
+                  <div className={`d-lg-none mt-0 px-3${!activeGameId ? ' game-not-selected-disabled' : ''}`}>
+                    <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
+                      <div className='bet-section position-relative'>
+                        {betLock &&
+                          <div className='overlay-state position-absolute d-flex flex-column justify-content-center align-items-center' />}
+                        <HostBet {...renderHostBetProps} />
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
+                {isGuestMode && !guestBettingEnabled && (
+                  <div className='d-flex justify-content-center align-items-center py-3'>
+                    <span style={{ color: '#888', fontSize: '14px' }}>Sign up to play</span>
+                  </div>
+                )}
                 {renderActionButtons()}
               </div>
 
@@ -614,13 +626,15 @@ const PlayersGamePage = ({ meetingId: propMeetingId, ...props }) => {
                 {renderLeaderboardList()}
               </div>
 
-              <div className={`d-none d-lg-block roulette-bet-section${!activeGameId ? ' game-not-selected-disabled' : ''}`}>
-                <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
-                  <div className='bet-section'>
-                    <HostBet {...renderHostBetProps} />
+              {showBettingUI && (
+                <div className={`d-none d-lg-block roulette-bet-section${!activeGameId ? ' game-not-selected-disabled' : ''}`}>
+                  <div className='d-flex gap-3 table-bet-section flex-column flex-lg-row manual-autobet'>
+                    <div className='bet-section'>
+                      <HostBet {...renderHostBetProps} />
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
 
             {kickedOut && (

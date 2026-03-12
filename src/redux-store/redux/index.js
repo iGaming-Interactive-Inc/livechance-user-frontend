@@ -20,6 +20,7 @@ import atomicRouletteGame from '../../pages/AHOriginalsGames/AtomicRouletteGame/
 import betBehind from '../../pages/AHOriginalsGames/AtomicRouletteGame/redux/slices/betBehind.slice'
 import breezeCash from '../redux-slices/BreezeCash/breezeCash.slice'
 import purchase from '../redux-slices/purchase.slice'
+import embed from '../../embed/redux/embed.slice'
 
 const rootReducer = combineReducers({
   authSlice,
@@ -42,7 +43,8 @@ const rootReducer = combineReducers({
   bonus,
   announcement,
   breezeCash,
-  purchase
+  purchase,
+  embed
 })
 
 export default rootReducer

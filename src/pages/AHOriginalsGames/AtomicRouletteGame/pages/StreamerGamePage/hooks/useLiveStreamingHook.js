@@ -4,11 +4,12 @@ import { useHistory, useLocation } from 'react-router-dom'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
-import { getZegoCloudToken } from '../../../../../../utils/common-services/cookie.services'
+import { getZegoCloudToken, getAuthToken } from '../../../../../../utils/common-services/cookie.services'
 // import { getIsHideVideo, getIsMuted } from '../../../../../utils/common-services/sessionstorage.service'
 import { useToast } from '../../../../../../components/CustomAddToast'
 import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteGame.slice'
 import { hostStopPublishStream, updateStreamDetails } from '../../../redux/thunk/atomicRouletteGame'
+import { fetchGuestZegoToken, guestEndStream } from '../../../../../../embed/redux/embed.thunks'
 import { getHostStreamId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 import { removeAllChatsData } from '../../../redux/slices/chat.slice'
@@ -31,8 +32,9 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
 
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
-  const token = getZegoCloudToken()
+  let token = getZegoCloudToken()
   const { user } = useSelector((state) => state.user)
+  const { isGuestMode, guestId, guestUsername } = useSelector((state) => state?.embed)
   const { streamProfile, activeGameId } = useSelector((state) => state.atomicRouletteGame)
   const activeCasinoGame = useSelector((state) => state.betBehind?.casinoGame)
   const currentRound = useSelector((state) => state.betBehind?.currentRound)
@@ -42,8 +44,8 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
   const publishedStreamRef = useRef(null)
   const mirrorVal = 'true'
 
-  const userID = user?.id
-  const userName = user?.userName
+  const userID = user?.id || (isGuestMode ? guestId : null)
+  const userName = user?.userName || (isGuestMode ? guestUsername : null)
   const roomID = propMeetingId || getHostStreamId(streamProfile?.stream?.meetingId)
   const streamData = getDefaultBetDetailsForStreamer()
 
@@ -266,7 +268,11 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
       if (isStreamingStoppedRef.current) return
       isStreamingStoppedRef.current = true
 
-      dispatch(hostStopPublishStream({ meetingId: roomID }))
+      if (isGuestMode) {
+        dispatch(guestEndStream({ meetingId: roomID, guestId }))
+      } else {
+        dispatch(hostStopPublishStream({ meetingId: roomID }))
+      }
 
       // Stop screen share stream if active
       try { zg.stopPublishingStream(roomID + '_screen') } catch (e) {}
@@ -282,8 +288,10 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
 
       dispatch(resetRouletteRoundDetails())
       dispatch(removeAllChatsData())
+
+      const isEmbedMode = window.location.pathname.startsWith('/embed/')
       history.push({
-        pathname: ROUTE_PATHS.LOBBY_STREAMS_LIST,
+        pathname: isEmbedMode ? '/embed/streams' : ROUTE_PATHS.LOBBY_STREAMS_LIST,
         state: { previousPath: currentPath }
       })
       if (streamData?.saveSetupForNextTime) {
@@ -312,7 +320,11 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     await zg.logoutRoom(roomID)
     await zg.destroyEngine()
 
-    dispatch(hostStopPublishStream({ meetingId: roomID }))
+    if (isGuestMode) {
+      dispatch(guestEndStream({ meetingId: roomID, guestId }))
+    } else {
+      dispatch(hostStopPublishStream({ meetingId: roomID }))
+    }
     dispatch(resetRouletteRoundDetails())
     dispatch(removeAllChatsData())
 
@@ -351,6 +363,20 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     setShowVideo(toggleVideo)
     zg.updatePublishingStream(publishedStream)
   }, [publishedStream, showVideo, zg, roomID])
+
+  // Fetch guest Zego token if needed
+  useEffect(() => {
+    if (!token) {
+      if (isGuestMode && guestId) {
+        dispatch(fetchGuestZegoToken({ guestId }))
+      } else if (!isGuestMode && getAuthToken()) {
+        // Token will be fetched by other flows
+      }
+    }
+  }, [isGuestMode, guestId])
+
+  // Re-read token after it's been fetched
+  token = getZegoCloudToken()
 
   useEffect(() => {
     createZegoExpressEngineOption()

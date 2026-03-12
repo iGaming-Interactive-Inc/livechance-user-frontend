@@ -3,17 +3,19 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import { ZegoExpressEngine } from 'zego-express-engine-webrtc'
 
-import { getZegoCloudToken } from '../../../../../../utils/common-services/cookie.services'
+import { getAuthToken, getZegoCloudToken } from '../../../../../../utils/common-services/cookie.services'
 import { getLiveStreamingId } from '../../../utils/common-functions'
 import { fetchZegoCloudToken } from '../../../redux/thunk/atomicRouletteGame'
+import { fetchGuestZegoToken } from '../../../../../../embed/redux/embed.thunks'
 
 const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRef: externalScreenShareRef } = {}) => {
   const appID = Number(process.env.REACT_APP_ZEGO_CLOUD_APP_ID)
   const server = process.env.REACT_APP_ZEGO_CLOUD_SERVER_URL
   const { user } = useSelector(state => state?.user)
+  const { isGuestMode, guestId, guestUsername } = useSelector(state => state?.embed)
   const { streamProfile } = useSelector(state => state?.atomicRouletteGame)
-  const userID = user?.id
-  const userName = user?.userName
+  const userID = user?.id || (isGuestMode ? guestId : null)
+  const userName = user?.userName || (isGuestMode ? guestUsername : null)
   const token = getZegoCloudToken()
   const streamID = propMeetingId || getLiveStreamingId(streamProfile?.stream?.meetingId)
   const mirrorVal = 'false'
@@ -41,9 +43,13 @@ const useLiveStreamingWindowHook = ({ isMuted, propMeetingId, screenShareVideoRe
 
   useEffect(() => {
     if (!token) {
-      dispatch(fetchZegoCloudToken())
+      if (isGuestMode && guestId) {
+        dispatch(fetchGuestZegoToken({ guestId }))
+      } else if (!isGuestMode && getAuthToken()) {
+        dispatch(fetchZegoCloudToken())
+      }
     }
-  }, [])
+  }, [isGuestMode, guestId])
 
   useEffect(() => {
     isMutedRef.current = isMuted

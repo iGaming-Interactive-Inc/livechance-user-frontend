@@ -43,6 +43,9 @@ import { betBehindGetSession } from '../../../redux/thunk/betBehind'
 import { setCasinoGame } from '../../../redux/slices/betBehind.slice'
 import { setUpdateSystemMyBet } from '../../../../../../redux-store/redux-slices/games'
 import { setShowSideNav } from '../../../../../../redux-store/redux-slices/settings'
+import { setGuestWalletBalance } from '../../../../../../embed/redux/embed.slice'
+import PostMessageBridge from '../../../../../../embed/utils/postMessageBridge'
+import { resolveGuestBets, calculateTotalBet } from '../../../../../../embed/utils/guestBetResolver'
 
 const initialAutoBetConditions = {
   stopOnProfit: '0.000000',
@@ -66,6 +69,9 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
   const dispatch = useDispatch()
   const { addToast } = useToast()
   const isLoggedIn = !!getAuthToken()
+  const { isGuestMode, guestWalletBalance } = useSelector(state => state?.embed)
+  const canViewStream = isLoggedIn || isGuestMode
+  const guestBetRef = useRef(null)
   const history = useHistory()
 
   useEffect(() => {
@@ -671,6 +677,31 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
       setNumberOfBets(prev => prev - 1)
     }
 
+    // Guest mode bet placement — client-side only, no API call
+    if (isGuestMode && guestWalletBalance !== null) {
+      const totalBet = calculateTotalBet(betDetailsMap)
+      if (totalBet <= 0) {
+        addToast({ message: 'Please place chips on the table', appearance: 'error' })
+        return
+      }
+      if (totalBet > guestWalletBalance) {
+        addToast({ message: 'Insufficient balance', appearance: 'error' })
+        return
+      }
+      // Deduct from virtual balance
+      dispatch(setGuestWalletBalance(guestWalletBalance - totalBet))
+      // Notify parent
+      const bridge = PostMessageBridge.getInstance()
+      const betDetailsArray = Object.entries(betDetailsMap)
+        .filter(([, b]) => (b.amount || 0) > 0 && !b.hostBet)
+        .map(([key, b]) => ({ position: key, amount: b.amount }))
+      bridge.send('BET_PLACED', { totalAmount: totalBet, bets: betDetailsArray })
+      // Store bet details for client-side resolution
+      guestBetRef.current = { betDetailsMap: { ...betDetailsMap }, totalBet }
+      setIsGameRunning(true)
+      return
+    }
+
     if (isPixiAssetsLoaded) {
       const realBetAmount = betAmount
 
@@ -810,6 +841,29 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
       setTimeout(() => {
         dispatch(setAtomicRouletteRoundResults(data))
       }, 4500)
+
+      // Resolve guest bets client-side
+      if (isGuestMode && guestBetRef.current && data?.result?.winningNumber !== undefined) {
+        const { payout, won, netResult } = resolveGuestBets(
+          guestBetRef.current.betDetailsMap,
+          data.result.winningNumber
+        )
+        // Credit winnings to virtual balance
+        dispatch(setGuestWalletBalance((guestWalletBalance || 0) + payout))
+        // Notify parent
+        const bridge = PostMessageBridge.getInstance()
+        bridge.send('BET_RESULT', {
+          won,
+          payout,
+          netResult,
+          winningNumber: data.result.winningNumber,
+          betAmount: guestBetRef.current.totalBet
+        })
+        bridge.send('BALANCE_UPDATE', {
+          balance: (guestWalletBalance || 0) + payout
+        })
+        guestBetRef.current = null
+      }
     }
 
     const handlePlacedBets = ({ data }) => {
@@ -830,7 +884,7 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
       }
     }
 
-    if (isLoggedIn) {
+    if (canViewStream) {
       const clearRoundStarted = atomicRouletteRoundStarted(handleRoundStarted)
       const clearRoundWaitingTimer = atomicRouletteWaitingTimer(handleRoundWaitingTime)
       const clearRoundResult = atomicRouletteRoundResult(handleRoundResult)
@@ -869,7 +923,7 @@ const useAtomicRouletteGameHooks = ({ propMeetingId } = {}) => {
         clearGameDeselected()
       }
     }
-  }, [isLoggedIn])
+  }, [canViewStream])
   // Socket Logic Ends Here
 
   // Safety fallback: force deselect after 30s if round-stopped event never arrives

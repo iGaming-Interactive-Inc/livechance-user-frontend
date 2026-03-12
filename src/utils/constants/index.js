@@ -171,7 +171,11 @@ const ROUTE_PATHS = {
 
   GO_LIVE_SETUP: '/go-live/:hostId', // Page when host wants to start streaming (generic, not tied to any game)
   HOST_DEFAULT_SETTINGS_PAGE: '/casino/game/atomic-roulette/host-stream-lobby/:hostId', // Legacy URL — kept for backward compat
-  HOST_LOBBY_GAME: '/casino/game/atomic-roulette/host-lobby/:hostId/:streamId/game' // Game Page for host when they start streaming
+  HOST_LOBBY_GAME: '/casino/game/atomic-roulette/host-lobby/:hostId/:streamId/game', // Game Page for host when they start streaming
+
+  // Embed routes
+  EMBED_STREAMS: '/embed/streams',
+  EMBED_PLAY: '/embed/play/:username'
 }
 
 /* ==========================================================================
