@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(/tmp/wallet_auth_summary.md:*)",
-      "Read(//tmp/**)"
+      "Read(//tmp/**)",
+      "Bash(brew reinstall:*)",
+      "Bash(git --version)"
     ]
   }
 }
