@@ -4,7 +4,8 @@
       "Bash(/tmp/wallet_auth_summary.md:*)",
       "Read(//tmp/**)",
       "Bash(brew reinstall:*)",
-      "Bash(git --version)"
+      "Bash(git --version)",
+      "Bash(DYLD_LIBRARY_PATH=\"/opt/homebrew/opt/curl/lib\" git -C /Users/brendenleib/dev/livechance/frontend push)"
     ]
   }
 }
