@@ -76,8 +76,12 @@ const EmbedLobbyPage = () => {
 
   // Navigate to embed player page instead of /@username
   const handleStreamClick = (item) => {
-    const username = item?.user?.userName || item?.userId
-    history.push(`/embed/play/${username}`)
+    const username = item?.user?.userName
+    if (username) {
+      history.push(`/embed/play/${username}`)
+    } else {
+      history.push(`/embed/play-stream/${item.meetingId}`)
+    }
   }
 
   // Fetch lobby listing on mount and on interval

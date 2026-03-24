@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { getGuestZegoTokenService, guestPublishStreamService, guestSelectGameService, guestEndStreamService } from '../services/embedGuest.service'
+import { getGuestZegoTokenService, guestPublishStreamService, guestSelectGameService, guestEndStreamService, guestUpdateLiveStreamDetailsService, guestStreamHeartbeatService } from '../services/embedGuest.service'
 import { setZegoCloudToken } from '../../utils/common-services/cookie.services'
 
 export const fetchGuestZegoToken = createAsyncThunk('embed/fetchGuestZegoToken', async ({ guestId }, thunkApi) => {
@@ -39,6 +39,25 @@ export const guestEndStream = createAsyncThunk('embed/guestEndStream', async (da
     return res
   } catch (error) {
     console.error('Guest end stream error:', error)
+    return thunkApi.rejectWithValue(error)
+  }
+})
+
+export const guestUpdateLiveStreamDetails = createAsyncThunk('embed/guestUpdateLiveStreamDetails', async (data, thunkApi) => {
+  try {
+    const res = await guestUpdateLiveStreamDetailsService(data)
+    return res
+  } catch (error) {
+    console.error('Guest update stream details error:', error)
+    return thunkApi.rejectWithValue(error)
+  }
+})
+
+export const guestStreamHeartbeat = createAsyncThunk('embed/guestStreamHeartbeat', async (data, thunkApi) => {
+  try {
+    const res = await guestStreamHeartbeatService(data)
+    return res
+  } catch (error) {
     return thunkApi.rejectWithValue(error)
   }
 })

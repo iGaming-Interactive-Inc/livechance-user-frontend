@@ -9,7 +9,7 @@ import { getZegoCloudToken, getAuthToken } from '../../../../../../utils/common-
 import { useToast } from '../../../../../../components/CustomAddToast'
 import { resetRouletteRoundDetails } from '../../../redux/slices/atomicRouletteGame.slice'
 import { hostStopPublishStream, updateStreamDetails } from '../../../redux/thunk/atomicRouletteGame'
-import { fetchGuestZegoToken, guestEndStream } from '../../../../../../embed/redux/embed.thunks'
+import { fetchGuestZegoToken, guestEndStream, guestStreamHeartbeat, guestUpdateLiveStreamDetails } from '../../../../../../embed/redux/embed.thunks'
 import { getHostStreamId } from '../../../utils/common-functions'
 import { getDefaultBetDetailsForStreamer, removeDefaultBetDetailsForStreamer, setIsThisFirstStream, setNumberOfFreeSpins } from '../../../utils/sessionStorage'
 import { removeAllChatsData } from '../../../redux/slices/chat.slice'
@@ -230,6 +230,25 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     }
   }, [])
 
+  // Guest sendBeacon — immediately end the stream when the guest closes/navigates away
+  useEffect(() => {
+    if (!isGuestMode) return
+
+    const handlePageHide = () => {
+      if (isStreamingStoppedRef.current) return
+
+      const url = `${process.env.REACT_APP_BACKEND_URL_HTTP}user-host/guest-end-stream`
+      const blob = new Blob(
+        [JSON.stringify({ meetingId: roomID, guestId })],
+        { type: 'application/json' }
+      )
+      navigator.sendBeacon(url, blob)
+    }
+
+    window.addEventListener('pagehide', handlePageHide)
+    return () => window.removeEventListener('pagehide', handlePageHide)
+  }, [isGuestMode, roomID, guestId])
+
   // Stop screen share when a sensitive overlay (e.g. wallet/payment) opens
   useEffect(() => {
     const handleSensitiveOverlay = () => {
@@ -395,7 +414,11 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
     if (zg && zg?.on) {
       zg.on('roomOnlineUserCountUpdate', (roomID, count) => {
         console.log('➡️ Current number of users in the room:', count, roomID)
-        dispatch(updateStreamDetails({ meetingId: roomID, numberOfUsersJoined: count }))
+        if (isGuestMode) {
+          dispatch(guestUpdateLiveStreamDetails({ meetingId: roomID, numberOfUsersJoined: count }))
+        } else {
+          dispatch(updateStreamDetails({ meetingId: roomID, numberOfUsersJoined: count }))
+        }
       })
     }
   }, [zg, zg?.on])
@@ -417,6 +440,19 @@ const useLiveStreamingHook = ({ propMeetingId } = {}) => {
       handleStartPublishingStream()
     }
   }, [isLogin])
+
+  // Guest heartbeat — keeps the Redis key alive so the backend sweep
+  // knows the guest is still on-page.
+  useEffect(() => {
+    if (!isGuestMode || !isLogin) return
+
+    dispatch(guestStreamHeartbeat({ meetingId: roomID }))
+    const interval = setInterval(() => {
+      dispatch(guestStreamHeartbeat({ meetingId: roomID }))
+    }, 2 * 60 * 1000)
+
+    return () => clearInterval(interval)
+  }, [isGuestMode, isLogin, roomID])
 
   // useEffect(() => {
   //   const handleBeforeUnload = () => {

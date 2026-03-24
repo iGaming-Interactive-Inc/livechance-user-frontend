@@ -12,6 +12,7 @@ import EmbedLobbyPage from './pages/EmbedLobbyPage'
 import EmbedPlayerPage from './pages/EmbedPlayerPage'
 import EmbedGoLivePage from './pages/EmbedGoLivePage'
 import EmbedHostPage from './pages/EmbedHostPage'
+import EmbedPlayerByMeetingPage from './pages/EmbedPlayerByMeetingPage'
 import './EmbedShell.scss'
 
 const EmbedShell = () => {
@@ -78,6 +79,7 @@ const EmbedShell = () => {
           <Route exact path='/embed/streams' component={EmbedLobbyPage} />
           <Route exact path='/embed/go-live' component={EmbedGoLivePage} />
           <Route exact path='/embed/host/:meetingId' component={EmbedHostPage} />
+          <Route exact path='/embed/play-stream/:meetingId' component={EmbedPlayerByMeetingPage} />
           <Route exact path='/embed/play/:username' component={EmbedPlayerPage} />
           <Route render={() => <EmbedLobbyPage />} />
         </Switch>

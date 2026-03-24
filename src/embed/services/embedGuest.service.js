@@ -29,3 +29,17 @@ export const guestEndStreamService = (data) => {
     handlerEnabled: false
   })
 }
+
+export const guestUpdateLiveStreamDetailsService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.put, 'user-host/guest-update-live-stream-details', data, {
+    server: microServices.USER_URL,
+    handlerEnabled: false
+  })
+}
+
+export const guestStreamHeartbeatService = (data) => {
+  return axiosInstanceService(METHOD_TYPES.put, 'user-host/guest-stream-heartbeat', data, {
+    server: microServices.USER_URL,
+    handlerEnabled: false
+  })
+}
